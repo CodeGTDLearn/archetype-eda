@@ -45,7 +45,7 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 **Propósito**: registrar a linha de base antes de qualquer alteração. Nenhum código é alterado nesta fase.
 
-- [ ] T001 Confirmar a linha de base do procedimento em `src/main/resources/llm-maven-flags-inference/`: 19 arquivos, 13 Markdown (formato de texto simples com marcações leves), 6 JSON (JavaScript Object Notation: formato de texto simples para dados estruturados), 4 subpastas, 2 arquivos em `01-inicializacao/`, 5 arquivos em `02-procedimento-do-agente/` e 19 linhas de tabela no índice `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-leitura.md`.
+- [X] T001 Confirmar a linha de base do procedimento em `src/main/resources/llm-maven-flags-inference/`: 19 arquivos, 13 Markdown (formato de texto simples com marcações leves), 6 JSON (JavaScript Object Notation: formato de texto simples para dados estruturados), 4 subpastas, 2 arquivos em `01-inicializacao/`, 5 arquivos em `02-procedimento-do-agente/` e 19 linhas de tabela no índice `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-leitura.md`.
 
 ```powershell
 $root = 'src/main/resources/llm-maven-flags-inference'
@@ -59,7 +59,7 @@ $files = Get-ChildItem $root -Recurse -File
 
 Esperado: `total=19 md=13 json=6`, `4`, `2`, `5`, `19`.
 
-- [ ] T002 Confirmar o estado de partida do redirect legado (arquivo-ponte mantido no caminho antigo só para apontar para o destino novo) e do escopo em `README.md` e `pom.xml`. Registrar os hashes SHA256 de `README.md`, `pom.xml` e dos 19 arquivos do procedimento para a conferência de escopo em T027.
+- [X] T002 Confirmar o estado de partida do redirect legado (arquivo-ponte mantido no caminho antigo só para apontar para o destino novo) e do escopo em `README.md` e `pom.xml`. Registrar os hashes SHA256 de `README.md`, `pom.xml` e dos 19 arquivos do procedimento para a conferência de escopo em T027.
 
 ```powershell
 Test-Path 'src/main/resources/utils/01-entrada-inicializacao/prompt-00-leia-este-arquivo-primeiro.md'
@@ -70,7 +70,7 @@ Get-ChildItem 'src/main/resources/llm-maven-flags-inference' -Recurse -File | Ge
 
 Esperado: `True` para o redirect e 0 ocorrências de `utils/` nos dois arquivos.
 
-- [ ] T003 Confirmar o runner (executor que roda as suítes) em `src/test/groovy/run-archetype-post-generate-tests.groovy`: 46 suítes registradas, incluindo `PathRenameContractTest.groovy`, `ProcedureEntryRenameContractTest.groovy`, `ContractRuleRenameContractTest.groovy` e `ContractTemplateRenameContractTest.groovy`.
+- [X] T003 Confirmar o runner (executor que roda as suítes) em `src/test/groovy/run-archetype-post-generate-tests.groovy`: 46 suítes registradas, incluindo `PathRenameContractTest.groovy`, `ProcedureEntryRenameContractTest.groovy`, `ContractRuleRenameContractTest.groovy` e `ContractTemplateRenameContractTest.groovy`.
 
 ```powershell
 $runner = Get-Content 'src/test/groovy/run-archetype-post-generate-tests.groovy' -Raw
@@ -87,16 +87,16 @@ Esperado: `46`.
 
 **Propósito**: fechar o contrato de layout e o mapa de asserções antes de tocar nas suítes. Nenhum código é alterado nesta fase.
 
-- [ ] T004 Conferir o contrato de layout em `specs/016-remove-legacy-redirect/contracts/procedure-layout.md` §3 contra os 19 caminhos reais de `src/main/resources/llm-maven-flags-inference/`. O contrato é a fonte dos caminhos; o índice é a fonte da ordem.
+- [X] T004 Conferir o contrato de layout em `specs/016-remove-legacy-redirect/contracts/procedure-layout.md` §3 contra os 19 caminhos reais de `src/main/resources/llm-maven-flags-inference/`. O contrato é a fonte dos caminhos; o índice é a fonte da ordem.
 
-- [ ] T005 Mapear os blocos de asserção (verificações que o script faz e que devem ser verdadeiras) que exigem o redirect e serão substituídos por ausência:
+- [X] T005 Mapear os blocos de asserção (verificações que o script faz e que devem ser verdadeiras) que exigem o redirect e serão substituídos por ausência:
   - `src/test/archetype-post-generate/PathRenameContractTest.groovy`: bloco `C`, checks `3.1` a `3.7`.
   - `src/test/archetype-post-generate/ProcedureEntryRenameContractTest.groovy`: bloco `4. Legacy redirect`, checks `4.1` a `4.5`.
   - `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy`: bloco `7. Legacy redirect`, checks `7.1` a `7.3`.
   - `src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy`: bloco `6. Legacy redirect`, checks `6.1` a `6.3`.
   - `src/test/archetype-post-generate/PathRenameContractTest.groovy`: bloco `F` opt-in, checks `6.4` e `6.5` (tratados na Fase 3).
 
-- [ ] T006 Listar as guardas anti-drift (guardas automáticas que impedem o retorno de nomes ou caminhos antigos) que devem sobreviver à purga textual:
+- [X] T006 Listar as guardas anti-drift (guardas automáticas que impedem o retorno de nomes ou caminhos antigos) que devem sobreviver à purga textual:
   - `entryOld` (`prompt-00-leia-este-arquivo-primeiro.md`) em `ProcedureEntryRenameContractTest.groovy`.
   - Os padrões `prompt-0[0-5]` e `indice-01` no bloco `5` de `ProcedureEntryRenameContractTest.groovy`.
   - As duas referências a `01-entrada-inicializacao` e `prompt-00` em `ProcedureEntryRenameContractTest.groovy` (checks `2.2` e `3.3`).
@@ -114,21 +114,21 @@ Esperado: `46`.
 
 ### Testes da User Story 1 (atualização das suítes existentes; nenhum arquivo novo)
 
-- [ ] T007 [P] [US1] Em `src/test/archetype-post-generate/PathRenameContractTest.groovy`, substituir o bloco `C` (checks `3.1` a `3.7`) por verificações de ausência da raiz legada em `src/main/resources` e em `target/classes`. Usar `!root.isDirectory()`, `!new File(root, entry).isFile()` e `filesOf(root).isEmpty()`. Não ler o conteúdo do redirect e não exigir o stub (arquivo mínimo que não tem regra própria e só aponta para outro arquivo).
+- [X] T007 [P] [US1] Em `src/test/archetype-post-generate/PathRenameContractTest.groovy`, substituir o bloco `C` (checks `3.1` a `3.7`) por verificações de ausência da raiz legada em `src/main/resources` e em `target/classes`. Usar `!root.isDirectory()`, `!new File(root, entry).isFile()` e `filesOf(root).isEmpty()`. Não ler o conteúdo do redirect e não exigir o stub (arquivo mínimo que não tem regra própria e só aponta para outro arquivo).
 
-- [ ] T008 [P] [US1] Em `src/test/archetype-post-generate/ProcedureEntryRenameContractTest.groovy`, substituir o bloco `4. Legacy redirect` (checks `4.1` a `4.5`) por verificações de ausência da raiz legada e do arquivo antigo em `src/main/resources` e em `target/classes`, no mesmo padrão de T007.
+- [X] T008 [P] [US1] Em `src/test/archetype-post-generate/ProcedureEntryRenameContractTest.groovy`, substituir o bloco `4. Legacy redirect` (checks `4.1` a `4.5`) por verificações de ausência da raiz legada e do arquivo antigo em `src/main/resources` e em `target/classes`, no mesmo padrão de T007.
 
-- [ ] T009 [P] [US1] Em `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy`, substituir o bloco `7. Legacy redirect` (checks `7.1` a `7.3`) por verificações de ausência da raiz legada em `src/main/resources` e em `target/classes`.
+- [X] T009 [P] [US1] Em `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy`, substituir o bloco `7. Legacy redirect` (checks `7.1` a `7.3`) por verificações de ausência da raiz legada em `src/main/resources` e em `target/classes`.
 
-- [ ] T010 [P] [US1] Em `src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy`, substituir o bloco `6. Legacy redirect` (checks `6.1` a `6.3`) por verificações de ausência da raiz legada em `src/main/resources` e em `target/classes`.
+- [X] T010 [P] [US1] Em `src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy`, substituir o bloco `6. Legacy redirect` (checks `6.1` a `6.3`) por verificações de ausência da raiz legada em `src/main/resources` e em `target/classes`.
 
-- [ ] T011 [US1] Rodar `mvn -B clean test` e confirmar o vermelho esperado: as quatro suítes falham porque o redirect ainda existe. Não alterar código para "consertar" essa falha.
+- [X] T011 [US1] Rodar `mvn -B clean test` e confirmar o vermelho esperado: as quatro suítes falham porque o redirect ainda existe. Não alterar código para "consertar" essa falha.
 
 **Checkpoint de teste**: as quatro suítes já descrevem a ausência e falham apenas porque o redirect ainda está na árvore.
 
 ### Implementação da User Story 1
 
-- [ ] T012 [US1] Remover `src/main/resources/utils/01-entrada-inicializacao/prompt-00-leia-este-arquivo-primeiro.md` e, quando ficarem vazias, as pastas `src/main/resources/utils/01-entrada-inicializacao/` e `src/main/resources/utils/`. Usar `Remove-Item` do PowerShell (programa de linha de comando do Windows usado para executar scripts e comandos). Não usar git e não criar redirect substituto.
+- [X] T012 [US1] Remover `src/main/resources/utils/01-entrada-inicializacao/prompt-00-leia-este-arquivo-primeiro.md` e, quando ficarem vazias, as pastas `src/main/resources/utils/01-entrada-inicializacao/` e `src/main/resources/utils/`. Usar `Remove-Item` do PowerShell (programa de linha de comando do Windows usado para executar scripts e comandos). Não usar git e não criar redirect substituto.
 
 ```powershell
 Remove-Item -LiteralPath 'src/main/resources/utils/01-entrada-inicializacao/prompt-00-leia-este-arquivo-primeiro.md' -Force
@@ -136,7 +136,7 @@ Remove-Item -LiteralPath 'src/main/resources/utils/01-entrada-inicializacao' -Fo
 Remove-Item -LiteralPath 'src/main/resources/utils' -Force
 ```
 
-- [ ] T013 [US1] Rodar `mvn -B clean test` e confirmar o verde: 19 arquivos, 13 Markdown, 6 JSON, 4 subpastas, 2 em `01-inicializacao`, 5 em `02-procedimento-do-agente`, 19 linhas no índice, `src/main/resources/utils` ausente e `target/classes/utils` ausente.
+- [X] T013 [US1] Rodar `mvn -B clean test` e confirmar o verde: 19 arquivos, 13 Markdown, 6 JSON, 4 subpastas, 2 em `01-inicializacao`, 5 em `02-procedimento-do-agente`, 19 linhas no índice, `src/main/resources/utils` ausente e `target/classes/utils` ausente.
 
 ```powershell
 mvn -B clean test
@@ -144,7 +144,7 @@ Test-Path 'src/main/resources/utils'
 Test-Path 'target/classes/utils'
 ```
 
-- [ ] T014 [US1] Confirmar que nenhum redirect substituto foi criado em `src/main/resources/`: 0 ocorrências de `prompt-00-leia-este-arquivo-primeiro.md` e de `01-entrada-inicializacao` fora das guardas anti-drift das quatro suítes; 0 arquivos novos no procedimento.
+- [X] T014 [US1] Confirmar que nenhum redirect substituto foi criado em `src/main/resources/`: 0 ocorrências de `prompt-00-leia-este-arquivo-primeiro.md` e de `01-entrada-inicializacao` fora das guardas anti-drift das quatro suítes; 0 arquivos novos no procedimento.
 
 **Checkpoint**: a User Story 1 está completa. O caminho antigo não existe na fonte nem em `target/classes`, e o build limpo passa.
 
@@ -158,15 +158,15 @@ Test-Path 'target/classes/utils'
 
 ### Implementação da User Story 2
 
-- [ ] T015 [P] [US2] Em `src/test/archetype-post-generate/PathRenameContractTest.groovy`, purgar o cabeçalho (linhas que tratam o redirect como parte esperada do procedimento), renomear as variáveis `legacy` e `legacyPackaged` para `forbiddenRoot` e `forbiddenPackaged`, e ajustar mensagens e nomes de verificações para descrever ausência. O literal `utils/` só pode aparecer nas guardas que proíbem esse caminho (blocos de ausência e bloco `E`).
+- [X] T015 [P] [US2] Em `src/test/archetype-post-generate/PathRenameContractTest.groovy`, purgar o cabeçalho (linhas que tratam o redirect como parte esperada do procedimento), renomear as variáveis `legacy` e `legacyPackaged` para `forbiddenRoot` e `forbiddenPackaged`, e ajustar mensagens e nomes de verificações para descrever ausência. O literal `utils/` só pode aparecer nas guardas que proíbem esse caminho (blocos de ausência e bloco `E`).
 
-- [ ] T016 [P] [US2] Em `src/test/archetype-post-generate/ProcedureEntryRenameContractTest.groovy`, purgar o cabeçalho, renomear `legacyRoot` e `legacy` para `forbiddenRoot` e `forbiddenEntry`, remover a variável `legacyText` que ficar sem uso e ajustar mensagens. Preservar `entryOld`, os padrões `prompt-0[0-5]` e `indice-01` e as duas referências a `01-entrada-inicializacao` e `prompt-00` (checks `2.2` e `3.3`).
+- [X] T016 [P] [US2] Em `src/test/archetype-post-generate/ProcedureEntryRenameContractTest.groovy`, purgar o cabeçalho, renomear `legacyRoot` e `legacy` para `forbiddenRoot` e `forbiddenEntry`, remover a variável `legacyText` que ficar sem uso e ajustar mensagens. Preservar `entryOld`, os padrões `prompt-0[0-5]` e `indice-01` e as duas referências a `01-entrada-inicializacao` e `prompt-00` (checks `2.2` e `3.3`).
 
-- [ ] T017 [P] [US2] Em `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy`, purgar o cabeçalho, renomear as variáveis da raiz legada para `forbiddenRoot` e `forbiddenEntry`, remover a variável `legacyText` que ficar sem uso e ajustar mensagens.
+- [X] T017 [P] [US2] Em `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy`, purgar o cabeçalho, renomear as variáveis da raiz legada para `forbiddenRoot` e `forbiddenEntry`, remover a variável `legacyText` que ficar sem uso e ajustar mensagens.
 
-- [ ] T018 [P] [US2] Em `src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy`, purgar o cabeçalho, renomear as variáveis da raiz legada para `forbiddenRoot` e `forbiddenEntry`, remover a variável `legacyText` que ficar sem uso e ajustar mensagens.
+- [X] T018 [P] [US2] Em `src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy`, purgar o cabeçalho, renomear as variáveis da raiz legada para `forbiddenRoot` e `forbiddenEntry`, remover a variável `legacyText` que ficar sem uso e ajustar mensagens.
 
-- [ ] T019 [US2] Verificar as guardas anti-drift com as varreduras do cenário 2 de `specs/016-remove-legacy-redirect/quickstart.md`. O primeiro comando só pode encontrar `utils/` dentro de guardas; o segundo não pode encontrar referência operacional a redirect ou stub. Não remover guardas para "limpar" o código.
+- [X] T019 [US2] Verificar as guardas anti-drift com as varreduras do cenário 2 de `specs/016-remove-legacy-redirect/quickstart.md`. O primeiro comando só pode encontrar `utils/` dentro de guardas; o segundo não pode encontrar referência operacional a redirect ou stub. Não remover guardas para "limpar" o código.
 
 ```powershell
 $suites = @(
@@ -179,7 +179,7 @@ Select-String -Path $suites -Pattern 'utils/'
 Select-String -Path $suites -Pattern 'legacy redirect|redirect legado|stub'
 ```
 
-- [ ] T020 [US2] Rodar `mvn -B clean test` e confirmar o verde.
+- [X] T020 [US2] Rodar `mvn -B clean test` e confirmar o verde.
 
 **Checkpoint**: as User Stories 1 e 2 estão completas. As quatro suítes não exigem o stub, não têm referência operacional e mantêm as guardas.
 
@@ -193,15 +193,15 @@ Select-String -Path $suites -Pattern 'legacy redirect|redirect legado|stub'
 
 ### Implementação da User Story 3
 
-- [ ] T021 [US3] Em `src/test/archetype-post-generate/PathRenameContractTest.groovy`, no bloco `F` opt-in, manter os checks `6.1` a `6.3` e substituir `6.4` e `6.5` por uma verificação de 0 entradas que casem com `^utils/` no JAR instalado, usando `java.util.zip.ZipFile` (classe do Java que abre um arquivo ZIP e permite listar e ler as entradas). Manter o gatilho `eda.verify.installed.jar=true` e não tornar a checagem obrigatória no build comum.
+- [X] T021 [US3] Em `src/test/archetype-post-generate/PathRenameContractTest.groovy`, no bloco `F` opt-in, manter os checks `6.1` a `6.3` e substituir `6.4` e `6.5` por uma verificação de 0 entradas que casem com `^utils/` no JAR instalado, usando `java.util.zip.ZipFile` (classe do Java que abre um arquivo ZIP e permite listar e ler as entradas). Manter o gatilho `eda.verify.installed.jar=true` e não tornar a checagem obrigatória no build comum.
 
-- [ ] T022 [US3] Rodar `mvn -B clean test` e confirmar o verde.
+- [X] T022 [US3] Rodar `mvn -B clean test` e confirmar o verde.
 
-- [ ] T023 [US3] Rodar `mvn -B clean install` e confirmar que o artefato foi publicado no repositório local (pasta do Maven que guarda os artefatos no computador).
+- [X] T023 [US3] Rodar `mvn -B clean install` e confirmar que o artefato foi publicado no repositório local (pasta do Maven que guarda os artefatos no computador).
 
-- [ ] T024 [US3] Rodar `mvn -B test -Deda.verify.installed.jar=true` e confirmar o verde com a checagem opt-in ativa.
+- [X] T024 [US3] Rodar `mvn -B test -Deda.verify.installed.jar=true` e confirmar o verde com a checagem opt-in ativa.
 
-- [ ] T025 [US3] Inspecionar o JAR instalado e confirmar 0 entradas `utils/`, 19 arquivos do procedimento e o ponto de entrada `llm-maven-flags-inference/01-inicializacao/00-entry-point.md`.
+- [X] T025 [US3] Inspecionar o JAR instalado e confirmar 0 entradas `utils/`, 19 arquivos do procedimento e o ponto de entrada `llm-maven-flags-inference/01-inicializacao/00-entry-point.md`.
 
 ```powershell
 $jar = Join-Path $env:USERPROFILE '.m2/repository/com/eda-archetype/eda-archetype/0.0.1-SNAPSHOT/eda-archetype-0.0.1-SNAPSHOT.jar'
@@ -221,11 +221,11 @@ Esperado: `True`, `0`, `19` e o caminho do ponto de entrada.
 
 **Propósito**: fechar a verificação de escopo e repetir as conferências finais.
 
-- [ ] T026 [P] Executar os cenários 3 e 4 de `specs/016-remove-legacy-redirect/quickstart.md`: 0 entradas `utils/` no JAR, 19 arquivos, 19 linhas no índice, 2 arquivos em `01-inicializacao`, 5 em `02-procedimento-do-agente` e 0 ocorrências de `utils/` em `README.md` e `pom.xml`.
+- [X] T026 [P] Executar os cenários 3 e 4 de `specs/016-remove-legacy-redirect/quickstart.md`: 0 entradas `utils/` no JAR, 19 arquivos, 19 linhas no índice, 2 arquivos em `01-inicializacao`, 5 em `02-procedimento-do-agente` e 0 ocorrências de `utils/` em `README.md` e `pom.xml`.
 
-- [ ] T027 [P] Conferir o escopo e a integridade: os hashes de `README.md`, `pom.xml` e dos 19 arquivos do procedimento continuam iguais aos registrados em T002; nenhuma spec em `specs/` ou `specs/_archive/` foi reescrita; nenhum arquivo em `target/` ou `graphify-out/` foi editado à mão.
+- [X] T027 [P] Conferir o escopo e a integridade: os hashes de `README.md`, `pom.xml` e dos 19 arquivos do procedimento continuam iguais aos registrados em T002; nenhuma spec em `specs/` ou `specs/_archive/` foi reescrita; nenhum arquivo em `target/` ou `graphify-out/` foi editado à mão.
 
-- [ ] T028 Executar a varredura final em `src/`, `README.md` e `pom.xml` e confirmar 0 ocorrências de `utils/` fora das guardas anti-drift das quatro suítes; confirmar 0 redirect substituto; reportar o resultado de SC-001 a SC-011 de `specs/016-remove-legacy-redirect/spec.md`.
+- [X] T028 Executar a varredura final em `src/`, `README.md` e `pom.xml` e confirmar 0 ocorrências de `utils/` fora das guardas anti-drift das quatro suítes; confirmar 0 redirect substituto; reportar o resultado de SC-001 a SC-011 de `specs/016-remove-legacy-redirect/spec.md`.
 
 **Checkpoint**: a feature está fechada, o escopo está intacto e os critérios de sucesso estão reportados.
 

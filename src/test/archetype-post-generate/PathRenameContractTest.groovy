@@ -1,25 +1,24 @@
 /**
  * Contract test for the RENAMED PACKAGED PROCEDURE (feature 006).
  *
- * The procedure used to live in utils/. It now lives in
- * llm-maven-flags-inference/, with 19 files in the same 4 subfolders. The old
- * path keeps a single redirect at the legacy prompt-00 path so old specs keep
- * working.
+ * The procedure lives in llm-maven-flags-inference/, with 19 files in the
+ * same 4 subfolders. The forbidden root is absent from the source tree, from
+ * target/classes and from the installed artifact.
  *
  * This suite proves:
  *
  *   A. the new root keeps the 4 subfolders and the 19 locked files, in the
  *      source tree and in target/classes;
  *   B. the operator-facing path is the new one;
- *   C. the legacy root keeps a single redirect and nothing else;
- *   D. no operational document cites the legacy path outside the redirect;
+ *   C. the forbidden root is absent from the source tree and target/classes;
+ *   D. no operational document cites the forbidden path;
  *   E. the README publishes the topic and one subsection per subfolder;
- *   F. (opt-in) the installed JAR carries the new root and the redirect.
+ *   F. (opt-in) the installed JAR carries the 19 procedure files.
  */
 def procedure = new File("src/main/resources/llm-maven-flags-inference")
 def packaged = new File("target/classes/llm-maven-flags-inference")
-def legacy = new File("src/main/resources/utils")
-def legacyPackaged = new File("target/classes/utils")
+def forbiddenRoot = new File("src/main/resources/utils")
+def forbiddenPackaged = new File("target/classes/utils")
 def readme = new File("README.md")
 def templatesDir = new File(".specify/templates")
 def fixturesDir = new File("src/test/resources/projects")
@@ -68,7 +67,7 @@ def procedureFiles = [
 
 def canonical = "llm-maven-flags-inference/01-inicializacao/00-entry-point.md"
 def entryRelative = "01-inicializacao/00-entry-point.md"
-def legacyEntry = "01-entrada-inicializacao/prompt-00-leia-este-arquivo-primeiro.md"
+def forbiddenEntry = "01-entrada-inicializacao/prompt-00-leia-este-arquivo-primeiro.md"
 
 // ---------------------------------------------------------------------------
 // A. the new root keeps the four subfolders and the 19 locked files
@@ -97,27 +96,19 @@ check("1.8 the archetype-resources tree carries no procedure folder",
 // ---------------------------------------------------------------------------
 def readmeText = readme.isFile() ? readme.getText("UTF-8") : ""
 check("2.1 the README carries the new canonical entry path", readmeText.contains(canonical))
-check("2.2 the README carries no legacy path", !readmeText.contains("utils/"))
+check("2.2 the README carries no forbidden path", !readmeText.contains("utils/"))
 
 // ---------------------------------------------------------------------------
-// C. the legacy root keeps a single redirect
+// C. the forbidden root is absent from the source tree and from target/classes
 // ---------------------------------------------------------------------------
-def legacyFiles = filesOf(legacy)
-def legacyFile = new File(legacy, legacyEntry)
-def legacyText = legacyFile.isFile() ? legacyFile.getText("UTF-8") : ""
+def forbiddenFile = new File(forbiddenRoot, forbiddenEntry)
 
-check("3.1 the legacy root exists", legacy.isDirectory())
-check("3.2 the legacy root carries exactly 1 file: ${legacyFiles.size()}", legacyFiles.size() == 1)
-check("3.3 the legacy file is the old prompt-00 path: ${legacyFiles}", legacyFiles == [legacyEntry])
-check("3.4 the redirect points at the new entry", legacyText.contains(canonical))
-check("3.5 the redirect carries no copy of another procedure file",
-        procedureFiles.findAll { it != entryRelative }.every { !legacyText.contains(it) })
-check("3.6 the legacy root keeps only the entry subfolder",
-        legacy.isDirectory() && legacy.listFiles().findAll { it.isDirectory() }*.name == ["01-entrada-inicializacao"])
-
-def legacyPackagedFiles = filesOf(legacyPackaged)
-check("3.7 target/classes keeps the same single redirect: ${legacyPackagedFiles.size()}",
-        legacyPackagedFiles == [legacyEntry])
+check("3.1 the forbidden root is absent from the source tree", !forbiddenRoot.isDirectory())
+check("3.2 the forbidden root carries no files: ${filesOf(forbiddenRoot).size()}",
+        filesOf(forbiddenRoot).isEmpty())
+check("3.3 the old entry file is absent: ${forbiddenFile}", !forbiddenFile.isFile())
+check("3.4 target/classes carries no forbidden root: ${filesOf(forbiddenPackaged).size()}",
+        !forbiddenPackaged.isDirectory() && filesOf(forbiddenPackaged).isEmpty())
 
 // ---------------------------------------------------------------------------
 // D. the README publishes the topic, the sequence and one subsection per folder
@@ -173,10 +164,10 @@ if (fixturesDir.isDirectory()) {
 def drift = []
 corpusFiles.each { File f ->
     String body = f.getText("UTF-8")
-    if (body.contains("utils/")) drift << "${f.name}: legacy path"
-    if (body.contains("eda-llm-flag-inference")) drift << "${f.name}: legacy concept"
+    if (body.contains("utils/")) drift << "${f.name}: forbidden path"
+    if (body.contains("eda-llm-flag-inference")) drift << "${f.name}: forbidden concept"
 }
-check("5.1 no operational document cites the legacy path or concept: ${drift}", drift.isEmpty())
+check("5.1 no operational document cites the forbidden path or concept: ${drift}", drift.isEmpty())
 
 def templateText = corpusFiles.findAll { it.parentFile == templatesDir }.collect { it.getText("UTF-8") }.join("\n")
 check("5.2 the kit templates cite the new concept name",
@@ -196,15 +187,12 @@ if (System.getProperty("eda.verify.installed.jar") == "true") {
         def newFiles = entries.findAll { it ==~ /^llm-maven-flags-inference\/.+\.(md|json)$/ }
         def entry = zip.getEntry(canonical)
         def installedEntry = entry == null ? "" : zip.getInputStream(entry).getText("UTF-8")
-        def legacyInstalledFiles = entries.findAll { it ==~ /^utils\/.+\.(md|json)$/ }
-        def legacyEntryZip = zip.getEntry("utils/" + legacyEntry)
-        def installedLegacy = legacyEntryZip == null ? "" : zip.getInputStream(legacyEntryZip).getText("UTF-8")
+        def forbiddenInstalledFiles = entries.findAll { it ==~ /^utils\/.*/ }
         zip.close()
         check("6.2 the installed artifact carries the 19 procedure files: ${newFiles.size()}", newFiles.size() == 19)
         check("6.3 the installed entry is the new procedure", installedEntry.contains("llm-maven-flags-inference/"))
-        check("6.4 the installed artifact carries the single redirect: ${legacyInstalledFiles}",
-                legacyInstalledFiles == ["utils/" + legacyEntry])
-        check("6.5 the installed redirect points at the new entry", installedLegacy.contains(canonical))
+        check("6.4 the installed artifact carries no forbidden root: ${forbiddenInstalledFiles}",
+                forbiddenInstalledFiles.isEmpty())
     }
 }
 
