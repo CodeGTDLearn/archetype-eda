@@ -8,14 +8,14 @@
  *     02-localizar-e-ler-o-archetype.md.
  *
  * Proves names, subfolder names, counts 19/13/6/4, index order/roles, the
- * legacy redirect, the absence of old references in the operational corpus
- * and the source/target mirror.
+ * absence of the forbidden root, the absence of old references in the
+ * operational corpus and the source/target mirror.
  */
 def procedure = new File("src/main/resources/llm-maven-flags-inference")
 def packaged = new File("target/classes/llm-maven-flags-inference")
 def readme = new File("README.md")
-def legacyRoot = new File("src/main/resources/utils")
-def legacy = new File(legacyRoot, "01-entrada-inicializacao/prompt-00-leia-este-arquivo-primeiro.md")
+def forbiddenRoot = new File("src/main/resources/utils")
+def forbiddenEntry = new File(forbiddenRoot, "01-entrada-inicializacao/prompt-00-leia-este-arquivo-primeiro.md")
 def suitesDir = new File("src/test/archetype-post-generate")
 def self = new File(suitesDir, "ProcedureEntryRenameContractTest.groovy")
 
@@ -63,7 +63,6 @@ def p02 = new File(procedure, p02DirName)
 def index = new File(p01, indexNew)
 def indexText = index.isFile() ? index.getText("UTF-8") : ""
 def readmeText = readme.isFile() ? readme.getText("UTF-8") : ""
-def legacyText = legacy.isFile() ? legacy.getText("UTF-8") : ""
 
 println "INFO: ProcedureEntryRenameContractTest file02Renamed=${file02Renamed}"
 
@@ -137,16 +136,15 @@ check("3.6 index keeps the reading order and roles",
 check("3.7 index declares the 19 files count", indexText.contains("19 arquivos"))
 
 // ---------------------------------------------------------------------------
-// 4. Legacy redirect
+// 4. Forbidden root absence
 // ---------------------------------------------------------------------------
-check("4.1 the legacy redirect exists", legacy.isFile())
-check("4.2 the legacy redirect points at 00-entry-point.md",
-        legacyText.contains("llm-maven-flags-inference/01-inicializacao/00-entry-point.md"))
-check("4.3 the legacy redirect keeps no old entry path",
-        !legacyText.contains("prompt-00-leia-este-arquivo-primeiro.md"))
-check("4.4 the legacy root carries exactly 1 file: ${filesOf(legacyRoot).size()}", filesOf(legacyRoot).size() == 1)
-check("4.5 the legacy root keeps only the entry subfolder",
-        legacyRoot.isDirectory() && legacyRoot.listFiles().findAll { it.isDirectory() }*.name == ["01-entrada-inicializacao"])
+check("4.1 the forbidden root is absent from the source tree", !forbiddenRoot.isDirectory())
+check("4.2 the forbidden root carries no files: ${filesOf(forbiddenRoot).size()}",
+        filesOf(forbiddenRoot).isEmpty())
+check("4.3 the old entry file is absent: ${forbiddenEntry}", !forbiddenEntry.isFile())
+check("4.4 target/classes carries no forbidden root",
+        !new File("target/classes/utils").isDirectory() &&
+                filesOf(new File("target/classes/utils")).isEmpty())
 
 // ---------------------------------------------------------------------------
 // 5. Anti-drift in the operational corpus

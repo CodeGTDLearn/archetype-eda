@@ -8,14 +8,14 @@
  *   - Phase 3: new folder, all six names new.
  *
  * Proves folder/name invariants, counts 19/13/6/4, index order/roles and
- * single source, README anchors/title/table, fixture comments, the legacy
- * redirect and the absence of old references in the operational corpus.
+ * single source, README anchors/title/table, fixture comments, the absence of
+ * the forbidden root and of old references in the operational corpus.
  */
 def procedure = new File("src/main/resources/llm-maven-flags-inference")
 def packaged = new File("target/classes/llm-maven-flags-inference")
 def readme = new File("README.md")
-def legacyRoot = new File("src/main/resources/utils")
-def legacy = new File(legacyRoot, "01-entrada-inicializacao/prompt-00-leia-este-arquivo-primeiro.md")
+def forbiddenRoot = new File("src/main/resources/utils")
+def forbiddenEntry = new File(forbiddenRoot, "01-entrada-inicializacao/prompt-00-leia-este-arquivo-primeiro.md")
 def suitesDir = new File("src/test/archetype-post-generate")
 def self = new File(suitesDir, "ContractRuleRenameContractTest.groovy")
 
@@ -111,7 +111,6 @@ def roles = [
 def index = new File(procedure, "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-leitura.md")
 def indexText = index.isFile() ? index.getText("UTF-8") : ""
 def readmeText = readme.isFile() ? readme.getText("UTF-8") : ""
-def legacyText = legacy.isFile() ? legacy.getText("UTF-8") : ""
 
 // ---------------------------------------------------------------------------
 // 1. Structure and counts
@@ -189,13 +188,15 @@ if (rulePhase >= 1) {
 }
 
 // ---------------------------------------------------------------------------
-// 7. Legacy redirect
+// 7. Forbidden root absence
 // ---------------------------------------------------------------------------
-check("7.1 the legacy redirect exists", legacy.isFile())
-check("7.2 the legacy redirect points at 00-entry-point.md",
-        legacyText.contains("llm-maven-flags-inference/01-inicializacao/00-entry-point.md"))
-check("7.3 the legacy redirect keeps no old entry path",
-        !legacyText.contains("prompt-00-leia-este-arquivo-primeiro.md"))
+check("7.1 the forbidden root is absent from the source tree", !forbiddenRoot.isDirectory())
+check("7.2 the forbidden root carries no files: ${filesOf(forbiddenRoot).size()}",
+        filesOf(forbiddenRoot).isEmpty())
+check("7.3 the old entry file is absent: ${forbiddenEntry}", !forbiddenEntry.isFile())
+check("7.4 target/classes carries no forbidden root",
+        !new File("target/classes/utils").isDirectory() &&
+                filesOf(new File("target/classes/utils")).isEmpty())
 
 // ---------------------------------------------------------------------------
 // 8. Anti-drift in the operational corpus

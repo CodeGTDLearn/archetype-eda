@@ -7,14 +7,14 @@
  *   - Phase 2: 04-templates-de-contrato + 0X-contrato-...
  *
  * It proves names, counts, the index rows 14-19, the README anchor/title/table,
- * the six contract suites and the legacy redirect.
+ * the six contract suites and the absence of the forbidden root.
  */
 def procedure = new File("src/main/resources/llm-maven-flags-inference")
 def packaged = new File("target/classes/llm-maven-flags-inference")
 def readme = new File("README.md")
 def index = new File(procedure, "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-leitura.md")
-def legacyRoot = new File("src/main/resources/utils")
-def legacy = new File(legacyRoot, "01-entrada-inicializacao/" + ["prompt", "00-leia-este-arquivo-primeiro.md"].join("-"))
+def forbiddenRoot = new File("src/main/resources/utils")
+def forbiddenEntry = new File(forbiddenRoot, "01-entrada-inicializacao/" + ["prompt", "00-leia-este-arquivo-primeiro.md"].join("-"))
 def suitesDir = new File("src/test/archetype-post-generate")
 def runner = new File("src/test/groovy/run-archetype-post-generate-tests.groovy")
 
@@ -84,7 +84,6 @@ def allSource = filesOf(procedure)
 def allPackaged = filesOf(packaged)
 def indexText = index.isFile() ? index.getText("UTF-8") : ""
 def readmeText = readme.isFile() ? readme.getText("UTF-8") : ""
-def legacyText = legacy.isFile() ? legacy.getText("UTF-8") : ""
 def runnerText = runner.isFile() ? runner.getText("UTF-8") : ""
 
 // ---------------------------------------------------------------------------
@@ -169,13 +168,15 @@ check("5.2 the runner registers the six contract suites", suiteNames.every { run
 check("5.3 the runner registers this suite", runnerText.contains("ContractTemplateRenameContractTest.groovy"))
 
 // ---------------------------------------------------------------------------
-// 6. Legacy redirect
+// 6. Forbidden root absence
 // ---------------------------------------------------------------------------
-check("6.1 the legacy redirect exists", legacy.isFile())
-check("6.2 the legacy redirect points at the entry point",
-        legacyText.contains("llm-maven-flags-inference/01-inicializacao/00-entry-point.md"))
-check("6.3 the legacy redirect carries no 04 folder name",
-        !legacyText.contains(folderOld) && !legacyText.contains(folderNew))
+check("6.1 the forbidden root is absent from the source tree", !forbiddenRoot.isDirectory())
+check("6.2 the forbidden root carries no files: ${filesOf(forbiddenRoot).size()}",
+        filesOf(forbiddenRoot).isEmpty())
+check("6.3 the old entry file is absent: ${forbiddenEntry}", !forbiddenEntry.isFile())
+check("6.4 target/classes carries no forbidden root",
+        !new File("target/classes/utils").isDirectory() &&
+                filesOf(new File("target/classes/utils")).isEmpty())
 
 // ---------------------------------------------------------------------------
 // 7. Anti-drift in the operational documents
