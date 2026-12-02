@@ -139,8 +139,8 @@ cd "$REPO_ROOT"
 
 # Check if git is available
 if ! command -v git >/dev/null 2>&1; then
-    echo "[specify] Warning: Git not found; skipped auto-commit" >&2
-    exit 0
+    echo "[specify] Error: Git not found; auto-commit aborted" >&2
+    exit 1
 fi
 
 if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -303,23 +303,74 @@ if [ "$_commit_style" = "snapshot" ]; then
             }'
     }
 
-    # Flow line: canonical order up to the next mandatory command.
-    _flow_text() {
-        case "$1" in
+    # Flow lines: canonical core order up to the next mandatory command.
+    _EM_LOOP="🔂"
+    _EM_OPTIONAL="👍"
+    _EM_MANDATORY="🫵"
+    _EM_ARROW="➡️"
+    _flow_lines() {
+        _phase="$1"
+        _mandatory="$2"
+        _optional="$3"
+        case "$_phase" in
             Constitution)          _stop=1 ;;
             Specify|Clarify)       _stop=3 ;;
             Plan|Checklist)        _stop=5 ;;
             Tasks|Analyze)         _stop=7 ;;
             *)                     _stop=8 ;;
         esac
+        case "$_mandatory" in
+            /speckit.constitution) _mand_step="Constitution" ;;
+            /speckit.specify)      _mand_step="Specify" ;;
+            /speckit.clarify)      _mand_step="Clarify" ;;
+            /speckit.plan)         _mand_step="Plan" ;;
+            /speckit.checklist)    _mand_step="Checklist" ;;
+            /speckit.tasks)        _mand_step="Tasks" ;;
+            /speckit.analyze)      _mand_step="Analyze" ;;
+            /speckit.implement)    _mand_step="Implement" ;;
+            /speckit.converge)     _mand_step="Converge" ;;
+            *)                     _mand_step="" ;;
+        esac
+        case "$_optional" in
+            /speckit.constitution) _opt_step="Constitution" ;;
+            /speckit.specify)      _opt_step="Specify" ;;
+            /speckit.clarify)      _opt_step="Clarify" ;;
+            /speckit.plan)         _opt_step="Plan" ;;
+            /speckit.checklist)    _opt_step="Checklist" ;;
+            /speckit.tasks)        _opt_step="Tasks" ;;
+            /speckit.analyze)      _opt_step="Analyze" ;;
+            /speckit.implement)    _opt_step="Implement" ;;
+            /speckit.converge)     _opt_step="Converge" ;;
+            *)                     _opt_step="" ;;
+        esac
         _i=0
-        _flow=""
         for _p in Constitution Specify Clarify Plan Checklist Tasks Analyze Implement Converge; do
-            if [ -z "$_flow" ]; then _flow="$_p"; else _flow="$_flow ➡  $_p"; fi
+            if [ -n "$_mand_step" ] && [ "$_p" = "$_mand_step" ]; then _stop=$_i; fi
+            if [ -n "$_opt_step" ] && [ "$_p" = "$_opt_step" ] && [ "$_i" -gt "$_stop" ]; then _stop=$_i; fi
+            _i=$((_i + 1))
+        done
+        _i=0
+        for _p in Constitution Specify Clarify Plan Checklist Tasks Analyze Implement Converge; do
+            _indent=$(printf '%*s' $((_i + 1)) '')
+            if [ "$_i" -eq 0 ]; then
+                _icon="$_EM_LOOP"
+            elif [ -n "$_opt_step" ] && [ "$_p" = "$_opt_step" ]; then
+                _icon="$_EM_OPTIONAL"
+            elif [ -n "$_mand_step" ] && [ "$_p" = "$_mand_step" ]; then
+                _icon="$_EM_MANDATORY"
+            else
+                _icon="$_EM_ARROW"
+            fi
+            _ann=""
+            if [ -n "$_opt_step" ] && [ "$_p" = "$_opt_step" ]; then
+                _ann=" (Opcional: $_optional)"
+            elif [ -n "$_mand_step" ] && [ "$_p" = "$_mand_step" ]; then
+                _ann=" (Obrigatório: $_mandatory)"
+            fi
+            printf '%s%s %s%s\n' "$_indent" "$_icon" "$_p" "$_ann"
             [ "$_i" -ge "$_stop" ] && break
             _i=$((_i + 1))
         done
-        printf '%s' "$_flow"
     }
 
     _git_out=$(git add . 2>&1) || { echo "[specify] Error: git add failed: $_git_out" >&2; exit 1; }
@@ -897,17 +948,9 @@ ${_phase_items}
 "
     fi
     if [ -n "$_next_mandatory" ] || [ -n "$_next_optional" ] || [ -n "$_next_special" ]; then
-        _body="${_body}Próximo Comando:
-👉 Fluxo: $(_flow_text "$_frozen")
+        _body="${_body}SpecKit Fluxo:
+$(_flow_lines "$_frozen" "$_next_mandatory" "$_next_optional")
 "
-        if [ -n "$_next_mandatory" ]; then
-            _body="${_body}👉 Obrigatório: $_next_mandatory
-"
-        fi
-        if [ -n "$_next_optional" ]; then
-            _body="${_body}👉 Opcional: $_next_optional
-"
-        fi
         if [ -n "$_next_special" ]; then
             _body="${_body}$(printf '%s\n' "$_next_special" | sed -E 's/^- //; s/^/👉 /')
 "
