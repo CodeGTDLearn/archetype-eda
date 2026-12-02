@@ -56,6 +56,7 @@
     - <a href="#llm-maven-flags-inference-02-procedimento-do-agente">02-procedimento-do-agente</a>
     - <a href="#llm-maven-flags-inference-03-regras-de-formacao-do-contrato">03-regras-de-formacao-do-contrato</a>
     - <a href="#llm-maven-flags-inference-04-templates-de-contrato">04-templates-de-contrato</a>
+    - <a href="#llm-maven-flags-inference-05-referencias-normativas-do-procedimento">05-referencias-normativas-do-procedimento</a>
 
 - <a href="#montagem-dos-arquivos-de-archetype">Montagem do Artefato (Build) 🏗️</a>
   - <a href="#montagem-dos-arquivos-de-archetype-archetype-metadata-xml">1) Archetype-Metadata.xml 🏗️</a>
@@ -447,7 +448,7 @@
 ┌──────────────────────────────────────────────┐
 │ PRÉ-PROCESSAMENTO (INFERÊNCIA)               │
 │ pasta llm-maven-flags-inference/             │
-│ spec → Gates A–D → 10 passos → contrato      │
+│ spec → Gates A–D → 19 documentos → contrato    │
 │ → flags → comando                            │
 └──────────────────────┬───────────────────────┘
                        ▼
@@ -494,27 +495,39 @@
 │    (use-case, contrato, ordem, destino)      │
 └──────────────────────┬───────────────────────┘
                        ▼
-┌──────────────────────────────────────────────┐
-│ 2. CADEIA DE PROMPTS                         │
-│    pasta llm-maven-flags-inference/          │
-│                                              │
-│    01-inicializacao/ (2)                     │
-│    02-procedimento-do-agente/ (5)            │
-│    03-regras-de-formacao-do-contrato/ (6)    │
-│    04-templates-de-contrato/ (6)  │
-│                                              │
-│    10 passos:                                │
-│    1 00-entry-point                          │
-│    2 01-mapa                                 │
-│    3 01-papel-e-restricoes                   │
-│    4 02-localizar-e-ler-o-archetype          │
-│    5 leituras técnicas do JAR                │
-│    6 03-regras-obrigatorias-de-geracao       │
-│    7 04-fluxo-de-execucao-e-verificacao      │
-│    8 05-entregaveis-e-relatorios             │
-│    9 03-regras 01..06                        │
-│    10 04-templates 01 + exemplo              │
-└──────────────────────┬───────────────────────┘
+┌──────────────────────────────────────────────────┐
+│ 2. CADEIA DE PROMPTS                             │
+│    pasta llm-maven-flags-inference/              │
+│                                                  │
+│    01-inicializacao/ (2)                         │
+│    02-procedimento-do-agente/ (7)                │
+│    03-regras-de-formacao-do-contrato/ (10)       │
+│    04-templates-de-contrato/ (6)                 │
+│    05-referencias-normativas-do-procedimento/ (4)│
+│    29 arquivos: 23 Markdown + 6 JSON             │
+│    distribuição: 2 / 7 / 10 / 6 / 4              │
+│                                                  │
+│    19 documentos, nesta ordem:                   │
+│    1  01/00 validar a entrada                    │
+│    2  01/01 mapear os arquivos                   │
+│    3  02/01 definir o papel do agente            │
+│    4  02/02 localizar o archetype                │
+│    5  03/01 classificar as chaves                │
+│    6  03/02 resolver nome e pacote               │
+│    7  02/03 preparar coordenadas e destino       │
+│    8  03/03 extrair os atributos                 │
+│    9  03/04 resolver tipos e enums               │
+│    10 03/05 derivar o modelo aninhado            │
+│    11 03/06 serializar os tipos                  │
+│    12 03/07 selecionar os valores                │
+│    13 03/08 validar contra o catálogo            │
+│    14 03/09 materializar o contrato              │
+│    15 02/04 montar a linha de comando            │
+│    16 03/10 relatar a proveniência               │
+│    17 02/05 executar a geração                   │
+│    18 02/06 verificar o diretório e o build      │
+│    19 02/07 classificar e relatar                │
+└──────────────────────┬───────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────┐
 │ 3. INFERÊNCIA (LLM)                          │
@@ -703,7 +716,7 @@
 | Processamento | Maven Archetype Generate: metadata + resources. |
 | Pós-processamento | Groovy: modularização e manejo de pastas/arquivos. |
 | Verificação | Execução de testes para confirmação do módulo gerado. |
-| Cadeia de prompts | 4 subpastas e 10 passos dentro de `llm-maven-flags-inference/`. |
+| Cadeia de prompts | 5 subpastas e 19 documentos ordenados dentro de `llm-maven-flags-inference/`. |
 | Inferência | Derivação do contrato, flags e proveniência. |
 | Comando | Montagem e execução do `mvn archetype:generate`. |
 | Geração | Metadata + resources + post-generate. |
@@ -726,7 +739,7 @@
 * O procedimento completo **está empacotado no JAR** do archetype.
 * O operador entrega a **spec**(usando, por ex.: 'GitHub Spec Kit') ao agente(por ex.: OpenCode)
   * A Spec devera obrigatoriamente conter (ORDEM OBRIGATORIA):
-    * Preambulo `0. PROCEDIMENTO` — ponteiro para o `00-entry-point` dentro do JAR; nao e entrada de derivacao
+    * Preambulo `0. PROCEDIMENTO` — ponteiro para o `01/00` (validar o spec de entrada) dentro do JAR; nao e entrada de derivacao
     * Tipo de Modulo (Root/Principal ou Branch/Secundario)
     * PACKAGE BASE (sem o nome da entidade)
     * Descricao do USE-CASE desejado para o modulo (OBRIGATORIO)
@@ -758,7 +771,7 @@
 > As 5 entradas continuam obrigatórias; os Gates A–D permanecem inalterados.
 >
 > Não reordene as seções, não omita o contrato, não use `none` como substituto e não presuma destino.
-> A fonte normativa é `00-entry-point` §0, dentro do JAR.
+> A fonte normativa é `01/00` §0, dentro do JAR.
 
 
 <a id="exemplo-de-prompt-para-spec" name="exemplo-de-prompt-para-spec"></a>
@@ -770,7 +783,7 @@
 0. PROCEDIMENTO:
 - Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no
   repositório local, leia
-  llm-maven-flags-inference/01-inicializacao/00-entry-point.md
+  llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
@@ -810,8 +823,8 @@ C:\Temp\eda-sandbox
   * Sem qualquer uma delas
     * com o contrato antes do use-case
     * ou com destino dentro da árvore do archetype
-    * o procedimento para (Gates A, B, C e D de `00-entry-point` §0).
-* O agente começa por `llm-maven-flags-inference/01-inicializacao/00-entry-point.md`
+    * o procedimento para (Gates A, B, C e D de `01/00` §0).
+* O agente começa por `llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md`
   * dentro do JAR empacotado/instalado (`com.eda-archetype:eda-archetype`).
 * O `-Dpackage` é sempre o **pacote-base**: o archetype concatena `entity_package_name` automaticamente.
   - ✅ `-Dpackage=org.clinica` → `package org.clinica.cliente;`
@@ -830,12 +843,16 @@ C:\Temp\eda-sandbox
 
 | Arquivo | Papel |
 |---|---|
-| `01-derivar-a-entidade-do-contrato.md` | nome da entidade, pacote da entidade, extração e sanitização dos atributos |
-| `02-resolver-tipos-e-enums.md` | tipos `java.lang` × tipos do projeto × enums |
-| `03-derivar-flags-de-tipos-aninhados.md` | POJOs aninhados, imports, enums e tipos aninhados |
-| `04-aplicar-precedencia-e-validacao.md` | precedência das fontes e validação contra o catálogo |
-| `05-materializar-e-emitir-o-contrato.md` | materialização do contrato e emissão de `entity_contract_file_path` |
-| `06-relatar-proveniencia.md` | tabela de proveniência e resumo |
+| `01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md` | classificação das chaves em flags, metadados e atributos de negócio |
+| `02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md` | nome e pacote da entidade derivados do contrato e do spec |
+| `03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md` | extração, normalização e serialização dos atributos |
+| `04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md` | sistema de tipos, enums e imports |
+| `05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md` | modelo de objetos aninhados e definições de POJOs |
+| `06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md` | serialização dos tipos aninhados, enums e imports em flags |
+| `07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md` | valor final de cada flag pela precedência das fontes |
+| `08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md` | validação dos valores contra as regras do catálogo |
+| `09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` | materialização do contrato, caminho emitido e cópia para o módulo |
+| `10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md` | proveniência dos valores e fontes descartadas |
 
 **Templates de contrato** (`llm-maven-flags-inference/04-templates-de-contrato/`):
 
@@ -866,7 +883,7 @@ C:\Temp\eda-sandbox
 **Em ambos os casos**, o seu modelo mental é o mesmo: descrição em cima,
 JSON indentado embaixo. A parte técnica (`stdin`, flags, `-D` na saída)
 fica a cargo do procedimento empacotado no JAR —
-`llm-maven-flags-inference/01-inicializacao/00-entry-point.md` e as regras em
+`llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md` e as regras em
 `llm-maven-flags-inference/03-regras-de-formacao-do-contrato/`.
 
 
@@ -902,7 +919,7 @@ fica a cargo do procedimento empacotado no JAR —
   3. O agente lê a entrada e o índice.
   4. O agente aplica as regras e materializa o contrato.
   5. O resultado é a linha `mvn archetype:generate`.
-* **Fronteira:** o **pré-processamento** termina nessa linha. A geração Maven **começa depois** dela — e a mesma pasta governa o que vem depois: executar, validar o `package`, conferir o contrato copiado, compilar e reportar (`04-fluxo-de-execucao-e-verificacao` e `05-entregaveis-e-relatorios`).
+* **Fronteira:** o **pré-processamento** termina nessa linha. A geração Maven **começa depois** dela - e a mesma pasta governa o que vem depois: executar, validar o `package`, conferir o contrato copiado, compilar e reportar (`02/05`, `02/06` e `02/07`).
 
 <a id="llm-maven-flags-inference-01-inicializacao" name="llm-maven-flags-inference-01-inicializacao"></a>
 ### 01-inicializacao <a href="#indice">↑ topo</a>
@@ -923,6 +940,11 @@ Reúne as regras normativas de derivação. É o momento em que o use-case e o J
 ### 04-templates-de-contrato <a href="#indice">↑ topo</a>
 
 Traz o schema e os exemplos de contrato. É a referência consultada para materializar o contrato no formato esperado.
+
+<a id="llm-maven-flags-inference-05-referencias-normativas-do-procedimento" name="llm-maven-flags-inference-05-referencias-normativas-do-procedimento"></a>
+### 05-referencias-normativas-do-procedimento <a href="#indice">↑ topo</a>
+
+Reúne as quatro referências normativas consultadas pelos prompts: A1 fixa o vocabulário controlado das mensagens de parada; A2 cataloga as 18 paradas e suas mensagens completas; A3 declara os arquivos exigidos para a integridade do procedimento; A4 estabelece as políticas de fontes da verdade, proibições, determinismo e segurança. Os prompts citam essas referências em vez de repetir o conteúdo.
 
 <a id="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli" name="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli"></a>
 ## Inferência de Contrato e Use-Case: do 'Prompt no Agente' ao 'Maven Archetype Generate' 🧠 <a href="#indice">↑ topo</a>
@@ -945,7 +967,7 @@ Traz o schema e os exemplos de contrato. É a referência consultada para materi
 
 | Entrada | Exemplo |
 |---|---|
-| **PROCEDIMENTO** (preâmbulo, não é entrada) | `0. PROCEDIMENTO` — ponteiro para o `00-entry-point` dentro do JAR |
+| **PROCEDIMENTO** (preâmbulo, não é entrada) | `0. PROCEDIMENTO` — ponteiro para o `01/00` dentro do JAR |
 | **Tipo de módulo** | `RAIZ` ou `SECUNDARIO` |
 | **Package base** | `br.com.loja` — prefixo; o archetype concatena `entity_package_name` |
 | **Use case** | *"Cadastro de clientes de uma clínica. API REST com autenticação JWT na porta 8080."* |
@@ -1091,11 +1113,11 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 > ⚠️ **Três notas de ambiente** (revalidadas em 2026-11-23, Maven 3.9.16 + Windows):
 > 1. O goal `generate` do `maven-archetype-plugin` **3.4.1** (versão fixa na linha de comando e no `pluginManagement` deste `pom.xml`) declara `executePhase` (`generate-sources`) e `requiresProject=false`: rodar de uma pasta sem `pom.xml` funciona — o Maven usa o "Maven Stub Project (No POM)" (`standalone-pom`). O destino continua vindo de `-DoutputDirectory`.
 > 2. No **PowerShell**, coloque **cada `-D` entre aspas**. Sem isso, a vírgula de `custom_entity_attributes_list` é tratada como separador de array e o valor chega truncado (`com.eda-archetype` vira `com`, por exemplo).
-> 3. O `-DoutputDirectory` é emitido com **barras normais** (`C:/Temp/eda-sandbox`), mesmo no Windows: é a forma que a regra normativa exige (`03-regras-obrigatorias-de-geracao` §3).
+> 3. O `-DoutputDirectory` é emitido com **barras normais** (`C:/Temp/eda-sandbox`), mesmo no Windows: é a forma que a regra normativa exige (`02/03` §3).
 
 > O `-DoutputDirectory` mantém o projeto gerado **fora** da árvore do archetype — sem arquivos `untracked` no Git e sem o IDE indexar dois `pom.xml` aninhados. A propriedade é **nativa do plugin de geração de archetype** (não é uma flag do catálogo) e o valor vem da marcação **PASTA DE DESTINO** do spec. O exemplo acima é ilustração; a regra normativa está em `llm-maven-flags-inference/`.
 
-> **Onde está o detalhe de cada coluna?** Em [`src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/`](src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/): `01` (entidade e atributos), `02` (tipos e enums), `03` (aninhados), `04` (precedência e validação), `05` (materialização do contrato) e `06` (proveniência). O ponto de entrada é `llm-maven-flags-inference/01-inicializacao/00-entry-point.md`.
+> **Onde está o detalhe de cada coluna?** Em [`src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/`](src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/): `01` (classificação), `02` (entidade), `03` (atributos), `04` (tipos e enums), `05` (aninhados), `06` (serialização), `07` (precedência), `08` (validação), `09` (materialização) e `10` (proveniência). O ponto de entrada é `llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md`.
 
 
 <a id="montagem-dos-arquivos-de-archetype" name="montagem-dos-arquivos-de-archetype"></a>
@@ -1216,7 +1238,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 * **Regras estruturais:**
   * **Fonte da verdade = fragmentos** (A1, A2, A5); `target/classes/` é gerado a cada build.
-  * **Procedimento empacotado:** `llm-maven-flags-inference/` (19 arquivos em 4 categorias) vive no JAR; o agente lê dali.
+  * **Procedimento empacotado:** `llm-maven-flags-inference/` (29 arquivos — 23 Markdown e 6 JSON — em 5 categorias) vive no JAR; o agente lê dali.
   * **Catálogo lido do JAR:** `archetype-metadata.xml` + `archetype_metadata_required_properties/*.xml`; flag nova = 1 property + 1..N filesets + DOCTYPE; `defaultValue` nunca vazio; `validationRegex` na command line.
 
 <a id="instalacao" name="instalacao"></a>
@@ -1939,7 +1961,7 @@ if (keep_binding_properties == 'false') {
   * **Ativacao derivada** (sem flag nova): o pacote `src/test/java/<entity_package>/contract/` so existe quando `enable_folder_src_test_java=true` **e** `src/test/resources/contracts/contract.json` foi persistido. Caso contrario, `snippet-20-contract_schema_test.groovy` remove o pacote.
   * **Conteudo**: um arquivo de teste por sujeito - campos simples, cada tipo aninhado e cada enum - mais os arquivos das regras transversais (id tecnico, campos excedentes, round-trip, contrato salvo, contrato malformado, normalizacao de chaves, mapeamento de tipos e reconciliacao de aninhados/enums). Apoio: classes pequenas de leitura de campos, do contrato, de normalizacao de chaves e de navegacao.
   * **Execucao**: pelo ciclo de testes da propria aplicacao (`mvnw test`), para sempre. Cada divergencia produz uma falha propria, agrupada no arquivo de regra, em ordem deterministica, com atributo, tipo esperado/encontrado, direcao (contrato->entidade ou entidade->contrato) e caminho hierarquico.
-  * **Regras espelhadas**: `llm-maven-flags-inference/03-regras-de-formacao-do-contrato/01..03` (formas, precedencia `attributes` > `fields` > topo, tipos/enums, aninhados ate 25 niveis) — e a regra do `id` em `01` §4.3, que espelha a descrição de `custom_entity_attributes_list` no catálogo (`id` → `<entidade>Id`, campo técnico, fora de `custom_entity_attributes_list`).
+  * **Regras espelhadas**: `llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03` (atributos, precedência `attributes` > `fields` > topo), `04` (sistema de tipos e enums) e `05` (modelo aninhado até 25 níveis) — e a regra do `id` em `03` §1.3, que espelha a descrição de `custom_entity_attributes_list` no catálogo (`id` → `<entidade>Id`, campo técnico, fora de `custom_entity_attributes_list`).
   * **JSON**: Spring Boot 4 usa Jackson 3 (`tools.jackson.databind`), disponivel via `spring-boot-starter-web`; nenhuma dependencia nova entra no `pom.xml` gerado.
   * **Prova no archetype (Frente 02)**: as fixtures `entity-contract`, `custom-nested-objects` e `custom-enums-from-payload` verificam a presenca do pacote, o relatorio surefire verde da aplicacao e a matriz de sabotagem da Frente 02.
   * **Sabotagem coberta**: contrato (chave removida, folha mais profunda renomeada, JSON corrompido), entidade (campo renomeado, campos clandestinos, tipo alterado), enums de topo e aninhado, e multiplas divergencias reportadas uma por falha, em ordem deterministica - mais a paridade Lombok on/off com o mesmo veredito. O contrato da fixture cobre 6 POJOs aninhados em cadeia (7 niveis), enums de topo/aninhado, tipo de projeto sobre array e dois campos do mesmo enum.
@@ -2063,7 +2085,7 @@ if (keep_binding_properties == 'false') {
 0. PROCEDIMENTO:
 - Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no
   repositório local, leia
-  llm-maven-flags-inference/01-inicializacao/00-entry-point.md
+  llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
@@ -2117,7 +2139,7 @@ C:\Temp\eda-005-destino-a
 0. PROCEDIMENTO:
 - Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no
   repositório local, leia
-  llm-maven-flags-inference/01-inicializacao/00-entry-point.md
+  llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
@@ -2189,7 +2211,7 @@ C:\Temp\eda-005-destino-b
 0. PROCEDIMENTO:
 - Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no
   repositório local, leia
-  llm-maven-flags-inference/01-inicializacao/00-entry-point.md
+  llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
@@ -2254,7 +2276,7 @@ C:\Temp\eda-005-destino-c
 0. PROCEDIMENTO:
 - Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no
   repositório local, leia
-  llm-maven-flags-inference/01-inicializacao/00-entry-point.md
+  llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 

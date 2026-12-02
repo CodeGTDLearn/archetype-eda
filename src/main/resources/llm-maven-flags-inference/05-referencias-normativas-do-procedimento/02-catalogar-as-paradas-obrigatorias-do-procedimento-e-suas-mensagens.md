@@ -1,183 +1,37 @@
-# Leia este arquivo primeiro
+# A2 — Catálogo das paradas obrigatórias e suas mensagens
 
-Este é o ponto de entrada do **Procedimento para Especificação** do archetype EDA.
+**Referência normativa**: A2
+**Assunto**: `paradas`
+**Consumidores**: todos os 17 prompts executáveis (inventário em `01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`)
 
-Você está lendo um arquivo que viaja dentro do JAR do archetype:
+## Uso
 
-```text
-com.eda-archetype:eda-archetype
-```
+Este catálogo é a única fonte dos códigos de parada e das mensagens completas. Cada mensagem cita A1 para traduzir os termos técnicos.
 
-A partir daqui, o JAR é a fonte da verdade do procedimento. O spec que você recebeu contém apenas as entradas personalizáveis.
-
-## 0. Premissa de entrada — irretratável
-
-Toda inferência começa por exatamente um spec com duas partes, nesta ordem:
-
-1. use-case: texto;
-2. contrato: objeto JSON.
-
-O contrato vem sempre depois do use-case.
-
-### 0.1 Marcadores
-
-Identifique as partes pelos marcadores:
-
-- use-case: `USE-CASE` ou `USE CASE`;
-- contrato: `CONTRATO` ou `CONTRATO JSON`.
-
-Sem marcador reconhecível, a parte é tratada como ausente.
-
-### 0.2 Gates
-
-Avalie sempre nesta ordem: Gate A, Gate B, Gate C, Gate D.
-
-**Gate A — use-case ausente**
-
-Pare com STOP-IN-01 quando o use-case não existir, estiver em branco ou não tiver marcador.
-
-- Não leia nem avalie o contrato.
-- Não derive entidade, atributos ou flags.
-
-**Gate B — contrato ausente**
-
-Pare com STOP-IN-02 quando o use-case existir e o contrato:
-
-- não existir;
-- estiver em branco;
-- for `{}`;
-- não for um objeto JSON.
-
-Não infira o nome pelo use-case.
-
-Não use default (`MyEntity`).
-
-Não emita `entity_contract_file_path=none`.
-
-**Gate C — ordem violada**
-
-Pare com STOP-IN-03 quando o contrato aparecer antes do use-case no spec.
-
-A posição do contrato precisa ser maior que a posição da última ocorrência do marcador de use-case.
-
-**Gate D — destino de geração ausente, inválido ou proibido**
-
-Avalie depois dos Gates A, B e C.
-
-Pare com STOP-IN-04 e pergunte — sem derivar e sem executar — quando a pasta de destino:
-
-- não estiver declarada no spec (marcação `PASTA DE DESTINO` ausente);
-- for caminho relativo, contiver `~` ou sinalização de fim de arquivo;
-- estiver dentro da árvore do archetype.
-
-O destino dentro da árvore do archetype é proibido de forma **absoluta**: não existe confirmação do operador que o autorize. Ao recusar, avise e pergunte onde fica o destino. Se o operador insistir que o destino é a própria pasta do archetype, finalize com STOP-IN-04. Se continuar sem informar um destino, faça o mesmo.
-
-Nunca presuma destino. Não use o diretório de trabalho corrente, a raiz do archetype, `src/`, `target/` ou pasta do próprio archetype. Uma sugestão de pasta temporária, fora da árvore do archetype, só pode ser aplicada após confirmação explícita do operador.
-
-### 0.3 Contrato de Parada Dura
-
-Toda parada dura usa este contrato. A mensagem tem 10 campos e é escrita em português.
-
-| # | Campo | Regra |
-|---:|---|---|
-| 1 | Código | `STOP-<CATEGORIA>-<NN>`, único, no título |
-| 2 | O que aconteceu | Fato objetivo, em uma frase curta |
-| 3 | Onde está | Nome legível da seção e caminho, campo ou comando |
-| 4 | Por que parou | A regra que exigiu a parada, em linguagem simples |
-| 5 | O que não foi executado | Nenhuma derivação, nenhum Maven, nenhum módulo |
-| 6 | Opções de correção | 2 ou 3 opções, com exemplo em cada uma |
-| 7 | Sugestão | A opção recomendada e o motivo |
-| 8 | Como retomar | O que corrigir e de onde recomeçar |
-| 9 | O que não fazer | Proibições específicas do caso |
-| 10 | Segurança | Não expor segredos, credenciais ou o contrato completo |
-
-Regras de redação:
-
-- Uma ideia por frase.
-- Cada frase tem no máximo 20 palavras.
-- Use voz ativa: "corrija", "salve", "recomece".
-- Traduza a sigla ou o termo técnico na primeira aparição.
-- Localize o problema pelo nome legível da seção e pelo caminho.
-- Use linguagem neutra e factual; não culpe o operador.
-- Dê um exemplo concreto em cada opção.
-
-**Template canônico**
-
-```text
----
-> ## PARADA DURA — STOP-XXX
->
-> **O que aconteceu:** fato objetivo, em uma frase curta.
-> **Onde está:** arquivo, seção, campo ou comando — com nome legível.
-> **Por que parou:** a regra em linguagem simples; se citar a seção, dê o nome dela.
-> **O que não foi executado:** nada foi gerado; nenhum comando do Maven foi rodado.
->
-> **Opções de correção:**
-> 1. opção acionável, com exemplo.
-> 2. opção acionável, com exemplo.
-> 3. opção acionável, quando existir.
->
-> **Sugestão:** opção recomendada + motivo em uma linha.
-> **Como retomar:** o que corrigir e de onde o procedimento recomeça.
-> **O que não fazer:** proibições específicas do caso.
-> **Segurança:** não exponha segredos, credenciais ou o contrato completo.
-> **Dicionário:** `00-entry-point` §0.4.
----
-```
-
-A linha `Dicionário` é adicional; não conta como um dos 10 campos.
-
-### 0.4 Dicionário de linguagem simples
-
-Consulte este dicionário em toda mensagem de parada.
-
-| Termo técnico | Tradução em linguagem simples |
-|---|---|
-| regex | regra de formato (a regra que diz quais valores são aceitos) |
-| JAR | arquivo empacotado do archetype |
-| Maven | ferramenta que gera o projeto |
-| archetype | modelo que gera o projeto |
-| plugin | extensão do Maven |
-| goal | comando do Maven |
-| package | pacote (agrupamento de classes Java) |
-| FQN | nome completo da classe, incluindo o pacote |
-| POJO | classe simples de dados |
-| hash | impressão digital do conteúdo |
-| canônico | formato único e fixo |
-| idempotente | rodar de novo dá o mesmo resultado |
-| proveniência | tabela que mostra de onde cada valor veio |
-| materializar | gravar o contrato em um arquivo |
-| precedência | ordem de prioridade |
-| fixture | projeto de teste |
-| suíte | conjunto de testes |
-| derivação | cálculo dos valores a partir do contrato |
-| default | valor padrão |
-| command line | comando do Maven |
-
-### 0.5 Registro de paradas
+## Registro de paradas
 
 O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem completa abaixo.
 
 | Código | Gatilho | Site principal |
 |---|---|---|
-| `STOP-IN-01` | use-case ausente, em branco ou sem marcador | Gate A |
-| `STOP-IN-02` | contrato ausente, em branco, vazio ou não-objeto | Gate B |
-| `STOP-IN-03` | contrato antes do use-case | Gate C |
-| `STOP-IN-04` | destino ausente, relativo, com `~`, com fim de arquivo ou dentro do archetype | Gate D |
-| `STOP-IN-05` | package base ausente ou ambíguo | §6 |
-| `STOP-ENV-01` | JAR instalado não encontrado | 02-localizar-e-ler-o-archetype §1 |
-| `STOP-ENV-02` | arquivo ou árvore obrigatória ausente | índice §5; §8 |
-| `STOP-ENV-03` | catálogo ausente ou ilegível | §6; 02-localizar-e-ler-o-archetype §6 |
-| `STOP-ENV-04` | pós-processador ausente | §6; 02-localizar-e-ler-o-archetype §6 |
-| `STOP-ENV-05` | várias versões e o spec não declara qual usar | 02-localizar-e-ler-o-archetype §1.4 |
-| `STOP-DER-01` | nome de entidade ambíguo | 01 §2 |
-| `STOP-DER-02` | lista de atributos derivada inválida | 01 §6; 04 §3 |
-| `STOP-DER-03` | duas fontes de mesma prioridade divergem | 04 §7 |
-| `STOP-DER-04` | caminho do contrato não absoluto ou falha ao gravar | 05 §5/§7 |
-| `STOP-EXEC-01` | falha de catálogo ou pós-processador na geração | 04-fluxo-de-execucao-e-verificacao §4 |
-| `STOP-RULE-01` | o procedimento não cobre um caso | 01-papel-e-restricoes-do-agente §4 |
-| `STOP-CONF-01` | pasta de destino ainda não existe | 04-fluxo-de-execucao-e-verificacao §1.3 |
-| `STOP-CONF-02` | já existe módulo com o mesmo nome | 04-fluxo-de-execucao-e-verificacao §1.3 |
+| `STOP-IN-01` | use-case ausente, em branco ou sem marcador | `01/00` Gate A |
+| `STOP-IN-02` | contrato ausente, em branco, vazio ou não-objeto | `01/00` Gate B |
+| `STOP-IN-03` | contrato antes do use-case | `01/00` Gate C |
+| `STOP-IN-04` | destino ausente, relativo, com `~`, com fim de arquivo ou dentro do archetype | `01/00` Gate D |
+| `STOP-IN-05` | package base ausente ou ambíguo | `01/00` |
+| `STOP-ENV-01` | JAR instalado não encontrado | `02/02` |
+| `STOP-ENV-02` | arquivo ou árvore obrigatória ausente | `01/01`; A3 |
+| `STOP-ENV-03` | catálogo ausente ou ilegível | `01/00`; `02/02` |
+| `STOP-ENV-04` | pós-processador ausente | `01/00`; `02/02` |
+| `STOP-ENV-05` | várias versões e o spec não declara qual usar | `02/02` |
+| `STOP-DER-01` | nome de entidade ambíguo | `03/02` |
+| `STOP-DER-02` | lista de atributos derivada inválida | `03/03`; `03/08` |
+| `STOP-DER-03` | duas fontes de mesma prioridade divergem | `03/07` |
+| `STOP-DER-04` | caminho do contrato não absoluto ou falha ao gravar | `03/09` |
+| `STOP-EXEC-01` | falha de catálogo ou pós-processador na geração | `02/05`; `02/06` |
+| `STOP-RULE-01` | o procedimento não cobre um caso | `02/01` |
+| `STOP-CONF-01` | pasta de destino ainda não existe | `02/03` |
+| `STOP-CONF-02` | já existe módulo com o mesmo nome | `02/03` |
 
 **STOP-IN-01 — use-case ausente**
 
@@ -196,10 +50,10 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > 3. Use o template de spec completo. Exemplo: copie as cinco entradas do template.
 >
 > **Sugestão:** use a opção 1 se você tem o texto; use a opção 3 se quer garantir a estrutura.
-> **Como retomar:** salve o spec e recomece pelo Gate A de §0.2.
+> **Como retomar:** salve o spec e recomece pelo Gate A do prompt de entrada (`01/00`).
 > **O que não fazer:** não infira o nome pelo contrato; não invente um use-case.
 > **Segurança:** não coloque segredos ou credenciais no use-case.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -220,10 +74,10 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > 3. Use um exemplo do template de contrato. Exemplo: `02-contrato-plano.json`.
 >
 > **Sugestão:** use a opção 1 para um contrato mínimo; use a opção 3 para um exemplo completo.
-> **Como retomar:** salve o spec e recomece pelo Gate B de §0.2.
+> **Como retomar:** salve o spec e recomece pelo Gate B do prompt de entrada (`01/00`).
 > **O que não fazer:** não use `{}`; não use array ou texto no lugar do objeto; não infira o nome.
 > **Segurança:** não inclua segredos no contrato.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -244,10 +98,10 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > 3. Refaga o spec na ordem do template. Exemplo: use as cinco entradas na ordem.
 >
 > **Sugestão:** use a opção 1; é a menor mudança.
-> **Como retomar:** salve o spec e recomece pelo Gate C de §0.2.
+> **Como retomar:** salve o spec e recomece pelo Gate C do prompt de entrada (`01/00`).
 > **O que não fazer:** não reordene apenas os marcadores; não prossiga.
 > **Segurança:** não mova segredos para o use-case.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -268,10 +122,10 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > 3. Corrija o caminho inválido. Exemplo: remova `~` e use barras normais.
 >
 > **Sugestão:** use a opção 1; um caminho absoluto simples evita ambiguidade.
-> **Como retomar:** salve o spec e recomece pelo Gate D de §0.2.
+> **Como retomar:** salve o spec e recomece pelo Gate D do prompt de entrada (`01/00`).
 > **O que não fazer:** não use a pasta do archetype; não use `src/` nem `target/`; não presuma o diretório atual.
 > **Segurança:** não exponha caminhos de usuário em relatórios.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -295,7 +149,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o spec e recomece pela leitura da entrada.
 > **O que não fazer:** não use `org.clinica.cliente` como base; não deixe dois candidatos.
 > **Segurança:** não inclua dados sensíveis no package.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -319,7 +173,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** volte ao início e leia o JAR instalado.
 > **O que não fazer:** não edite o JAR à mão; não use a árvore-fonte como substituta.
 > **Segurança:** não baixe JARs de fontes não confiáveis.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -340,10 +194,10 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > 3. Use um JAR completo. Exemplo: copie o artefato de uma build verde.
 >
 > **Sugestão:** use a opção 1; a reinstalação recoloca os arquivos.
-> **Como retomar:** volte ao início e confira a lista de integridade de §8.
+> **Como retomar:** volte ao início e confira a lista de integridade de A3.
 > **O que não fazer:** não continue com um JAR parcial; não crie os arquivos à mão.
 > **Segurança:** não altere o JAR instalado.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -367,7 +221,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** volte ao início e leia o catálogo.
 > **O que não fazer:** não invente flags, defaults ou regex; não use o README como catálogo.
 > **Segurança:** não altere o catálogo à mão.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -391,7 +245,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** volte ao início e confira a lista de integridade.
 > **O que não fazer:** não gere sem o pós-processador; não edite o JAR.
 > **Segurança:** não altere o pós-processador instalado.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -415,7 +269,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o spec e recomece pela leitura da versão.
 > **O que não fazer:** não pegue a versão mais nova em silêncio; não use o pom do projeto hospedeiro.
 > **Segurança:** não apague versões sem confirmação.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -439,7 +293,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o spec e recomece pela derivação do nome.
 > **O que não fazer:** não use `MyEntity` em silêncio; não adivinhe.
 > **Segurança:** não inclua dados pessoais no nome.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -463,7 +317,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o contrato corrigido e comece o procedimento de novo, desde a leitura do use-case.
 > **O que não fazer:** não use "String:name"; não edite o código gerado; não rode o Maven.
 > **Segurança:** não coloque senhas, chaves ou credenciais no contrato; não exponha o contrato completo.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -487,7 +341,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o spec e recomece pela precedência.
 > **O que não fazer:** não adivinhe; não misture as fontes.
 > **Segurança:** não mostre segredos das fontes.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -511,7 +365,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o contrato e recomece pela materialização.
 > **O que não fazer:** não use `none`; não use caminho relativo; não grave no archetype.
 > **Segurança:** não grave o contrato em pasta pública.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -535,7 +389,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** repita a geração do zero.
 > **O que não fazer:** não edite o código gerado; não faça patch no JAR.
 > **Segurança:** não anexe segredos à saída.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -559,7 +413,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** atualize o procedimento e recomece.
 > **O que não fazer:** não improvise; não invente uma flag.
 > **Segurança:** não inclua dados sensíveis no relato.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -583,7 +437,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** confirme a criação e o procedimento continua.
 > **O que não fazer:** não crie dentro do archetype; não presuma a pasta.
 > **Segurança:** não crie a pasta em local público.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
 
@@ -607,126 +461,6 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** confirme a escolha e o procedimento continua.
 > **O que não fazer:** não apague o módulo sem confirmação; não use o archetype como destino.
 > **Segurança:** não sobrescreva dados sem backup.
-> **Dicionário:** `00-entry-point` §0.4.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
-
-Nenhum gate admite exceção, contorno ou tentativa de prosseguir.
-
-O que um gate **admite** é a correção da entrada. Um gate acionado interrompe o fluxo e reporta o que falta. O operador pode fornecer a entrada que falta, e o procedimento recomeça do começo. Isso não é exceção — é o caminho normal. O que nenhum gate admite é **prosseguir** com o defeito presente.
-
-## 1. O que fazer agora
-
-1. Leia `llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-leitura.md`.
-2. Siga a ordem indicada no índice.
-3. Leia todos os arquivos marcados como obrigatórios antes de derivar ou executar.
-4. Só então derive a entidade, os atributos e as flags.
-5. Mostre a proveniência antes de executar.
-6. Execute o Maven, valide o resultado e entregue o relatório.
-
-## 2. Entradas externas permitidas
-
-O spec é o único arquivo externo que você deve consumir. Ele contém:
-
-- tipo de módulo (`RAIZ` ou `SECUNDARIO`);
-- package base;
-- use-case;
-- contrato JSON;
-- pasta de destino da geração, na marcação `PASTA DE DESTINO`.
-
-Nada disso é regra do archetype. São dados da geração. A pasta de destino pertence ao spec e **nunca** ao contrato.
-
-## 3. Fonte da verdade
-
-Use, nesta ordem:
-
-1. o catálogo de flags dentro do JAR;
-2. os arquivos de `llm-maven-flags-inference/`;
-3. os templates e o pós-processador dentro do JAR;
-4. o spec, apenas para as entradas personalizáveis.
-
-Não use o `README.md` como fonte de runtime.
-
-Não use código de motor, CLI ou script externo para redescobrir semântica.
-
-## 4. Saídas obrigatórias
-
-- Tabela de proveniência por flag.
-- Command line do `mvn archetype:generate`.
-- Execução do comando.
-- Validação do `package` do arquivo gerado.
-- Verificação do contrato copiado, quando aplicável.
-- Compilação do módulo gerado.
-- Relatório final com classificação, tokens e economia.
-
-## 5. Proibições
-
-- Não escrever o módulo à mão.
-- Não editar código gerado, inclusive o `package`.
-- Não inventar flags, defaults ou regex.
-- Não gerar se faltar um arquivo obrigatório.
-- Não expor segredos do contrato.
-- Não usar o README, nem qualquer motor, CLI ou script externo, como substitutos deste procedimento.
-
-## 6. Condições de parada
-
-Interrompa antes de executar quando:
-
-- `STOP-ENV-01`: o JAR instalado não for encontrado.
-- `STOP-ENV-02`: um arquivo obrigatório de `llm-maven-flags-inference/` ou a árvore `archetype-resources/` estiver ausente.
-- `STOP-ENV-03`: o catálogo consolidado estiver ausente ou ilegível.
-- `STOP-ENV-04`: o pós-processador estiver ausente.
-- `STOP-IN-01`: o use-case estiver ausente, em branco ou sem marcador (Gate A).
-- `STOP-IN-02`: o contrato estiver ausente, em branco, `{}` ou não-objeto (Gate B).
-- `STOP-IN-03`: o contrato vier antes do use-case (Gate C).
-- `STOP-IN-05`: o package base estiver ausente ou ambíguo.
-- `STOP-IN-04`: a pasta de destino estiver ausente, for inválida ou estiver dentro da árvore do archetype (Gate D).
-- `STOP-RULE-01`: uma flag derivada violar a regex e não houver default válido.
-- `STOP-DER-03`: houver conflito que exigiria adivinhar.
-
-## 7. Checklist rápido
-
-- [ ] Localizei o JAR instalado.
-- [ ] Li o índice.
-- [ ] Li todos os arquivos obrigatórios.
-- [ ] Li o catálogo e o pós-processador.
-- [ ] Separei flags, meta-chaves e campos de negócio.
-- [ ] Derivei entidade, package, atributos e flags.
-- [ ] Tratei o `id` do contrato como campo técnico `<entidade>Id`, não como atributo comum.
-- [ ] Validei tudo contra as regex do catálogo.
-- [ ] Materializei o contrato.
-- [ ] Montei a proveniência.
-- [ ] Confirmei o destino absoluto, fora da árvore do archetype.
-- [ ] Emiti `-DoutputDirectory` com o destino confirmado.
-- [ ] Validei o `package` e compilei o módulo.
-
-## 8. Verificação de integridade do JAR
-
-Antes de derivar, confirme que o JAR contém:
-
-```text
-llm-maven-flags-inference/01-inicializacao/00-entry-point.md
-llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-leitura.md
-llm-maven-flags-inference/02-procedimento-do-agente/01-papel-e-restricoes-do-agente.md
-llm-maven-flags-inference/02-procedimento-do-agente/02-localizar-e-ler-o-archetype.md
-llm-maven-flags-inference/02-procedimento-do-agente/03-regras-obrigatorias-de-geracao.md
-llm-maven-flags-inference/02-procedimento-do-agente/04-fluxo-de-execucao-e-verificacao.md
-llm-maven-flags-inference/02-procedimento-do-agente/05-entregaveis-e-relatorios.md
-llm-maven-flags-inference/03-regras-de-formacao-do-contrato/01-derivar-a-entidade-do-contrato.md
-llm-maven-flags-inference/03-regras-de-formacao-do-contrato/02-resolver-tipos-e-enums.md
-llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03-derivar-flags-de-tipos-aninhados.md
-llm-maven-flags-inference/03-regras-de-formacao-do-contrato/04-aplicar-precedencia-e-validacao.md
-llm-maven-flags-inference/03-regras-de-formacao-do-contrato/05-materializar-e-emitir-o-contrato.md
-llm-maven-flags-inference/03-regras-de-formacao-do-contrato/06-relatar-proveniencia.md
-llm-maven-flags-inference/04-templates-de-contrato/01-schema-contrato.json
-llm-maven-flags-inference/04-templates-de-contrato/02-contrato-plano.json
-llm-maven-flags-inference/04-templates-de-contrato/03-contrato-objetos-aninhados.json
-llm-maven-flags-inference/04-templates-de-contrato/04-contrato-enums.json
-llm-maven-flags-inference/04-templates-de-contrato/05-contrato-tipos-do-projeto.json
-llm-maven-flags-inference/04-templates-de-contrato/06-contrato-attributes-explicito.json
-META-INF/maven/archetype-metadata.xml
-META-INF/archetype-post-generate.groovy
-archetype-resources/
-```
-
-Se qualquer item obrigatório faltar, pare com STOP-ENV-02 e reporte o JAR como incompleto.

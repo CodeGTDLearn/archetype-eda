@@ -1,6 +1,10 @@
-# Como resolver tipos e enums
+**Sequência**: `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md` → `03-regras-de-formacao-do-contrato/04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md` → `03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md`
+**Entradas**: `atributos_derivados`; `catalogo`
+**Entrega**: `tipos_resolvidos`
+**Paradas**: Nenhuma
+**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
 
-Esta regra decide o tipo Java de cada atributo e quando um valor representa um enum.
+# Resolver o sistema de tipos dos atributos, enums e imports
 
 ## 1. Tipo declarado
 
@@ -64,10 +68,10 @@ Quando não há tipo declarado válido:
 | decimal | `Double` |
 | string | `String` |
 | `null` | `String` |
-| objeto | derivado como POJO por `03` |
+| objeto | derivado como POJO por `03/05` |
 | array/lista | `String` |
 
-Um objeto sem tipo declarado **não** é `String`: ele é derivado como POJO por `03`. A linha acima registra o destino final, não um `String` intermediário.
+Um objeto sem tipo declarado **não** é `String`: ele é derivado como POJO por `03/05`. A linha acima registra o destino final, não um `String` intermediário.
 
 ### 2.1 Valor `null`
 
@@ -87,7 +91,8 @@ StatusPedido -> statusPedido
 EnderecoCliente -> enderecoCliente
 ```
 
-O nome declarado no contrato só é mantido quando o nome derivado do tipo já está em uso.
+- O nome derivado do tipo tem precedência; se já estiver em uso, o segundo atributo mantém o nome do contrato.
+- A entidade nunca declara o mesmo campo duas vezes.
 
 ## 4. Enums
 
@@ -122,17 +127,7 @@ Cada constante é normalizada para um identificador Java válido:
 - caracteres não alfanuméricos viram `_`;
 - o resultado deve satisfazer `^[A-Z][A-Z0-9_]*$`.
 
-### 4.4 Formato de `contract_enum_definitions`
-
-```text
-Type:CONSTANT|CONSTANT
-```
-
-Vários enums são separados por `;`:
-
-```text
-Status:ABERTO|PAGO|CANCELADO;Canal:WEB|APP
-```
+### 4.4 Pacote do enum
 
 Regras de pacote:
 
@@ -151,3 +146,11 @@ A entidade não tem `List<T>`:
 - array sem tipo declarado e sem enum → `String`, com aviso.
 
 Nunca invente uma coleção.
+
+## 6. Imports e FQNs
+
+- `none` quando não houver tipo do projeto com pacote.
+- Cada FQN aparece uma vez.
+- O template emite um `import` por FQN.
+- O import do próprio pacote da entidade é omitido pelo template.
+- Dois tipos com o mesmo nome simples e pacotes diferentes geram aviso: a entidade pode não compilar.

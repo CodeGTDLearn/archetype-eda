@@ -1,4 +1,10 @@
-# Entregáveis e relatórios
+**Sequência**: `02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` → `02-procedimento-do-agente/07-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md` → `fim`
+**Entradas**: `modulo_verificado`; `proveniencia`; `comando_maven`; `destino_validado`
+**Entrega**: `relatorio_final`
+**Paradas**: Nenhuma
+**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
+
+# Classificar os entregáveis gerados e emitir o relatório final do procedimento
 
 ## 1. Classificação do módulo
 
@@ -54,3 +60,13 @@ Inclua:
 - classificação do módulo;
 - proveniência resumida;
 - avisos e pendências.
+
+## 5. Saídas obrigatórias
+
+- Tabela de proveniência por flag.
+- Command line executada.
+- Execução do comando.
+- Validação do `package` do arquivo gerado.
+- Verificação do contrato copiado, quando aplicável.
+- Compilação do módulo gerado.
+- Relatório final com classificação, tokens e economia.

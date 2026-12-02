@@ -52,8 +52,23 @@ check("2.1 the README publishes the size of the catalog: ${propertyCount} flags"
         text.contains("${propertyCount} flags") || text.contains("${propertyCount} property-"))
 check("2.2 the README publishes the size of the filesets: ${filesetCount} filesets",
         text.contains("${filesetCount} arquivos") || text.contains("${filesetCount} fileset-"))
-check("2.3 the README publishes the size of the packaged procedure: ${procedureCount} arquivos",
-        text.contains("${procedureCount} arquivos"))
+int procedureMd = 0
+int procedureJson = 0
+procedureDir.eachFileRecurse { File f ->
+    if (f.isFile() && f.name.endsWith(".md")) procedureMd++
+    if (f.isFile() && f.name.endsWith(".json")) procedureJson++
+}
+def procedureDistribution = ["01-inicializacao", "02-procedimento-do-agente",
+                             "03-regras-de-formacao-do-contrato", "04-templates-de-contrato",
+                             "05-referencias-normativas-do-procedimento"].collect { String dir ->
+    int n = 0
+    new File(procedureDir, dir).eachFileRecurse { File f -> if (f.isFile()) n++ }
+    n
+}
+check("2.3 the procedure tree publishes 29 files, 23 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
+        procedureCount == 29 && procedureMd == 23 && procedureJson == 6)
+check("2.3.1 the procedure tree publishes the 2 / 7 / 10 / 6 / 4 distribution: ${procedureDistribution}",
+        procedureDistribution == [2, 7, 10, 6, 4])
 check("2.4 the README publishes the size of the post-processor: ${fragmentCount} fragmentos",
         text.contains("${fragmentCount} fragmentos"))
 check("2.5 the README publishes the composition of the post-processor",
@@ -154,12 +169,12 @@ specSections.each { String name, String body ->
 check("3.5.1 every spec template carries the 0. PROCEDIMENTO preamble: ${missingPreamble}",
         missingPreamble.isEmpty())
 
-def prompt00Path = "llm-maven-flags-inference/01-inicializacao/00-entry-point.md"
+def prompt00Path = "llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md"
 def missingPromptPath = []
 specSections.each { String name, String body ->
     if (!body.contains(prompt00Path)) missingPromptPath << name
 }
-check("3.5.2 every spec template points at the packaged 00-entry-point: ${missingPromptPath}",
+check("3.5.2 every spec template points at the packaged entry point: ${missingPromptPath}",
         missingPromptPath.isEmpty())
 
 def expectedArchetype = "com.eda-archetype:eda-archetype:${archetypeVersion}"
@@ -234,16 +249,18 @@ check("3.5.10 scenario D publishes the three-level nested chain",
 def pluginVersionMatcher = pomText =~ /(?s)<artifactId>maven-archetype-plugin<\/artifactId>\s*<version>([^<]+)<\/version>/
 def pluginVersion = pluginVersionMatcher.find() ? pluginVersionMatcher.group(1).trim() : ""
 def pluginCoordinate = "maven-archetype-plugin:${pluginVersion}"
-def prompt04 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-fluxo-de-execucao-e-verificacao.md")
+def prompt04 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md")
 def prompt04Text = prompt04.isFile() ? prompt04.getText("UTF-8") : ""
+def prompt05 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md")
+def prompt05Text = prompt05.isFile() ? prompt05.getText("UTF-8") : ""
 check("3.6.1 the pom pins the archetype plugin: ${pluginVersion}",
         pluginVersion.length() > 0)
 check("3.6.2 the README generation example pins the archetype plugin: ${pluginCoordinate}",
         text.contains(pluginCoordinate))
-check("3.6.3 the packaged procedure pins the archetype plugin: ${pluginCoordinate}",
+check("3.6.3 the packaged procedure pins the archetype plugin in 02/04: ${pluginCoordinate}",
         prompt04Text.contains(pluginCoordinate))
-check("3.6.4 the packaged procedure keeps the requiresProject=false note",
-        prompt04Text.contains("requiresProject=false") && prompt04Text.contains("standalone-pom"))
+check("3.6.4 02/05 keeps the requiresProject=false note",
+        prompt05Text.contains("requiresProject=false") && prompt05Text.contains("standalone-pom"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

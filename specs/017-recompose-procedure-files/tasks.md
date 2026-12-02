@@ -1,4 +1,4 @@
-# Tasks: Recompor o Procedimento Empacotado em 29 Arquivos com Dono Único por Regra
+﻿# Tasks: Recompor o Procedimento Empacotado em 29 Arquivos com Dono Único por Regra
 
 **Input**: Design documents from `/specs/017-recompose-procedure-files/`
 
@@ -68,9 +68,9 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Purpose**: registrar o estado de partida e confirmar que o ambiente reproduz o baseline antes de qualquer mudança.
 
-- [ ] T001 [P] Registrar a linha de base em `src/main/resources/llm-maven-flags-inference/`: 19 arquivos, 13 Markdown e 6 JSON em quatro subpastas com distribuição 2 / 5 / 6 / 6.
-- [ ] T002 [P] Calcular e registrar os hashes SHA-256 dos 6 JSON em `src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/` com `Get-FileHash -Algorithm SHA256`.
-- [ ] T003 [P] Executar `mvn -B clean test` a partir de `pom.xml` e registrar que as 46 suítes registradas passam antes da mudança.
+- [X] T001 [P] Registrar a linha de base em `src/main/resources/llm-maven-flags-inference/`: 19 arquivos, 13 Markdown e 6 JSON em quatro subpastas com distribuição 2 / 5 / 6 / 6.
+- [X] T002 [P] Calcular e registrar os hashes SHA-256 dos 6 JSON em `src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/` com `Get-FileHash -Algorithm SHA256`.
+- [X] T003 [P] Executar `mvn -B clean test` a partir de `pom.xml` e registrar que as 46 suítes registradas passam antes da mudança.
 
 **Checkpoint**: baseline registrado; a árvore tem 19 arquivos e as 46 suítes passam.
 
@@ -80,9 +80,9 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Purpose**: confirmar os contratos que todas as fases de user story usam. Nenhuma tarefa de user story começa antes deste checkpoint.
 
-- [ ] T004 [P] Confirmar em `specs/017-recompose-procedure-files/contracts/procedure-inventory.md` os 29 caminhos finais, a ordem global de 19 documentos, os 13 removidos e a matriz de donos; não alterar o arquivo.
-- [ ] T005 [P] Confirmar em `specs/017-recompose-procedure-files/contracts/prompt-interface.md` os cinco campos de cabeçalho e o formato da Sequência (início → atual → próximo); não alterar o arquivo.
-- [ ] T006 [P] Confirmar em `specs/017-recompose-procedure-files/data-model.md` as entidades, os campos restritos e as invariantes I1–I16, incluindo a distribuição 2 / 7 / 10 / 6 / 4; não alterar o arquivo.
+- [X] T004 [P] Confirmar em `specs/017-recompose-procedure-files/contracts/procedure-inventory.md` os 29 caminhos finais, a ordem global de 19 documentos, os 13 removidos e a matriz de donos; não alterar o arquivo.
+- [X] T005 [P] Confirmar em `specs/017-recompose-procedure-files/contracts/prompt-interface.md` os cinco campos de cabeçalho e o formato da Sequência (início → atual → próximo); não alterar o arquivo.
+- [X] T006 [P] Confirmar em `specs/017-recompose-procedure-files/data-model.md` as entidades, os campos restritos e as invariantes I1–I16, incluindo a distribuição 2 / 7 / 10 / 6 / 4; não alterar o arquivo.
 
 **Checkpoint**: fundação pronta; as fases de user story podem começar.
 
@@ -98,12 +98,12 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Implementação da User Story 1
 
-- [ ] T007 [P] [US1] Criar `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md` com os 20 termos e as traduções de `00-entry-point.md:130-155`; registrar `ReferenciaNormativa.id = A1`, `ReferenciaNormativa.assunto = vocabulario` e a lista de consumidores em `ReferenciaNormativa.consumidores` (data-model.md).
-- [ ] T008 [P] [US1] Criar `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md` com os 18 códigos e as 18 mensagens de `00-entry-point.md:157-612`; preservar campos, exemplos e opções; fazer cada mensagem referenciar A1; usar `ReferenciaNormativa.assunto = paradas`.
-- [ ] T009 [P] [US1] Criar `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md` com a regra de integridade de `00-entry-point.md:703-732` e `01-mapa-dos-arquivos-e-ordem-de-leitura.md:64-68`; referenciar o inventário do novo mapa em `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md` sem repetir os 29 caminhos; manter catálogo, pós-processador e `archetype-resources/` obrigatórios; usar `ReferenciaNormativa.assunto = integridade`.
-- [ ] T010 [P] [US1] Criar `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md` com as políticas transversais de `00-entry-point.md:639-650,662-669`, `01-papel-e-restricoes-do-agente.md:28-44`, `02-localizar-e-ler-o-archetype.md:136-142` e `05-materializar-e-emitir-o-contrato.md:94-98`; incluir a regra "mesma entrada → mesmas flags"; não repetir as regras específicas dos Gates; usar `ReferenciaNormativa.assunto = politicas`.
-- [ ] T011 [US1] Revisar as quatro referências: A2 cita A1 em todas as mensagens; A3 aponta para o inventário do mapa; A4 não repete os Gates; atualizar os caminhos citados em `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/`. Depende de T007–T010.
-- [ ] T012 [US1] Validar a Fase 1: 4 arquivos, 20 termos, 18 códigos, 18 mensagens, 0 duplicação do inventário e dos Gates, 6 JSON com hash igual a T002 em `src/main/resources/llm-maven-flags-inference/`. Depende de T011.
+- [X] T007 [P] [US1] Criar `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md` com os 20 termos e as traduções de `00-entry-point.md:130-155`; registrar `ReferenciaNormativa.id = A1`, `ReferenciaNormativa.assunto = vocabulario` e a lista de consumidores em `ReferenciaNormativa.consumidores` (data-model.md).
+- [X] T008 [P] [US1] Criar `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md` com os 18 códigos e as 18 mensagens de `00-entry-point.md:157-612`; preservar campos, exemplos e opções; fazer cada mensagem referenciar A1; usar `ReferenciaNormativa.assunto = paradas`.
+- [X] T009 [P] [US1] Criar `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md` com a regra de integridade de `00-entry-point.md:703-732` e `01-mapa-dos-arquivos-e-ordem-de-leitura.md:64-68`; referenciar o inventário do novo mapa em `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md` sem repetir os 29 caminhos; manter catálogo, pós-processador e `archetype-resources/` obrigatórios; usar `ReferenciaNormativa.assunto = integridade`.
+- [X] T010 [P] [US1] Criar `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md` com as políticas transversais de `00-entry-point.md:639-650,662-669`, `01-papel-e-restricoes-do-agente.md:28-44`, `02-localizar-e-ler-o-archetype.md:136-142` e `05-materializar-e-emitir-o-contrato.md:94-98`; incluir a regra "mesma entrada → mesmas flags"; não repetir as regras específicas dos Gates; usar `ReferenciaNormativa.assunto = politicas`.
+- [X] T011 [US1] Revisar as quatro referências: A2 cita A1 em todas as mensagens; A3 aponta para o inventário do mapa; A4 não repete os Gates; atualizar os caminhos citados em `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/`. Depende de T007–T010.
+- [X] T012 [US1] Validar a Fase 1: 4 arquivos, 20 termos, 18 códigos, 18 mensagens, 0 duplicação do inventário e dos Gates, 6 JSON com hash igual a T002 em `src/main/resources/llm-maven-flags-inference/`. Depende de T011.
 
 **Checkpoint**: as quatro referências existem, têm consumidores explícitos e os 6 JSON estão intactos.
 
@@ -117,28 +117,28 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Implementação da User Story 2
 
-- [ ] T013 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md` a partir de `00-entry-point.md:1-128,614-637`; manter Gates, contrato de parada e template canônico; não incluir dicionário, mensagens ou manifesto; incluir os cinco campos de `contracts/prompt-interface.md`.
-- [ ] T014 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md` a partir de `02-localizar-e-ler-o-archetype.md:1-108,123-134`; incluir os cinco campos; consumir A3 e A4 quando aplicável.
-- [ ] T015 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` a partir de `03-regras-obrigatorias-de-geracao.md:3-42,81-104` e `04-fluxo-de-execucao-e-verificacao.md:31-40`; consumir o destino validado pelo Gate D; tratar normalização e confirmações; incluir os cinco campos.
-- [ ] T016 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md` a partir de `03-regras-obrigatorias-de-geracao.md:106-141`, `04-fluxo-de-execucao-e-verificacao.md:46-64` e das listas de conferência deduplicadas; ser o único dono do template completo `mvn ...:generate`; incluir os cinco campos.
-- [ ] T017 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md` a partir de `04-fluxo-de-execucao-e-verificacao.md:46-47,66-68` e `03-regras-obrigatorias-de-geracao.md:104`; consumir `comando_maven` sem reproduzir o template; incluir os cinco campos.
-- [ ] T018 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` a partir de `04-fluxo-de-execucao-e-verificacao.md:70-136` e `01-papel-e-restricoes-do-agente.md:46-50`; incluir os cinco campos.
-- [ ] T019 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md` a partir de `05-entregaveis-e-relatorios.md:3-56` e `00-entry-point.md:652-660`; incluir os cinco campos.
-- [ ] T020 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md` a partir de `02-localizar-e-ler-o-archetype.md:111-121`, `01-derivar-a-entidade-do-contrato.md:100-113` e `04-aplicar-precedencia-e-validacao.md:68-74`; ser o único dono da classificação; incluir os cinco campos.
-- [ ] T021 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md` a partir de `01-derivar-a-entidade-do-contrato.md:5-56` e `03-regras-obrigatorias-de-geracao.md:48-61`; incluir os cinco campos.
-- [ ] T022 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md` a partir de `01-derivar-a-entidade-do-contrato.md:58-99,115-138,145-184` e `03-regras-obrigatorias-de-geracao.md:71-74`; ser o único dono da regra normativa do id; incluir os cinco campos.
-- [ ] T023 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md` a partir de `02-resolver-tipos-e-enums.md:5-123,137-153`, `01-derivar-a-entidade-do-contrato.md:139-143` e `03-derivar-flags-de-tipos-aninhados.md:87-91`; ser o dono dos nomes por tipo, enums, imports e FQNs; incluir os cinco campos.
-- [ ] T024 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md` a partir de `03-derivar-flags-de-tipos-aninhados.md:5-53,121-128`; ser o dono do modelo de objetos aninhados e da ordem dos objetos; não incluir regras de imports ou enums; incluir os cinco campos.
-- [ ] T025 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md` a partir de `03-derivar-flags-de-tipos-aninhados.md:55-83,92-111` e `02-resolver-tipos-e-enums.md:125-136`; ser o único dono dos três formatos serializados e da ordem de serialização; incluir os cinco campos.
-- [ ] T026 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md` a partir de `04-aplicar-precedencia-e-validacao.md:5-29,76-93`; ser o dono da precedência, da allowlist de inferência e dos conflitos; incluir os cinco campos.
-- [ ] T027 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md` a partir de `04-aplicar-precedencia-e-validacao.md:31-66`; ser o dono da regex, da tabela crítica sob `### 1.1 Flags críticas` e das regras de coerência; incluir os cinco campos.
-- [ ] T028 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` a partir de `05-materializar-e-emitir-o-contrato.md:5-99`, `03-regras-obrigatorias-de-geracao.md:63-69,76-79` e `04-fluxo-de-execucao-e-verificacao.md:42-44`; preservar materialização, caminho e cópia no mesmo pipeline; incluir os cinco campos.
-- [ ] T029 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md` a partir de `06-relatar-proveniencia.md:5-103` e `04-fluxo-de-execucao-e-verificacao.md:5-12`; ser o dono da proveniência e das fontes descartadas; incluir os cinco campos.
-- [ ] T030 [US2] Criar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md` com o inventário de 29 arquivos agrupado por pasta (2 / 7 / 10 / 6 / 4) e a ordem global `01/00 → 01/01 → 02/01 → 02/02 → 03/01 → 03/02 → 02/03 → 03/03 → 03/04 → 03/05 → 03/06 → 03/07 → 03/08 → 03/09 → 02/04 → 03/10 → 02/05 → 02/06 → 02/07`, com os caminhos completos; ser a única fonte da ordem. Depende de T013–T029.
-- [ ] T031 [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md` preservando `01-papel-e-restricoes-do-agente.md:3-26`; remeter as políticas globais a A4. Depende de T013–T029.
-- [ ] T032 [US2] Validar os 19 Markdown novos: 7 em `01` e `02`, 10 em `03`, 2 de enquadramento; 17 cabeçalhos completos; mapa com 29 entradas e uma única ordem em `src/main/resources/llm-maven-flags-inference/`. Depende de T030–T031.
-- [ ] T033 [US2] Validar a propriedade única em `src/main/resources/llm-maven-flags-inference/`: template completo só em `02/04`; `02/05` consome `comando_maven`; classificação só em `03/01`; id só em `03/03`; tipos, enums, imports e FQNs só em `03/04`; ordem dos objetos em `03/05`; três formatos e ordem de serialização só em `03/06`; precedência, allowlist e conflitos em `03/07`; regex, tabela `### 1.1` e coerência em `03/08`; materialização, caminho e cópia em `03/09`; proveniência em `03/10`. Depende de T013–T029.
-- [ ] T034 [US2] Confirmar a coexistência em `src/main/resources/llm-maven-flags-inference/`: 19 novos + 4 da Fase 1 + 6 JSON + 13 antigos = 42 arquivos; 0 remoções nesta fase; hashes dos 6 JSON iguais a T002. Depende de T030–T031.
+- [X] T013 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md` a partir de `00-entry-point.md:1-128,614-637`; manter Gates, contrato de parada e template canônico; não incluir dicionário, mensagens ou manifesto; incluir os cinco campos de `contracts/prompt-interface.md`.
+- [X] T014 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md` a partir de `02-localizar-e-ler-o-archetype.md:1-108,123-134`; incluir os cinco campos; consumir A3 e A4 quando aplicável.
+- [X] T015 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` a partir de `03-regras-obrigatorias-de-geracao.md:3-42,81-104` e `04-fluxo-de-execucao-e-verificacao.md:31-40`; consumir o destino validado pelo Gate D; tratar normalização e confirmações; incluir os cinco campos.
+- [X] T016 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md` a partir de `03-regras-obrigatorias-de-geracao.md:106-141`, `04-fluxo-de-execucao-e-verificacao.md:46-64` e das listas de conferência deduplicadas; ser o único dono do template completo `mvn ...:generate`; incluir os cinco campos.
+- [X] T017 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md` a partir de `04-fluxo-de-execucao-e-verificacao.md:46-47,66-68` e `03-regras-obrigatorias-de-geracao.md:104`; consumir `comando_maven` sem reproduzir o template; incluir os cinco campos.
+- [X] T018 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` a partir de `04-fluxo-de-execucao-e-verificacao.md:70-136` e `01-papel-e-restricoes-do-agente.md:46-50`; incluir os cinco campos.
+- [X] T019 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md` a partir de `05-entregaveis-e-relatorios.md:3-56` e `00-entry-point.md:652-660`; incluir os cinco campos.
+- [X] T020 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md` a partir de `02-localizar-e-ler-o-archetype.md:111-121`, `01-derivar-a-entidade-do-contrato.md:100-113` e `04-aplicar-precedencia-e-validacao.md:68-74`; ser o único dono da classificação; incluir os cinco campos.
+- [X] T021 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md` a partir de `01-derivar-a-entidade-do-contrato.md:5-56` e `03-regras-obrigatorias-de-geracao.md:48-61`; incluir os cinco campos.
+- [X] T022 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md` a partir de `01-derivar-a-entidade-do-contrato.md:58-99,115-138,145-184` e `03-regras-obrigatorias-de-geracao.md:71-74`; ser o único dono da regra normativa do id; incluir os cinco campos.
+- [X] T023 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md` a partir de `02-resolver-tipos-e-enums.md:5-123,137-153`, `01-derivar-a-entidade-do-contrato.md:139-143` e `03-derivar-flags-de-tipos-aninhados.md:87-91`; ser o dono dos nomes por tipo, enums, imports e FQNs; incluir os cinco campos.
+- [X] T024 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md` a partir de `03-derivar-flags-de-tipos-aninhados.md:5-53,121-128`; ser o dono do modelo de objetos aninhados e da ordem dos objetos; não incluir regras de imports ou enums; incluir os cinco campos.
+- [X] T025 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md` a partir de `03-derivar-flags-de-tipos-aninhados.md:55-83,92-111` e `02-resolver-tipos-e-enums.md:125-136`; ser o único dono dos três formatos serializados e da ordem de serialização; incluir os cinco campos.
+- [X] T026 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md` a partir de `04-aplicar-precedencia-e-validacao.md:5-29,76-93`; ser o dono da precedência, da allowlist de inferência e dos conflitos; incluir os cinco campos.
+- [X] T027 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md` a partir de `04-aplicar-precedencia-e-validacao.md:31-66`; ser o dono da regex, da tabela crítica sob `### 1.1 Flags críticas` e das regras de coerência; incluir os cinco campos.
+- [X] T028 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` a partir de `05-materializar-e-emitir-o-contrato.md:5-99`, `03-regras-obrigatorias-de-geracao.md:63-69,76-79` e `04-fluxo-de-execucao-e-verificacao.md:42-44`; preservar materialização, caminho e cópia no mesmo pipeline; incluir os cinco campos.
+- [X] T029 [P] [US2] Criar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md` a partir de `06-relatar-proveniencia.md:5-103` e `04-fluxo-de-execucao-e-verificacao.md:5-12`; ser o dono da proveniência e das fontes descartadas; incluir os cinco campos.
+- [X] T030 [US2] Criar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md` com o inventário de 29 arquivos agrupado por pasta (2 / 7 / 10 / 6 / 4) e a ordem global `01/00 → 01/01 → 02/01 → 02/02 → 03/01 → 03/02 → 02/03 → 03/03 → 03/04 → 03/05 → 03/06 → 03/07 → 03/08 → 03/09 → 02/04 → 03/10 → 02/05 → 02/06 → 02/07`, com os caminhos completos; ser a única fonte da ordem. Depende de T013–T029.
+- [X] T031 [US2] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md` preservando `01-papel-e-restricoes-do-agente.md:3-26`; remeter as políticas globais a A4. Depende de T013–T029.
+- [X] T032 [US2] Validar os 19 Markdown novos: 7 em `01` e `02`, 10 em `03`, 2 de enquadramento; 17 cabeçalhos completos; mapa com 29 entradas e uma única ordem em `src/main/resources/llm-maven-flags-inference/`. Depende de T030–T031.
+- [X] T033 [US2] Validar a propriedade única em `src/main/resources/llm-maven-flags-inference/`: template completo só em `02/04`; `02/05` consome `comando_maven`; classificação só em `03/01`; id só em `03/03`; tipos, enums, imports e FQNs só em `03/04`; ordem dos objetos em `03/05`; três formatos e ordem de serialização só em `03/06`; precedência, allowlist e conflitos em `03/07`; regex, tabela `### 1.1` e coerência em `03/08`; materialização, caminho e cópia em `03/09`; proveniência em `03/10`. Depende de T013–T029.
+- [X] T034 [US2] Confirmar a coexistência em `src/main/resources/llm-maven-flags-inference/`: 19 novos + 4 da Fase 1 + 6 JSON + 13 antigos = 42 arquivos; 0 remoções nesta fase; hashes dos 6 JSON iguais a T002. Depende de T030–T031.
 
 **Checkpoint**: a cadeia executável existe, o mapa é a única fonte da ordem e nenhuma regra tem dois donos.
 
@@ -152,10 +152,10 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Implementação da User Story 3
 
-- [ ] T035 [P] [US3] Remover `src/main/resources/llm-maven-flags-inference/01-inicializacao/00-entry-point.md` e `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-leitura.md` com `Remove-Item -LiteralPath`; não criar redirect.
-- [ ] T036 [P] [US3] Remover os cinco arquivos de `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/`: `01-papel-e-restricoes-do-agente.md`, `02-localizar-e-ler-o-archetype.md`, `03-regras-obrigatorias-de-geracao.md`, `04-fluxo-de-execucao-e-verificacao.md` e `05-entregaveis-e-relatorios.md`; não criar redirect.
-- [ ] T037 [P] [US3] Remover os seis arquivos de `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/`: `01-derivar-a-entidade-do-contrato.md`, `02-resolver-tipos-e-enums.md`, `03-derivar-flags-de-tipos-aninhados.md`, `04-aplicar-precedencia-e-validacao.md`, `05-materializar-e-emitir-o-contrato.md` e `06-relatar-proveniencia.md`; não criar redirect.
-- [ ] T038 [US3] Validar a árvore final: 29 arquivos, 23 Markdown, 6 JSON, cinco subpastas com 2 / 7 / 10 / 6 / 4; 0 ocorrências dos 13 nomes; 6 JSON com hash igual a T002; 0 redirects, stubs ou cópias; diff da fase restrito a `src/main/resources/llm-maven-flags-inference/`. Depende de T035–T037.
+- [X] T035 [P] [US3] Remover `src/main/resources/llm-maven-flags-inference/01-inicializacao/00-entry-point.md` e `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-leitura.md` com `Remove-Item -LiteralPath`; não criar redirect.
+- [X] T036 [P] [US3] Remover os cinco arquivos de `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/`: `01-papel-e-restricoes-do-agente.md`, `02-localizar-e-ler-o-archetype.md`, `03-regras-obrigatorias-de-geracao.md`, `04-fluxo-de-execucao-e-verificacao.md` e `05-entregaveis-e-relatorios.md`; não criar redirect.
+- [X] T037 [P] [US3] Remover os seis arquivos de `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/`: `01-derivar-a-entidade-do-contrato.md`, `02-resolver-tipos-e-enums.md`, `03-derivar-flags-de-tipos-aninhados.md`, `04-aplicar-precedencia-e-validacao.md`, `05-materializar-e-emitir-o-contrato.md` e `06-relatar-proveniencia.md`; não criar redirect.
+- [X] T038 [US3] Validar a árvore final: 29 arquivos, 23 Markdown, 6 JSON, cinco subpastas com 2 / 7 / 10 / 6 / 4; 0 ocorrências dos 13 nomes; 6 JSON com hash igual a T002; 0 redirects, stubs ou cópias; diff da fase restrito a `src/main/resources/llm-maven-flags-inference/`. Depende de T035–T037.
 
 **Checkpoint**: a árvore tem 29 arquivos e somente a nova cadeia.
 
@@ -169,23 +169,23 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Atualização das 11 suítes existentes
 
-- [ ] T039 [P] [US4] Atualizar `src/test/archetype-post-generate/BuildArtifactsTest.groovy` para o novo índice: 29 caminhos, cinco categorias, 23 Markdown, 6 JSON e distribuição 2 / 7 / 10 / 6 / 4.
-- [ ] T040 [P] [US4] Atualizar `src/test/archetype-post-generate/PathRenameContractTest.groovy` para o novo entry point, 29 caminhos, cinco subseções e JAR opt-in com 29 arquivos.
-- [ ] T041 [P] [US4] Atualizar `src/test/archetype-post-generate/ProcedureEntryRenameContractTest.groovy` para o contrato atual: duas entradas em `01` e sete arquivos em `02`.
-- [ ] T042 [P] [US4] Atualizar `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy` para os dez arquivos de `03`, os 29 caminhos e os papéis atualizados.
-- [ ] T043 [P] [US4] Atualizar `src/test/archetype-post-generate/FileRenameContractTest.groovy` para os nomes atuais, as contagens, a guarda anti-drift dos 13 nomes antigos e o catálogo preservado.
-- [ ] T044 [P] [US4] Atualizar `src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy` para os 6 JSON nas linhas 20–25 do índice e as demais contagens.
-- [ ] T045 [P] [US4] Atualizar `src/test/archetype-post-generate/HardStopContractTest.groovy` para ler mensagens em A2, dicionário em A1 e Gates no novo entry point; preservar as validações das 18 mensagens e das 20 traduções.
-- [ ] T046 [P] [US4] Atualizar `src/test/archetype-post-generate/DestinationContractTest.groovy` para a entrada `01/00`, os nativos `02/03`, o comando `02/04`, a execução `02/05` com a distinção do diretório de execução, o relatório `02/07`, a classificação `03/01` e a proveniência `03/10`.
-- [ ] T047 [P] [US4] Atualizar `src/test/archetype-post-generate/CatalogSyncContractTest.groovy` para a validação em `03/08`, a tabela sob `### 1.1` e a identidade nativa em `02/03`.
-- [ ] T048 [P] [US4] Atualizar `src/test/archetype-post-generate/ProcedureContractTest.groovy` para o modelo aninhado em `03/05`, as metachaves em `03/01`, os cinco campos nos 17 prompts, a command line completa só em `02/04`, a classificação só em `03/01` e os três formatos só em `03/06`.
-- [ ] T049 [P] [US4] Atualizar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` para o novo entry point, o plugin em `02/04`, o `requiresProject` em `02/05` e as contagens públicas coerentes.
-- [ ] T050 [US4] Confirmar que `src/test/groovy/run-archetype-post-generate-tests.groovy` mantém as 46 suítes registradas e que os 11 nomes não mudaram; nenhuma suíte nova ou removida. Depende de T039–T049.
-- [ ] T051 [US4] Provar a falha deliberada em `src/test/archetype-post-generate/`: executar as guardas atualizadas contra uma cópia temporária da árvore antiga, fora do repositório, e confirmar falha por contagem, distribuição, nome antigo e dono duplicado; a árvore real não pode ser alterada. Depende de T039–T049.
-- [ ] T052 [US4] Executar `mvn -B clean test` a partir de `pom.xml` e confirmar as 46 suítes verdes. Depende de T050–T051.
-- [ ] T053 [US4] Executar `mvn -B clean install "-Darchetype.test.skip=true"` a partir de `pom.xml` e confirmar a instalação do JAR. Depende de T052.
-- [ ] T054 [US4] Executar `mvn -B clean integration-test` a partir de `pom.xml` e confirmar as fixtures. Depende de T053.
-- [ ] T055 [US4] Executar `mvn -B test "-Deda.verify.installed.jar=true"` a partir de `pom.xml` e confirmar 29 arquivos no JAR instalado. Depende de T053.
+- [X] T039 [P] [US4] Atualizar `src/test/archetype-post-generate/BuildArtifactsTest.groovy` para o novo índice: 29 caminhos, cinco categorias, 23 Markdown, 6 JSON e distribuição 2 / 7 / 10 / 6 / 4.
+- [X] T040 [P] [US4] Atualizar `src/test/archetype-post-generate/PathRenameContractTest.groovy` para o novo entry point, 29 caminhos, cinco subseções e JAR opt-in com 29 arquivos.
+- [X] T041 [P] [US4] Atualizar `src/test/archetype-post-generate/ProcedureEntryRenameContractTest.groovy` para o contrato atual: duas entradas em `01` e sete arquivos em `02`.
+- [X] T042 [P] [US4] Atualizar `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy` para os dez arquivos de `03`, os 29 caminhos e os papéis atualizados.
+- [X] T043 [P] [US4] Atualizar `src/test/archetype-post-generate/FileRenameContractTest.groovy` para os nomes atuais, as contagens, a guarda anti-drift dos 13 nomes antigos e o catálogo preservado.
+- [X] T044 [P] [US4] Atualizar `src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy` para os 6 JSON nas linhas 20–25 do índice e as demais contagens.
+- [X] T045 [P] [US4] Atualizar `src/test/archetype-post-generate/HardStopContractTest.groovy` para ler mensagens em A2, dicionário em A1 e Gates no novo entry point; preservar as validações das 18 mensagens e das 20 traduções.
+- [X] T046 [P] [US4] Atualizar `src/test/archetype-post-generate/DestinationContractTest.groovy` para a entrada `01/00`, os nativos `02/03`, o comando `02/04`, a execução `02/05` com a distinção do diretório de execução, o relatório `02/07`, a classificação `03/01` e a proveniência `03/10`.
+- [X] T047 [P] [US4] Atualizar `src/test/archetype-post-generate/CatalogSyncContractTest.groovy` para a validação em `03/08`, a tabela sob `### 1.1` e a identidade nativa em `02/03`.
+- [X] T048 [P] [US4] Atualizar `src/test/archetype-post-generate/ProcedureContractTest.groovy` para o modelo aninhado em `03/05`, as metachaves em `03/01`, os cinco campos nos 17 prompts, a command line completa só em `02/04`, a classificação só em `03/01` e os três formatos só em `03/06`.
+- [X] T049 [P] [US4] Atualizar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` para o novo entry point, o plugin em `02/04`, o `requiresProject` em `02/05` e as contagens públicas coerentes.
+- [X] T050 [US4] Confirmar que `src/test/groovy/run-archetype-post-generate-tests.groovy` mantém as 46 suítes registradas e que os 11 nomes não mudaram; nenhuma suíte nova ou removida. Depende de T039–T049.
+- [X] T051 [US4] Provar a falha deliberada em `src/test/archetype-post-generate/`: executar as guardas atualizadas contra uma cópia temporária da árvore antiga, fora do repositório, e confirmar falha por contagem, distribuição, nome antigo e dono duplicado; a árvore real não pode ser alterada. Depende de T039–T049.
+- [X] T052 [US4] Executar `mvn -B clean test` a partir de `pom.xml` e confirmar as 46 suítes verdes. Depende de T050–T051.
+- [X] T053 [US4] Executar `mvn -B clean install "-Darchetype.test.skip=true"` a partir de `pom.xml` e confirmar a instalação do JAR. Depende de T052.
+- [X] T054 [US4] Executar `mvn -B clean integration-test` a partir de `pom.xml` e confirmar as fixtures. Depende de T053.
+- [X] T055 [US4] Executar `mvn -B test "-Deda.verify.installed.jar=true"` a partir de `pom.xml` e confirmar 29 arquivos no JAR instalado. Depende de T053.
 
 **Checkpoint**: as 11 suítes protegem a nova árvore; os quatro comandos passam e as guardas falham na árvore antiga.
 
@@ -201,16 +201,16 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Implementação da User Story 5
 
-- [ ] T056 [US5] Atualizar `README.md:501-516` para as contagens 2 / 7 / 10 / 6 / 4 e substituir o diagrama de dez passos pela ordem de 19 documentos.
-- [ ] T057 [US5] Atualizar `README.md:706` para cinco pastas e 19 documentos ordenados.
-- [ ] T058 [US5] Atualizar os caminhos de entrada em `README.md:729,761,773,813-814,869,948,1098,2066,2120,2192,2257` para os novos donos; 0 referências operacionais aos 13 nomes antigos.
-- [ ] T059 [US5] Substituir `README.md:833-838` pela tabela das dez regras de formação do contrato e seus papéis.
-- [ ] T060 [US5] Atualizar `README.md:905,1094` para os novos proprietários de execução e de parâmetros.
-- [ ] T061 [US5] Atualizar `README.md:1219` para 29 arquivos em cinco categorias.
-- [ ] T062 [US5] Atualizar `README.md:1942` para atributos, sistema de tipos e modelo aninhado.
-- [ ] T063 [US5] Acrescentar após `README.md:922-925` a subseção `### 05-referencias-normativas-do-procedimento`, descrevendo as quatro referências em menos de 800 caracteres, sem repetir os 29 caminhos.
-- [ ] T064 [P] [US5] Atualizar `_gen/speckit-gen-constitution.md:211` para 29 arquivos e cinco subpastas.
-- [ ] T065 [US5] Validar a documentação em `README.md` e `_gen/speckit-gen-constitution.md`: contagens 29 / 23 / 6 / 5, distribuição 2 / 7 / 10 / 6 / 4, diagrama com 19 documentos, 11 caminhos, dez regras, subseção `05` com menos de 800 caracteres, constitution com 29 arquivos e 0 referências operacionais aos 13 nomes. Depende de T056–T064.
+- [X] T056 [US5] Atualizar `README.md:501-516` para as contagens 2 / 7 / 10 / 6 / 4 e substituir o diagrama de dez passos pela ordem de 19 documentos.
+- [X] T057 [US5] Atualizar `README.md:706` para cinco pastas e 19 documentos ordenados.
+- [X] T058 [US5] Atualizar os caminhos de entrada em `README.md:729,761,773,813-814,869,948,1098,2066,2120,2192,2257` para os novos donos; 0 referências operacionais aos 13 nomes antigos.
+- [X] T059 [US5] Substituir `README.md:833-838` pela tabela das dez regras de formação do contrato e seus papéis.
+- [X] T060 [US5] Atualizar `README.md:905,1094` para os novos proprietários de execução e de parâmetros.
+- [X] T061 [US5] Atualizar `README.md:1219` para 29 arquivos em cinco categorias.
+- [X] T062 [US5] Atualizar `README.md:1942` para atributos, sistema de tipos e modelo aninhado.
+- [X] T063 [US5] Acrescentar após `README.md:922-925` a subseção `### 05-referencias-normativas-do-procedimento`, descrevendo as quatro referências em menos de 800 caracteres, sem repetir os 29 caminhos.
+- [X] T064 [P] [US5] Atualizar `_gen/speckit-gen-constitution.md:211` para 29 arquivos e cinco subpastas.
+- [X] T065 [US5] Validar a documentação em `README.md` e `_gen/speckit-gen-constitution.md`: contagens 29 / 23 / 6 / 5, distribuição 2 / 7 / 10 / 6 / 4, diagrama com 19 documentos, 11 caminhos, dez regras, subseção `05` com menos de 800 caracteres, constitution com 29 arquivos e 0 referências operacionais aos 13 nomes. Depende de T056–T064.
 
 **Checkpoint**: README e constitution publicam o novo contrato; nenhum leitor encontra caminho antigo.
 
@@ -220,10 +220,10 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Purpose**: reexecutar a verificação completa, auditar o fora de escopo e validar o roteiro de aceite.
 
-- [ ] T066 Reexecutar os quatro comandos de aceite na ordem a partir de `pom.xml`: `mvn -B clean test`, `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B clean integration-test` e `mvn -B test "-Deda.verify.installed.jar=true"`.
-- [ ] T067 Auditar a árvore final em `src/main/resources/llm-maven-flags-inference/`: 29 arquivos, 23 Markdown, 6 JSON, 2 / 7 / 10 / 6 / 4; 0 nomes antigos; 6 JSON com hash de T002; 17 cabeçalhos; template só em `02/04`; classificação só em `03/01`; três formatos só em `03/06`.
-- [ ] T068 Executar o roteiro de `specs/017-recompose-procedure-files/quickstart.md` e registrar os resultados de cada fase.
-- [ ] T069 Auditar o fora de escopo: nenhum dos nove itens corrigido; nenhum `STATE` genérico; `target/`, `graphify-out/` e specs históricas intocados; catálogo, templates e pós-processador inalterados em `pom.xml` e `src/main/resources/`.
+- [X] T066 Reexecutar os quatro comandos de aceite na ordem a partir de `pom.xml`: `mvn -B clean test`, `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B clean integration-test` e `mvn -B test "-Deda.verify.installed.jar=true"`.
+- [X] T067 Auditar a árvore final em `src/main/resources/llm-maven-flags-inference/`: 29 arquivos, 23 Markdown, 6 JSON, 2 / 7 / 10 / 6 / 4; 0 nomes antigos; 6 JSON com hash de T002; 17 cabeçalhos; template só em `02/04`; classificação só em `03/01`; três formatos só em `03/06`.
+- [X] T068 Executar o roteiro de `specs/017-recompose-procedure-files/quickstart.md` e registrar os resultados de cada fase.
+- [X] T069 Auditar o fora de escopo: nenhum dos nove itens corrigido; nenhum `STATE` genérico; `target/`, `graphify-out/` e specs históricas intocados; catálogo, templates e pós-processador inalterados em `pom.xml` e `src/main/resources/`.
 
 **Checkpoint**: a feature está concluída e o escopo permaneceu cirúrgico.
 

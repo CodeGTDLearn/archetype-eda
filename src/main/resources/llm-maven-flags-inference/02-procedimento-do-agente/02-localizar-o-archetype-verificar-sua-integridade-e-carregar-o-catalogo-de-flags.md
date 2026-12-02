@@ -1,4 +1,10 @@
-# Como localizar e ler o archetype
+**Sequência**: `02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md` → `02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md` → `03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md`
+**Entradas**: `spec_validada`; `versao_do_archetype`
+**Entrega**: `catalogo`
+**Paradas**: `STOP-ENV-01`, `STOP-ENV-02`, `STOP-ENV-03`, `STOP-ENV-04`, `STOP-ENV-05`
+**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
+
+# Localizar o archetype, verificar sua integridade e carregar o catálogo de flags
 
 ## 1. Localizar o artefato
 
@@ -106,37 +112,19 @@ Leia os templates relevantes:
 
 Algumas descrições ainda dizem "mecanismo de inferência LLM", por herança histórica. Neste procedimento, quem deriva é o agente: não procure nem execute motor, CLI ou script externo por causa disso.
 
-Armadilha equivalente: a descrição de `custom_entity_attributes_list` no catálogo declara que o `id` é estrutural. O template o descarta e emite `<entityName>Id` como chave primária. Essa descrição é normativa e vale: o `id` do contrato não vira atributo comum (ver `01` §4.3).
-
-## 5. Separação do contrato
-
-- Chave que existe no catálogo → flag.
-- `entityName`, `entity`, `package`, `description`, `attributes`, `fields` → meta-chave.
-- Qualquer outra chave de topo → campo de negócio.
-
-Atenção:
-
-- `entity_name` é flag e também fonte do nome da entidade.
-- `entity_package_name` é flag.
-- `package` no contrato é meta; o package base vem do spec.
-
-## 6. Fallback de leitura
+## 5. Fallback de leitura
 
 - Se os fragmentos `property-*.xml` não existirem, use o consolidado.
 - Se o consolidado existir mas não tiver `defaultValue` ou `validationRegex`, pare com STOP-ENV-03.
 - Se o pós-processador não existir, pare com STOP-ENV-04: o JAR está incompleto.
 - Se `archetype-resources/` não existir, pare com STOP-ENV-02: o JAR está incompleto.
 
-## 7. Repositório-fonte
+## 6. Repositório-fonte
 
 Se você estiver operando dentro do repositório do archetype, os mesmos arquivos estão em `src/main/resources/`.
 
 Use o repositório-fonte apenas quando o usuário pedir explicitamente. O caminho normal é o JAR instalado.
 
-## 8. Proibição
+## 7. Integridade e políticas
 
-Não use código de motor, CLI ou script externo para redescobrir semântica de flags. As regras estão em:
-
-```text
-llm-maven-flags-inference/03-regras-de-formacao-do-contrato/
-```
+A regra de integridade está em A3 (`05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md`). As políticas de fontes da verdade, proibições, determinismo e segurança estão em A4 (`05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`).

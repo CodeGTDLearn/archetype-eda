@@ -1,6 +1,10 @@
-# Como relatar proveniência
+**Sequência**: `02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md` → `03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md` → `02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md`
+**Entradas**: `flags_validadas`; `flags_selecionadas`; `contrato_materializado`
+**Entrega**: `proveniencia`
+**Paradas**: Nenhuma
+**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
 
-Esta regra define a tabela de proveniência mostrada antes da execução.
+# Relatar a proveniência dos valores selecionados e as fontes descartadas
 
 ## 1. Quando mostrar
 
@@ -58,7 +62,7 @@ Inclua nota quando:
 - um tipo foi rejeitado;
 - um atributo foi descartado;
 - um POJO ou enum não pôde ser gerado;
-- o atributo `id` do contrato foi mapeado no campo técnico `<entidade>Id` (ver `01` §4.3). Nesse caso, a nota diz `id` → `<entidade>Id` (campo técnico) e o atributo **não** é listado como atributo derivado comum.
+- o atributo `id` do contrato foi mapeado no campo técnico `<entidade>Id` (ver `03/03` §1.3). Nesse caso, a nota diz `id` → `<entidade>Id` (campo técnico) e o atributo **não** é listado como atributo derivado comum.
 - a lista de atributos derivada foi rejeitada e a parada STOP-DER-02 foi acionada.
 
 Notas devem ser curtas e factuais.
@@ -101,3 +105,7 @@ Exemplo:
 - Não inventar uma fonte.
 - Não mostrar segredos.
 - Não usar a tabela para substituir a validação real.
+
+## 9. Consumo pelo fluxo
+
+Antes de executar, monte a tabela de proveniência. Repita o resumo no relatório final. A tabela não substitui a command line.

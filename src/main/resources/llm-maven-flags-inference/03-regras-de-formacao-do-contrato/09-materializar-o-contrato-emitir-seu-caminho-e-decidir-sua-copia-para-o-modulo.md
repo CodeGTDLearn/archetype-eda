@@ -1,6 +1,10 @@
-# Como materializar e emitir o contrato
+**Sequência**: `03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md` → `03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` → `02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md`
+**Entradas**: `flags_validadas`; `contrato_validado`; `destino_validado`
+**Entrega**: `contrato_materializado`
+**Paradas**: `STOP-DER-04`
+**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
 
-Esta regra grava o contrato em disco e emite o caminho em `entity_contract_file_path`.
+# Materializar o contrato, emitir seu caminho e decidir sua cópia para o módulo
 
 ## 1. Forma canônica
 
@@ -93,7 +97,23 @@ Se o arquivo de origem não existir:
 
 ## 8. Segredos
 
-- O contrato é persistido e versionado.
-- Não coloque credenciais no contrato.
-- Se houver chaves com aparência de segredo, avise antes de gravar.
-- Nunca imprima o conteúdo integral do contrato no relatório.
+As regras de segurança da materialização estão em A4 (`05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`).
+
+## 9. Checklist das propriedades
+
+### `entity_contract_file_path`
+
+- Caminho do arquivo `.json`.
+- Use barras normais (`/`), nunca barras invertidas.
+- O caminho precisa ser absoluto; se não for ou a gravação falhar, pare com STOP-DER-04.
+- Nunca use `none`: sem contrato, pare com STOP-IN-02 pelo Gate B de `01/00` §0.
+- O pós-processador copia o arquivo apenas quando `enable_folder_src_test_java=true`.
+
+### `enable_folder_src_test_java`
+
+- `true` quando o contrato precisar ser copiado para o módulo.
+- `false` quando a árvore de testes não for mantida.
+
+## 10. Antes da linha de comando
+
+A materialização desta regra vem antes da command line. Se a materialização falhar, pare com STOP-DER-04.

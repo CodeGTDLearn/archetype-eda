@@ -208,7 +208,7 @@ Todos os princípios abaixo estão ativos. Nenhum tem status de pendência.
 - Credenciais: aplicar P10; segredo fica em cofre (serviço que guarda segredos) ou em variável de ambiente; o código contém apenas o nome da variável; se vazar, revogue e troque imediatamente.
 - Stack declarada: Java 17, Maven 3.9.16, Spring Boot 4.0.0 nos módulos gerados, Logback com pilha de log opcional, Spring Security com autenticação por token, validação Jakarta e JUnit 5. Mudar qualquer item exige emenda.
 - Ambiente: as mesmas regras valem para desenvolvimento, integração contínua e publicação; a única diferença é onde o artefato é instalado.
-- Caminho único do procedimento: o procedimento vive só em `llm-maven-flags-inference/`, com 19 arquivos em quatro subpastas; nenhum caminho alternativo ou atalho de compatibilidade é criado.
+- Caminho único do procedimento: o procedimento vive só em `llm-maven-flags-inference/`, com 29 arquivos em cinco subpastas; nenhum caminho alternativo ou atalho de compatibilidade é criado.
 - Arquivos gerados: `target/` e `graphify-out/` são saída de build e não são editados à mão.
 - Estrutura: um repositório, um projeto e uma constitution; não há regra local por serviço.
 
