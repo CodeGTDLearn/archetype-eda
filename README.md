@@ -51,7 +51,7 @@
   - <a href="#inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-o-exemplo-ponta-a-ponta">3) O exemplo, ponta a ponta</a>
   - <a href="#inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-as-tres-regras-que-mais-surpreendem">4) As três regras que mais surpreendem</a>
   - <a href="#inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-o-portao-final-e-o-resultado">5) A Validação final 🚪</a>
-  - <a href="#llm-maven-flags-inference">Pasta  de Prompts de Inferência: llm-maven-flags-inference</a>
+  - <a href="#llm-maven-flags-inference">6) Pasta  de Prompts de Inferência: llm-maven-flags-inference</a>
     - <a href="#llm-maven-flags-inference-01-inicializacao">01-inicializacao</a>
     - <a href="#llm-maven-flags-inference-02-procedimento-do-agente">02-procedimento-do-agente</a>
     - <a href="#llm-maven-flags-inference-03-regras-de-formacao-do-contrato">03-regras-de-formacao-do-contrato</a>
@@ -91,7 +91,7 @@
   - <a href="#testabilidade-verify-groovy-o-hook-pos-build">4) verify.groovy — o hook pós-build 🔬</a>
   - <a href="#testabilidade-trabalhar-com-um-verify-groovy">5) TRABALHAR COM UM <code>verify.groovy</code></a>
   - <a href="#testabilidade-sanity-check-completo-1-comando">6) SANITY CHECK COMPLETO (1 comando)</a>
-  - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios">7) PROMPTS PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪</a>
+  - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios">7) PROMPTS P/ TESTE DE HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪</a>
     - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-a-contrato-plano-3-atributos">7.1) Cenário A — contrato plano (3 atributos)</a>
     - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-b-array-enum-contrato-aninhado-filho-neto">7.2) Cenário B — array-enum + contrato aninhado (filho + neto)</a>
     - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-c-contrato-com-array-puro">7.3) Cenário C — contrato com array puro</a>
@@ -888,7 +888,7 @@ fica a cargo do procedimento empacotado no JAR —
 
 
 <a id="llm-maven-flags-inference" name="llm-maven-flags-inference"></a>
-## llm-maven-flags-inference 🧠 <a href="#indice">↑ topo</a>
+## 6) Pasta  de Prompts de Inferência: llm-maven-flags-inference 🧠 <a href="#indice">↑ topo</a>
 
 > Pasta de Prompts de Inferência.
 
@@ -2043,7 +2043,7 @@ if (keep_binding_properties == 'false') {
     ```
 
 <a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios" name="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios"></a>
-### 7) PROMPTS PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪 <a href="#indice">↑ topo</a>
+### 7) PROMPTS P/ TESTE DE HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪 <a href="#indice">↑ topo</a>
 
   * Estes prompts **simulam o spec** que o operador entrega: 
     * use case + contrato JSON. 

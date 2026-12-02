@@ -330,10 +330,10 @@
     "semantic_hash": "e85bd795c8a1bad1168a223eec732604"
   },
   "README.md": {
-    "mtime": 1795736791.161991,
-    "seen": 1795737980.0456104,
-    "ast_hash": "ddc9c480ecdc304c9ac08787cf4bfcf0",
-    "semantic_hash": "ddc9c480ecdc304c9ac08787cf4bfcf0"
+    "mtime": 1796147328.526,
+    "seen": 1796150028.2764995,
+    "ast_hash": "6136c2fbf16db0c31ff76a9e076e3127",
+    "semantic_hash": "6136c2fbf16db0c31ff76a9e076e3127"
   },
   "src/main/resources/archetype-resources/ELK/logstash_config/logstash.yml": {
     "mtime": 1790175132.6056218,
@@ -690,10 +690,10 @@
     "semantic_hash": "f3f436803b7b3265980fcd55950eaba6"
   },
   ".specify/extensions/git/scripts/bash/auto-commit.sh": {
-    "mtime": 1795733941.5773976,
-    "seen": 1795737980.0243819,
-    "ast_hash": "fd8209245bbb3350786c962c84fdeb5a",
-    "semantic_hash": "fd8209245bbb3350786c962c84fdeb5a"
+    "mtime": 1795813112.0425367,
+    "seen": 1796150028.276206,
+    "ast_hash": "5c85a4e6312cee91a769c498b3b23b24",
+    "semantic_hash": "5c85a4e6312cee91a769c498b3b23b24"
   },
   ".specify/extensions/git/scripts/bash/create-new-feature-branch.sh": {
     "mtime": 1790188603.7048907,
@@ -714,10 +714,10 @@
     "semantic_hash": "2648bad590233e7fd71388269a092e6b"
   },
   ".specify/extensions/git/scripts/powershell/auto-commit.ps1": {
-    "mtime": 1795733941.565875,
-    "seen": 1795737980.0247045,
-    "ast_hash": "4e174c3fc8f940664c6eae285ad56bba",
-    "semantic_hash": "4e174c3fc8f940664c6eae285ad56bba"
+    "mtime": 1795813112.0435367,
+    "seen": 1796150028.2762115,
+    "ast_hash": "08376c7c6a5fd85bb24ca68c92262e19",
+    "semantic_hash": "08376c7c6a5fd85bb24ca68c92262e19"
   },
   ".specify/extensions/git/scripts/powershell/create-new-feature-branch.ps1": {
     "mtime": 1790188603.7205453,
@@ -738,10 +738,10 @@
     "semantic_hash": "3ff30d0a7ab42f30caf40725e7666800"
   },
   ".specify/extensions/git/scripts/python/auto_commit.py": {
-    "mtime": 1795733941.5819054,
-    "seen": 1795737980.0250082,
-    "ast_hash": "f32a392116b7d8505f2d0c91250c508e",
-    "semantic_hash": "f32a392116b7d8505f2d0c91250c508e"
+    "mtime": 1795813112.0445378,
+    "seen": 1796150028.2762165,
+    "ast_hash": "f115067a25cb7cd2bf5c4f1ab2086b7b",
+    "semantic_hash": "f115067a25cb7cd2bf5c4f1ab2086b7b"
   },
   ".specify/extensions/git/scripts/python/create_new_feature_branch.py": {
     "mtime": 1790188603.7205453,
@@ -930,8 +930,8 @@
     "semantic_hash": "30c30b52eab253033d94b585d72f8747"
   },
   "src/test/groovy/run-archetype-post-generate-tests.groovy": {
-    "mtime": 1795734430.744967,
-    "seen": 1795737980.043017,
+    "mtime": 1795813112.0657587,
+    "seen": 1796150028.2764654,
     "ast_hash": "23d90d12c9bcd762d169babe0ef23d5d",
     "semantic_hash": "23d90d12c9bcd762d169babe0ef23d5d"
   },
@@ -948,8 +948,8 @@
     "semantic_hash": "629471248d505e5bbe3798f8f3fa87f3"
   },
   "src/test/archetype-post-generate/BuildArtifactsTest.groovy": {
-    "mtime": 1795736786.9306304,
-    "seen": 1795737980.0397906,
+    "mtime": 1795813112.0617592,
+    "seen": 1796150028.2764087,
     "ast_hash": "1c31fc81467d83ec4ffb763cb9168eec",
     "semantic_hash": "1c31fc81467d83ec4ffb763cb9168eec"
   },
@@ -1819,9 +1819,9 @@
   },
   "specs/_archive/003-llm-flag-inference/tasks.md": {
     "mtime": 1794429749.9515612,
-    "seen": 1794511450.113913,
+    "seen": 1796150028.276529,
     "ast_hash": "dcbccae698238475c8607b747a1a043e",
-    "semantic_hash": ""
+    "semantic_hash": "dcbccae698238475c8607b747a1a043e"
   },
   ".github/workflows/ci.yml": {
     "mtime": 1794518565.5928814,
@@ -1854,8 +1854,8 @@
     "semantic_hash": "552b2edd70d42f070aa368671bc12212"
   },
   "src/test/archetype-post-generate/ProcedureContractTest.groovy": {
-    "mtime": 1795736786.9316351,
-    "seen": 1795737980.040978,
+    "mtime": 1795813112.064759,
+    "seen": 1796150028.2764337,
     "ast_hash": "49bf5dd57d9f805d06eefb9dcd5bbecb",
     "semantic_hash": "49bf5dd57d9f805d06eefb9dcd5bbecb"
   },
@@ -2243,12 +2243,6 @@
     "ast_hash": "52a3daa7330a1a271c7c0836c0d6aee4",
     "semantic_hash": "52a3daa7330a1a271c7c0836c0d6aee4"
   },
-  "src/main/resources/utils/01-entrada-inicializacao/prompt-00-leia-este-arquivo-primeiro.md": {
-    "mtime": 1795725399.8122504,
-    "seen": 1795737980.0456638,
-    "ast_hash": "ce238ad768d9edb7c7c0a5d58b5541d2",
-    "semantic_hash": "ce238ad768d9edb7c7c0a5d58b5541d2"
-  },
   "src/test/resources/projects/entity-contract/expected/divergences.txt": {
     "mtime": 1795104477.42396,
     "seen": 1795452962.9656768,
@@ -2262,8 +2256,8 @@
     "semantic_hash": "aa49667b14af9429cfdeae97030214d1"
   },
   "src/test/archetype-post-generate/FileRenameContractTest.groovy": {
-    "mtime": 1795736690.253892,
-    "seen": 1795737980.0405197,
+    "mtime": 1795813112.06276,
+    "seen": 1796150028.276425,
     "ast_hash": "dcf70549a1e834db7028cf6148134ff6",
     "semantic_hash": "dcf70549a1e834db7028cf6148134ff6"
   },
@@ -2274,16 +2268,16 @@
     "semantic_hash": "a91b83a63896ac1b8b170da79cf164a7"
   },
   "src/test/archetype-post-generate/PathRenameContractTest.groovy": {
-    "mtime": 1795736786.9301267,
-    "seen": 1795737980.0407946,
-    "ast_hash": "ae6f960191fc06c126e86bd6241427d0",
-    "semantic_hash": "ae6f960191fc06c126e86bd6241427d0"
+    "mtime": 1796082963.7152407,
+    "seen": 1796150028.2764304,
+    "ast_hash": "9d3f8cabac19a907423bf9ed263bc19a",
+    "semantic_hash": "9d3f8cabac19a907423bf9ed263bc19a"
   },
   "src/test/archetype-post-generate/ProcedureEntryRenameContractTest.groovy": {
-    "mtime": 1795734207.9227564,
-    "seen": 1795737980.0409796,
-    "ast_hash": "7a44c8cdde925c31a21dd02cdd6f4f61",
-    "semantic_hash": "7a44c8cdde925c31a21dd02cdd6f4f61"
+    "mtime": 1796082963.7162406,
+    "seen": 1796150028.2764344,
+    "ast_hash": "f4260e68795c320b6accb329114a5975",
+    "semantic_hash": "f4260e68795c320b6accb329114a5975"
   },
   ".opencode/commands/speckit-generate-specify.md": {
     "mtime": 1795655288.1114292,
@@ -2562,52 +2556,52 @@
     "semantic_hash": "ff7fc738b078af3ca57b07ef84a42700"
   },
   "src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/01-schema-contrato.json": {
-    "mtime": 1795647192.6619568,
-    "seen": 1795737980.0395963,
+    "mtime": 1795813112.0579925,
+    "seen": 1796150028.2763987,
     "ast_hash": "ac994cebc1da228a847de47f02f77e74",
     "semantic_hash": "ac994cebc1da228a847de47f02f77e74"
   },
   "src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/02-contrato-plano.json": {
-    "mtime": 1795647192.6619568,
-    "seen": 1795737980.0395987,
+    "mtime": 1795813112.059,
+    "seen": 1796150028.2764,
     "ast_hash": "c7e422ba5b1704141f5f17d31a974815",
     "semantic_hash": "c7e422ba5b1704141f5f17d31a974815"
   },
   "src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/03-contrato-objetos-aninhados.json": {
-    "mtime": 1795647192.6629562,
-    "seen": 1795737980.0396001,
+    "mtime": 1795813112.0597548,
+    "seen": 1796150028.2764015,
     "ast_hash": "d732dd254888fb647d30828e66f735f0",
     "semantic_hash": "d732dd254888fb647d30828e66f735f0"
   },
   "src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/04-contrato-enums.json": {
-    "mtime": 1795647192.6639557,
-    "seen": 1795737980.0396008,
+    "mtime": 1795813112.0597548,
+    "seen": 1796150028.2764025,
     "ast_hash": "7ab137cda6cdae96859a52b4784bd8be",
     "semantic_hash": "7ab137cda6cdae96859a52b4784bd8be"
   },
   "src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/05-contrato-tipos-do-projeto.json": {
-    "mtime": 1795647192.6639557,
-    "seen": 1795737980.0396023,
+    "mtime": 1795813112.0607593,
+    "seen": 1796150028.2764037,
     "ast_hash": "3b9e916a3b686870a95376c0be0268bb",
     "semantic_hash": "3b9e916a3b686870a95376c0be0268bb"
   },
   "src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/06-contrato-attributes-explicito.json": {
-    "mtime": 1795647192.664956,
-    "seen": 1795737980.0396037,
+    "mtime": 1795813112.0607593,
+    "seen": 1796150028.276405,
     "ast_hash": "44695adb3b0a1d0e83d2a684aa8ade40",
     "semantic_hash": "44695adb3b0a1d0e83d2a684aa8ade40"
   },
   "src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy": {
-    "mtime": 1795736786.9306304,
-    "seen": 1795737980.0401525,
-    "ast_hash": "ba591fc222ea82482841f4f73a9700f9",
-    "semantic_hash": "ba591fc222ea82482841f4f73a9700f9"
+    "mtime": 1796082963.7142408,
+    "seen": 1796150028.276416,
+    "ast_hash": "283418f73848d9f2188af7925b3a81dc",
+    "semantic_hash": "283418f73848d9f2188af7925b3a81dc"
   },
   "src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy": {
-    "mtime": 1795736663.8206584,
-    "seen": 1795737980.0402427,
-    "ast_hash": "c08d9cebd85a69e51639e3e17f374af8",
-    "semantic_hash": "c08d9cebd85a69e51639e3e17f374af8"
+    "mtime": 1796082963.7152407,
+    "seen": 1796150028.276419,
+    "ast_hash": "0be8744082424037652a1a625928d12f",
+    "semantic_hash": "0be8744082424037652a1a625928d12f"
   },
   "specs/011-rename-contract-rule-files/checklists/requirements.md": {
     "mtime": 1795727743.646546,
@@ -2706,100 +2700,100 @@
     "semantic_hash": "b624aef1a9e05ae6354b9d6de244acf7"
   },
   "specs/014-rename-contract-templates/checklists/requirements.md": {
-    "mtime": 1795732564.645128,
-    "seen": 1795737980.0456293,
-    "ast_hash": "b88c295c90038633f28215648bc25f81",
-    "semantic_hash": "b88c295c90038633f28215648bc25f81"
+    "mtime": 1795813112.0465376,
+    "seen": 1796150028.2765017,
+    "ast_hash": "6e2979e45f04be365de1075f5a5bfe4d",
+    "semantic_hash": "6e2979e45f04be365de1075f5a5bfe4d"
   },
   "specs/014-rename-contract-templates/contracts/rename-manifest.md": {
-    "mtime": 1795735675.1786008,
-    "seen": 1795737980.0456302,
-    "ast_hash": "f63ef25bf43ede42a232344f0124fecc",
-    "semantic_hash": "f63ef25bf43ede42a232344f0124fecc"
+    "mtime": 1795813112.047983,
+    "seen": 1796150028.2765028,
+    "ast_hash": "30bf67d79dea1b6841b1bf8ecf966c75",
+    "semantic_hash": "30bf67d79dea1b6841b1bf8ecf966c75"
   },
   "specs/014-rename-contract-templates/data-model.md": {
-    "mtime": 1795735675.1796,
-    "seen": 1795737980.0456314,
-    "ast_hash": "3058bacec84f331f9c7f73e1d7f239ab",
-    "semantic_hash": "3058bacec84f331f9c7f73e1d7f239ab"
+    "mtime": 1795813112.0489824,
+    "seen": 1796150028.276504,
+    "ast_hash": "9da2750345c44a3aab9865532b545031",
+    "semantic_hash": "9da2750345c44a3aab9865532b545031"
   },
   "specs/014-rename-contract-templates/plan.md": {
-    "mtime": 1795733973.206189,
-    "seen": 1795737980.0456326,
-    "ast_hash": "1024cb974be0270ff11b0afa4ab7f03d",
-    "semantic_hash": "1024cb974be0270ff11b0afa4ab7f03d"
+    "mtime": 1795813112.0489824,
+    "seen": 1796150028.2765048,
+    "ast_hash": "00b717b10b39b6563c9a7e40c5ef1800",
+    "semantic_hash": "00b717b10b39b6563c9a7e40c5ef1800"
   },
   "specs/014-rename-contract-templates/quickstart.md": {
-    "mtime": 1795735675.1786008,
-    "seen": 1795737980.0456338,
-    "ast_hash": "3c19c4219134085b46a5e862494d859e",
-    "semantic_hash": "3c19c4219134085b46a5e862494d859e"
+    "mtime": 1795813112.049983,
+    "seen": 1796150028.2765062,
+    "ast_hash": "68fd031b1695f351376fe6ad43a4dec2",
+    "semantic_hash": "68fd031b1695f351376fe6ad43a4dec2"
   },
   "specs/014-rename-contract-templates/research.md": {
-    "mtime": 1795735675.1786008,
-    "seen": 1795737980.0456347,
-    "ast_hash": "0c79ec9e8bb55cfd9f9782076041d7e4",
-    "semantic_hash": "0c79ec9e8bb55cfd9f9782076041d7e4"
+    "mtime": 1795813112.049983,
+    "seen": 1796150028.276507,
+    "ast_hash": "fb47a4f98b97c48e87552da1851b7bb2",
+    "semantic_hash": "fb47a4f98b97c48e87552da1851b7bb2"
   },
   "specs/014-rename-contract-templates/spec.md": {
-    "mtime": 1795733986.80248,
-    "seen": 1795737980.0456362,
-    "ast_hash": "f7b9c94d293e615c3c6c58005e628a08",
-    "semantic_hash": "f7b9c94d293e615c3c6c58005e628a08"
+    "mtime": 1795813112.0509834,
+    "seen": 1796150028.2765079,
+    "ast_hash": "10df0920efe95347e68aea40a8d87149",
+    "semantic_hash": "10df0920efe95347e68aea40a8d87149"
   },
   "specs/014-rename-contract-templates/tasks.md": {
-    "mtime": 1795735684.6222012,
-    "seen": 1795737980.0456376,
-    "ast_hash": "51db79fd26feaddb52ce817a2dba7fc5",
-    "semantic_hash": "51db79fd26feaddb52ce817a2dba7fc5"
+    "mtime": 1795813112.0509834,
+    "seen": 1796150028.2765086,
+    "ast_hash": "271b219d7af69bfb61f7344d8d8c3412",
+    "semantic_hash": "271b219d7af69bfb61f7344d8d8c3412"
   },
   "specs/015-remove-contract-template-prepositions/checklists/requirements.md": {
-    "mtime": 1795735881.3537917,
-    "seen": 1795737980.0456388,
-    "ast_hash": "4c5b6bf64c942063dfdc7802f1bcdf36",
-    "semantic_hash": "4c5b6bf64c942063dfdc7802f1bcdf36"
+    "mtime": 1795813112.0519824,
+    "seen": 1796150028.2765098,
+    "ast_hash": "866c4fbb905ebaf28d811ada547ac480",
+    "semantic_hash": "866c4fbb905ebaf28d811ada547ac480"
   },
   "specs/015-remove-contract-template-prepositions/contracts/rename-manifest.md": {
-    "mtime": 1795736213.0313873,
-    "seen": 1795737980.0456402,
-    "ast_hash": "eceb3eae0b7e56dccb72f6fa39c1293d",
-    "semantic_hash": "eceb3eae0b7e56dccb72f6fa39c1293d"
+    "mtime": 1795813112.0529828,
+    "seen": 1796150028.2765107,
+    "ast_hash": "3059d17ec5c4dfeeae9a0bb508136d69",
+    "semantic_hash": "3059d17ec5c4dfeeae9a0bb508136d69"
   },
   "specs/015-remove-contract-template-prepositions/data-model.md": {
-    "mtime": 1795736548.5688965,
-    "seen": 1795737980.0456412,
-    "ast_hash": "5a3f3c6acc16ba221df8596fc5deb341",
-    "semantic_hash": "5a3f3c6acc16ba221df8596fc5deb341"
+    "mtime": 1795813112.0538561,
+    "seen": 1796150028.2765114,
+    "ast_hash": "3d8eefc199e7581089ce612ee6c39173",
+    "semantic_hash": "3d8eefc199e7581089ce612ee6c39173"
   },
   "specs/015-remove-contract-template-prepositions/plan.md": {
-    "mtime": 1795736543.991753,
-    "seen": 1795737980.0456421,
-    "ast_hash": "96d6d78f51624a3edbc6433ecae8e92b",
-    "semantic_hash": "96d6d78f51624a3edbc6433ecae8e92b"
+    "mtime": 1795813112.0538561,
+    "seen": 1796150028.2765126,
+    "ast_hash": "0b20b3d5ab68c28a71f8bfb3483cde8a",
+    "semantic_hash": "0b20b3d5ab68c28a71f8bfb3483cde8a"
   },
   "specs/015-remove-contract-template-prepositions/quickstart.md": {
-    "mtime": 1795736226.2756217,
-    "seen": 1795737980.0456436,
-    "ast_hash": "6e06ddf10c4f9663a5db5e2b61ba6b4a",
-    "semantic_hash": "6e06ddf10c4f9663a5db5e2b61ba6b4a"
+    "mtime": 1795813112.0548606,
+    "seen": 1796150028.2765136,
+    "ast_hash": "856dce48932db0a03a18de4a43414078",
+    "semantic_hash": "856dce48932db0a03a18de4a43414078"
   },
   "specs/015-remove-contract-template-prepositions/research.md": {
-    "mtime": 1795736182.2708018,
-    "seen": 1795737980.0456452,
-    "ast_hash": "59f857a1e6212c0464efa147cafb8820",
-    "semantic_hash": "59f857a1e6212c0464efa147cafb8820"
+    "mtime": 1795813112.0548606,
+    "seen": 1796150028.2765145,
+    "ast_hash": "778c43eb77b0b86384439c01f588ce7b",
+    "semantic_hash": "778c43eb77b0b86384439c01f588ce7b"
   },
   "specs/015-remove-contract-template-prepositions/spec.md": {
-    "mtime": 1795736534.6810505,
-    "seen": 1795737980.0456464,
-    "ast_hash": "c31c88b1946aa45f9e0e94143e38e9e9",
-    "semantic_hash": "c31c88b1946aa45f9e0e94143e38e9e9"
+    "mtime": 1795813112.0558703,
+    "seen": 1796150028.2765152,
+    "ast_hash": "22fa3a6f68efdb3b7894b59ed1870458",
+    "semantic_hash": "22fa3a6f68efdb3b7894b59ed1870458"
   },
   "specs/015-remove-contract-template-prepositions/tasks.md": {
-    "mtime": 1795737390.1065314,
-    "seen": 1795737980.0456471,
-    "ast_hash": "d4b456f6acc66e8b9ed3cc3ed0ef582c",
-    "semantic_hash": "d4b456f6acc66e8b9ed3cc3ed0ef582c"
+    "mtime": 1795813112.0558703,
+    "seen": 1796150028.2765164,
+    "ast_hash": "828dc4f3b23be1ae15189e75fb8f9da0",
+    "semantic_hash": "828dc4f3b23be1ae15189e75fb8f9da0"
   },
   "src/main/resources/llm-maven-flags-inference/01-inicializacao/00-entry-point.md": {
     "mtime": 1795736786.9301267,
@@ -2878,5 +2872,89 @@
     "seen": 1795737980.0456614,
     "ast_hash": "33ca659509dce1836e589d4b299c4875",
     "semantic_hash": "33ca659509dce1836e589d4b299c4875"
+  },
+  "_gen/speckit-gen-constitution.md": {
+    "mtime": 1796082963.7042303,
+    "seen": 1796150028.2765005,
+    "ast_hash": "dcea7e28d8a1436d413b959a573155f9",
+    "semantic_hash": "dcea7e28d8a1436d413b959a573155f9"
+  },
+  "specs/016-remove-legacy-redirect/_gen/speckit-gen-implement.md": {
+    "mtime": 1796082963.70523,
+    "seen": 1796150028.2765172,
+    "ast_hash": "0f233a0a50cd596a2feccdb54e980f5f",
+    "semantic_hash": "0f233a0a50cd596a2feccdb54e980f5f"
+  },
+  "specs/016-remove-legacy-redirect/_gen/speckit-gen-plan.md": {
+    "mtime": 1796082963.7062302,
+    "seen": 1796150028.276518,
+    "ast_hash": "a3c7d88b8710497c42d5ad11c6d2272f",
+    "semantic_hash": "a3c7d88b8710497c42d5ad11c6d2272f"
+  },
+  "specs/016-remove-legacy-redirect/_gen/speckit-gen-specify.md": {
+    "mtime": 1796082963.7080956,
+    "seen": 1796150028.2765188,
+    "ast_hash": "04d66c9ae3173aec990e7bf0e459cfae",
+    "semantic_hash": "04d66c9ae3173aec990e7bf0e459cfae"
+  },
+  "specs/016-remove-legacy-redirect/_gen/speckit-gen-tasks.md": {
+    "mtime": 1796082963.7080956,
+    "seen": 1796150028.27652,
+    "ast_hash": "116a0230530e4a0ee8b74b67b32a584e",
+    "semantic_hash": "116a0230530e4a0ee8b74b67b32a584e"
+  },
+  "specs/016-remove-legacy-redirect/checklists/requirements.md": {
+    "mtime": 1796082963.7092354,
+    "seen": 1796150028.2765207,
+    "ast_hash": "1eb2ccba95794a3f434730e6c8138cfd",
+    "semantic_hash": "1eb2ccba95794a3f434730e6c8138cfd"
+  },
+  "specs/016-remove-legacy-redirect/contracts/procedure-layout.md": {
+    "mtime": 1796082963.7092354,
+    "seen": 1796150028.2765217,
+    "ast_hash": "428366bb621c4f61fac5725024d2a3b4",
+    "semantic_hash": "428366bb621c4f61fac5725024d2a3b4"
+  },
+  "specs/016-remove-legacy-redirect/contracts/suite-verification.md": {
+    "mtime": 1796082963.71024,
+    "seen": 1796150028.2765224,
+    "ast_hash": "75eeb35835f88dd94c4338b34e462196",
+    "semantic_hash": "75eeb35835f88dd94c4338b34e462196"
+  },
+  "specs/016-remove-legacy-redirect/data-model.md": {
+    "mtime": 1796082963.71124,
+    "seen": 1796150028.2765234,
+    "ast_hash": "9fb3a28be96314f2eb6f62af56a43ac2",
+    "semantic_hash": "9fb3a28be96314f2eb6f62af56a43ac2"
+  },
+  "specs/016-remove-legacy-redirect/plan.md": {
+    "mtime": 1796082963.71124,
+    "seen": 1796150028.276524,
+    "ast_hash": "f4a47cc2a5d5cd821943720996dadc63",
+    "semantic_hash": "f4a47cc2a5d5cd821943720996dadc63"
+  },
+  "specs/016-remove-legacy-redirect/quickstart.md": {
+    "mtime": 1796082963.7122407,
+    "seen": 1796150028.276525,
+    "ast_hash": "d8a3f59f482c50e5fd2a2e1e5fc4efcc",
+    "semantic_hash": "d8a3f59f482c50e5fd2a2e1e5fc4efcc"
+  },
+  "specs/016-remove-legacy-redirect/research.md": {
+    "mtime": 1796082963.7122407,
+    "seen": 1796150028.276526,
+    "ast_hash": "208bf19fdb849a79c17e39e5d65997b1",
+    "semantic_hash": "208bf19fdb849a79c17e39e5d65997b1"
+  },
+  "specs/016-remove-legacy-redirect/spec.md": {
+    "mtime": 1796082963.7132409,
+    "seen": 1796150028.2765272,
+    "ast_hash": "79592ef284c0f154d9dd5cc94429f34a",
+    "semantic_hash": "79592ef284c0f154d9dd5cc94429f34a"
+  },
+  "specs/016-remove-legacy-redirect/tasks.md": {
+    "mtime": 1796082963.7132409,
+    "seen": 1796150028.276528,
+    "ast_hash": "6d67ee2646e67b2c6d6d1d9df935cb92",
+    "semantic_hash": "6d67ee2646e67b2c6d6d1d9df935cb92"
   }
 }
