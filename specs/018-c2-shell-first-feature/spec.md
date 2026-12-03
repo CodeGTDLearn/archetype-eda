@@ -8,6 +8,12 @@
 
 **Input**: User description: "Fase 1 da implantação do C2 no gerador de aplicações: uma aplicação, um descritor de build, a infraestrutura compartilhada uma única vez e a primeira funcionalidade como pacote; autenticação separada em parte genérica e parte vinculada à entidade; testes espelhando os pacotes; rotas e README atualizados; Fases 2 e 3 especificadas para ciclos futuros."
 
+## Clarifications
+
+### Session 2026-12-03
+
+- Q: O que deve ir para o núcleo compartilhado no tratamento de rotas? → A: Apenas as definições e constantes de rotas compartilhadas; os controllers e endpoints do CRUD permanecem na funcionalidade.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Fase 1 — Shell C2 + 1ª feature (Priority: P1)
@@ -22,7 +28,7 @@ Como mantenedor do archetype (molde de projeto que gera outros projetos a partir
 
 **O que entra**:
 
-- Mover a entrada da aplicação, a configuração e as rotas (endereços que a aplicação expõe para receber chamadas) para o pacote base.
+- Mover a entrada da aplicação e a configuração para o pacote base; mover as definições e constantes de rotas compartilhadas (endereços que a aplicação expõe para receber chamadas) para o núcleo, mantendo os controllers e endpoints do CRUD na funcionalidade.
 - Separar a autenticação em parte genérica no núcleo e parte vinculada à entidade na funcionalidade.
 - Remover a pasta de configuração da funcionalidade.
 - Promover os testes a pacotes espelhados, com a mesma divisão de pacotes do código principal.
@@ -42,7 +48,7 @@ Como mantenedor do archetype (molde de projeto que gera outros projetos a partir
 2. **Given** a aplicação gerada, **When** a árvore é inspecionada, **Then** a infraestrutura compartilhada aparece uma única vez no pacote base e 0 vezes na funcionalidade.
 3. **Given** a autenticação desligada, **When** a árvore gerada é inspecionada, **Then** as duas partes da autenticação e as chaves de assinatura não existem.
 4. **Given** a aplicação gerada, **When** os testes são localizados, **Then** os testes de configuração estão no núcleo e os testes de contrato estão em um único local da funcionalidade.
-5. **Given** a aplicação gerada, **When** as rotas são comparadas com os pacotes, **Then** o nome da pasta de rotas coincide com o pacote e as rotas compartilhadas estão no núcleo.
+5. **Given** a aplicação gerada, **When** as rotas são comparadas com os pacotes, **Then** o nome da pasta de rotas coincide com o pacote, as definições de rotas compartilhadas estão no núcleo e os controllers e endpoints do CRUD continuam na funcionalidade.
 6. **Given** o README, **When** ele é lido, **Then** afirma C2 como topologia inicial, C1 (topologia em que cada parte é uma biblioteca separada, ou seja, um conjunto de código pronto para ser reutilizado) como extração futura, o pacote base como prefixo, a divisão entre núcleo e funcionalidade e o local dos testes de contrato.
 7. **Given** a aplicação gerada, **When** ela é compilada nas duas versões de linguagem declaradas, **Then** a compilação passa e o CRUD e a autenticação respondem.
 
@@ -121,6 +127,7 @@ Como mantenedor do archetype, quando o caminho completo e o caminho parcial coex
 - A combinação autenticação ligada e testes desligados é gerada: as duas escolhas devem ser respeitadas ao mesmo tempo.
 - A aplicação é compilada na versão de linguagem mais antiga e na mais nova: as duas compilações devem passar.
 - O nome da pasta de rotas diverge do pacote: a regra de coincidência foi violada e a entrega deve falhar.
+- Um controller ou endpoint do CRUD aparece no núcleo: a organização por funcionalidade foi violada e a entrega deve falhar.
 - O pacote base é igual ao pacote da entidade: a restrição foi violada e a entrega deve falhar.
 - A infraestrutura compartilhada aparece também dentro da funcionalidade: há duplicação e a entrega deve falhar.
 - Os testes de contrato aparecem em mais de um local: o local único foi violado e a entrega deve falhar.
@@ -138,13 +145,13 @@ Como mantenedor do archetype, quando o caminho completo e o caminho parcial coex
 
 - **FR-001**: Cada execução do gerador MUST produzir uma única aplicação, com um único descritor de build e um único artefato executável.
 - **FR-002**: A entrada da aplicação MUST residir no pacote base e MUST cobrir toda a aplicação.
-- **FR-003**: A infraestrutura compartilhada — configuração, rotas compartilhadas e a parte genérica da autenticação — MUST ser gerada uma única vez no pacote base e MUST NOT aparecer dentro da funcionalidade.
-- **FR-004**: A funcionalidade MUST ocupar um pacote próprio, com o CRUD e a parte da autenticação que depende da entidade, e MUST NOT conter pasta de configuração.
+- **FR-003**: A infraestrutura compartilhada — configuração, definições de rotas compartilhadas e a parte genérica da autenticação — MUST ser gerada uma única vez no pacote base e MUST NOT ser duplicada dentro da funcionalidade.
+- **FR-004**: A funcionalidade MUST ocupar um pacote próprio, com o CRUD (incluindo os controllers e endpoints) e a parte da autenticação que depende da entidade, e MUST NOT conter pasta de configuração.
 - **FR-005**: A autenticação genérica MUST ficar no núcleo compartilhado; a autenticação vinculada à entidade MUST ficar na funcionalidade.
 - **FR-006**: Com a autenticação desligada, as duas partes da autenticação e as chaves de assinatura MUST NOT existir na árvore gerada.
 - **FR-007**: Os testes MUST espelhar os pacotes principais; os testes de configuração MUST ficar no núcleo.
 - **FR-008**: Os testes de contrato MUST ficar em um único local dentro da funcionalidade; MUST NOT existir cópia em outro local.
-- **FR-009**: As rotas compartilhadas MUST ficar no núcleo e o nome da pasta de rotas MUST coincidir com o nome do pacote.
+- **FR-009**: As definições e constantes de rotas compartilhadas MUST ficar no núcleo; os controllers e endpoints do CRUD MUST permanecer na funcionalidade; o nome da pasta de rotas MUST coincidir com o nome do pacote.
 - **FR-010**: O destino MUST continuar sendo o diretório de saída com uma pasta nomeada pelo Artifact ID.
 - **FR-011**: O catálogo MUST permanecer com 35 opções e 18 conjuntos de arquivos; nenhuma opção, valor de configuração ou biblioteca externa nova MUST ser introduzida; o comportamento das opções MUST permanecer inalterado.
 - **FR-012**: O CRUD e a autenticação MUST continuar funcionando; a aplicação gerada MUST compilar nas duas versões de linguagem declaradas (Java 17 e 21) e as rotas MUST continuar respondendo.
@@ -168,9 +175,9 @@ Como mantenedor do archetype, quando o caminho completo e o caminho parcial coex
 ### Key Entities
 
 - **Aplicação gerada**: unidade executável produzida por uma execução do gerador; nesta feature, passa a ser uma única aplicação C2 com uma primeira funcionalidade.
-- **Shell C2**: estrutura inicial comum da aplicação, com entrada no pacote base, configuração, rotas compartilhadas e autenticação genérica.
-- **Núcleo compartilhado**: parte da aplicação usada por todas as funcionalidades; concentra configuração, rotas compartilhadas e a parte genérica da autenticação.
-- **Funcionalidade**: pacote que entrega um comportamento de negócio; contém o CRUD, a autenticação vinculada à entidade e os testes de contrato.
+- **Shell C2**: estrutura inicial comum da aplicação, com entrada no pacote base, configuração, definições de rotas compartilhadas e autenticação genérica.
+- **Núcleo compartilhado**: parte da aplicação usada por todas as funcionalidades; concentra configuração, definições de rotas compartilhadas e a parte genérica da autenticação.
+- **Funcionalidade**: pacote que entrega um comportamento de negócio; contém o CRUD com seus controllers e endpoints, a autenticação vinculada à entidade e os testes de contrato.
 - **Entidade**: conceito do domínio (área do negócio) que vira cadastro e dá origem ao pacote da funcionalidade.
 - **Contrato**: descrição dos dados e das escolhas de uma funcionalidade; permanece a fonte da verdade.
 - **Autenticação**: capacidade opcional dividida em parte genérica, no núcleo, e parte vinculada à entidade, na funcionalidade.
@@ -188,12 +195,12 @@ Como mantenedor do archetype, quando o caminho completo e o caminho parcial coex
 - **SC-003**: Com a autenticação desligada, 0 peças de autenticação e 0 chaves de assinatura presentes na árvore gerada.
 - **SC-004**: 35 de 35 opções e 18 de 18 conjuntos de arquivos preservados; 0 mudanças de comportamento observadas na matriz de regressão com CRUD e autenticação ligados e desligados.
 - **SC-005**: 100% das suítes de verificação e das fixtures terminam verdes.
-- **SC-006**: A aplicação gerada compila nas duas versões de linguagem declaradas e todas as rotas compartilhadas respondem.
+- **SC-006**: A aplicação gerada compila nas duas versões de linguagem declaradas e as rotas do CRUD continuam respondendo.
 - **SC-007**: 1 local único para os testes de contrato; 0 testes de contrato fora dele; testes de configuração somente no núcleo.
 - **SC-008**: O README contém os 4 pontos atualizados e 0 afirmações que tratem C1 e C2 como decisão posterior.
 - **SC-009**: 0 opções, valores de configuração ou bibliotecas externas novas; 0 projetos já gerados migrados.
 - **SC-010**: 3 de 3 fases demonstráveis isoladamente, cada uma com resultado mensurável e critério de aceite próprios.
-- **SC-011**: 100% das pastas de rotas com nome igual ao pacote correspondente.
+- **SC-011**: 100% das pastas de rotas com nome igual ao pacote correspondente; 100% dos controllers e endpoints do CRUD permanecem na funcionalidade.
 - **SC-012**: 0 referências a caminhos antigos nas suítes e fixtures.
 
 ## Assumptions
