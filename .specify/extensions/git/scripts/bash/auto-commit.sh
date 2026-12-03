@@ -351,7 +351,7 @@ if [ "$_commit_style" = "snapshot" ]; then
         done
         _i=0
         for _p in Constitution Specify Clarify Plan Checklist Tasks Analyze Implement Converge; do
-            _indent=$(printf '%*s' $((_i + 2)) '')
+            _indent=$(printf '%*s' $((_i)) '')
             if [ "$_i" -eq 0 ]; then
                 _icon="$_EM_LOOP"
             elif [ -n "$_opt_step" ] && [ "$_p" = "$_opt_step" ]; then
