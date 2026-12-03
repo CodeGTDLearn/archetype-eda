@@ -197,7 +197,7 @@ Como mantenedor do archetype, quando atualizo as 11 suítes para o novo inventá
   - `CatalogSyncContractTest.groovy:9-171` — validação em `03/08`; tabela sob `### 1.1`; identidade nativa em `02/03`.
   - `ProcedureContractTest.groovy:151-263` — modelo aninhado em `03/05`; metachaves em `03/01`; novas guardas de cadeia.
   - `ReadmeConsistencyTest.groovy:157-246` — novo entry point; plugin em `02/04`; `requiresProject` em `02/05`.
-- Todas as suítes validam a distribuição 2 / 7 / 10 / 6 / 4 entre as cinco pastas.
+- As sete suítes que verificam o inventário validam a distribuição 2 / 7 / 10 / 6 / 4 entre as cinco pastas.
 - As verificações opt-in do JAR esperam 29 arquivos.
 - A lógica de migrações antigas é substituída pelo contrato atual.
 - Os nomes das suítes e seu registro no runner permanecem inalterados.
@@ -222,7 +222,7 @@ Como mantenedor do archetype, quando atualizo as 11 suítes para o novo inventá
 2. **Given** a árvore da Fase 3, **When** `mvn -B clean install "-Darchetype.test.skip=true"` é executado, **Then** as suítes passam e o JAR é instalado.
 3. **Given** a árvore da Fase 3, **When** `mvn -B clean integration-test` é executado, **Then** todas as fixtures passam.
 4. **Given** o JAR instalado, **When** `mvn -B test "-Deda.verify.installed.jar=true"` é executado, **Then** o JAR contém os 29 arquivos e as referências.
-5. **Given** as 11 suítes, **When** elas são lidas, **Then** validam a distribuição 2 / 7 / 10 / 6 / 4 e não mantêm a lógica de migrações antigas.
+5. **Given** as sete suítes que verificam o inventário, **When** elas são lidas, **Then** validam a distribuição 2 / 7 / 10 / 6 / 4 e não mantêm a lógica de migrações antigas.
 6. **Given** os 17 prompts, **When** `ProcedureContractTest` é executado, **Then** ele encontra os cinco campos e nenhum proprietário duplicado.
 7. **Given** os 13 arquivos antigos, **When** as novas guardas são aplicadas à árvore antiga, **Then** elas falham, provando que detectam a estrutura antiga.
 8. **Given** os nomes das suítes e o runner, **When** o registro é comparado, **Then** ambos permanecem inalterados.
@@ -326,7 +326,7 @@ Como mantenedor do archetype, quando atualizo o README e a constitution para pub
 - **FR-022**: Nenhum redirect, atalho ou cópia de compatibilidade MUST ser criado; nenhum resumo normativo MUST permanecer nos antigos proprietários.
 - **FR-023**: Nenhum conteúdo fora de `llm-maven-flags-inference/` MUST ser alterado na Fase 3.
 - **FR-024**: As 6 suítes estruturais e as 5 suítes semânticas MUST ser atualizadas para validar somente o novo inventário e a propriedade única das regras.
-- **FR-025**: Todas as 11 suítes MUST validar a distribuição 2 / 7 / 10 / 6 / 4; as verificações opt-in do JAR MUST esperar 29 arquivos.
+- **FR-025**: As sete suítes que verificam o inventário MUST validar a distribuição 2 / 7 / 10 / 6 / 4; as verificações opt-in do JAR MUST esperar 29 arquivos.
 - **FR-026**: A lógica de migrações antigas MUST ser substituída pelo contrato atual; os nomes das suítes e o registro no runner MUST permanecer inalterados.
 - **FR-027**: `HardStopContractTest` MUST ler mensagens em A2, dicionário em A1 e Gates no novo entry point; MUST preservar as validações das 18 mensagens e 20 traduções.
 - **FR-028**: `DestinationContractTest` MUST ler a entrada em `01/00`, os nativos em `02/03`, o comando em `02/04`, a execução em `02/05`, o relatório em `02/07`, a classificação em `03/01` e a proveniência em `03/10`; MUST ler a distinção do diretório de execução em `02/05`.

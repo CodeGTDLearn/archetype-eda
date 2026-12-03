@@ -271,7 +271,7 @@ Regras do faseamento:
 **Passos técnicos**:
 1. Substituir as expectativas do inventário antigo pelas do inventário novo.
 2. Atualizar as guardas anti-drift para os nomes novos, sem perder a capacidade de detectar os antigos.
-3. Fazer todas as suítes validarem a distribuição 2 / 7 / 10 / 6 / 4.
+3. Fazer as sete suítes que verificam o inventário validarem a distribuição 2 / 7 / 10 / 6 / 4.
 4. Fazer as verificações opt-in do JAR esperarem 29 arquivos.
 5. Remover a lógica de migrações antigas; manter nomes das suítes e registro no runner.
 6. Confirmar que as guardas novas falham na árvore antiga e passam na árvore nova.

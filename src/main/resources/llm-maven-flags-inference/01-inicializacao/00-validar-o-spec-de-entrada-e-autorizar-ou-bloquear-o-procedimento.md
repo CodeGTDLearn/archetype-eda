@@ -1,6 +1,6 @@
 **Sequência**: `início` → `01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md` → `01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`
 **Entradas**: `spec`
-**Entrega**: `spec_validada`
+**Entrega**: `spec_validada`; `contrato_validado`; `destino_validado`
 **Paradas**: `STOP-IN-01`, `STOP-IN-02`, `STOP-IN-03`, `STOP-IN-04`, `STOP-IN-05`
 **Referências normativas**: `05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`; `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
 

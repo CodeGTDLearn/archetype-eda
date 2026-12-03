@@ -117,7 +117,7 @@ Regras:
 Regras:
 - Seis estruturais e cinco semânticas.
 - Nenhuma suíte é renomeada ou removida do runner.
-- Todas validam a distribuição 2 / 7 / 10 / 6 / 4.
+- As sete suítes que verificam o inventário validam a distribuição 2 / 7 / 10 / 6 / 4.
 - As guardas novas falham na árvore antiga e passam na árvore nova.
 
 ### DocumentoPublico

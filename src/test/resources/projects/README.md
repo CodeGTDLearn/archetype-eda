@@ -54,6 +54,8 @@ Ficam fora da assinatura (identidade/metadados): `project_description`, `entity_
 | `custom-enums-from-payload/` | `contract_enum_definitions`, `contract_nested_type_definitions`, `custom_entity_attributes_list`, `enable_custom_entity_attributes`, `enable_folder_src_test_java`, `entity_contract_file_path` | enums gerados a partir de array UPPERCASE + schema test presente e verde |
 | `entity-contract/` | `contract_enum_definitions`, `contract_nested_type_definitions`, `custom_entity_attributes_list`, `enable_custom_entity_attributes`, `enable_folder_src_test_java`, `entity_contract_file_path` | contract.json byte-a-byte + entidade coerente + pacote `contract/` fatiado (21 arquivos de teste + 6 de apoio) + surefire verde com 43 testes + sabotagem com o golden (cadeia de 7 niveis + enums) |
 | `id-normalization/` | `custom_entity_attributes_list`, `enable_custom_entity_attributes` | uma unica PK; as grafias id/iD sao descartadas |
+| `scenario-a/` | `contract_enum_definitions`, `custom_entity_attributes_list`, `enable_custom_entity_attributes` | 4 atributos com `Status` de topo; sem `nested/` |
+| `scenario-c/` | `contract_enum_definitions`, `custom_entity_attributes_list`, `enable_custom_entity_attributes` | `etiquetas`/`variacoes` como `String`; sem `nested/` |
 
 ### `nested`
 
@@ -61,6 +63,8 @@ Ficam fora da assinatura (identidade/metadados): `project_description`, `entity_
 |---|---|---|
 | `custom-nested-edge-cases/` | `contract_nested_type_definitions`, `custom_entity_attributes_list`, `enable_custom_entity_attributes`, `enable_folder_src_test_java`, `enable_lombok_support` | nome reservado, palavra-chave, acento, array->String |
 | `custom-nested-objects/` | `contract_nested_type_definitions`, `custom_entity_attributes_list`, `enable_custom_entity_attributes`, `enable_folder_src_test_java`, `entity_contract_file_path` | @Transient, referencia por FQN, pacote nested, POJOs plain + schema test presente e verde |
+| `scenario-b/` | `contract_enum_definitions`, `contract_nested_type_definitions`, `custom_entity_attributes_list`, `enable_custom_entity_attributes` | enum aninhado, FQN + `@Transient`, pai antes do filho |
+| `scenario-d/` | `contract_nested_type_definitions`, `custom_entity_attributes_list`, `enable_custom_entity_attributes` | cadeia de 3 POJOs, sem enum, FQN + `@Transient` |
 
 ### `multi`
 

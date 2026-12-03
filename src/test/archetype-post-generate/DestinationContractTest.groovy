@@ -48,6 +48,20 @@ def packagedFiles = []
 if (packaged.isDirectory()) packaged.eachFileRecurse { if (it.isFile()) packagedFiles << it }
 check("1.2 target/classes/llm-maven-flags-inference carries the same 29 files: ${packagedFiles.size()}", packagedFiles.size() == 29)
 
+def categories = [
+        "01-inicializacao",
+        "02-procedimento-do-agente",
+        "03-regras-de-formacao-do-contrato",
+        "04-templates-de-contrato",
+        "05-referencias-normativas-do-procedimento"
+]
+def distribution = categories.collect { String category ->
+    def dir = new File(procedure, category)
+    dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
+}
+check("1.3 the distribution is 2 / 7 / 10 / 6 / 4: ${distribution}",
+        distribution == [2, 7, 10, 6, 4])
+
 // ---------------------------------------------------------------------------
 // B. the marker is declared where the rule lives
 // ---------------------------------------------------------------------------

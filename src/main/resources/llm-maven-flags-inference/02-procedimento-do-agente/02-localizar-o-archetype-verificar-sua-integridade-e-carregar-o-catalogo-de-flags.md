@@ -1,6 +1,6 @@
 **Sequência**: `02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md` → `02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md` → `03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md`
 **Entradas**: `spec_validada`; `versao_do_archetype`
-**Entrega**: `catalogo`
+**Entrega**: `catalogo`; `versao_do_archetype`
 **Paradas**: `STOP-ENV-01`, `STOP-ENV-02`, `STOP-ENV-03`, `STOP-ENV-04`, `STOP-ENV-05`
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
 

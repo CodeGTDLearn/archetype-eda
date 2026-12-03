@@ -20,7 +20,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 | `STOP-IN-04` | destino ausente, relativo, com `~`, com fim de arquivo ou dentro do archetype | `01/00` Gate D |
 | `STOP-IN-05` | package base ausente ou ambíguo | `01/00` |
 | `STOP-ENV-01` | JAR instalado não encontrado | `02/02` |
-| `STOP-ENV-02` | arquivo ou árvore obrigatória ausente | `01/01`; A3 |
+| `STOP-ENV-02` | arquivo ou árvore obrigatória ausente | `01/01`; `02/02`; A3 |
 | `STOP-ENV-03` | catálogo ausente ou ilegível | `01/00`; `02/02` |
 | `STOP-ENV-04` | pós-processador ausente | `01/00`; `02/02` |
 | `STOP-ENV-05` | várias versões e o spec não declara qual usar | `02/02` |
@@ -29,7 +29,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 | `STOP-DER-03` | duas fontes de mesma prioridade divergem | `03/07` |
 | `STOP-DER-04` | caminho do contrato não absoluto ou falha ao gravar | `03/09` |
 | `STOP-EXEC-01` | falha de catálogo ou pós-processador na geração | `02/05`; `02/06` |
-| `STOP-RULE-01` | o procedimento não cobre um caso | `02/01` |
+| `STOP-RULE-01` | o procedimento não cobre um caso | A4 |
 | `STOP-CONF-01` | pasta de destino ainda não existe | `02/03` |
 | `STOP-CONF-02` | já existe módulo com o mesmo nome | `02/03` |
 

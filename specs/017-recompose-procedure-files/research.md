@@ -66,7 +66,7 @@ As duas lacunas registradas no Technical Context são resolvidas por D7 e D8. As
 
 ## D5 — Atualização das 11 suítes no lugar
 
-**Decision**: as 11 suítes são editadas nos arquivos atuais, com os mesmos nomes e o mesmo registro no runner. As expectativas do inventário antigo são substituídas pelas do inventário novo; as guardas anti-drift passam a apontar para os nomes novos. As seis estruturais e as cinco semânticas validam a distribuição 2 / 7 / 10 / 6 / 4.
+**Decision**: as 11 suítes são editadas nos arquivos atuais, com os mesmos nomes e o mesmo registro no runner. As expectativas do inventário antigo são substituídas pelas do inventário novo; as guardas anti-drift passam a apontar para os nomes novos. Sete das 11 suítes — as que verificam o inventário — validam a distribuição 2 / 7 / 10 / 6 / 4.
 
 **Rationale**: renomear ou registrar novas suítes quebraria o contrato de execução dos testes. A atualização no lugar preserva o runner e reduz o risco de uma suíte deixar de rodar.
 

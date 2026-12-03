@@ -240,6 +240,10 @@ check("3.5.10 scenario D publishes the three-level nested chain",
                 "Transportadora|nomeFantasia:String,contatoOperacional:ContatoOperacional;" +
                 "ContatoOperacional|nomeResponsavel:String,telefone:String,email:String"))
 
+check("3.5.11 scenario A publishes the four attributes and the top-level enum",
+        scenarioA.contains("custom_entity_attributes_list=String:nome_produto,Double:preco,Integer:quantidade_estoque,Status:status") &&
+                scenarioA.contains("contract_enum_definitions=Status:ATIVO|CANCELADO"))
+
 // ---------------------------------------------------------------------------
 // 3.6 Reproducibility: the generation command pins the archetype plugin
 //     version, and the README and the packaged procedure agree with the

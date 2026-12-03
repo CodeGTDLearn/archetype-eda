@@ -31,7 +31,7 @@ As 11 suítes abaixo são atualizadas no lugar. Os nomes e o registro no runner 
 
 ## Regras comuns
 
-- Todas as 11 suítes validam a distribuição 2 / 7 / 10 / 6 / 4.
+- As sete suítes que verificam o inventário validam a distribuição 2 / 7 / 10 / 6 / 4: `BuildArtifactsTest`, `ContractRuleRenameContractTest`, `ContractTemplateRenameContractTest`, `FileRenameContractTest`, `PathRenameContractTest`, `ProcedureEntryRenameContractTest` e `ReadmeConsistencyTest`.
 - As verificações opt-in do JAR esperam 29 arquivos.
 - A lógica de migrações antigas é substituída pelo contrato atual.
 - As guardas anti-drift continuam capazes de detectar os 13 nomes antigos.

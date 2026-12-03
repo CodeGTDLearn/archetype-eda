@@ -91,9 +91,9 @@
   - <a href="#testabilidade-como-rodar-maven">3) COMO RODAR (Maven)</a>
   - <a href="#testabilidade-verify-groovy-o-hook-pos-build">4) verify.groovy — o hook pós-build 🔬</a>
   - <a href="#testabilidade-trabalhar-com-um-verify-groovy">5) TRABALHAR COM UM <code>verify.groovy</code></a>
-  - <a href="#testabilidade-sanity-check-completo-1-comando">6) SANITY CHECK COMPLETO (1 comando)</a>
+  - <a href="#testabilidade-sanity-check-completo-1-comando">6) SANITY CHECK COMPLETO (1 prompt)</a>
   - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios">7) PROMPTS P/ TESTE DE HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪</a>
-    - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-a-contrato-plano-3-atributos">7.1) Cenário A — contrato plano (3 atributos)</a>
+    - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-a-contrato-plano-3-atributos">7.1) Cenário A - contrato plano (4 atributos)</a>
     - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-b-array-enum-contrato-aninhado-filho-neto">7.2) Cenário B — array-enum + contrato aninhado (filho + neto)</a>
     - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-c-contrato-com-array-puro">7.3) Cenário C — contrato com array puro</a>
     - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-d-contrato-com-objeto-aninhado-filho-neto-bisneto">7.4) Cenário D — contrato com objeto aninhado puro (filho + neto + bisneto)</a>
@@ -1032,14 +1032,14 @@ SPEC: USE CASE + CONTRATO
 > O `id` do contrato é uma exceção: ele **não** entra em `custom_entity_attributes_list`.
 > O archetype gera sempre o campo técnico `<entidade>Id` (`Long`) e o template descarta
 > qualquer atributo chamado `id` — o `id` do contrato corresponde a esse campo técnico
-> (`01` §4.3).
+> (`03/03` §1.3).
 
 <a id="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-as-tres-regras-que-mais-surpreendem" name="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-as-tres-regras-que-mais-surpreendem"></a>
 ### 4) As três regras que mais surpreendem <a href="#indice">↑ topo</a>
 
 | Regra | Efeito |
 |---|---|
-| **O tipo vem do valor** | ·`true`→`Boolean`<br>· inteiro que cabe em `int`→`Integer`<br>·inteiro maior→`Long`<br>·decimal→`Double`<br>·string→`String`<br>·`null`→`String`<br>·objeto→POJO em `<package>.<entity_package_name>.nested`<br>·array→`String` (mas array não vazio de strings **MAIÚSCULAS**→enum, ver `02` §4) |
+| **O tipo vem do valor** | ·`true`→`Boolean`<br>· inteiro que cabe em `int`→`Integer`<br>·inteiro maior→`Long`<br>·decimal→`Double`<br>·string→`String`<br>·`null`→`String`<br>·objeto→POJO em `<package>.<entity_package_name>.nested`<br>·array→`String` (mas array não vazio de strings **MAIÚSCULAS**→enum, ver `03/04` §4) |
 | **Valor explícito vence** | ·um `type` declarado no contrato tem precedência **se** for `java.lang` ou um **tipo do projeto** (ex:`br.com.clinica.convenio.Convenio`)<br>·tipos de fora desse conjunto (ex:`java.time.Instant`, `java.util.List`, `List<String>`) são **rejeitados com aviso** e o tipo volta a ser estimado pelo valor |
 | **Flag derivada em cascata** | ·`entity_package_name` vem de `entity_name`<br>·`enable_custom_entity_attributes` é forçado a `true` quando há atributos<br>·`entity_contract_file_path` só é emitido depois de gravar o contrato |
 
@@ -1055,7 +1055,7 @@ CONTRACT  >  CONTRACT_DERIVED  >  semântica da entidade  >  INFERENCE (use case
 
 **O que é cada fase** (tabela de apoio):
 
-| Nível | O que é numa frase | Exemplo canônico | Reporta como (06) |
+| Nível | O que é numa frase | Exemplo canônico | Reporta como (03/10) |
 |---|---|---|---|
 | ① CONTRACT | Valor escrito **literalmente** no JSON pelo operador | `"entityName": "Cliente"` | `CONTRACT` |
 | ② CONTRACT_DERIVED | Valor **calculado do contrato** por regra mecânica | `entity_package_name` ← `entity_name` em minúsculas | `CONTRACT_DERIVED` |
@@ -1063,7 +1063,7 @@ CONTRACT  >  CONTRACT_DERIVED  >  semântica da entidade  >  INFERENCE (use case
 | ④ INFERENCE (use case) | Proposta lida do **texto narrativo** — só para flags elegíveis: `entity_name` é a única da allowlist | contrato silencia + use-case menciona "clientes" → `Cliente` | `INFERENCE` (fora da allowlist vai para "descartadas") |
 | ⑤ DEFAULT (catálogo) | Valor de fábrica da flag no catálogo | `api_port=8080`, `java_version=21`, `entity_name=MyEntity` | `DEFAULT` |
 
-> **O `id` é campo técnico, não atributo.** O archetype gera sempre o campo `<entidade>Id` (`Long`); o template descarta qualquer atributo chamado `id` ou `<entidade>Id`. O `id` do contrato corresponde a esse campo técnico — ele **não** entra em `custom_entity_attributes_list` nem é listado como atributo derivado (`01` §4.3; a mesma regra está na descrição de `custom_entity_attributes_list` no catálogo).
+> **O `id` é campo técnico, não atributo.** O archetype gera sempre o campo `<entidade>Id` (`Long`); o template descarta qualquer atributo chamado `id` ou `<entidade>Id`. O `id` do contrato corresponde a esse campo técnico — ele **não** entra em `custom_entity_attributes_list` nem é listado como atributo derivado (`03/03` §1.3; a mesma regra está na descrição de `custom_entity_attributes_list` no catálogo).
 
 <a id="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-o-portao-final-e-o-resultado" name="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-o-portao-final-e-o-resultado"></a>
 ### 5) A Validação final 🚪 <a href="#indice">↑ topo</a>
@@ -2041,27 +2041,30 @@ if (keep_binding_properties == 'false') {
     ```
 
 <a id="testabilidade-sanity-check-completo-1-comando" name="testabilidade-sanity-check-completo-1-comando"></a>
-### 6) SANITY CHECK COMPLETO (1 comando) <a href="#indice">↑ topo</a>
+### 6) SANITY CHECK COMPLETO (1 prompt) <a href="#indice">↑ topo</a>
 
   * o prompt canonico (passo a passo, formato das tabelas e criterios de falha):
     ```txt
     Faca um sanity check completo do projeto archetype-v2-eda, na ordem:
-    (1) Confirme os pre-requisitos: Java 17+ e Maven 3.9.x instalados. As fixtures pinam `java_version=17`; o default `java_version=21` do catalogo so vale para geracoes avulsas.
-    (2) Rode `mvn clean integration-test` — um unico comando que executa, nesta ordem, as suites unitarias Groovy (fase `test`), as fixtures de `src/test/resources/projects/` e o `verify.groovy` das que o possuem. O `clean` ja recria `target/classes/META-INF/maven/archetype-metadata.xml`.
-    (3) Me entregue um sumario final tabelado, com DOIS blocos:
-    (3.1) UNITARIOS — todas as suites, todos os checks, quantas passaram e a lista de checks por suite;
-    (3.2) INTEGRACAO — todas as fixtures, quantas passaram e qualquer `verify.groovy` que tenha falhado.
-    (4) Quanto ao sumario final:
-    (4.1) Qdo o item falhar, mostre o trecho do log e sugira a correcao.
-    (4.2) Qdo o item passar, confirme com 'Tudo verde' e o tempo total gasto.
-    (5) Formato obrigatorio do relatorio (100% em tabelas Markdown, nesta ordem):
-    (5.1) Tabela de Setup [(1)-(2)]: colunas `Etapa | Comando / Verificacao | Resultado Obtido | Status | Tempo`.
-    (5.2) Bloco (3.1) UNITARIOS: 
+    (1) Confirme os pre-requisitos: JDK 21 e Maven 3.9.x instalados. A fixture `java21` gera um projeto com `<java.version>21</java.version>`; com JDK 17 o `mvn clean verify` dela falha.
+    (2) Rode `mvn -B clean install` — um unico comando que executa, nesta ordem, as suites unitarias Groovy (fase `test`), as fixtures de `src/test/resources/projects/` (incluindo os cenarios `scenario-a`..`scenario-d`) e o `verify.groovy` das que o possuem, e instala o JAR no repositorio local. O `clean` ja recria `target/classes/META-INF/maven/archetype-metadata.xml`.
+    (3) Rode `mvn -B test "-Deda.verify.installed.jar=true"` — valida o JAR INSTALADO: os 29 arquivos do procedimento, os Gates, os 18 codigos de parada e a regra de destino. O modo opt-in vive na fase `test`, entao as suites unitarias rodam de novo.
+    (4) Me entregue um sumario final tabelado, com TRES blocos:
+    (4.1) UNITARIOS — todas as suites, todos os checks, quantas passaram e a lista de checks por suite;
+    (4.2) INTEGRACAO — todas as fixtures, incluindo `scenario-a`..`scenario-d`, quantas passaram e qualquer `verify.groovy` que tenha falhado;
+    (4.3) JAR INSTALADO — os checks do modo opt-in (3.1-3.4, 5.1-5.5, 7.1-7.2) e o resultado.
+    (5) Quanto ao sumario final:
+    (5.1) Qdo o item falhar, mostre o trecho do log e sugira a correcao.
+    (5.2) Qdo o item passar, confirme com 'Tudo verde' e o tempo total gasto.
+    (6) Formato obrigatorio do relatorio (100% em tabelas Markdown, nesta ordem):
+    (6.1) Tabela de Setup [(1)-(3)]: colunas `Etapa | Comando / Verificacao | Resultado Obtido | Status | Tempo`.
+    (6.2) Bloco (4.1) UNITARIOS: 
     - Tabela Resumo Geral: colunas `# | Suite | Total de Checks | Passaram | Falharam | Status` (com linha final de Total).
     - Uma tabela separada para CADA suite listando TODOS os checks individuais: colunas `ID | Check | Resultado`.         
-    (5.3) Bloco (3.2) INTEGRACAO: tabela unica com todas as fixtures e linha final de Total: colunas `# | Fixture | Invoker Exit Code | Pos-Build verify.groovy | Verificacoes do verify.groovy | Status`.
-    (5.4) Bloco (4) Sumario Final: tabela consolidada por bloco + linha `TOTAL GERAL`: colunas `Bloco | Escopo | Passaram | Falharam | Diagnostico / Correcao (4.1) | Confirmacao e Tempo (4.2)`.
-    (5.5) Para testes que passaram use o emoji de 'checado' (verde); para testes que falharam use o emoji 'X' (vermelho).
+    (6.3) Bloco (4.2) INTEGRACAO: tabela unica com todas as fixtures e linha final de Total: colunas `# | Fixture | Invoker Exit Code | Pos-Build verify.groovy | Verificacoes do verify.groovy | Status`.
+    (6.4) Bloco (4.3) JAR INSTALADO: tabela unica com os checks opt-in e linha final de Total: colunas `# | Check | Resultado`.
+    (6.5) Bloco (5) Sumario Final: tabela consolidada por bloco + linha `TOTAL GERAL`: colunas `Bloco | Escopo | Passaram | Falharam | Diagnostico / Correcao (5.1) | Confirmacao e Tempo (5.2)`.
+    (6.6) Para testes que passaram use o emoji de 'checado' (verde); para testes que falharam use o emoji 'X' (vermelho).
     ```
 
 <a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios" name="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios"></a>
@@ -2069,7 +2072,7 @@ if (keep_binding_properties == 'false') {
 
   * Estes prompts **simulam o spec** que o operador entrega: 
     * use case + contrato JSON. 
-    * Não fazem parte da suíte automatizada — eles exercitam o **agente**, não o build.
+    * Continuam **manuais** para homologar a inferência do **agente**, mas cada um tem **espelho automatizado** nas fixtures `scenario-a`..`scenario-d`, executadas pelo Sanity Check (§6).
   * São portáveis: o procedimento vem do JAR, não do repositório do EDA.
   * O destino é sempre a `PASTA DE DESTINO`; a identidade do módulo não é informada no spec.
   * Servem para validar o **alinhamento da inferência**: 
@@ -2077,7 +2080,7 @@ if (keep_binding_properties == 'false') {
     * o projeto gerado sai torto e você percebe antes de rodar `mvn archetype:generate`.
 
 <a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-a-contrato-plano-3-atributos" name="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-a-contrato-plano-3-atributos"></a>
-#### 7.1) Cenário A — contrato plano (3 atributos) <a href="#indice">↑ topo</a>
+#### 7.1) Cenário A — contrato plano (4 atributos) <a href="#indice">↑ topo</a>
 
 ```text
 # TAREFA: Gerar módulo com o Maven Archetype EDA
@@ -2116,7 +2119,7 @@ C:\Temp\eda-005-destino-a
 - O destino de geração vem da marcação PASTA DE DESTINO acima; não presuma destino.
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
-- Depois de gerar, rode "mvn clean verify" na pasta do projeto gerado.
+- Depois de gerar, rode "mvn clean compile" na pasta do projeto gerado.
 - Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente:
   "idea64 <pasta_do_projeto_gerado>".
 - O projeto gerado TEM o proprio pom.xml; ele nao e um modulo do archetype.
@@ -2125,10 +2128,13 @@ C:\Temp\eda-005-destino-a
 
   * **O que esperar:** 
     * entidade `Produto` no pacote `br.com.loja.produto`; 
-    * `custom_entity_attributes_list=String:nome_produto,Double:preco,Integer:quantidade_estoque` (ordem do contrato, tipo estimado pelo valor);
+    * `custom_entity_attributes_list=String:nome_produto,Double:preco,Integer:quantidade_estoque,Status:status` (o `status` é array de MAIÚSCULAS e vira enum, como nos cenários B e C);
+    * `contract_enum_definitions=Status:ATIVO|CANCELADO` (enum de topo no pacote da entidade);
     * `enable_custom_entity_attributes=true`; 
     * `entity_package_name=produto`; 
-    * `api_port=8080`.
+    * `api_port=8080`;
+    * artefatos: `Produto` com os 4 atributos de negócio e `br.com.loja.produto.Status`; **sem** pasta `nested/`;
+    * espelho automatizado: fixture `scenario-a` (Sanity Check §6).
 
 <a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-b-array-enum-contrato-aninhado-filho-neto" name="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-b-array-enum-contrato-aninhado-filho-neto"></a>
 #### 7.2) Cenário B — array-enum + contrato aninhado (filho + neto) <a href="#indice">↑ topo</a>
@@ -2180,7 +2186,7 @@ C:\Temp\eda-005-destino-b
 - O destino de geração vem da marcação PASTA DE DESTINO acima; não presuma destino.
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
-- Depois de gerar, rode "mvn clean verify" na pasta do projeto gerado.
+- Depois de gerar, rode "mvn clean compile" na pasta do projeto gerado.
 - Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente:
   "idea64 <pasta_do_projeto_gerado>".
 - O projeto gerado TEM o proprio pom.xml; ele nao e um modulo do archetype.
@@ -2188,7 +2194,7 @@ C:\Temp\eda-005-destino-b
 ```
 
   * **O que esperar:**
-    * os mesmos 3 atributos do Cenário A **mais** o `status`, o objeto aninhado e o enum aninhado;
+    * os mesmos 4 atributos do Cenário A **mais** o objeto aninhado e o enum aninhado;
       * `custom_entity_attributes_list=String:nome_produto,Double:preco,Integer:quantidade_estoque,Status:status,DetalhesCategoria:detalhesCategoria`;
       * `contract_nested_type_definitions=DetalhesCategoria|nomeCategoria:String,codigoSetor:String,fabricanteOrigem:FabricanteOrigem;FabricanteOrigem|nomeEmpresa:String,cnpjDistribuidor:String,tipoOrigem:TipoOrigem`;
       * `contract_enum_definitions=Status:ATIVO|CANCELADO;nested.TipoOrigem:NACIONAL|IMPORTADO`.
@@ -2247,7 +2253,7 @@ C:\Temp\eda-005-destino-c
 - O destino de geração vem da marcação PASTA DE DESTINO acima; não presuma destino.
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
-- Depois de gerar, rode "mvn clean verify" na pasta do projeto gerado.
+- Depois de gerar, rode "mvn clean compile" na pasta do projeto gerado.
 - Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente:
   "idea64 <pasta_do_projeto_gerado>".
 - O projeto gerado TEM o proprio pom.xml; ele nao e um modulo do archetype.
@@ -2319,7 +2325,7 @@ C:\Temp\eda-005-destino-d
 - O destino de geração vem da marcação PASTA DE DESTINO acima; não presuma destino.
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
-- Depois de gerar, rode "mvn clean verify" na pasta do projeto gerado.
+- Depois de gerar, rode "mvn clean compile" na pasta do projeto gerado.
 - Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente:
   "idea64 <pasta_do_projeto_gerado>".
 - O projeto gerado TEM o proprio pom.xml; ele nao e um modulo do archetype.
@@ -2442,10 +2448,10 @@ C:\Temp\eda-005-destino-d
   * Padrão: `MyEntity`
   * Efeito: nomeia as **classes** da entidade em `src/main/java/<package>/<entity_package_name>/` — `<entity_name>.java`, `<entity_name>Controller.java`, `<entity_name>Service.java` e `<entity_name>Repository.java`. A **pasta** é `entity_package_name`, **não** `entity_name`. Validação `^[A-Z][a-zA-Z0-9_]+$`.
   * Sem dependência.
-  * *Derivação:* o agente (`llm-maven-flags-inference/03-regras-de-formacao-do-contrato/01` §2) resolve o nome
+  * *Derivação:* o agente (`llm-maven-flags-inference/03-regras-de-formacao-do-contrato/02` §2) resolve o nome
     **a partir do contrato** (campo `entityName`/`entity_name`/`entity`) e, na ausência dele,
     aceita a inferência do use-case — `entity_name` é a única flag da *allowlist* de
-    inferência (`04` §6). O default do catálogo só entra como último recurso:
+    inferência (`03/07` §3). O default do catálogo só entra como último recurso:
     quando o use-case **não trouxer nenhum nome** de entidade. Se trouxer mais de um
     candidato, o agente **para e pergunta** — nunca adota `MyEntity` em silêncio.
 
@@ -2456,7 +2462,7 @@ C:\Temp\eda-005-destino-d
     pacote acompanhar o nome da entidade.
   * *Derivação:* quando o contrato não traz `entity_package_name`, o agente o deriva do nome
     resolvido da entidade (em minúsculas) — fonte `CONTRACT_DERIVED` no relatório de
-    proveniência (`01` §3).
+    proveniência (`03/02` §3).
   * **Depende de:** `entity_name`
 
 * **`enable_custom_entity_attributes`**
@@ -2464,12 +2470,12 @@ C:\Temp\eda-005-destino-d
   * Efeito: habilita a inclusão de campos extras na entidade.
   * Sem dependência.
   * *Derivação:* o agente o **força** a `true` sempre que o contrato traz atributos — sem
-    isso o template nem renderiza os campos (`01` §7).
+    isso o template nem renderiza os campos (`03/03` §4).
 
 * **`custom_entity_attributes_list`**
   * Padrão: `String:name`
   * Efeito: cada par `Tipo:nome` gera um campo na entidade.
-  * O `id` e estrutural: o campo e `<entity_name em camelCase>Id` (ex.: `KitchenChef` -> `kitchenChefId`; `PET` -> `petId`). O `id` do contrato corresponde a esse campo técnico e **nao** entra na lista.
+  * O `id` é estrutural: o campo e `<entity_name em camelCase>Id` (ex.: `KitchenChef` -> `kitchenChefId`; `PET` -> `petId`). O `id` do contrato corresponde a esse campo técnico e **nao** entra na lista.
   * **Depende de:** `enable_custom_entity_attributes = true`
   * *Derivação:* o agente monta a lista **a partir do contrato**, no formato estrito
     `Tipo:nome,Tipo:nome` (sem espaços, na ordem do contrato). O **tipo é estimado pelo
@@ -2516,7 +2522,7 @@ C:\Temp\eda-005-destino-d
   * **Depende de:** `enable_custom_entity_attributes = true`
   * *Derivação:* preenchida pelo agente a partir do contrato: cada objeto aninhado vira
     um POJO; a entidade o referencia pelo nome totalmente qualificado e marca o campo com
-    `@Transient`. O **agente** só emite a definição de um tipo que aparece em `custom_entity_attributes_list` (`03` §1/§10) — o `generator-02` não faz essa checagem: o gate dele é apenas `contract_nested_type_definitions != none`.
+    `@Transient`. O **agente** só emite a definição de um tipo que aparece em `custom_entity_attributes_list` (`03/01` §1 e `03/10`) — o `generator-02` não faz essa checagem: o gate dele é apenas `contract_nested_type_definitions != none`.
   * Objeto vazio, nome inválido, nenhum campo válido ou profundidade acima de **25 gerações**
     → `String` com aviso. POJO já existente **não é sobrescrito**.
   * Validação: `none` ou uma lista de definições no formato acima.
@@ -2524,11 +2530,11 @@ C:\Temp\eda-005-destino-d
 * **`entity_contract_file_path`**
   * Padrão: `none`
   * Efeito: caminho do arquivo JSON do contrato do módulo — **absoluto** (é o que o agente
-    emite, `05` §5) **ou relativo** (aceito pelo catálogo e resolvido pelo
+    emite, `03/09` §5) **ou relativo** (aceito pelo catálogo e resolvido pelo
     `generator-03` via `resolveExistingFileWalkingUp`). É preenchido pelo
     agente, que grava o contrato com nome determinístico (SHA-256 da forma canônica) em
     `%LOCALAPPDATA%\eda-archetype\contracts\<sha256>.json` (no POSIX: `$XDG_CACHE_HOME` ou
-    `~/.cache`) e emite o caminho aqui (`05` §2-§5).
+    `~/.cache`) e emite o caminho aqui (`03/09` §2-§5).
     Quando o arquivo existe **E** `enable_folder_src_test_java = true`, o pós-processador
     copia o contrato para `src/test/resources/contracts/contract.json` no projeto gerado —
     o contrato passa a ser a **base do módulo** e a referência dos testes de esquema futuros.

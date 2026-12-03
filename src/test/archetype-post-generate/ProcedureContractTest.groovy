@@ -327,6 +327,23 @@ def provenanceHits = containing("## 1. Quando mostrar")
 check("1.24 the provenance lives only in 03/10: ${provenanceHits}",
         provenanceHits == ["03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md"])
 
+// ---------------------------------------------------------------------------
+// I. the procedure keeps the 2 / 7 / 10 / 6 / 4 distribution
+// ---------------------------------------------------------------------------
+def categories = [
+        "01-inicializacao",
+        "02-procedimento-do-agente",
+        "03-regras-de-formacao-do-contrato",
+        "04-templates-de-contrato",
+        "05-referencias-normativas-do-procedimento"
+]
+def distribution = categories.collect { String category ->
+    def dir = new File(procedure, category)
+    dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
+}
+check("1.25 the procedure distribution is 2 / 7 / 10 / 6 / 4: ${distribution}",
+        distribution == [2, 7, 10, 6, 4])
+
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"
 if (failures > 0) throw new RuntimeException("${failures} CHECK(S) FAILED")

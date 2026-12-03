@@ -173,6 +173,24 @@ check("4.4 the catalog describes the absolute path", catalogText.contains("absol
 check("4.5 the catalog regex still accepts none and a relative .json",
         pathRegex != null && pathRegex.matcher("none").matches() && pathRegex.matcher("./contracts/contract.json").matches())
 
+// ---------------------------------------------------------------------------
+// 5. the packaged procedure keeps the 2 / 7 / 10 / 6 / 4 distribution
+// ---------------------------------------------------------------------------
+def procedure = new File("target/classes/llm-maven-flags-inference")
+def categories = [
+        "01-inicializacao",
+        "02-procedimento-do-agente",
+        "03-regras-de-formacao-do-contrato",
+        "04-templates-de-contrato",
+        "05-referencias-normativas-do-procedimento"
+]
+def distribution = categories.collect { String category ->
+    def dir = new File(procedure, category)
+    dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
+}
+check("5.1 the packaged procedure distribution is 2 / 7 / 10 / 6 / 4: ${distribution}",
+        distribution == [2, 7, 10, 6, 4])
+
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"
 if (failures > 0) throw new RuntimeException("${failures} CHECK(S) FAILED")

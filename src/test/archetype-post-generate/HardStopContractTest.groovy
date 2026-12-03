@@ -164,6 +164,20 @@ check("4.5 the procedure carries 29 files: ${files.size()}", files.size() == 29)
 check("4.6 the procedure carries 23 Markdown and 6 JSON",
         files.count { it.name.endsWith(".md") } == 23 && files.count { it.name.endsWith(".json") } == 6)
 
+def categories = [
+        "01-inicializacao",
+        "02-procedimento-do-agente",
+        "03-regras-de-formacao-do-contrato",
+        "04-templates-de-contrato",
+        "05-referencias-normativas-do-procedimento"
+]
+def distribution = categories.collect { String category ->
+    def dir = new File(procedure, category)
+    dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
+}
+check("4.7 the distribution is 2 / 7 / 10 / 6 / 4: ${distribution}",
+        distribution == [2, 7, 10, 6, 4])
+
 // ---------------------------------------------------------------------------
 // 5. Opt-in: the installed artifact carries the contract
 // ---------------------------------------------------------------------------
