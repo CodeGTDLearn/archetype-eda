@@ -76,48 +76,79 @@ check("4.5 surefire is restricted to **/*Test.java", pomText.contains("**/*Test.
 def procedureSource = new File("src/main/resources/llm-maven-flags-inference")
 def procedureClasses = new File("target/classes/llm-maven-flags-inference")
 def procedureIndex = new File(procedureSource,
-        "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-leitura.md")
+        "01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md")
 
 def procedureCategories = [
         "01-inicializacao",
         "02-procedimento-do-agente",
         "03-regras-de-formacao-do-contrato",
-        "04-templates-de-contrato"
+        "04-templates-de-contrato",
+        "05-referencias-normativas-do-procedimento"
 ]
 
 def procedureFiles = [
-        "01-inicializacao/00-entry-point.md",
-        "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-leitura.md",
-        "02-procedimento-do-agente/01-papel-e-restricoes-do-agente.md",
-        "02-procedimento-do-agente/02-localizar-e-ler-o-archetype.md",
-        "02-procedimento-do-agente/03-regras-obrigatorias-de-geracao.md",
-        "02-procedimento-do-agente/04-fluxo-de-execucao-e-verificacao.md",
-        "02-procedimento-do-agente/05-entregaveis-e-relatorios.md",
-        "03-regras-de-formacao-do-contrato/01-derivar-a-entidade-do-contrato.md",
-        "03-regras-de-formacao-do-contrato/02-resolver-tipos-e-enums.md",
-        "03-regras-de-formacao-do-contrato/03-derivar-flags-de-tipos-aninhados.md",
-        "03-regras-de-formacao-do-contrato/04-aplicar-precedencia-e-validacao.md",
-        "03-regras-de-formacao-do-contrato/05-materializar-e-emitir-o-contrato.md",
-        "03-regras-de-formacao-do-contrato/06-relatar-proveniencia.md",
+        "01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md",
+        "01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md",
+        "02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md",
+        "02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md",
+        "02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md",
+        "02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md",
+        "02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md",
+        "02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md",
+        "02-procedimento-do-agente/07-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md",
+        "03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md",
+        "03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md",
+        "03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md",
+        "03-regras-de-formacao-do-contrato/04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md",
+        "03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md",
+        "03-regras-de-formacao-do-contrato/06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md",
+        "03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md",
+        "03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md",
+        "03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md",
+        "03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md",
         "04-templates-de-contrato/01-schema-contrato.json",
         "04-templates-de-contrato/02-contrato-plano.json",
         "04-templates-de-contrato/03-contrato-objetos-aninhados.json",
         "04-templates-de-contrato/04-contrato-enums.json",
         "04-templates-de-contrato/05-contrato-tipos-do-projeto.json",
-        "04-templates-de-contrato/06-contrato-attributes-explicito.json"
+        "04-templates-de-contrato/06-contrato-attributes-explicito.json",
+        "05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md",
+        "05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md",
+        "05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md",
+        "05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md"
 ]
 
 def procedureIndexText = procedureIndex.isFile() ? procedureIndex.getText("UTF-8") : ""
 
-check("5.1 the four procedure categories exist in the source tree",
+def filesOf = { File root ->
+    def out = []
+    if (root.isDirectory()) root.eachFileRecurse { File f -> if (f.isFile()) out << f }
+    out
+}
+
+def sourceProcedure = filesOf(procedureSource)
+def packagedProcedure = filesOf(procedureClasses)
+def distribution = procedureCategories.collect { String category ->
+    filesOf(new File(procedureSource, category)).size()
+}
+
+check("5.1 the five procedure categories exist in the source tree",
         procedureCategories.every { new File(procedureSource, it).isDirectory() })
-check("5.2 the procedure tree carries the 19 procedure files",
-        procedureFiles.size() == 19 && procedureFiles.every { new File(procedureSource, it).isFile() })
-check("5.3 the index lists every procedure file",
+check("5.2 the procedure tree carries the 29 procedure files",
+        procedureFiles.size() == 29 && procedureFiles.every { new File(procedureSource, it).isFile() })
+check("5.3 the procedure tree carries 23 Markdown and 6 JSON",
+        sourceProcedure.size() == 29 &&
+                sourceProcedure.count { it.name.endsWith(".md") } == 23 &&
+                sourceProcedure.count { it.name.endsWith(".json") } == 6)
+check("5.4 the index lists every procedure file",
         procedureIndexText.length() > 0 && procedureFiles.every { procedureIndexText.contains(it) })
-check("5.4 target/classes carries the 19 procedure files",
-        procedureFiles.every { new File(procedureClasses, it).isFile() })
-check("5.5 the archetype-resources tree carries no procedure folder",
+check("5.5 target/classes carries the 29 procedure files",
+        packagedProcedure.size() == 29 &&
+                packagedProcedure.count { it.name.endsWith(".md") } == 23 &&
+                packagedProcedure.count { it.name.endsWith(".json") } == 6)
+check("5.6 the five categories follow the 2 / 7 / 10 / 6 / 4 distribution: ${distribution}",
+        distribution == [2, 7, 10, 6, 4])
+check("5.7 the archetype-resources tree carries no procedure folder",
         !new File("src/main/resources/archetype-resources/utils").exists() &&
                 !new File("target/classes/archetype-resources/utils").exists() &&
                 !new File("src/main/resources/archetype-resources/llm-maven-flags-inference").exists() &&

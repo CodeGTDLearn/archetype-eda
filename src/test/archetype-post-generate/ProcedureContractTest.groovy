@@ -2,21 +2,22 @@
  * Contract test for the PACKAGED PROCEDURE (llm-maven-flags-inference/).
  *
  * The procedure is what the AGENT reads from the JAR to derive the contract
- * and the command line of the archetype: after the inference engine was
- * removed, it IS the mechanism. The existing BuildArtifactsTest only proves
- * that the 19 files EXIST and that the index lists them.
- *
- * This suite proves the CONTENT of the procedure:
+ * and the command line of the archetype. This suite proves the CONTENT of the
+ * recomposed procedure (feature 017):
  *
  *   A. the 6 JSON files of 04-templates-de-contrato/ are valid JSON;
- *   B. the 5 examples validate against 01-schema-contrato.json
- *      (a hand-rolled validator for the draft-07 subset the schema uses);
- *   C. every flag-like term the procedure mentions is a declared catalog flag;
+ *   B. the 5 examples validate against 01-schema-contrato.json;
+ *   C. every flag-like term the procedure mentions is a declared catalog flag
+ *      or a pipeline-state token;
  *   D. every path the procedure points at exists in the JAR layout;
- *   E. the rules of the nested types agree with what the entity template
- *      really renders (the rules used to contradict the template);
- *   F. the flags the procedure does NOT cite are an explicit allowlist - a new
- *      uncited flag fails the suite.
+ *   E. the nested-type rules agree with what the entity template renders;
+ *   F. the flags the procedure does NOT cite are an explicit allowlist;
+ *   G. the destination is native, not a catalog flag;
+ *   H. each rule has a single owner: five fields in the 17 prompts, the
+ *      command line only in 02/04, classification only in 03/01, the nested
+ *      model only in 03/05, the three serialized formats only in 03/06, the
+ *      precedence only in 03/07, the critical table only in 03/08, the
+ *      materialization only in 03/09 and the provenance only in 03/10.
  */
 import groovy.json.JsonSlurper
 
@@ -149,12 +150,23 @@ check("1.3 every contract example validates against 01-schema-contrato.json: ${s
         schemaErrors.isEmpty())
 
 // ---------------------------------------------------------------------------
-// C. every flag-like term of the procedure is a declared catalog flag
+// C. every flag-like term of the procedure is a declared catalog flag or a
+//    pipeline-state token
 // ---------------------------------------------------------------------------
 def mdFiles = []
 procedure.eachFileRecurse { File f -> if (f.isFile() && f.name.endsWith(".md")) mdFiles << f }
-// terms that look like a flag but are not one (metadata keywords, env vars)
-def nonFlagTerms = ["CONTRACT_DERIVED", "DEPENDS_ON", "XDG_CACHE_HOME"]
+def relPath = { File f ->
+    f.absolutePath.substring(procedure.absolutePath.length() + 1).replace('\\', '/')
+}
+// terms that look like a flag but are not one (metadata keywords, env vars,
+// pipeline state and source categories)
+def nonFlagTerms = ["CONTRACT_DERIVED", "DEPENDS_ON", "XDG_CACHE_HOME",
+                    "atributos_derivados", "chaves_classificadas", "comando_maven",
+                    "contrato_materializado", "contrato_validado", "coordenadas_modulo",
+                    "destino_validado", "entidade_resolvida", "flags_selecionadas",
+                    "flags_serializadas", "flags_validadas", "modelo_aninhado",
+                    "modulo_gerado", "modulo_verificado", "relatorio_final",
+                    "spec_validada", "tipos_resolvidos", "versao_do_archetype"]
 def unknownTerms = []
 mdFiles.each { File f ->
     (f.getText("UTF-8") =~ /`([^`]+)`/).each { m ->
@@ -175,9 +187,7 @@ def brokenPaths = []
 mdFiles.each { File f ->
     (f.getText("UTF-8") =~ /`([^`]*\/[^`\s]*)`/).each { m ->
         String path = m[1]
-        // only the paths that live INSIDE the JAR are validated
         if (!(path.startsWith("llm-maven-flags-inference/") || path.startsWith("META-INF/") || path.startsWith("archetype-resources/"))) return
-        // a glob is not a path
         if (path.contains("*")) return
         boolean found = new File(resources, path).exists() ||
                 new File(classes, path).exists() ||
@@ -195,7 +205,7 @@ check("1.5 every path the procedure points at exists in the JAR layout: ${broken
 def entityTemplate = new File(resources,
         "archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java")
 def rulesFile = new File(procedure,
-        "03-regras-de-formacao-do-contrato/03-derivar-flags-de-tipos-aninhados.md")
+        "03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md")
 def exampleFile = new File(contractTemplates, "03-contrato-objetos-aninhados.json")
 
 def templateUsesFqn = entityTemplate.getText("UTF-8").contains("\${nested_package_full}.\${attrib.type}")
@@ -214,7 +224,6 @@ def corpusParts = []
 procedure.eachFileRecurse { File f -> if (f.isFile()) corpusParts << f.getText("UTF-8") }
 def corpus = corpusParts.join("\n")
 
-// The procedure MUST derive these flags from the contract.
 def contractFlags = ["entity_name", "entity_package_name", "enable_custom_entity_attributes",
                      "custom_entity_attributes_list", "custom_entity_attribute_imports",
                      "contract_enum_definitions", "contract_nested_type_definitions",
@@ -222,8 +231,6 @@ def contractFlags = ["entity_name", "entity_package_name", "enable_custom_entity
 def uncitedContract = contractFlags.findAll { !corpus.contains(it) }
 check("1.9 the procedure cites every contract-derivation flag: ${uncitedContract}", uncitedContract.isEmpty())
 
-// The flags the procedure does NOT derive: they are chosen by the operator on
-// the command line. A NEW uncited flag must be added here on purpose.
 def allowedUncited = [
         "api_port", "binding_external_properties_mutability", "config_file_format",
         "enable_api_cpanel_elk_log_system", "enable_binding_external_properties",
@@ -243,13 +250,9 @@ check("1.10 every flag NOT cited by the procedure is an explicit allowlist entry
 
 // ---------------------------------------------------------------------------
 // G. the destination of generation is native, not a catalog flag
-//
-// Feature 005 made the destination an explicit spec entry. It travels in the
-// native `outputDirectory` property of the generation goal, so it MUST NOT
-// become a catalog flag, and the contract meta-keys MUST stay untouched.
 // ---------------------------------------------------------------------------
 def regras01 = new File(procedure,
-        "03-regras-de-formacao-do-contrato/01-derivar-a-entidade-do-contrato.md")
+        "03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md")
         .getText("UTF-8")
 
 check("1.11 the destination property outputDirectory is NOT a catalog flag",
@@ -257,10 +260,89 @@ check("1.11 the destination property outputDirectory is NOT a catalog flag",
 
 def metaKeyLine = regras01.readLines().find { it.contains("meta-chaves (`entityName`") }
 def originalMetaKeys = ["entityName", "entity", "package", "description", "attributes", "fields"]
-check("1.12 01 keeps exactly the six contract meta-keys",
+check("1.12 03/01 keeps exactly the six contract meta-keys",
         metaKeyLine != null && originalMetaKeys.every { metaKeyLine.contains(it) })
 check("1.13 the destination marker is not one of the contract meta-keys",
         metaKeyLine != null && !metaKeyLine.contains("PASTA DE DESTINO"))
+
+// ---------------------------------------------------------------------------
+// H. single ownership of the rules
+// ---------------------------------------------------------------------------
+def texts = [:]
+mdFiles.each { File f -> texts[relPath(f)] = f.getText("UTF-8") }
+def containing = { String needle ->
+    texts.findAll { String path, String body -> body.contains(needle) }.keySet().sort()
+}
+
+def prompts = mdFiles.findAll {
+    String path = relPath(it)
+    (path.startsWith("01-inicializacao/") || path.startsWith("02-procedimento-do-agente/") ||
+            path.startsWith("03-regras-de-formacao-do-contrato/")) &&
+            path != "01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md" &&
+            path != "02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md"
+}
+def headerFields = ["**Sequência**:", "**Entradas**:", "**Entrega**:", "**Paradas**:", "**Referências normativas**:"]
+def badHeaders = prompts.findAll { File f ->
+    def lines = f.readLines()
+    !(0..4).every { int i -> lines[i] != null && lines[i].startsWith(headerFields[i]) }
+}
+check("1.14 the procedure carries exactly 17 prompts: ${prompts.size()}", prompts.size() == 17)
+check("1.15 the 17 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
+
+def templateHits = containing("maven-archetype-plugin:3.4.1:generate")
+check("1.16 the complete command line lives only in 02/04: ${templateHits}",
+        templateHits == ["02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md"])
+check("1.17 02/05 consumes comando_maven and does not reproduce the template",
+        texts["02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md"].contains("comando_maven") &&
+                !texts["02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md"].contains("maven-archetype-plugin:3.4.1:generate"))
+
+def classificationHits = containing("`entityName`, `entity`, `package`, `description`, `attributes`, `fields`")
+check("1.18 the classification lives only in 03/01: ${classificationHits}",
+        classificationHits == ["03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md"])
+
+def nestedHits = containing("### 1.2 Campos do POJO")
+check("1.19 the nested model lives only in 03/05: ${nestedHits}",
+        nestedHits == ["03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md"])
+
+def formatHits = containing("## 1. `contract_nested_type_definitions`").findAll {
+    texts[it].contains("## 2. `custom_entity_attribute_imports`") &&
+            texts[it].contains("## 3. `contract_enum_definitions`")
+}
+check("1.20 the three serialized formats live only in 03/06: ${formatHits}",
+        formatHits == ["03-regras-de-formacao-do-contrato/06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md"])
+
+def precedenceHits = containing("## 1. Precedência")
+check("1.21 the precedence lives only in 03/07: ${precedenceHits}",
+        precedenceHits == ["03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md"])
+
+def criticalHits = containing("### 1.1 Flags críticas")
+check("1.22 the critical table lives only in 03/08: ${criticalHits}",
+        criticalHits == ["03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md"])
+
+def materializeHits = containing("## 1. Forma canônica")
+check("1.23 the materialization lives only in 03/09: ${materializeHits}",
+        materializeHits == ["03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md"])
+
+def provenanceHits = containing("## 1. Quando mostrar")
+check("1.24 the provenance lives only in 03/10: ${provenanceHits}",
+        provenanceHits == ["03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md"])
+
+// ---------------------------------------------------------------------------
+// I. the procedure keeps the 2 / 7 / 10 / 6 / 4 distribution
+// ---------------------------------------------------------------------------
+def categories = [
+        "01-inicializacao",
+        "02-procedimento-do-agente",
+        "03-regras-de-formacao-do-contrato",
+        "04-templates-de-contrato",
+        "05-referencias-normativas-do-procedimento"
+]
+def distribution = categories.collect { String category ->
+    def dir = new File(procedure, category)
+    dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
+}
+check("1.25 the procedure distribution is 2 / 7 / 10 / 6 / 4: ${distribution}",
+        distribution == [2, 7, 10, 6, 4])
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

@@ -35,3 +35,7 @@ jobs:
       # archetype.
       - name: Integration fixtures
         run: mvn -B clean integration-test
+
+      # The opt-in checks read the installed JAR; the first step installs it.
+      - name: Installed JAR contract (opt-in)
+        run: mvn -B test "-Deda.verify.installed.jar=true"

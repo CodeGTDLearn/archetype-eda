@@ -1,0 +1,82 @@
+**Sequência**: `03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md` → `02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` → `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`
+**Entradas**: `spec_validada`; `destino_validado`; `entidade_resolvida`; `catalogo`
+**Entrega**: `coordenadas_modulo`
+**Paradas**: `STOP-IN-04`, `STOP-IN-05`, `STOP-CONF-01`, `STOP-CONF-02`
+**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
+
+# Preparar as coordenadas do módulo, o destino e os parâmetros nativos da geração
+
+## 1. Regra do `package`
+
+O archetype declara:
+
+```text
+package ${package}.${entity_package_name}
+```
+
+Portanto:
+
+- `-Dpackage` é o **pacote-base**.
+- O archetype concatena `entity_package_name` automaticamente.
+- Nunca inclua o nome da entidade em `-Dpackage`.
+- Se o package base estiver ausente ou ambíguo, pare com STOP-IN-05.
+
+### Exemplos
+
+Entidade `Cliente`, pacote base `org.clinica`:
+
+```text
+-Dpackage=org.clinica
+```
+
+Resultado:
+
+```java
+package org.clinica.cliente;
+```
+
+Errado:
+
+```text
+-Dpackage=org.clinica.cliente
+```
+
+Resultado:
+
+```java
+package org.clinica.cliente.cliente;
+```
+
+## 2. Identidade do módulo (propriedades nativas)
+
+Estas propriedades não são flags do catálogo; são nativas do plugin e derivadas pelo procedimento:
+
+- `groupId` = package base do spec.
+- `entity_package_name` não leva separador: `PedidoItem` → `pedidoitem`.
+- `artifactId` usa kebab-case: `PedidoItem` → `pedido-item`.
+  - `Cliente` → `cliente`
+  - `PedidoItem` → `pedido-item`
+- `version` = default fixo `1.0.0-SNAPSHOT`.
+- A SPEC não informa `groupId`, `artifactId` nem `version`.
+
+## 3. Destino da geração
+
+O destino vai **sempre** na propriedade `outputDirectory` da linha de comando, com o caminho absoluto confirmado no spec. A propriedade é nativa do plugin de geração de archetype e **não** é uma flag do catálogo.
+
+- O valor precisa ser um caminho absoluto. Caminho relativo, caminho com `~` ou com sinalização de fim de arquivo é recusado com aviso. Pare com STOP-IN-04.
+- Use barras normais (`/`) no valor emitido, mesmo no Windows. O caminho do destino é normalizado para barras normais antes de comparar e de emitir.
+- Sem barra final e sem quebra de linha. Normalize espaços e barra final antes de comparar e de emitir.
+- Destino dentro da árvore do archetype é proibido, sem exceção. Pare com STOP-IN-04.
+- Não use caminho absoluto de usuário ou de máquina no procedimento.
+- O módulo nasce em `<destino>/<artifactId>`; não existe movimentação posterior.
+
+## 4. Confirmações do destino
+
+Antes de montar a command line, confirme o destino:
+
+- o destino vem da marcação `PASTA DE DESTINO` do spec — nunca do contrato;
+- o destino é absoluto e está fora da árvore do archetype;
+- exiba o destino absoluto ao operador **antes de executar**, junto do resultado da validação. O destino precisa ser válido e ficar fora da árvore do archetype;
+- se o destino estiver dentro da árvore do archetype, recuse com aviso e pergunte onde fica o destino. Se o operador insistir, finalize o fluxo com a mensagem de STOP-IN-04;
+- se a pasta de destino ainda não existir, pare com STOP-CONF-01 e pergunte uma vez exibindo o caminho completo. Ofereça criar a pasta, escolher outra pasta ou cancelar. Só crie após a confirmação;
+- se já existir um módulo com o mesmo nome do artefato, pare com STOP-CONF-02. Ofereça "sobrescrever o módulo", "manter o existente e encerrar" ou "escolher outro destino". Nunca apague nada por conta própria.

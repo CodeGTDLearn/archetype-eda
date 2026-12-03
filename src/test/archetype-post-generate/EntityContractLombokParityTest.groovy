@@ -15,7 +15,7 @@
  *   - asserts the generated contract gate templates never depend on Lombok or
  *     on the entity accessors.
  *
- * The entity-contract IT (22/22 matrix) executes the Lombok-off side; this
+ * The entity-contract IT (26/26 matrix) executes the Lombok-off side; this
  * suite proves the Lombok-on side sees the same fields and the same gate.
  */
 def resources = new File("src/main/resources/archetype-resources")
@@ -68,8 +68,8 @@ check("2.2 the IT fixture keeps the test tree and the persisted contract",
 
 def fixtureDirectories = new File("src/test/resources/projects").listFiles()
         .findAll { File entry -> entry.isDirectory() }
-check("2.3 the fixture matrix stays at 22 (no Lombok fixture was added)",
-        fixtureDirectories.size() == 22)
+check("2.3 the fixture matrix stays at 26 (no Lombok fixture was added)",
+        fixtureDirectories.size() == 26)
 
 // ---------------------------------------------------------------------------
 // B. Render the entity with Lombok OFF and ON

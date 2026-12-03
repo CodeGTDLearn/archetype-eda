@@ -144,8 +144,8 @@ Set-Location $repoRoot
 
 # Check if git is available
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-    Write-Warning "[specify] Warning: Git not found; skipped auto-commit"
-    exit 0
+    Write-Warning "[specify] Error: Git not found; auto-commit aborted"
+    exit 1
 }
 
 # Temporarily relax ErrorActionPreference so git stderr warnings
@@ -308,7 +308,10 @@ if ($commitStyle -eq 'snapshot') {
     $emFolder  = [char]::ConvertFromUtf32(0x1F4C2)   # open folder
     $emDash    = [char]0x2014                        # em dash
     $emPoint   = [char]::ConvertFromUtf32(0x1F449)   # pointing hand
-    $flowArrow = [char]0x27A1                        # flow separator
+    $emArrow   = [string][char]0x27A1 + [string][char]0xFE0F  # emoji arrow
+    $emLoop    = [char]::ConvertFromUtf32(0x1F502)   # clockwise arrows
+    $emOptional = [char]::ConvertFromUtf32(0x1F44D)  # thumbs up
+    $emMandatory = [char]::ConvertFromUtf32(0x1FAF5) # index pointing at viewer
 
     # Shorten a task/requirement text to a 2-3 word summary. Deterministic:
     # drops cited file paths and code ticks and leading modal verbs, cuts at
@@ -339,9 +342,9 @@ if ($commitStyle -eq 'snapshot') {
         return $t
     }
 
-    # Flow line: canonical order up to the next mandatory command.
-    function Get-FlowText {
-        param([string]$Phase)
+    # Flow lines: canonical core order up to the next mandatory command.
+    function Get-FlowLines {
+        param([string]$Phase, [string]$Mandatory, [string]$Optional)
         $flow = @('Constitution', 'Specify', 'Clarify', 'Plan', 'Checklist', 'Tasks', 'Analyze', 'Implement', 'Converge')
         $stop = 8
         switch ($Phase) {
@@ -353,7 +356,46 @@ if ($commitStyle -eq 'snapshot') {
             'Tasks'        { $stop = 7 }
             'Analyze'      { $stop = 7 }
         }
-        return (($flow[0..$stop]) -join " $flowArrow  ")
+        $cmdMap = @{
+            'constitution' = 'Constitution'
+            'specify'      = 'Specify'
+            'clarify'      = 'Clarify'
+            'plan'         = 'Plan'
+            'checklist'    = 'Checklist'
+            'tasks'        = 'Tasks'
+            'analyze'      = 'Analyze'
+            'implement'    = 'Implement'
+            'converge'     = 'Converge'
+        }
+        $mandatoryStep = ''
+        if ($Mandatory -match '^/speckit\.(.+)$' -and $cmdMap.ContainsKey($matches[1])) {
+            $mandatoryStep = $cmdMap[$matches[1]]
+        }
+        $optionalStep = ''
+        if ($Optional -match '^/speckit\.(.+)$' -and $cmdMap.ContainsKey($matches[1])) {
+            $optionalStep = $cmdMap[$matches[1]]
+        }
+        if ($mandatoryStep) {
+            $index = [array]::IndexOf($flow, $mandatoryStep)
+            if ($index -ge 0) { $stop = $index }
+        }
+        if ($optionalStep) {
+            $index = [array]::IndexOf($flow, $optionalStep)
+            if ($index -gt $stop) { $stop = $index }
+        }
+        $lines = @()
+        for ($i = 0; $i -le $stop; $i++) {
+            $step = $flow[$i]
+            $icon = $emArrow
+            if ($i -eq 0) { $icon = $emLoop }
+            elseif ($optionalStep -and $step -eq $optionalStep) { $icon = $emOptional }
+            elseif ($mandatoryStep -and $step -eq $mandatoryStep) { $icon = $emMandatory }
+            $annotation = ''
+            if ($optionalStep -and $step -eq $optionalStep) { $annotation = " (Opcional: $Optional)" }
+            elseif ($mandatoryStep -and $step -eq $mandatoryStep) { $annotation = " (Obrigatório: $Mandatory)" }
+            $lines += (' ' * ($i + 2)) + $icon + ' ' + $step + $annotation
+        }
+        return $lines
     }
 
     # --- stage everything so the diffs below are authoritative -------------
@@ -941,10 +983,8 @@ if ($commitStyle -eq 'snapshot') {
         $bodyParts += ''
     }
     if ($nextMandatory -or $nextOptional -or $nextSpecial.Count -gt 0) {
-        $bodyParts += 'Próximo Comando:'
-        $bodyParts += "$emPoint Fluxo: $(Get-FlowText $frozenPhase)"
-        if ($nextMandatory) { $bodyParts += "$emPoint Obrigatório: $nextMandatory" }
-        if ($nextOptional) { $bodyParts += "$emPoint Opcional: $nextOptional" }
+        $bodyParts += 'SpecKit Fluxo:'
+        $bodyParts += Get-FlowLines $frozenPhase $nextMandatory $nextOptional
         foreach ($s in $nextSpecial) { $bodyParts += "$emPoint $s" }
         $bodyParts += ''
     }

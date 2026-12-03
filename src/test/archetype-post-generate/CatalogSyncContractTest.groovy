@@ -6,7 +6,7 @@
  * 6 descriptive examples, the 35 properties / 18 filesets and the pinned
  * catalog values that T038 must not change.
  */
-def rules = new File("target/classes/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/04-aplicar-precedencia-e-validacao.md")
+def rules = new File("target/classes/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md")
 def catalog = new File("target/classes/META-INF/maven/archetype-metadata.xml")
 def text = rules.isFile() ? rules.getText("UTF-8") : ""
 def catalogText = catalog.isFile() ? catalog.getText("UTF-8") : ""
@@ -17,7 +17,7 @@ def check = { String name, boolean cond ->
 }
 
 def lines = text.readLines()
-def start = lines.findIndexOf { it ==~ /^### 3\.1 .*/ }
+def start = lines.findIndexOf { it ==~ /^### 1\.1 .*/ }
 def end = start < 0 ? -1 : lines.findIndexOf(start + 1) { it ==~ /^## .*/ }
 def table = start < 0 || end < 0 ? [] : lines.subList(start, end)
 
@@ -159,8 +159,8 @@ def descriptiveExampleMismatch = descriptiveExamples.findAll { flag, value ->
 check("3.5 every descriptive example matches its catalog regex: ${descriptiveExampleMismatch}",
         descriptiveExampleMismatch.isEmpty())
 
-def regras06 = new File("target/classes/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/06-relatar-proveniencia.md").getText("UTF-8")
-def prompt03 = new File("target/classes/llm-maven-flags-inference/02-procedimento-do-agente/03-regras-obrigatorias-de-geracao.md").getText("UTF-8")
+def regras06 = new File("target/classes/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md").getText("UTF-8")
+def prompt03 = new File("target/classes/llm-maven-flags-inference/02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md").getText("UTF-8")
 def pathRegex = catalogRegex("entity_contract_file_path") == null ? null : java.util.regex.Pattern.compile(catalogRegex("entity_contract_file_path"))
 
 check("4.1 the provenance exception cites contract_nested_type_definitions = none",
@@ -172,6 +172,24 @@ check("4.3 03-regras distinguishes the package from the artifact",
 check("4.4 the catalog describes the absolute path", catalogText.contains("absoluto"))
 check("4.5 the catalog regex still accepts none and a relative .json",
         pathRegex != null && pathRegex.matcher("none").matches() && pathRegex.matcher("./contracts/contract.json").matches())
+
+// ---------------------------------------------------------------------------
+// 5. the packaged procedure keeps the 2 / 7 / 10 / 6 / 4 distribution
+// ---------------------------------------------------------------------------
+def procedure = new File("target/classes/llm-maven-flags-inference")
+def categories = [
+        "01-inicializacao",
+        "02-procedimento-do-agente",
+        "03-regras-de-formacao-do-contrato",
+        "04-templates-de-contrato",
+        "05-referencias-normativas-do-procedimento"
+]
+def distribution = categories.collect { String category ->
+    def dir = new File(procedure, category)
+    dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
+}
+check("5.1 the packaged procedure distribution is 2 / 7 / 10 / 6 / 4: ${distribution}",
+        distribution == [2, 7, 10, 6, 4])
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

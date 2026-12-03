@@ -196,6 +196,10 @@ _EM_PIN = "\U0001F4CC"
 _EM_FOLDER = "\U0001F4C2"
 _EM_DASH = "\u2014"
 _EM_POINT = "\U0001F449"
+_EM_ARROW = "\u27A1\uFE0F"
+_EM_LOOP = "\U0001F502"
+_EM_OPTIONAL = "\U0001F44D"
+_EM_MANDATORY = "\U0001FAF5"
 
 _FLOW = [
     "Constitution",
@@ -248,10 +252,42 @@ def _compress_item(text: str) -> str:
     return value
 
 
-def _flow_text(phase: str) -> str:
-    """Canonical flow up to the next mandatory command."""
+def _flow_lines(phase: str, mandatory: str, optional: str) -> list[str]:
+    """Canonical core flow up to the next mandatory command."""
     stop = _FLOW_STOP.get(phase, 8)
-    return " \u27A1  ".join(_FLOW[: stop + 1])
+    cmd_map = {
+        "/speckit.constitution": "Constitution",
+        "/speckit.specify": "Specify",
+        "/speckit.clarify": "Clarify",
+        "/speckit.plan": "Plan",
+        "/speckit.checklist": "Checklist",
+        "/speckit.tasks": "Tasks",
+        "/speckit.analyze": "Analyze",
+        "/speckit.implement": "Implement",
+        "/speckit.converge": "Converge",
+    }
+    mandatory_step = cmd_map.get(mandatory, "")
+    optional_step = cmd_map.get(optional, "")
+    if mandatory_step in _FLOW:
+        stop = _FLOW.index(mandatory_step)
+    if optional_step in _FLOW:
+        stop = max(stop, _FLOW.index(optional_step))
+    lines: list[str] = []
+    for index, step in enumerate(_FLOW[: stop + 1]):
+        icon = _EM_ARROW
+        if index == 0:
+            icon = _EM_LOOP
+        elif optional_step and step == optional_step:
+            icon = _EM_OPTIONAL
+        elif mandatory_step and step == mandatory_step:
+            icon = _EM_MANDATORY
+        annotation = ""
+        if optional_step and step == optional_step:
+            annotation = f" (Opcional: {optional})"
+        elif mandatory_step and step == mandatory_step:
+            annotation = f" (Obrigatório: {mandatory})"
+        lines.append(" " * (index + 2) + icon + " " + step + annotation)
+    return lines
 
 
 def _snapshot(
@@ -803,12 +839,8 @@ def _snapshot(
         parts.extend(f"{_EM_PIN} {item}" for item in done)
         parts.append("")
     if next_mandatory or next_optional or next_special:
-        parts.append("Próximo Comando:")
-        parts.append(f"{_EM_POINT} Fluxo: {_flow_text(frozen)}")
-        if next_mandatory:
-            parts.append(f"{_EM_POINT} Obrigatório: {next_mandatory}")
-        if next_optional:
-            parts.append(f"{_EM_POINT} Opcional: {next_optional}")
+        parts.append("SpecKit Fluxo:")
+        parts.extend(_flow_lines(frozen, next_mandatory, next_optional))
         parts.extend(f"{_EM_POINT} {item}" for item in next_special)
         parts.append("")
     stat = _git(repo_root, "diff", "--cached", "--stat").stdout.strip()
@@ -978,8 +1010,8 @@ def main(argv: list[str]) -> int:
     repo_root = _find_project_root(script_dir) or Path.cwd()
 
     if shutil.which("git") is None:
-        print("[specify] Warning: Git not found; skipped auto-commit", file=sys.stderr)
-        return 0
+        print("[specify] Error: Git not found; auto-commit aborted", file=sys.stderr)
+        return 1
 
     probe = subprocess.run(
         ["git", "rev-parse", "--is-inside-work-tree"],
