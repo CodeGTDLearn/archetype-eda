@@ -37,6 +37,15 @@
   - <a href="#glossario-conceitos">1) Conceitos que costumam confundir</a>
   - <a href="#glossario-termos">2) Termos</a>
 
+- <a href="#modularizacao-da-aplicacao">Modularização da Aplicação 🧩</a>
+  - <a href="#modularizacao-da-aplicacao-metodologia-monolito-modular">1) Metodologia: monolito modular</a>
+  - <a href="#modularizacao-da-aplicacao-os-nomes-que-nao-sao-a-mesma-coisa">2) Os nomes que não são a mesma coisa</a>
+  - <a href="#modularizacao-da-aplicacao-regras-de-inferencia-do-pacote">3) Regras de inferência do pacote</a>
+  - <a href="#modularizacao-da-aplicacao-exemplo-pet-shop-feliz">4) Exemplo: Pet Shop Feliz</a>
+  - <a href="#modularizacao-da-aplicacao-exemplo-clinica-do-dr-antonio">5) Exemplo: Clínica do Dr. Antônio</a>
+  - <a href="#modularizacao-da-aplicacao-combinacoes-e-erros-comuns">6) Combinações e erros comuns</a>
+  - <a href="#modularizacao-da-aplicacao-o-que-o-gerador-faz-com-esses-nomes">7) O que o gerador faz com esses nomes</a>
+
 - <a href="#procedimento-para-especificacao-spec">Procedimento para Especificação/Spec</a>
   - <a href="#procedimento-para-especificacao-spec-como-usar-no-opencode-ou-no-github-spec-kit">Como usar no 'OpenCode' OU no 'GitHub Spec Kit'</a>
   - <a href="#exemplo-de-prompt-para-spec">Exemplo de Prompt para Spec</a>
@@ -727,6 +736,161 @@
 | Testes do artefato | Suítes unitárias, fixtures e `verify.groovy`. |
 | Testes do módulo | JUnit 5 e schema test. |
 | `verify.groovy` | Hook da verificação do artefato; não é verificação pós-comando. |
+| Application Name | Identidade estável da aplicação; vira `artifactId`. |
+| Artifact ID | Coordenada Maven do app; igual ao Application Name. |
+| Package Base | Prefixo dos pacotes; vira `groupId` e `package`. |
+| Entity Package | Sufixo do pacote da entidade; não entra no package base. |
+| Monolito modular | Um app, N módulos/pacotes de domínio, um jar. |
+
+<a id="modularizacao-da-aplicacao" name="modularizacao-da-aplicacao"></a>
+## Modularização da Aplicação 🧩 <a href="#indice">↑ topo</a>
+
+> Como um Application Name, um Package Base e N entidades convivem no mesmo app.
+
+<a id="modularizacao-da-aplicacao-metodologia-monolito-modular" name="modularizacao-da-aplicacao-metodologia-monolito-modular"></a>
+### 1) Metodologia: monolito modular <a href="#indice">↑ topo</a>
+
+- Um app = um Application Name = um Artifact ID = um jar.
+- N entidades = N pacotes de domínio dentro do mesmo app.
+- Cada entidade é gerada com o mesmo Application Name; mudam apenas `entity_name` e `entity_package_name`.
+- O archetype gera um app por execução. A divisão em N bibliotecas (C1) ou N pacotes (C2) é decisão posterior.
+- Docker é opcional. O `container_name` atual é fixo/comentado e não entra nesta convenção.
+
+| Topologia | Apps | Módulos | Jars | É monolito modular? |
+|---|---|---|---|---|
+| C1 | 1 | N bibliotecas Maven | 1 | Sim |
+| C2 | 1 | N pacotes | 1 | Sim |
+| A | N | N apps independentes | N | Não |
+| B | N + POM raiz | N apps | N | Não |
+
+> C1 e C2 são topologias de monolito modular. O archetype atual gera um app; a divisão em N bibliotecas ou N pacotes é decisão posterior.
+
+<a id="modularizacao-da-aplicacao-os-nomes-que-nao-sao-a-mesma-coisa" name="modularizacao-da-aplicacao-os-nomes-que-nao-sao-a-mesma-coisa"></a>
+### 2) Os nomes que não são a mesma coisa <a href="#indice">↑ topo</a>
+
+| Nome | O que é | Exemplo Pet Shop |
+|---|---|---|
+| Application Name | identidade estável do app | `petshop-feliz` |
+| Artifact ID | coordenada Maven; igual ao Application Name | `petshop-feliz` |
+| Package Base | prefixo dos pacotes; vira `groupId` e `package` | `br.com.petshopfeliz` |
+| Entity Package | sufixo do pacote da entidade | `veterinario` |
+| Entity Class | classe Java da entidade | `Veterinario` |
+
+- `artifactId` nunca é `entity_name`.
+- `package base` nunca é o pacote da entidade.
+- `entity_package_name` pode ser explícito no contrato; senão deriva de `entity_name`.
+
+<a id="modularizacao-da-aplicacao-regras-de-inferencia-do-pacote" name="modularizacao-da-aplicacao-regras-de-inferencia-do-pacote"></a>
+### 3) Regras de inferência do pacote <a href="#indice">↑ topo</a>
+
+O `PACKAGE BASE` tem duas origens possíveis:
+
+1. **Declarado no prompt (spec)** — o operador escreve a entrada `3. PACKAGE BASE`; o agente usa o valor como está.
+2. **Ausente no prompt (spec)** — o agente **infere** (deriva) o valor a partir do `APPLICATION NAME`.
+
+> **“Explícito” aqui significa declarado no prompt/spec que o agente recebe** — não é um valor extraído do contrato JSON.
+
+**Com `PACKAGE BASE` declarado no prompt (spec):**
+
+- `groupId` = `PACKAGE BASE`.
+- `package` = `PACKAGE BASE`.
+- `artifactId` = `APPLICATION NAME`.
+- Pacote da entidade = `PACKAGE BASE + "." + entity_package_name`.
+- O valor declarado vence; o `artifactId` não muda.
+
+> **Onde ver isso no prompt:** os [Cenários A–D](#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios) declaram `3. PACKAGE BASE` preenchido com `br.com.loja`.
+
+**Sem `PACKAGE BASE` no prompt (spec):**
+
+- `ORG_DOMAIN` = `br.com`.
+- Segmento = application name sem hífens: `petshop-feliz` → `petshopfeliz`.
+- `PACKAGE BASE` = `br.com` + `"."` + `petshopfeliz`.
+- `groupId` e `package` = `br.com.petshopfeliz`.
+- Pacote da entidade = `br.com.petshopfeliz.veterinario`.
+
+**Precedência:**
+
+- `PACKAGE BASE` declarado e válido vence.
+- Ausente + application name presente: deriva.
+- Ausente + application name ausente: `STOP-IN-05`.
+- `PACKAGE BASE` declarado inválido: `STOP-IN-05`.
+- `PACKAGE BASE` terminando em `"." + entity_package_name`: `STOP-IN-05`.
+
+**Regras:**
+
+- `APPLICATION NAME` é obrigatório; nunca vem da entidade.
+- Application name válido: `^[a-z][a-z0-9]*(-[a-z0-9]+)*$`.
+- Package base válido: `^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+$`.
+
+<a id="modularizacao-da-aplicacao-exemplo-pet-shop-feliz" name="modularizacao-da-aplicacao-exemplo-pet-shop-feliz"></a>
+### 4) Exemplo: Pet Shop Feliz <a href="#indice">↑ topo</a>
+
+| Item | Valor |
+|---|---|
+| Application Name | `petshop-feliz` |
+| Artifact ID | `petshop-feliz` |
+| Package Base derivado | `br.com.petshopfeliz` |
+| Pacote da entidade | `br.com.petshopfeliz.veterinario` |
+| Entity Class | `Veterinario` |
+| `spring.application.name` | `petshop-feliz` |
+| Jar | `petshop-feliz-1.0.0-SNAPSHOT.jar` |
+
+```text
+groupId=br.com.petshopfeliz
+artifactId=petshop-feliz
+package=br.com.petshopfeliz
+entity_name=Veterinario
+entity_package_name=veterinario
+```
+
+Override explícito:
+
+- `PACKAGE BASE=br.com.empresa.petshop`.
+- Pacote da entidade = `br.com.empresa.petshop.veterinario`.
+- `artifactId` continua `petshop-feliz`.
+
+<a id="modularizacao-da-aplicacao-exemplo-clinica-do-dr-antonio" name="modularizacao-da-aplicacao-exemplo-clinica-do-dr-antonio"></a>
+### 5) Exemplo: Clínica do Dr. Antônio <a href="#indice">↑ topo</a>
+
+- Domínio: `drantonio.com.br`.
+- `PACKAGE BASE=br.com.drantonio`.
+- Application Name: `clinica-dr-antonio`.
+- Artifact ID: `clinica-dr-antonio`.
+
+| Entity Class | `entity_package_name` | Pacote |
+|---|---|---|
+| `Medico` | `medico` | `br.com.drantonio.medico` |
+| `Enfermeiro` | `enfermeiro` | `br.com.drantonio.enfermeiro` |
+| `Paciente` | `paciente` | `br.com.drantonio.paciente` |
+
+- As três gerações usam o mesmo `clinica-dr-antonio`.
+- Sem package base explícito, o derivado seria `br.com.clinicadrantonio` e os pacotes `br.com.clinicadrantonio.medico`, `br.com.clinicadrantonio.enfermeiro` e `br.com.clinicadrantonio.paciente`.
+
+<a id="modularizacao-da-aplicacao-combinacoes-e-erros-comuns" name="modularizacao-da-aplicacao-combinacoes-e-erros-comuns"></a>
+### 6) Combinações e erros comuns <a href="#indice">↑ topo</a>
+
+| Application Name | `PACKAGE BASE` | `groupId`/`package` | `artifactId` | Pacote da entidade |
+|---|---|---|---|---|
+| `petshop-feliz` | ausente | `br.com.petshopfeliz` | `petshop-feliz` | `br.com.petshopfeliz.veterinario` |
+| `petshop-feliz` | `br.com.empresa.petshop` | `br.com.empresa.petshop` | `petshop-feliz` | `br.com.empresa.petshop.veterinario` |
+| `clinica-dr-antonio` | `br.com.drantonio` | `br.com.drantonio` | `clinica-dr-antonio` | `br.com.drantonio.medico` |
+| `clinica-dr-antonio` | ausente | `br.com.clinicadrantonio` | `clinica-dr-antonio` | `br.com.clinicadrantonio.medico` |
+
+Erros comuns:
+
+- `artifactId=paciente`: a entidade nomeia o app.
+- `package=br.com.drantonio.medico`: pacote duplicado.
+- `APPLICATION NAME: ClinicaDrAntonio`: maiúsculas.
+- `PACKAGE BASE: br.com.clinica-dr-antonio`: hífen inválido.
+
+<a id="modularizacao-da-aplicacao-o-que-o-gerador-faz-com-esses-nomes" name="modularizacao-da-aplicacao-o-que-o-gerador-faz-com-esses-nomes"></a>
+### 7) O que o gerador faz com esses nomes <a href="#indice">↑ topo</a>
+
+- `pom.xml`: `groupId` e `package` = package base; `artifactId` = application name.
+- Jar e pasta raiz: application name.
+- `spring.application.name`: application name (`${artifactId}`).
+- Pacote da entidade: package base + `entity_package_name`.
+- Nenhum template muda; `${artifactId}` já carrega o nome.
 
 <a id="procedimento-para-especificacao-spec" name="procedimento-para-especificacao-spec"></a>
 ## Procedimento para Especificação/Spec <a href="#indice">↑ topo</a>
@@ -741,7 +905,8 @@
   * A Spec devera obrigatoriamente conter (ORDEM OBRIGATORIA):
     * Preambulo `0. PROCEDIMENTO` — ponteiro para o `01/00` (validar o spec de entrada) dentro do JAR; nao e entrada de derivacao
     * Tipo de Modulo (Root/Principal ou Branch/Secundario)
-    * PACKAGE BASE (sem o nome da entidade)
+    * Application Name (obrigatorio; identidade estavel do app)
+    * PACKAGE BASE (opcional; sem o nome da entidade)
     * Descricao do USE-CASE desejado para o modulo (OBRIGATORIO)
     * O Contrato que sera fornecido pelo modulo a ser criado (OBRIGATORIO)
     * O Local de destino onde o projeto deve ser gerado (OBRIGATORIO)
@@ -749,16 +914,16 @@
     * se forem flags do catalogo, vao no contrato;
     * se forem contexto, vao no use-case;
     * instrucoes de execucao (PowerShell, `mvn clean verify`, IDE) sao opcionais e nao sao entradas de derivacao.
-  * Nao fazem parte da Spec: `groupId` (= package base), `artifactId`, `version` do modulo, flags e defaults — o procedimento resolve.
+  * Nao fazem parte da Spec: `groupId` (= package base), `artifactId` (= application name), `version` do modulo, flags e defaults — o procedimento resolve.
 * OBS1: Os procedimentos de Inferencia sao originariamente 'empacotados' na JAR.
 * OBS2: O README não é fonte de runtime, sendo ele mera documentacao.
 
 > ⚠️ **Advertência — premissa de entrada obrigatória.**
-> Este modelo de prompt só é válido com o preâmbulo, **as _'duas partes'_, _'nesta ordem'_**, mais a **pasta de destino** e as demais entradas do spec (tipo de módulo e package base):
+> Este modelo de prompt só é válido com o preâmbulo, **as _'duas partes'_, _'nesta ordem'_**, mais a **pasta de destino** e as demais entradas do spec (tipo de módulo, application name e package base):
 >
-> 1. **use-case** (texto) — seção `3. USE-CASE` ou marcador `USE CASE`;
-> 2. **contrato JSON** (objeto não vazio) — seção `4. CONTRATO JSON` ou marcador `CONTRATO`;
-> 3. **pasta de destino** (caminho absoluto) — seção `5. PASTA DE DESTINO`.
+> 1. **use-case** (texto) — seção `4. USE-CASE` ou marcador `USE CASE`;
+> 2. **contrato JSON** (objeto não vazio) — seção `5. CONTRATO JSON` ou marcador `CONTRATO`;
+> 3. **pasta de destino** (caminho absoluto) — seção `6. PASTA DE DESTINO`.
 >
 > O procedimento Para e Reporta quando:
 >
@@ -768,7 +933,7 @@
 > - a pasta de destino estiver **AUSENTE**, for **relativa/ambígua** ou estiver **dentro da árvore do archetype** (**Gate D**).
 >
 > O preâmbulo `0. PROCEDIMENTO` não é entrada de derivação: é a ordem de leitura do procedimento dentro do JAR.
-> As 5 entradas continuam obrigatórias; os Gates A–D permanecem inalterados.
+> As 6 entradas continuam previstas; 5 são obrigatórias e PACKAGE BASE é opcional. Os Gates A–D permanecem inalterados.
 >
 > Não reordene as seções, não omita o contrato, não use `none` como substituto e não presuma destino.
 > A fonte normativa é `01/00` §0, dentro do JAR.
@@ -791,27 +956,30 @@
 [X] RAIZ
 [ ] SECUNDARIO
 
-2. PACKAGE BASE (sem o nome da entidade):
-org.clinica
+2. APPLICATION NAME:
+petshop-feliz
 
-3. USE-CASE:
-- Cadastro de clientes de uma clínica
-- O cadastro coleta: nome, data de nascimento, endereço, telefone e se o cliente está ativo.
-- O sistema expõe uma API REST com autenticação JWT na porta 8080.
+3. PACKAGE BASE (opcional, sem o nome da entidade):
+br.com.petshopfeliz
 
-4. CONTRATO JSON do módulo:
+4. USE-CASE:
+- Cadastro de veterinários do Pet Shop Feliz.
+- O cadastro coleta nome, CRM, especialidade, e-mail e se o veterinário está ativo.
+- O sistema expõe uma API REST na porta 8080.
+
+5. CONTRATO JSON do módulo:
 {
-  "id": 1024,
-  "nome_cliente": "Maria Silva",
-  "data_nascimento": "1990-05-14",
-  "endereco": "Rua das Faias, 221",
-  "telefone": "11987654321",
+  "entityName": "Veterinario",
+  "nome": "Ana Souza",
+  "crm": "CRMV-12345",
+  "especialidade": "Dermatologia",
+  "email": "ana@example.com",
   "ativo": true,
   "enable_jwt_authentication": true,
   "api_port": 8080
 }
 
-5. PASTA DE DESTINO:
+6. PASTA DE DESTINO:
 C:\Temp\eda-sandbox
 ```
 
@@ -827,11 +995,12 @@ C:\Temp\eda-sandbox
 * O agente começa por `llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md`
   * dentro do JAR empacotado/instalado (`com.eda-archetype:eda-archetype`).
 * O `-Dpackage` é sempre o **pacote-base**: o archetype concatena `entity_package_name` automaticamente.
-  - ✅ `-Dpackage=org.clinica` → `package org.clinica.cliente;`
-  - ❌ `-Dpackage=org.clinica.cliente` → `package org.clinica.cliente.cliente;`
-* `entity_package_name` não é entrada da SPEC; o procedimento deriva.
+  - ✅ `-Dpackage=br.com.petshopfeliz` → `package br.com.petshopfeliz.veterinario;`
+  - ❌ `-Dpackage=br.com.petshopfeliz.veterinario` → `package br.com.petshopfeliz.veterinario.veterinario;`
+* `entity_package_name` não é entrada da SPEC; o procedimento deriva. Valor explícito no contrato vence.
 * A SPEC não informa `groupId`, `artifactId` nem `version` do módulo.
-  * O procedimento deriva `groupId` do package base, `artifactId` do nome da entidade e aplica a `version` default.
+  * O procedimento deriva `groupId` e `package` do package base, `artifactId` do application name e aplica a `version` default.
+  * `artifactId=petshop-feliz` (application name), nunca `veterinario`.
 
 <a id="procedimento-para-especificacao-spec-onde-estao-as-regras-de-formacao-do-contrato" name="procedimento-para-especificacao-spec-onde-estao-as-regras-de-formacao-do-contrato"></a>
 ### Onde estão as regras de formação do contrato <a href="#indice">↑ topo</a>
@@ -969,19 +1138,20 @@ Reúne as quatro referências normativas consultadas pelos prompts: A1 fixa o vo
 |---|---|
 | **PROCEDIMENTO** (preâmbulo, não é entrada) | `0. PROCEDIMENTO` — ponteiro para o `01/00` dentro do JAR |
 | **Tipo de módulo** | `RAIZ` ou `SECUNDARIO` |
-| **Package base** | `br.com.loja` — prefixo; o archetype concatena `entity_package_name` |
-| **Use case** | *"Cadastro de clientes de uma clínica. API REST com autenticação JWT na porta 8080."* |
+| **Application Name** | `petshop-feliz` — identidade estável; vira `artifactId` |
+| **Package base** | `br.com.petshopfeliz` — opcional; prefixo; o archetype concatena `entity_package_name` |
+| **Use case** | *"Cadastro de veterinários de um pet shop. API REST com autenticação JWT na porta 8080."* |
 | **Contrato JSON** | objeto JSON completo — corpo abaixo |
 | **PASTA DE DESTINO** | `C:\Temp\eda-sandbox` — caminho absoluto, fora da árvore do archetype |
 
-> Não são entradas da SPEC: `groupId` (= package base), `artifactId`, `version` do
+> Não são entradas da SPEC: `groupId` (= package base), `artifactId` (= application name), `version` do
 > módulo, flags e defaults. O procedimento resolve.
 
 **Exemplo de Contrato JSON:**
 
 ```json
 {
-  "entityName": "Cliente",
+  "entityName": "Veterinario",
   "attributes": {
     "nome": "Maria",
     "ativo": true,
@@ -1011,22 +1181,30 @@ O agente lê o contrato e separa as chaves em **três destinos** (exemplo com 3 
 ### 3) O exemplo, ponta a ponta <a href="#indice">↑ topo</a>
 
 ```text
-SPEC: USE CASE + CONTRATO
+SPEC: APPLICATION NAME + PACKAGE BASE + USE CASE + CONTRATO
         │
-        ├─ entityName = "Cliente" ──────────▶ -Dentity_name=Cliente
-        │                                     └─▶ -Dentity_package_name=cliente      (derivado: minúsculas)
+        ├─ APPLICATION NAME = "petshop-feliz" ────▶ -DartifactId=petshop-feliz
+        │                                          └─▶ spring.application.name=petshop-feliz
         │
-        ├─ api_port = 8080 ─────────────────▶ -Dapi_port=8080                        (CONTRACT: literal)
+        ├─ PACKAGE BASE = "br.com.petshopfeliz" ──▶ -DgroupId=br.com.petshopfeliz
+        │                                          └─▶ -Dpackage=br.com.petshopfeliz
+        │
+        ├─ entityName = "Veterinario" ────────────▶ -Dentity_name=Veterinario
+        │                                          └─▶ -Dentity_package_name=veterinario  (derivado: minúsculas)
+        │
+        ├─ api_port = 8080 ──────────────────────▶ -Dapi_port=8080                       (CONTRACT: literal)
         │
         ├─ attributes
-        │   ├─ nome       = "Maria"      (string)  ─┐
-        │   ├─ ativo      =  true        (boolean)  ├─▶ -Dcustom_entity_attributes_list=
-        │   └─ nascimento = "1990-05-14" (string)  ─┘        String:nome,Boolean:ativo,String:nascimento
-        │                                                    (tipo estimado pelo VALOR, na ordem do contrato)
+        │   ├─ nome         = "Ana"             (string)  ─┐
+        │   ├─ crm          = "CRMV-12345"      (string)  ─┤
+        │   ├─ especialidade = "Dermatologia"   (string)  ─┼─▶ -Dcustom_entity_attributes_list=
+        │   ├─ email        = "ana@example.com" (string)  ─┤        String:nome,String:crm,String:especialidade,
+        │   └─ ativo        =  true             (boolean) ─┘        String:email,Boolean:ativo
+        │                                                           (tipo estimado pelo VALOR, na ordem do contrato)
         │
-        ├─ há atributos? ────────────────────▶ -Denable_custom_entity_attributes=true   (forçado)
+        ├─ há atributos? ────────────────────────▶ -Denable_custom_entity_attributes=true   (forçado)
         │
-        └─ contrato materializado em disco ──▶ -Dentity_contract_file_path=…/<sha256>.json
+        └─ contrato materializado em disco ──────▶ -Dentity_contract_file_path=…/<sha256>.json
 ```
 
 > O `id` do contrato é uma exceção: ele **não** entra em `custom_entity_attributes_list`.
@@ -1102,11 +1280,11 @@ Uma linha única, sem prompt interativo.
 ```bash
 mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode \
   -DarchetypeGroupId=com.eda-archetype -DarchetypeArtifactId=eda-archetype -DarchetypeVersion=0.0.1-SNAPSHOT \
-  -DgroupId=org.clinica -DartifactId=cliente -Dpackage=org.clinica \
-  -Dentity_name=Cliente -Dentity_package_name=cliente \
+  -DgroupId=br.com.petshopfeliz -DartifactId=petshop-feliz -Dversion=1.0.0-SNAPSHOT -Dpackage=br.com.petshopfeliz \
+  -Dentity_name=Veterinario -Dentity_package_name=veterinario \
   -Denable_custom_entity_attributes=true \
-  "-Dcustom_entity_attributes_list=String:nome,Boolean:ativo,String:nascimento" \
-  -Dapi_port=8080 -Djava_version=21 \
+  "-Dcustom_entity_attributes_list=String:nome,String:crm,String:especialidade,String:email,Boolean:ativo" \
+  -Denable_jwt_authentication=true -Dapi_port=8080 -Djava_version=21 \
   "-DoutputDirectory=C:/Temp/eda-sandbox"
 ```
 
@@ -2070,11 +2248,11 @@ if (keep_binding_properties == 'false') {
 <a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios" name="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios"></a>
 ### 7) PROMPTS P/ TESTE DE HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪 <a href="#indice">↑ topo</a>
 
-  * Estes prompts **simulam o spec** que o operador entrega: 
-    * use case + contrato JSON. 
-    * Continuam **manuais** para homologar a inferência do **agente**, mas cada um tem **espelho automatizado** nas fixtures `scenario-a`..`scenario-d`, executadas pelo Sanity Check (§6).
+  * Estes prompts **simulam o spec** que o operador entrega:
+    * tipo de módulo, application name, package base, use case, contrato JSON e pasta de destino;
+    * continuam **manuais** para homologar a inferência do **agente**, mas cada um tem **espelho automatizado** nas fixtures `scenario-a`..`scenario-d`, executadas pelo Sanity Check (§6).
   * São portáveis: o procedimento vem do JAR, não do repositório do EDA.
-  * O destino é sempre a `PASTA DE DESTINO`; a identidade do módulo não é informada no spec.
+  * O destino é sempre a `PASTA DE DESTINO`; a identidade Maven (`groupId`, `artifactId`, `version`) continua fora do spec — o procedimento resolve.
   * Servem para validar o **alinhamento da inferência**: 
     * se o agente derivar as flags erradas, 
     * o projeto gerado sai torto e você percebe antes de rodar `mvn archetype:generate`.
@@ -2096,15 +2274,18 @@ if (keep_binding_properties == 'false') {
 [X] RAIZ
 [ ] SECUNDARIO
 
-2. PACKAGE BASE (sem o nome da entidade):
+2. APPLICATION NAME:
+loja-virtual
+
+3. PACKAGE BASE (opcional, sem o nome da entidade):
 br.com.loja
 
-3. USE-CASE:
+4. USE-CASE:
 - Cadastro simplificado de produtos.
 - O cadastro coleta nome do produto, preço e quantidade em estoque.
 - O sistema expõe uma API REST na porta 8080.
 
-4. CONTRATO JSON do módulo:
+5. CONTRATO JSON do módulo:
 {
   "nome_produto": "Teclado Mecânico",
   "preco": 250.50,
@@ -2112,10 +2293,10 @@ br.com.loja
   "status": ["ATIVO", "CANCELADO"]
 }
 
-5. PASTA DE DESTINO:
+6. PASTA DE DESTINO:
 C:\Temp\eda-005-destino-a
 
-6. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
+7. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
 - O destino de geração vem da marcação PASTA DE DESTINO acima; não presuma destino.
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
@@ -2128,6 +2309,8 @@ C:\Temp\eda-005-destino-a
 
   * **O que esperar:** 
     * entidade `Produto` no pacote `br.com.loja.produto`; 
+    * `application name=loja-virtual`;
+    * `artifactId=loja-virtual`;
     * `custom_entity_attributes_list=String:nome_produto,Double:preco,Integer:quantidade_estoque,Status:status` (o `status` é array de MAIÚSCULAS e vira enum, como nos cenários B e C);
     * `contract_enum_definitions=Status:ATIVO|CANCELADO` (enum de topo no pacote da entidade);
     * `enable_custom_entity_attributes=true`; 
@@ -2153,16 +2336,19 @@ C:\Temp\eda-005-destino-a
 [X] RAIZ
 [ ] SECUNDARIO
 
-2. PACKAGE BASE (sem o nome da entidade):
+2. APPLICATION NAME:
+loja-virtual
+
+3. PACKAGE BASE (opcional, sem o nome da entidade):
 br.com.loja
 
-3. USE-CASE:
+4. USE-CASE:
 - Cadastro de produtos com categoria e fabricante detalhados.
 - O cadastro coleta nome do produto, preço, quantidade em estoque,
   os dados da categoria e os dados de origem do fabricante.
 - O sistema expõe uma API REST na porta 8080.
 
-4. CONTRATO JSON do módulo:
+5. CONTRATO JSON do módulo:
 {
   "nome_produto": "Smartphone",
   "preco": 1500.0,
@@ -2179,10 +2365,10 @@ br.com.loja
   }
 }
 
-5. PASTA DE DESTINO:
+6. PASTA DE DESTINO:
 C:\Temp\eda-005-destino-b
 
-6. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
+7. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
 - O destino de geração vem da marcação PASTA DE DESTINO acima; não presuma destino.
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
@@ -2195,6 +2381,8 @@ C:\Temp\eda-005-destino-b
 
   * **O que esperar:**
     * os mesmos 4 atributos do Cenário A **mais** o objeto aninhado e o enum aninhado;
+      * `application name=loja-virtual`;
+      * `artifactId=loja-virtual`;
       * `custom_entity_attributes_list=String:nome_produto,Double:preco,Integer:quantidade_estoque,Status:status,DetalhesCategoria:detalhesCategoria`;
       * `contract_nested_type_definitions=DetalhesCategoria|nomeCategoria:String,codigoSetor:String,fabricanteOrigem:FabricanteOrigem;FabricanteOrigem|nomeEmpresa:String,cnpjDistribuidor:String,tipoOrigem:TipoOrigem`;
       * `contract_enum_definitions=Status:ATIVO|CANCELADO;nested.TipoOrigem:NACIONAL|IMPORTADO`.
@@ -2225,16 +2413,19 @@ C:\Temp\eda-005-destino-b
 [X] RAIZ
 [ ] SECUNDARIO
 
-2. PACKAGE BASE (sem o nome da entidade):
+2. APPLICATION NAME:
+loja-virtual
+
+3. PACKAGE BASE (opcional, sem o nome da entidade):
 br.com.loja
 
-3. USE-CASE:
+4. USE-CASE:
 - Cadastro de produtos com status, etiquetas e variações.
 - O cadastro coleta nome do produto, preço, quantidade em estoque,
   o status, as etiquetas e as variações disponíveis.
 - O sistema expõe uma API REST na porta 8080.
 
-4. CONTRATO JSON do módulo:
+5. CONTRATO JSON do módulo:
 {
   "nome_produto": "Monitor 27\"",
   "preco": 1899.90,
@@ -2246,10 +2437,10 @@ br.com.loja
   ]
 }
 
-5. PASTA DE DESTINO:
+6. PASTA DE DESTINO:
 C:\Temp\eda-005-destino-c
 
-6. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
+7. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
 - O destino de geração vem da marcação PASTA DE DESTINO acima; não presuma destino.
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
@@ -2262,6 +2453,8 @@ C:\Temp\eda-005-destino-c
 
   * **O que esperar:**
     * entidade `Produto` no pacote `br.com.loja.produto`;
+    * `application name=loja-virtual`;
+    * `artifactId=loja-virtual`;
     * `custom_entity_attributes_list=String:nome_produto,Double:preco,Integer:quantidade_estoque,Status:status,String:etiquetas,String:variacoes`;
     * `contract_enum_definitions=Status:ATIVO|CANCELADO` (array de MAIÚSCULAS vira enum no pacote da entidade);
     * `contract_nested_type_definitions` **não emitida** (default `none`);
@@ -2290,16 +2483,19 @@ C:\Temp\eda-005-destino-c
 [X] RAIZ
 [ ] SECUNDARIO
 
-2. PACKAGE BASE (sem o nome da entidade):
+2. APPLICATION NAME:
+loja-virtual
+
+3. PACKAGE BASE (opcional, sem o nome da entidade):
 br.com.loja
 
-3. USE-CASE:
+4. USE-CASE:
 - Cadastro de produtos com dados de entrega completos.
 - O cadastro coleta nome do produto, preço, quantidade em estoque,
   o endereço de entrega, a transportadora e o contato operacional.
 - O sistema expõe uma API REST na porta 8080.
 
-4. CONTRATO JSON do módulo:
+5. CONTRATO JSON do módulo:
 {
   "nome_produto": "Mesa Escritório",
   "preco": 1250.0,
@@ -2318,10 +2514,10 @@ br.com.loja
   }
 }
 
-5. PASTA DE DESTINO:
+6. PASTA DE DESTINO:
 C:\Temp\eda-005-destino-d
 
-6. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
+7. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
 - O destino de geração vem da marcação PASTA DE DESTINO acima; não presuma destino.
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
@@ -2334,6 +2530,8 @@ C:\Temp\eda-005-destino-d
 
   * **O que esperar:**
     * entidade `Produto` no pacote `br.com.loja.produto`;
+    * `application name=loja-virtual`;
+    * `artifactId=loja-virtual`;
     * `custom_entity_attributes_list=String:nome_produto,Double:preco,Integer:quantidade_estoque,DadosEntrega:dadosEntrega`;
     * `contract_nested_type_definitions=DadosEntrega|rua:String,numero:Integer,transportadora:Transportadora;Transportadora|nomeFantasia:String,contatoOperacional:ContatoOperacional;ContatoOperacional|nomeResponsavel:String,telefone:String,email:String`;
       * ordem obrigatória: **pai antes do filho** (DadosEntrega → Transportadora → ContatoOperacional);
@@ -2389,11 +2587,26 @@ C:\Temp\eda-005-destino-d
 <a id="flags-do-mvn-archetype-generate-property-built-in-fora-do-catalogo" name="flags-do-mvn-archetype-generate-property-built-in-fora-do-catalogo"></a>
 ### 0. Property built-in (fora do catálogo) <a href="#indice">↑ topo</a>
 
+* **`groupId`**
+  * Padrão: — (o procedimento passa o package base)
+  * Efeito: coordenada Maven do projeto; o procedimento usa o package base resolvido.
+  * Sem dependência.
+
+* **`artifactId`**
+  * Padrão: — (o procedimento passa o application name)
+  * Efeito: nome do projeto, da pasta raiz, do jar e de `spring.application.name`; nunca é o `entity_name`.
+  * Sem dependência.
+
+* **`version`**
+  * Padrão: `1.0.0-SNAPSHOT` (o procedimento aplica)
+  * Efeito: versão do projeto e do jar.
+  * Sem dependência.
+
 * **`package`**
   * Padrão: — (o `archetype:generate` exige o valor; não há `<requiredProperty>` correspondente)
   * Efeito: pacote-base de todos os pacotes Java gerados — o archetype **concatena** `entity_package_name` automaticamente (`<package>.<entity_package_name>`).
-    * ✅ `-Dpackage=org.clinica` → `package org.clinica.cliente;`
-    * ❌ `-Dpackage=org.clinica.cliente` → `package org.clinica.cliente.cliente;`
+    * ✅ `-Dpackage=br.com.petshopfeliz` → `package br.com.petshopfeliz.veterinario;`
+    * ❌ `-Dpackage=br.com.petshopfeliz.veterinario` → `package br.com.petshopfeliz.veterinario.veterinario;`
   * Sem dependência.
 
 <a id="flags-do-mvn-archetype-generate-projeto" name="flags-do-mvn-archetype-generate-projeto"></a>

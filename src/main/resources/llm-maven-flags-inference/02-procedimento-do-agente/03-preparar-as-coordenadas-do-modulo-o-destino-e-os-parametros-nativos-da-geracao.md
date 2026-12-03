@@ -19,45 +19,64 @@ Portanto:
 - `-Dpackage` é o **pacote-base**.
 - O archetype concatena `entity_package_name` automaticamente.
 - Nunca inclua o nome da entidade em `-Dpackage`.
-- Se o package base estiver ausente ou ambíguo, pare com STOP-IN-05.
+- Se a identidade não estiver resolvida, pare com STOP-IN-05.
 
 ### Exemplos
 
-Entidade `Cliente`, pacote base `org.clinica`:
+Application name `petshop-feliz`, package base `br.com.petshopfeliz`, entidade `Veterinario`:
 
 ```text
--Dpackage=org.clinica
+-Dpackage=br.com.petshopfeliz
 ```
 
 Resultado:
 
 ```java
-package org.clinica.cliente;
+package br.com.petshopfeliz.veterinario;
 ```
 
 Errado:
 
 ```text
--Dpackage=org.clinica.cliente
+-Dpackage=br.com.petshopfeliz.veterinario
 ```
 
 Resultado:
 
 ```java
-package org.clinica.cliente.cliente;
+package br.com.petshopfeliz.veterinario.veterinario;
 ```
 
 ## 2. Identidade do módulo (propriedades nativas)
 
-Estas propriedades não são flags do catálogo; são nativas do plugin e derivadas pelo procedimento:
+A identidade foi resolvida em `01/00` §2.1. Aqui ela vira coordenadas:
 
-- `groupId` = package base do spec.
+- `groupId` = package base resolvido.
+- `artifactId` = application name.
+- `package` = package base resolvido.
+- `entity_package_name` segue `03/02`: o valor explícito no contrato vence; sem valor explícito, deriva de `entity_name` em minúsculas, sem separadores.
 - `entity_package_name` não leva separador: `PedidoItem` → `pedidoitem`.
-- `artifactId` usa kebab-case: `PedidoItem` → `pedido-item`.
-  - `Cliente` → `cliente`
-  - `PedidoItem` → `pedido-item`
-- `version` = default fixo `1.0.0-SNAPSHOT`.
+- `artifactId` nunca usa o nome da entidade em kebab-case: `PedidoItem` não vira `pedido-item`.
+- `version` = `1.0.0-SNAPSHOT`.
 - A SPEC não informa `groupId`, `artifactId` nem `version`.
+
+### Coerência do pacote
+
+- Se o package base terminar com `.` + `entity_package_name`, pare com `STOP-IN-05`.
+- Exemplo proibido: package base `br.com.drantonio.medico` com `entity_package_name=medico`.
+- O resultado correto é `br.com.drantonio`.
+
+### Exemplos
+
+Application name `petshop-feliz`:
+- `artifactId=petshop-feliz`.
+- `entity_name=Veterinario`, `entity_package_name=veterinario`.
+- Package base `br.com.petshopfeliz` → pacote `br.com.petshopfeliz.veterinario`.
+
+Application name `clinica-dr-antonio`:
+- `artifactId=clinica-dr-antonio`.
+- `entity_name=Medico`, `entity_package_name=medico`.
+- Package base `br.com.drantonio` → pacote `br.com.drantonio.medico`.
 
 ## 3. Destino da geração
 
@@ -80,3 +99,15 @@ Antes de montar a command line, confirme o destino:
 - se o destino estiver dentro da árvore do archetype, recuse com aviso e pergunte onde fica o destino. Se o operador insistir, finalize o fluxo com a mensagem de STOP-IN-04;
 - se a pasta de destino ainda não existir, pare com STOP-CONF-01 e pergunte uma vez exibindo o caminho completo. Ofereça criar a pasta, escolher outra pasta ou cancelar. Só crie após a confirmação;
 - se já existir um módulo com o mesmo nome do artefato, pare com STOP-CONF-02. Ofereça "sobrescrever o módulo", "manter o existente e encerrar" ou "escolher outro destino". Nunca apague nada por conta própria.
+
+## 5. Confirmações da identidade
+
+Antes de montar a command line, confirme e exiba:
+
+- application name;
+- package base resolvido;
+- `groupId`;
+- `artifactId`;
+- `package`;
+- pacote completo da entidade;
+- nome do jar (`<artifactId>-<version>.jar`).

@@ -132,7 +132,7 @@ check("3.4.1 the operator spec section documents PASTA DE DESTINO",
         specSection.contains("PASTA DE DESTINO"))
 check("3.4.2 the operator spec section names Gate D", specSection.contains("Gate D"))
 check("3.4.3 the operator spec example carries the destination section",
-        specSection.contains("5. PASTA DE DESTINO:"))
+        specSection.contains("6. PASTA DE DESTINO:"))
 
 // ---------------------------------------------------------------------------
 // 3.5 The operator spec is portable: preamble, canonical entries and no
@@ -187,10 +187,11 @@ check("3.5.3 every spec template pins the pom version ${archetypeVersion}: ${mis
 
 def requiredEntries = [
         "1. TIPO DE MÓDULO",
-        "2. PACKAGE BASE (sem o nome da entidade)",
-        "3. USE-CASE",
-        "4. CONTRATO JSON",
-        "5. PASTA DE DESTINO"
+        "2. APPLICATION NAME",
+        "3. PACKAGE BASE (opcional, sem o nome da entidade)",
+        "4. USE-CASE",
+        "5. CONTRATO JSON",
+        "6. PASTA DE DESTINO"
 ]
 def missingEntries = []
 specSections.each { String name, String body ->
@@ -198,12 +199,12 @@ specSections.each { String name, String body ->
         if (!body.contains(entry)) missingEntries << "${name}:${entry}"
     }
 }
-check("3.5.4 every spec template carries the five canonical entries: ${missingEntries}",
+check("3.5.4 every spec template carries the six canonical entries: ${missingEntries}",
         missingEntries.isEmpty())
 
 check("3.5.5 the canonical template carries the package-base examples",
-        specSection.contains("`-Dpackage=org.clinica`") &&
-                specSection.contains("`-Dpackage=org.clinica.cliente`"))
+        specSection.contains("`-Dpackage=br.com.petshopfeliz`") &&
+                specSection.contains("`-Dpackage=br.com.petshopfeliz.veterinario`"))
 check("3.5.6 scenario A, B, C and D use distinct destinations",
         scenarioA.contains("C:\\Temp\\eda-005-destino-a") &&
                 scenarioB.contains("C:\\Temp\\eda-005-destino-b") &&
@@ -225,9 +226,9 @@ def whatEntersEnd = text.indexOf('<a id="inferencia-de-contrato-e-use-case-do-pr
 def whatEnters = (whatEntersStart >= 0 && whatEntersEnd > whatEntersStart)
         ? text.substring(whatEntersStart, whatEntersEnd) : ""
 def whatEntersLower = whatEnters.toLowerCase()
-def entryMarkers = ["tipo de módulo", "package base", "use case", "contrato json", "pasta de destino"]
+def entryMarkers = ["tipo de módulo", "application name", "package base", "use case", "contrato json", "pasta de destino"]
 def missingMarkers = entryMarkers.findAll { String marker -> !whatEntersLower.contains(marker) }
-check("3.5.8 the spec entry table lists the five entries: ${missingMarkers}",
+check("3.5.8 the spec entry table lists the six entries: ${missingMarkers}",
         missingMarkers.isEmpty())
 
 check("3.5.9 scenario C publishes the top-level enum and the String fallback",
@@ -265,6 +266,46 @@ check("3.6.3 the packaged procedure pins the archetype plugin in 02/04: ${plugin
         prompt04Text.contains(pluginCoordinate))
 check("3.6.4 02/05 keeps the requiresProject=false note",
         prompt05Text.contains("requiresProject=false") && prompt05Text.contains("standalone-pom"))
+
+// ---------------------------------------------------------------------------
+// 3.7 Naming convention, package inference and the modularization topic
+// ---------------------------------------------------------------------------
+def modularStart = text.indexOf('<a id="modularizacao-da-aplicacao" name=')
+def modularEnd = text.indexOf('<a id="procedimento-para-especificacao-spec" name=', modularStart)
+def modular = (modularStart >= 0 && modularEnd > modularStart)
+        ? text.substring(modularStart, modularEnd) : ''
+check("3.7.1 the README carries the modularization section", !modular.isEmpty())
+check("3.7.2 the section names the five identities",
+        ["application name", "artifact id", "package base", "entity package", "entity class"].every {
+            modular.toLowerCase().contains(it)
+        })
+check("3.7.3 the section documents Pet Shop Feliz",
+        modular.contains("Pet Shop Feliz") && modular.contains("petshop-feliz") &&
+                modular.contains("br.com.petshopfeliz") && modular.contains("Veterinario"))
+check("3.7.4 the section documents Clínica do Dr. Antônio",
+        modular.contains("Clínica do Dr. Antônio") && modular.contains("clinica-dr-antonio") &&
+                modular.contains("br.com.drantonio") && modular.contains("Medico") &&
+                modular.contains("Enfermeiro") && modular.contains("Paciente"))
+check("3.7.5 the section documents explicit and derived package base",
+        modular.contains("PACKAGE BASE") && modular.contains("ORG_DOMAIN") &&
+                modular.contains("sem hífens"))
+check("3.7.6 the section documents STOP-IN-05", modular.contains("STOP-IN-05"))
+check("3.7.7 the section states artifactId = application name",
+        modular.contains("`artifactId` = application name"))
+
+def prompt00 = new File("src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md")
+def prompt00Text = prompt00.isFile() ? prompt00.getText("UTF-8") : ""
+def prompt03 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md")
+def prompt03Text = prompt03.isFile() ? prompt03.getText("UTF-8") : ""
+check("3.7.8 01/00 requires APPLICATION NAME and declares ORG_DOMAIN",
+        prompt00Text.contains("APPLICATION NAME") && prompt00Text.contains("ORG_DOMAIN"))
+check("3.7.9 02/03 stops when package base duplicates entity_package_name",
+        prompt03Text.contains("entity_package_name") && prompt03Text.contains("STOP-IN-05") &&
+                prompt03Text.contains("terminar com"))
+check("3.7.10 02/04 carries the application name in the command line",
+        prompt04Text.contains("'-DartifactId=<application-name>'"))
+check("3.7.11 02/03 states artifactId = application name",
+        prompt03Text.contains("`artifactId` = application name"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

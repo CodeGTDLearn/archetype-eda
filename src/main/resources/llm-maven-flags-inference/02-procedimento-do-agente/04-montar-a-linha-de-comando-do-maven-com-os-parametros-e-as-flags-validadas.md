@@ -14,7 +14,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
   '-DarchetypeArtifactId=eda-archetype' `
   '-DarchetypeVersion=<versão>' `
   '-DgroupId=<package-base>' `
-  '-DartifactId=<entity-name-em-kebab-case>' `
+  '-DartifactId=<application-name>' `
   '-Dversion=1.0.0-SNAPSHOT' `
   '-Dpackage=<package-base>' `
   '-Dentity_name=<Entidade>' `
@@ -24,7 +24,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 A propriedade `outputDirectory` é nativa do plugin de geração de archetype e não é flag do catálogo. Ela precisa estar presente em toda geração. O módulo nasce em `<destino>/<artifactId>`.
 
-`groupId`, `artifactId` e `version` seguem a identidade de `02/03` §2: `groupId` = package base, `artifactId` = entity name em kebab-case, `version` = `1.0.0-SNAPSHOT`.
+`groupId`, `artifactId` e `version` seguem a identidade de `02/03` §2: `groupId` e `package` = package base resolvido, `artifactId` = application name, `version` = `1.0.0-SNAPSHOT`.
 
 ## 2. Regras de PowerShell
 
@@ -40,7 +40,9 @@ Antes de executar, confira:
 - [ ] `package` não contém o nome da entidade.
 - [ ] `entity_name` está em PascalCase.
 - [ ] `entity_package_name` está em minúsculas.
-- [ ] `artifactId` é o `entity_name` em kebab-case.
+- [ ] `artifactId` é o application name.
+- [ ] application name não é o entity_name em kebab-case.
+- [ ] package base não termina com o entity_package_name.
 - [ ] `entity_contract_file_path` usa barras normais.
 - [ ] `enable_custom_entity_attributes` está coerente com os atributos.
 - [ ] `outputDirectory` está presente, é absoluto e usa barras normais.

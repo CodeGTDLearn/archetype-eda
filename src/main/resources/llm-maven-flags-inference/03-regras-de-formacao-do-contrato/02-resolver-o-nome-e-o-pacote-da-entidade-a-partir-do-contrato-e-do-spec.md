@@ -8,7 +8,7 @@
 
 ## 1. Entradas
 
-- Spec: tipo de módulo, package base, use-case, contrato JSON e pasta de destino da geração, na marcação `PASTA DE DESTINO`.
+- Spec: tipo de módulo, application name, package base resolvido em `01/00`, use-case, contrato JSON e pasta de destino da geração, na marcação `PASTA DE DESTINO`.
 - Catálogo de flags do JAR: usado para separar flags de campos de negócio.
 - Contrato JSON: pode declarar `attributes`, `fields` ou campos de negócio no topo.
 
@@ -53,10 +53,14 @@ Exemplos:
 | `Cliente` | `cliente` |
 | `PedidoItem` | `pedidoitem` |
 
+O package base já foi resolvido em `01/00` §2.1. Não derive novamente.
+
+O valor explícito de `entity_package_name` no contrato vence a derivação de `entity_name`.
+
 O pacote completo da entidade é:
 
 ```text
-<package base>.<entity_package_name>
+<package base resolvido>.<entity_package_name>
 ```
 
 ## 4. Propriedades obrigatórias

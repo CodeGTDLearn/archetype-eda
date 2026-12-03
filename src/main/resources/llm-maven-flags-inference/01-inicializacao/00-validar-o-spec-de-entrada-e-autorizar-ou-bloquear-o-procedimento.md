@@ -151,9 +151,24 @@ O que um gate **admite** é a correção da entrada. Um gate acionado interrompe
 O spec é o único arquivo externo que você deve consumir. Ele contém:
 
 - tipo de módulo (`RAIZ` ou `SECUNDARIO`);
-- package base;
+- application name, no marcador `APPLICATION NAME`;
+- package base, no marcador `PACKAGE BASE` (opcional);
 - use-case;
 - contrato JSON;
 - pasta de destino da geração, na marcação `PASTA DE DESTINO`.
 
 Nada disso é regra do archetype. São dados da geração. A pasta de destino pertence ao spec e **nunca** ao contrato.
+
+### 2.1 Identidade da aplicação
+
+- `APPLICATION NAME` é obrigatório e vem do spec.
+- `APPLICATION NAME` nunca é derivado de `entity_name`.
+- `PACKAGE BASE` explícito vence a convenção.
+- Sem `PACKAGE BASE`, derive `ORG_DOMAIN + "." + application name sem hífens`.
+- `ORG_DOMAIN` é a configuração fixa do produto: `br.com`.
+- Application name válido: `^[a-z][a-z0-9]*(-[a-z0-9]+)*$`.
+- Package base válido: `^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+$`.
+- Application name ausente ou inválido: pare com `STOP-IN-05`.
+- `PACKAGE BASE` explícito inválido: pare com `STOP-IN-05`.
+- `PACKAGE BASE` explícito inválido nunca cai na convenção.
+- `spec_validada` entrega o package base resolvido.

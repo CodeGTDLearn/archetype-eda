@@ -18,7 +18,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 | `STOP-IN-02` | contrato ausente, em branco, vazio ou não-objeto | `01/00` Gate B |
 | `STOP-IN-03` | contrato antes do use-case | `01/00` Gate C |
 | `STOP-IN-04` | destino ausente, relativo, com `~`, com fim de arquivo ou dentro do archetype | `01/00` Gate D |
-| `STOP-IN-05` | package base ausente ou ambíguo | `01/00` |
+| `STOP-IN-05` | application name ausente/inválido ou package base explícito inválido | `01/00` |
 | `STOP-ENV-01` | JAR instalado não encontrado | `02/02` |
 | `STOP-ENV-02` | arquivo ou árvore obrigatória ausente | `01/01`; `02/02`; A3 |
 | `STOP-ENV-03` | catálogo ausente ou ilegível | `01/00`; `02/02` |
@@ -40,14 +40,14 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > ## PARADA DURA — STOP-IN-01
 >
 > **O que aconteceu:** o spec não tem a seção de use-case, ou ela está em branco, ou falta o marcador.
-> **Onde está:** no spec, antes do contrato. A seção esperada é "3. USE-CASE".
+> **Onde está:** no spec, antes do contrato. A seção esperada é "4. USE-CASE".
 > **Por que parou:** o procedimento precisa do use-case para inferir a entidade. Gate A.
 > **O que não foi executado:** o contrato não foi lido, nada foi derivado e nenhum comando do Maven foi rodado.
 >
 > **Opções de correção:**
-> 1. Acrescente a seção "3. USE-CASE" com o texto do caso. Exemplo: "O cliente faz um pedido."
+> 1. Acrescente a seção "4. USE-CASE" com o texto do caso. Exemplo: "O cliente faz um pedido."
 > 2. Acrescente o marcador `USE-CASE` à seção que já existe. Exemplo: `USE-CASE: o cliente faz um pedido`.
-> 3. Use o template de spec completo. Exemplo: copie as cinco entradas do template.
+> 3. Use o template de spec completo. Exemplo: copie as seis entradas do template.
 >
 > **Sugestão:** use a opção 1 se você tem o texto; use a opção 3 se quer garantir a estrutura.
 > **Como retomar:** salve o spec e recomece pelo Gate A do prompt de entrada (`01/00`).
@@ -64,7 +64,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > ## PARADA DURA — STOP-IN-02
 >
 > **O que aconteceu:** o spec não tem um contrato JSON válido; ele está ausente, em branco, vazio ou não é um objeto.
-> **Onde está:** na seção "4. CONTRATO JSON".
+> **Onde está:** na seção "5. CONTRATO JSON".
 > **Por que parou:** o contrato é a fonte da entidade e dos atributos. Gate B.
 > **O que não foi executado:** nada foi derivado; nenhum comando do Maven foi rodado.
 >
@@ -88,14 +88,14 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > ## PARADA DURA — STOP-IN-03
 >
 > **O que aconteceu:** o contrato aparece antes do use-case no spec.
-> **Onde está:** nas seções "3. USE-CASE" e "4. CONTRATO JSON".
+> **Onde está:** nas seções "4. USE-CASE" e "5. CONTRATO JSON".
 > **Por que parou:** o procedimento lê o use-case antes do contrato. Gate C.
 > **O que não foi executado:** nada foi derivado; nenhum comando do Maven foi rodado.
 >
 > **Opções de correção:**
-> 1. Mova a seção do contrato para depois do use-case. Exemplo: "3. USE-CASE" antes de "4. CONTRATO JSON".
-> 2. Mova a seção do use-case para antes do contrato. Exemplo: recorte e cole "3. USE-CASE" no topo.
-> 3. Refaga o spec na ordem do template. Exemplo: use as cinco entradas na ordem.
+> 1. Mova a seção do contrato para depois do use-case. Exemplo: "4. USE-CASE" antes de "5. CONTRATO JSON".
+> 2. Mova a seção do use-case para antes do contrato. Exemplo: recorte e cole "4. USE-CASE" no topo.
+> 3. Refaga o spec na ordem do template. Exemplo: use as seis entradas na ordem.
 >
 > **Sugestão:** use a opção 1; é a menor mudança.
 > **Como retomar:** salve o spec e recomece pelo Gate C do prompt de entrada (`01/00`).
@@ -112,7 +112,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > ## PARADA DURA — STOP-IN-04
 >
 > **O que aconteceu:** a pasta de destino está ausente ou é relativa. Ela tem `~`, marca de fim de arquivo ou fica dentro do archetype.
-> **Onde está:** na seção "5. PASTA DE DESTINO" do spec.
+> **Onde está:** na seção "6. PASTA DE DESTINO" do spec.
 > **Por que parou:** o procedimento não pode presumir destino. Gate D.
 > **O que não foi executado:** nada foi gerado; nenhum comando do Maven foi rodado.
 >
@@ -129,26 +129,26 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 ---
 ```
 
-**STOP-IN-05 — package base ausente ou ambíguo**
+**STOP-IN-05 — application name ausente/inválido ou package base explícito inválido**
 
 ```text
 ---
 > ## PARADA DURA — STOP-IN-05
 >
-> **O que aconteceu:** o package base está ausente ou há mais de um candidato.
-> **Onde está:** na seção "2. PACKAGE BASE" do spec.
-> **Por que parou:** o package base é obrigatório e não vem do contrato.
+> **O que aconteceu:** o application name está ausente ou inválido, ou o package base está inválido ou duplicado.
+> **Onde está:** nas entradas APPLICATION NAME e PACKAGE BASE do spec.
+> **Por que parou:** a identidade da aplicação precisa ser única e não vem da entidade.
 > **O que não foi executado:** nada foi derivado; nenhum comando do Maven foi rodado.
 >
 > **Opções de correção:**
-> 1. Declare um package base. Exemplo: `org.clinica`.
-> 2. Remova o nome da entidade do package. Exemplo: troque `org.clinica.cliente` por `org.clinica`.
-> 3. Escolha um dos candidatos. Exemplo: use `org.clinica` e descarte `org.loja`.
+> 1. Declare o application name. Exemplo: `petshop-feliz`.
+> 2. Corrija o application name. Exemplo: remova maiúsculas e underscores.
+> 3. Corrija o package base. Exemplo: troque `br.com.drantonio.medico` por `br.com.drantonio`.
 >
-> **Sugestão:** use a opção 1; o package base deve ser único e sem o nome da entidade.
+> **Sugestão:** use a opção 1; o application name é a identidade estável da aplicação.
 > **Como retomar:** salve o spec e recomece pela leitura da entrada.
-> **O que não fazer:** não use `org.clinica.cliente` como base; não deixe dois candidatos.
-> **Segurança:** não inclua dados sensíveis no package.
+> **O que não fazer:** não use o nome da entidade como application name. Não repita o nome da entidade no package base.
+> **Segurança:** não inclua dados sensíveis no application name.
 > **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
 ---
 ```
@@ -304,7 +304,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > ## PARADA DURA — STOP-DER-02
 >
 > **O que aconteceu:** um dos campos da entidade tem um nome ou um tipo que o sistema não aceita.
-> **Onde está:** no contrato que você enviou, na seção "4. CONTRATO JSON". O trecho com problema é: <segmento>.
+> **Onde está:** no contrato que você enviou, na seção "5. CONTRATO JSON". O trecho com problema é: <segmento>.
 > **Por que parou:** o sistema só aceita campos no formato "Tipo:nome" — por exemplo, "String:nome". O valor padrão "String:name" não serve, porque criaria um campo chamado "name" que não existe no seu contrato.
 > **O que não foi executado:** o comando do Maven não foi montado, nada foi gerado e nenhum arquivo foi criado.
 >
@@ -424,7 +424,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > ## PARADA DURA — STOP-CONF-01
 >
 > **O que aconteceu:** a pasta de destino ainda não existe.
-> **Onde está:** no caminho absoluto da seção "5. PASTA DE DESTINO".
+> **Onde está:** no caminho absoluto da seção "6. PASTA DE DESTINO".
 > **Por que parou:** o procedimento precisa da sua confirmação para criar a pasta.
 > **O que não foi executado:** nada foi gerado até você confirmar.
 >
