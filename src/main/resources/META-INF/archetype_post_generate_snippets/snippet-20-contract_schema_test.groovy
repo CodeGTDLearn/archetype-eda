@@ -13,7 +13,7 @@
 
 def contractSchemaTestPersisted = srcTestResources.resolve("contracts").resolve("contract.json").toFile().isFile()
 
-def contractSchemaTestFolder = srcTestJava
+def contractSchemaTestFolder = srcTestJava.resolve(project_package)
 if (entity_package_name != null && !entity_package_name.trim().isEmpty() && entity_package_name.trim() != 'null') {
     contractSchemaTestFolder = contractSchemaTestFolder.resolve(entity_package_name.trim())
 }

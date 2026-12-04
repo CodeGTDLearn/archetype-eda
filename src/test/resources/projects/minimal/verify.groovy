@@ -25,11 +25,11 @@ if (!projectRoot.exists()) projectRoot = basedirFile
         'ELK',
         'src/main/resources/logback-spring-config',
         'src/main/resources/logback-spring.xml',
-        'src/main/java/it/pkg/myentity/config/authentication',
-        'src/main/java/it/pkg/myentity/config/properties/ApplicationProperties.java',
-        'src/main/java/it/pkg/myentity/config/properties/ApplicationPropertiesRecord.java',
-        'src/main/java/it/pkg/myentity/config/properties/list_properties',
-        'src/main/java/it/pkg/myentity/config/properties/map_properties',
+        'src/main/java/it/pkg/config/authentication',
+        'src/main/java/it/pkg/config/properties/ApplicationProperties.java',
+        'src/main/java/it/pkg/config/properties/ApplicationPropertiesRecord.java',
+        'src/main/java/it/pkg/config/properties/list_properties',
+        'src/main/java/it/pkg/config/properties/map_properties',
         'src/main/resources/properties'
 ].each { String rel ->
     File f = new File(projectRoot, rel)
@@ -42,7 +42,7 @@ if (!projectRoot.exists()) projectRoot = basedirFile
 // the entity and the starter survive
 [
         'src/main/java/it/pkg/myentity/MyEntity.java',
-        'src/main/java/it/pkg/myentity/ApiStarter.java'
+        'src/main/java/it/pkg/ApiStarter.java'
 ].each { String rel ->
     File f = new File(projectRoot, rel)
     if (!f.isFile()) {

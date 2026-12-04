@@ -5,8 +5,8 @@
 // OWNER: the MAP sub-module test cases and test resources.
 if (enable_binding_external_properties_tests == 'true' && enable_map_binding_external_properties == 'false') {
 
-    deleteFolder(srcTestJavaEntityConfigPropertiesMapFolder.toFile())
-    log_text += "\nFOLDER_BINDING_PROPERTIES_MAP_TEST:\n $srcTestJavaEntityConfigPropertiesMapFolder\n"
+    deleteFolder(srcTestJavaConfigPropertiesMapFolder.toFile())
+    log_text += "\nFOLDER_BINDING_PROPERTIES_MAP_TEST:\n $srcTestJavaConfigPropertiesMapFolder\n"
 
     List<String> filesToDeleteResources = binding_test_resource_artifacts.map.properties
 

@@ -6,10 +6,10 @@
 if (enable_binding_external_properties == 'true' && enable_map_binding_external_properties == 'false') {
 
     List<String> filesToDelete = binding_source_artifacts.map.root
-    deleteFilesFromListFromFolder(srcMainJavaEntityConfigPropertiesMapFolder, filesToDelete)
-    deleteFolder(srcMainJavaEntityConfigPropertiesMapFolder.toFile())
+    deleteFilesFromListFromFolder(srcMainJavaConfigPropertiesMapFolder, filesToDelete)
+    deleteFolder(srcMainJavaConfigPropertiesMapFolder.toFile())
     log_text += "\nMAP_BINDING_PROPERTY:\n " +
-            filesToDelete.toString() + "\n $srcMainJavaEntityConfigPropertiesMapFolder\n"
+            filesToDelete.toString() + "\n $srcMainJavaConfigPropertiesMapFolder\n"
 
 
     List<String> filesToDeleteResources = binding_resource_artifacts.map.properties

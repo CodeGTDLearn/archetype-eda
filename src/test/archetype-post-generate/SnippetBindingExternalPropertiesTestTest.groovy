@@ -2,7 +2,7 @@ def h = new GroovyClassLoader(this.class.classLoader).parseClass(new File("src/t
 int failures = 0
 def check = { String n, boolean c -> if (c) { println "PASS: ${n}" } else { println "FAIL: ${n}"; failures++ } }
 
-def base = "src/test/java/myentity/config/properties"
+def base = "src/test/java/it/pkg/config/properties"
 def seed = { File root ->
     ["ApplicationPropertiesRecordTest.java", "ApplicationPropertiesRecordValidationTest.java",
      "ApplicationPropertiesTest.java", "ApplicationPropertiesValidationTest.java"].each { h.seed(root, "${base}/${it}", "x") }

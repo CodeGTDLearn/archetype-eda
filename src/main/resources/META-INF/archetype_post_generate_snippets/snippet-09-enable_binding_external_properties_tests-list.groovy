@@ -5,8 +5,8 @@
 // OWNER: the LIST sub-module test cases and test resources.
 if (enable_binding_external_properties_tests == 'true' && enable_list_binding_external_properties == 'false') {
 
-    deleteFolder(srcTestJavaEntityConfigPropertiesListFolder.toFile())
-    log_text += "\nFOLDER_BINDING_PROPERTIES_LIST_TEST:\n $srcTestJavaEntityConfigPropertiesListFolder\n"
+    deleteFolder(srcTestJavaConfigPropertiesListFolder.toFile())
+    log_text += "\nFOLDER_BINDING_PROPERTIES_LIST_TEST:\n $srcTestJavaConfigPropertiesListFolder\n"
 
     List<String> filesToDeleteResources = binding_test_resource_artifacts.list.properties
 

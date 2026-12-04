@@ -70,10 +70,10 @@ if (!entitySource.contains('import it.pkg.domain.StatusPedido;')) {
     )
 }
 
-if (!entitySource.contains('import it.pkg.contractentity.config.properties.credentials.AdminCredentials;')) {
+if (!entitySource.contains('import it.pkg.config.properties.credentials.AdminCredentials;')) {
     throw new IllegalStateException(
         "verify.groovy: the entity must import the referenced type " +
-        "'it.pkg.contractentity.config.properties.credentials.AdminCredentials'. " +
+        "'it.pkg.config.properties.credentials.AdminCredentials'. " +
         "Generated entity: ${entityFile.path}"
     )
 }
@@ -154,7 +154,7 @@ if (domainFolder.isDirectory()) {
 // The referenced (existing) class keeps its own source: it is NOT turned into
 // an enum and it is NOT overwritten.
 def referencedClass = new File(projectRoot,
-        "src/main/java/${packagePath}/config/properties/credentials/AdminCredentials.java")
+        "src/main/java/it/pkg/config/properties/credentials/AdminCredentials.java")
 if (!referencedClass.isFile()) {
     throw new IllegalStateException(
         "verify.groovy: the referenced class was not found in the generated project: ${referencedClass.path}"
@@ -166,7 +166,7 @@ if (referencedSource.contains('public enum AdminCredentials')) {
         "verify.groovy: a referenced class MUST NOT be generated as an enum: ${referencedClass.path}"
     )
 }
-if (!referencedSource.contains('package it.pkg.contractentity.config.properties.credentials;')) {
+if (!referencedSource.contains('package it.pkg.config.properties.credentials;')) {
     throw new IllegalStateException(
         "verify.groovy: the referenced class was overwritten: ${referencedClass.path}"
     )

@@ -393,7 +393,7 @@ if ($commitStyle -eq 'snapshot') {
             $annotation = ''
             if ($optionalStep -and $step -eq $optionalStep) { $annotation = " (Opcional: $Optional)" }
             elseif ($mandatoryStep -and $step -eq $mandatoryStep) { $annotation = " (Obrigatório: $Mandatory)" }
-            $lines += (' ' * ($i + 2)) + $icon + ' ' + $step + $annotation
+            $lines += (' ' * $i) + $icon + ' ' + $step + $annotation
         }
         return $lines
     }

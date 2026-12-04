@@ -22,9 +22,12 @@ properties.put("entity_package_name", "myentity")
 def binding = new Binding()
 binding.setVariable("request", [outputDirectory: root.parentFile.absolutePath, artifactId: root.name])
 binding.setVariable("properties", properties)
-def names = ["projectRootFolder", "srcMainJava", "srcMainJavaEntityFolder", "srcMainResources",
-             "srcMainResourcesProperties", "srcTestJava", "srcTestResources",
-             "srcTestJavaEntityConfigPropertiesFolder", "filePathAppKey", "filePathAppPub",
+def names = ["projectRootFolder", "srcMainJava", "srcMainJavaBaseFolder", "srcMainJavaConfigFolder",
+             "srcMainJavaEntityFolder", "srcMainJavaConfigPropertiesFolder",
+             "srcMainJavaConfigPropertiesListFolder", "srcMainJavaConfigPropertiesMapFolder",
+             "srcMainResources", "srcMainResourcesProperties", "srcTestJava", "srcTestResources",
+             "srcTestJavaConfigPropertiesFolder", "srcTestJavaConfigPropertiesListFolder",
+             "srcTestJavaConfigPropertiesMapFolder", "filePathAppKey", "filePathAppPub",
              "folderJwtPath", "logbackAppenderSmtpPathFile", "logbackAppenderRolFilePathFile",
              "rootGitIgnoreFile", "rootGitFolder", "rootDockerFolder", "rootELKFolder", "log_text"]
 def capture = "captured = [" + names.collect { "${it}: ${it}" }.join(", ") + "]"
@@ -35,23 +38,29 @@ def eq = { String name, String expected -> p[name]?.toString()?.replace('\\', '/
 
 check("1.1 projectRootFolder points to the generated project", eq("projectRootFolder", root.absolutePath))
 check("1.2 srcMainJava", eq("srcMainJava", "${root.absolutePath}/src/main/java"))
-check("1.3 srcMainJavaEntityFolder", eq("srcMainJavaEntityFolder", "${root.absolutePath}/src/main/java/it/pkg/myentity"))
-check("1.4 srcMainResources", eq("srcMainResources", "${root.absolutePath}/src/main/resources"))
-check("1.5 srcMainResourcesProperties", eq("srcMainResourcesProperties", "${root.absolutePath}/src/main/resources/properties"))
-check("1.6 srcTestJava", eq("srcTestJava", "${root.absolutePath}/src/test/java"))
-check("1.7 srcTestResources", eq("srcTestResources", "${root.absolutePath}/src/test/resources"))
-check("1.8 srcTestJavaEntityConfigPropertiesFolder",
-        eq("srcTestJavaEntityConfigPropertiesFolder", "${root.absolutePath}/src/test/java/myentity/config/properties"))
-check("1.9 the JWT key path lives under security/", eq("filePathAppKey", "${root.absolutePath}/src/main/resources/security/appJwt.key"))
-check("1.10 the JWT pub path lives under security/", eq("filePathAppPub", "${root.absolutePath}/src/main/resources/security/appJwt.pub"))
-check("1.11 folderJwtPath", eq("folderJwtPath", "${root.absolutePath}/src/main/java/it/pkg/myentity/config/authentication"))
-check("1.12 logback smtp appender path", eq("logbackAppenderSmtpPathFile", "${root.absolutePath}/src/main/resources/logback-spring-config/appender-smtp-email.xml"))
-check("1.13 logback rolling-file appender path", eq("logbackAppenderRolFilePathFile", "${root.absolutePath}/src/main/resources/logback-spring-config/appender-rolfile-file.xml"))
-check("1.14 rootGitIgnoreFile points to the generated 'gitignore'", eq("rootGitIgnoreFile", "${root.absolutePath}/gitignore"))
-check("1.15 rootGitFolder", eq("rootGitFolder", "${root.absolutePath}/git_temp"))
-check("1.16 rootDockerFolder", eq("rootDockerFolder", "${root.absolutePath}/docker"))
-check("1.17 rootELKFolder", eq("rootELKFolder", "${root.absolutePath}/ELK"))
-check("1.18 the log buffer starts with the post-processor header",
+check("1.3 srcMainJavaBaseFolder", eq("srcMainJavaBaseFolder", "${root.absolutePath}/src/main/java/it/pkg"))
+check("1.4 srcMainJavaConfigFolder", eq("srcMainJavaConfigFolder", "${root.absolutePath}/src/main/java/it/pkg/config"))
+check("1.5 srcMainJavaEntityFolder", eq("srcMainJavaEntityFolder", "${root.absolutePath}/src/main/java/it/pkg/myentity"))
+check("1.6 srcMainJavaConfigPropertiesFolder", eq("srcMainJavaConfigPropertiesFolder", "${root.absolutePath}/src/main/java/it/pkg/config/properties"))
+check("1.7 srcMainJavaConfigPropertiesListFolder", eq("srcMainJavaConfigPropertiesListFolder", "${root.absolutePath}/src/main/java/it/pkg/config/properties/list_properties"))
+check("1.8 srcMainJavaConfigPropertiesMapFolder", eq("srcMainJavaConfigPropertiesMapFolder", "${root.absolutePath}/src/main/java/it/pkg/config/properties/map_properties"))
+check("1.9 srcMainResources", eq("srcMainResources", "${root.absolutePath}/src/main/resources"))
+check("1.10 srcMainResourcesProperties", eq("srcMainResourcesProperties", "${root.absolutePath}/src/main/resources/properties"))
+check("1.11 srcTestJava", eq("srcTestJava", "${root.absolutePath}/src/test/java"))
+check("1.12 srcTestResources", eq("srcTestResources", "${root.absolutePath}/src/test/resources"))
+check("1.13 srcTestJavaConfigPropertiesFolder", eq("srcTestJavaConfigPropertiesFolder", "${root.absolutePath}/src/test/java/it/pkg/config/properties"))
+check("1.14 srcTestJavaConfigPropertiesListFolder", eq("srcTestJavaConfigPropertiesListFolder", "${root.absolutePath}/src/test/java/it/pkg/config/properties/list_properties"))
+check("1.15 srcTestJavaConfigPropertiesMapFolder", eq("srcTestJavaConfigPropertiesMapFolder", "${root.absolutePath}/src/test/java/it/pkg/config/properties/map_properties"))
+check("1.16 the JWT key path lives under security/", eq("filePathAppKey", "${root.absolutePath}/src/main/resources/security/appJwt.key"))
+check("1.17 the JWT pub path lives under security/", eq("filePathAppPub", "${root.absolutePath}/src/main/resources/security/appJwt.pub"))
+check("1.18 folderJwtPath lives in the shared core", eq("folderJwtPath", "${root.absolutePath}/src/main/java/it/pkg/config/authentication"))
+check("1.19 logback smtp appender path", eq("logbackAppenderSmtpPathFile", "${root.absolutePath}/src/main/resources/logback-spring-config/appender-smtp-email.xml"))
+check("1.20 logback rolling-file appender path", eq("logbackAppenderRolFilePathFile", "${root.absolutePath}/src/main/resources/logback-spring-config/appender-rolfile-file.xml"))
+check("1.21 rootGitIgnoreFile points to the generated 'gitignore'", eq("rootGitIgnoreFile", "${root.absolutePath}/gitignore"))
+check("1.22 rootGitFolder", eq("rootGitFolder", "${root.absolutePath}/git_temp"))
+check("1.23 rootDockerFolder", eq("rootDockerFolder", "${root.absolutePath}/docker"))
+check("1.24 rootELKFolder", eq("rootELKFolder", "${root.absolutePath}/ELK"))
+check("1.25 the log buffer starts with the post-processor header",
         p["log_text"]?.toString()?.contains("ARCHETYPE-POST-GENERATE LOG:  STARTING"))
 
 println ""

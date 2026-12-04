@@ -6,10 +6,10 @@
 if (enable_binding_external_properties == 'true' && enable_list_binding_external_properties == 'false') {
 
     List<String> filesToDelete = binding_source_artifacts.list.root
-    deleteFilesFromListFromFolder(srcMainJavaEntityConfigPropertiesListFolder, filesToDelete)
-    deleteFolder(srcMainJavaEntityConfigPropertiesListFolder.toFile())
+    deleteFilesFromListFromFolder(srcMainJavaConfigPropertiesListFolder, filesToDelete)
+    deleteFolder(srcMainJavaConfigPropertiesListFolder.toFile())
     log_text += "\nLIST_BINDING_PROPERTY:\n " +
-            filesToDelete.toString() + "\n $srcMainJavaEntityConfigPropertiesListFolder\n"
+            filesToDelete.toString() + "\n $srcMainJavaConfigPropertiesListFolder\n"
 
 
     List<String> filesToDeleteResources = binding_resource_artifacts.list.properties

@@ -7,6 +7,6 @@
     { "name": "createdAt", "type": "java.time.Instant" },
     { "name": "status", "type": "it.pkg.domain.StatusPedido", "value": "ATIVO", "enumValues": ["ATIVO", "CANCELADO"] },
     { "name": "situacao", "type": "it.pkg.contractentity.Situacao", "value": "ABERTA" },
-    { "name": "credenciais", "type": "it.pkg.contractentity.config.properties.credentials.AdminCredentials" }
+    { "name": "credenciais", "type": "it.pkg.config.properties.credentials.AdminCredentials" }
   ]
 }

@@ -23,11 +23,11 @@ if (!projectRoot.exists()) projectRoot = basedirFile
         'ELK',
         'src/main/resources/logback-spring-config',
         'src/main/resources/logback-spring.xml',
-        'src/main/java/it/pkg/myentity/config/authentication',
-        'src/main/java/it/pkg/myentity/config/properties/ApplicationProperties.java',
-        'src/main/java/it/pkg/myentity/config/properties/ApplicationPropertiesRecord.java',
-        'src/main/java/it/pkg/myentity/config/properties/list_properties',
-        'src/main/java/it/pkg/myentity/config/properties/map_properties',
+        'src/main/java/it/pkg/config/authentication',
+        'src/main/java/it/pkg/config/properties/ApplicationProperties.java',
+        'src/main/java/it/pkg/config/properties/ApplicationPropertiesRecord.java',
+        'src/main/java/it/pkg/config/properties/list_properties',
+        'src/main/java/it/pkg/config/properties/map_properties',
         'src/main/resources/properties'
 ].each { String rel ->
     File f = new File(projectRoot, rel)
@@ -43,6 +43,11 @@ File entity = new File(projectRoot, 'src/main/java/it/pkg/myentity/MyEntity.java
 if (!entity.isFile()) {
     throw new IllegalStateException(
             "verify.groovy: the entity was not generated: ${entity.path}")
+}
+File starter = new File(projectRoot, 'src/main/java/it/pkg/ApiStarter.java')
+if (!starter.isFile()) {
+    throw new IllegalStateException(
+            "verify.groovy: the starter was not generated: ${starter.path}")
 }
 
 // the pom carries the java version of the fixture

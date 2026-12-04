@@ -286,7 +286,7 @@ def _flow_lines(phase: str, mandatory: str, optional: str) -> list[str]:
             annotation = f" (Opcional: {optional})"
         elif mandatory_step and step == mandatory_step:
             annotation = f" (Obrigatório: {mandatory})"
-        lines.append(" " * (index + 2) + icon + " " + step + annotation)
+        lines.append(" " * index + icon + " " + step + annotation)
     return lines
 
 

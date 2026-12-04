@@ -753,7 +753,8 @@
 - Um app = um Application Name = um Artifact ID = um jar.
 - N entidades = N pacotes de domínio dentro do mesmo app.
 - Cada entidade é gerada com o mesmo Application Name; mudam apenas `entity_name` e `entity_package_name`.
-- O archetype gera um app por execução. A divisão em N bibliotecas (C1) ou N pacotes (C2) é decisão posterior.
+- **C2 é a topologia inicial**: uma aplicação, um `pom.xml`, a infraestrutura compartilhada uma vez e a primeira funcionalidade como pacote.
+- **C1 é extração futura**: cada parte vira uma biblioteca Maven; não é o que esta geração produz.
 - Docker é opcional. O `container_name` atual é fixo/comentado e não entra nesta convenção.
 
 | Topologia | Apps | Módulos | Jars | É monolito modular? |
@@ -763,7 +764,7 @@
 | A | N | N apps independentes | N | Não |
 | B | N + POM raiz | N apps | N | Não |
 
-> C1 e C2 são topologias de monolito modular. O archetype atual gera um app; a divisão em N bibliotecas ou N pacotes é decisão posterior.
+> C1 e C2 são topologias de monolito modular. **C2 é a topologia inicial**: uma aplicação, um `pom.xml`, a infraestrutura compartilhada uma vez e a primeira funcionalidade como pacote. **C1 é extração futura**: cada parte vira uma biblioteca Maven; não é o que esta geração produz.
 
 <a id="modularizacao-da-aplicacao-os-nomes-que-nao-sao-a-mesma-coisa" name="modularizacao-da-aplicacao-os-nomes-que-nao-sao-a-mesma-coisa"></a>
 ### 2) Os nomes que não são a mesma coisa <a href="#indice">↑ topo</a>
@@ -779,6 +780,33 @@
 - `artifactId` nunca é `entity_name`.
 - `package base` nunca é o pacote da entidade.
 - `entity_package_name` pode ser explícito no contrato; senão deriva de `entity_name`.
+- O `PACKAGE BASE` é o prefixo de **duas** partes:
+  - o **núcleo compartilhado**: `<PACKAGE BASE>/...` (entrada, `config/authentication`, `config/properties`, `config/routes`);
+  - a **funcionalidade**: `<PACKAGE BASE>.<entity_package_name>` (entidade, CRUD, autenticação vinculada, testes de contrato).
+- `PACKAGE BASE` nunca termina em `.<entity_package_name>` (STOP-IN-05).
+
+### 2.1) Núcleo e funcionalidade <a href="#indice">↑ topo</a>
+
+```text
+<PACKAGE BASE>/
+├── ApiStarter.java                  # 1 entrada, cobre a aplicação
+├── config/
+│   ├── authentication/              # 4 peças genéricas
+│   ├── properties/                  # binding + credenciais
+│   └── routes/                      # definições compartilhadas
+└── <entity_package_name>/           # 1 funcionalidade
+    ├── <Entity>.java + CRUD
+    ├── <Entity>AuthenticationRepository.java
+    ├── <Entity>UserDetails.java
+    └── <Entity>UserDetailsService.java
+```
+
+- O CRUD, seus controllers e endpoints ficam na funcionalidade.
+- A configuração e as definições de rotas compartilhadas ficam no núcleo.
+- A autenticação tem 4 peças genéricas no núcleo e 3 vinculadas à entidade na funcionalidade.
+- A funcionalidade **não** tem pasta `config/`.
+- A pasta de rotas chama-se `routes` e o pacote é `<PACKAGE BASE>.config.routes`.
+- Com `enable_jwt_authentication=false`, as 7 peças e as 2 chaves não existem.
 
 <a id="modularizacao-da-aplicacao-regras-de-inferencia-do-pacote" name="modularizacao-da-aplicacao-regras-de-inferencia-do-pacote"></a>
 ### 3) Regras de inferência do pacote <a href="#indice">↑ topo</a>
@@ -2136,7 +2164,7 @@ if (keep_binding_properties == 'false') {
 ### 2.1) SCHEMA TEST ENTIDADE-CONTRATO (gerado na aplicacao) <a href="#indice">↑ topo</a>
 
   * **Premissa**: o schema test e um artefato DA APLICACAO GERADA. O archetype apenas o materializa/remove e verifica a entrega.
-  * **Ativacao derivada** (sem flag nova): o pacote `src/test/java/<entity_package>/contract/` so existe quando `enable_folder_src_test_java=true` **e** `src/test/resources/contracts/contract.json` foi persistido. Caso contrario, `snippet-20-contract_schema_test.groovy` remove o pacote.
+  * **Ativacao derivada** (sem flag nova): o pacote `src/test/java/<PACKAGE BASE>/<entity_package_name>/contract/` so existe quando `enable_folder_src_test_java=true` **e** `src/test/resources/contracts/contract.json` foi persistido. É o **único** local dos testes de contrato. Caso contrario, `snippet-20-contract_schema_test.groovy` remove o pacote.
   * **Conteudo**: um arquivo de teste por sujeito - campos simples, cada tipo aninhado e cada enum - mais os arquivos das regras transversais (id tecnico, campos excedentes, round-trip, contrato salvo, contrato malformado, normalizacao de chaves, mapeamento de tipos e reconciliacao de aninhados/enums). Apoio: classes pequenas de leitura de campos, do contrato, de normalizacao de chaves e de navegacao.
   * **Execucao**: pelo ciclo de testes da propria aplicacao (`mvnw test`), para sempre. Cada divergencia produz uma falha propria, agrupada no arquivo de regra, em ordem deterministica, com atributo, tipo esperado/encontrado, direcao (contrato->entidade ou entidade->contrato) e caminho hierarquico.
   * **Regras espelhadas**: `llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03` (atributos, precedência `attributes` > `fields` > topo), `04` (sistema de tipos e enums) e `05` (modelo aninhado até 25 níveis) — e a regra do `id` em `03` §1.3, que espelha a descrição de `custom_entity_attributes_list` no catálogo (`id` → `<entidade>Id`, campo técnico, fora de `custom_entity_attributes_list`).
@@ -2768,7 +2796,7 @@ C:\Temp\eda-005-destino-d
 
 * **`enable_jwt_authentication`**
   * Padrão: `false`
-  * Efeito: quando `false`, o pós-processador **deleta** a pasta `authentication/` (dentro de `<Entity>/config/`) e os arquivos `security/appJwt.key` e `security/appJwt.pub` de `src/main/resources/security/`.
+  * Efeito: quando `false`, o pós-processador **deleta** a pasta `<PACKAGE BASE>/config/authentication/`, os arquivos `<Entity>AuthenticationRepository.java`, `<Entity>UserDetails.java` e `<Entity>UserDetailsService.java` da funcionalidade, e `security/appJwt.key` / `security/appJwt.pub`.
   * Efeito no `pom.xml`: quando `true`, o template **injeta** `spring-boot-starter-security`, `spring-security-test` (scope `test`) e `spring-boot-starter-oauth2-resource-server`.
   * Sem dependência.
 
@@ -2887,7 +2915,7 @@ C:\Temp\eda-005-destino-d
 
 * **`enable_binding_external_properties_tests`**
   * Padrão: `false`
-  * Efeito: quando `false`, deleta `src/test/java/<Entity>/config/properties/` e `src/test/resources/properties/` inteiros.
+  * Efeito: quando `false`, deleta `src/test/java/<PACKAGE BASE>/config/properties/` e `src/test/resources/properties/` inteiros.
   * **Depende de:** `enable_folder_src_test_java = true` **E** pelo menos um sub-módulo de binding ligado
 
 <a id="flags-do-mvn-archetype-generate-estrutura-de-testes" name="flags-do-mvn-archetype-generate-estrutura-de-testes"></a>
@@ -2896,6 +2924,7 @@ C:\Temp\eda-005-destino-d
 * **`enable_folder_src_test_java`**
   * Padrão: `false`
   * Efeito: quando `false`, deleta `src/test/java/` e `src/test/resources/` inteiros.
+    Com a árvore ligada, os testes de configuração ficam em `src/test/java/<PACKAGE BASE>/config/properties/` e os de contrato em `src/test/java/<PACKAGE BASE>/<entity_package_name>/contract/`.
     Quando `true`, o `pom.xml` gerado recebe `h2` (scope `runtime`) e
     `spring-boot-starter-test` (scope `test`).
     Sem dependência.

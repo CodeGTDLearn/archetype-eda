@@ -13,4 +13,4 @@ import java.nio.file.Path
 
 Path filePathAppKey = srcMainResources.resolve("security/appJwt.key")
 Path filePathAppPub = srcMainResources.resolve("security/appJwt.pub")
-Path folderJwtPath = srcMainJavaEntityConfigFolder.resolve(authentication_folder)
+Path folderJwtPath = srcMainJavaConfigFolder.resolve(authentication_folder)

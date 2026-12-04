@@ -61,12 +61,29 @@ if (!appPropertiesSource.contains('jwt.public.key=classpath:security/appJwt.pub'
 }
 
 def securityConfig = new File(projectRoot,
-        'src/main/java/it/pkg/myentity/config/authentication/MyEntitySecurityConfig.java')
+        'src/main/java/it/pkg/config/authentication/SecurityConfig.java')
 if (!securityConfig.isFile()) {
     throw new IllegalStateException(
         "verify.groovy: the SecurityConfig was NOT kept for enable_jwt_authentication=true. " +
         "Expected: ${securityConfig.path}"
     )
+}
+
+// 4 generic pieces in the shared core + 3 entity-bound pieces in the feature
+[
+        'src/main/java/it/pkg/config/authentication/AuthenticationController.java',
+        'src/main/java/it/pkg/config/authentication/AuthenticationService.java',
+        'src/main/java/it/pkg/config/authentication/JwtService.java',
+        'src/main/java/it/pkg/config/authentication/SecurityConfig.java',
+        'src/main/java/it/pkg/myentity/MyEntityAuthenticationRepository.java',
+        'src/main/java/it/pkg/myentity/MyEntityUserDetails.java',
+        'src/main/java/it/pkg/myentity/MyEntityUserDetailsService.java'
+].each { String rel ->
+    File f = new File(projectRoot, rel)
+    if (!f.isFile()) {
+        throw new IllegalStateException(
+            "verify.groovy: the authentication piece must be kept: '${rel}'. Project: ${projectRoot.path}")
+    }
 }
 
 
