@@ -384,4 +384,4 @@ Task: "T030 ReadmeConsistencyTest.groovy"
 
 ## Phase 7: Convergence
 
-- [ ] T055 Atualizar `src/test/resources/projects/custom-attributes/sample-contract-for-archetype-test.json` para declarar o atributo `credenciais` com o tipo `it.pkg.config.properties.credentials.AdminCredentials`, removendo a referência ao caminho antigo `it.pkg.contractentity.config.properties.credentials`, per FR-014/SC-012 (partial)
+- [X] T055 Atualizar `src/test/resources/projects/custom-attributes/sample-contract-for-archetype-test.json` para declarar o atributo `credenciais` com o tipo `it.pkg.config.properties.credentials.AdminCredentials`, removendo a referência ao caminho antigo `it.pkg.contractentity.config.properties.credentials`, per FR-014/SC-012 (partial)
