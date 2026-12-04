@@ -8,6 +8,14 @@
 
 **Input**: User description: "Fase 2 do roadmap C2: um archetype parcial standalone que acrescenta uma nova funcionalidade a um app C2 existente, sem recriar app, POM, entrada, configuração, rotas compartilhadas ou autenticação; reutiliza 9 opções existentes; mantém 35 opções e 18 conjuntos de arquivos no shell; contrato por funcionalidade; guarda de pacote; testes, fixture, teste ponta a ponta, integração contínua e documentação corrente, em 12 fases."
 
+## Clarifications
+
+### Session 2026-12-04
+
+- Q: O parcial deve gerar peças de autenticação vinculadas à entidade ao acrescentar uma funcionalidade? → A: Não; a funcionalidade nova é só CRUD e a autenticação permanece no shell.
+- Q: O conjunto de teste do parcial deve conter apenas os 10 arquivos de contrato ou também os testes espelhados da funcionalidade? → A: Apenas os 10 arquivos de contrato.
+- Q: O que o parcial deve fazer quando a aplicação existente foi gerada sem pasta de testes? → A: Falhar com mensagem clara e limpar o que gerou, preservando a escolha da aplicação.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Fase 1 — Geração parcial mínima ponta a ponta (Priority: P1)
@@ -113,13 +121,13 @@ Como mantenedor do gerador, quando o parcial é executado, quero que o POM míni
 
 ### User Story 4 - Fase 4 — Modelos completos da funcionalidade (Priority: P4)
 
-Como desenvolvedor da funcionalidade, quando o pacote é gerado, quero receber entidade, CRUD (Create, Read, Update, Delete: criar, ler, atualizar e apagar registros), endpoints, peças de autenticação vinculadas à entidade e testes espelhados, para começar a trabalhar sem montar estrutura à mão.
+Como desenvolvedor da funcionalidade, quando o pacote é gerado, quero receber entidade, CRUD (Create, Read, Update, Delete: criar, ler, atualizar e apagar registros) e endpoints, para começar a trabalhar sem montar estrutura à mão.
 
 **Why this priority**: é o conteúdo que dá utilidade ao pacote novo. Sem ele, o parcial só cria uma pasta vazia.
 
 **Independent Test**: gerar uma funcionalidade rica com e sem lombok e conferir compilação, rotas e ausência de duplicação.
 
-**Objetivo**: gerar o pacote da funcionalidade com entidade, CRUD, endpoints, peças de autenticação vinculadas à entidade e testes espelhados, respeitando as opções.
+**Objetivo**: gerar o pacote da funcionalidade com entidade, CRUD e endpoints, respeitando as opções e sem gerar autenticação.
 
 **O que entra**:
 
@@ -241,7 +249,7 @@ Como operador, quando informo um pacote base (prefixo dos pacotes da aplicação
 
 **Independent Test**: executar o parcial com pacote divergente numa aplicação com arquivos pré-existentes e conferir falha, limpeza e preservação.
 
-**Objetivo**: impedir que uma geração parcial escreva numa aplicação cujo pacote base não coincide com o pacote pedido.
+**Objetivo**: impedir que uma geração parcial escreva numa aplicação incompatível, seja por pacote base divergente, seja por ausência de pasta de testes.
 
 **O que entra**:
 
@@ -249,11 +257,12 @@ Como operador, quando informo um pacote base (prefixo dos pacotes da aplicação
 - Comparação com o pacote informado.
 - Em divergência ou ausência, remoção apenas dos 4 arquivos principais e dos 10 arquivos de contrato recém-gerados.
 - Remoção de diretórios vazios.
+- Verificação da presença da pasta de testes, reaproveitando a mesma limpeza segura.
 - Falha explícita.
 
 **O que fica para a fase seguinte**: a migração do shell para o novo local do contrato.
 
-**Resultado mensurável**: 0 arquivos inesperados apagados; 0 pacotes parciais deixados para trás; falha com mensagem clara.
+**Resultado mensurável**: 0 arquivos inesperados apagados; 0 pacotes parciais deixados para trás; 0 estruturas de teste criadas em aplicação sem pasta de testes; falha com mensagem clara.
 
 **Aceite**: cenário com arquivos pré-existentes e pacote divergente termina em falha, mantém os arquivos pré-existentes e remove só o que o parcial acabou de gerar.
 
@@ -262,6 +271,7 @@ Como operador, quando informo um pacote base (prefixo dos pacotes da aplicação
 1. **Given** uma aplicação com pacote A, **When** o parcial é executado com pacote B, **Then** a execução falha com mensagem clara.
 2. **Given** arquivos pré-existentes na aplicação, **When** a falha acontece, **Then** os arquivos pré-existentes permanecem intactos.
 3. **Given** o pacote divergente, **When** a limpeza termina, **Then** os 4 arquivos principais e os 10 de contrato gerados na execução não existem e os diretórios vazios foram removidos.
+4. **Given** uma aplicação sem pasta de testes, **When** o parcial é executado, **Then** a execução falha e os arquivos gerados são removidos.
 
 ---
 
@@ -406,7 +416,7 @@ Como mantenedor do gerador, quando a Fase 2 termina, quero um cenário completo 
 - A entrada da aplicação não existe: a guarda trata como pacote ausente e falha.
 - entity_package_name contém ponto: a validação falha e limpa os arquivos gerados.
 - O contrato não informa Long:id: a verificação de correspondência entre contrato e modelo falha.
-- A pasta de testes da aplicação está desligada: o parcial não declara essa opção; o cenário de aceite usa a pasta ligada e esse caso fica fora do aceite.
+- A pasta de testes da aplicação está desligada: o parcial falha com mensagem clara e limpa o que gerou, sem criar estrutura de testes.
 - A autenticação está desligada na aplicação: o parcial não gera autenticação nova e não recria chaves.
 - A geração é repetida com o mesmo nome de entidade: a segunda execução falha por arquivo existente.
 - O módulo do parcial está desatualizado no repositório local de artefatos: uma reinstalação limpa deve ser confirmada antes de culpar o código.
@@ -430,8 +440,8 @@ Como mantenedor do gerador, quando a Fase 2 termina, quero um cenário completo 
 - **FR-008**: O descritor do parcial MUST ser marcado como parcial e MUST declarar os dois conjuntos de arquivos, um principal e um de teste, ambos filtrados e empacotados.
 - **FR-009**: As 9 opções reutilizadas MUST ser entity_name, entity_package_name, enable_custom_entity_attributes, custom_entity_attributes_list, custom_entity_attribute_imports, contract_enum_definitions, contract_nested_type_definitions, entity_contract_file_path e enable_lombok_support.
 - **FR-010**: Os valores padrão do parcial MUST espelhar os do shell, inclusive enable_custom_entity_attributes=false.
-- **FR-011**: O conjunto principal MUST gerar entidade, CRUD, endpoints, peças de autenticação vinculadas à entidade e testes espelhados.
-- **FR-012**: O conjunto de teste MUST gerar os 10 arquivos de contrato.
+- **FR-011**: O conjunto principal MUST gerar entidade, CRUD e endpoints; MUST NOT gerar peças de autenticação nem testes.
+- **FR-012**: O conjunto de teste MUST gerar os 10 arquivos de contrato e MUST NOT gerar outros testes.
 - **FR-013**: A funcionalidade gerada MUST NOT conter pasta de configuração.
 - **FR-014**: Os nomes das pastas de rotas MUST coincidir com os nomes dos pacotes.
 - **FR-015**: O POM mínimo mesclado MUST conter apenas modelVersion, coordenadas e packaging; MUST NOT trazer propriedades, dependências, seções de build, perfis ou relatórios do módulo.
@@ -462,6 +472,7 @@ Como mantenedor do gerador, quando a Fase 2 termina, quero um cenário completo 
 - **FR-040**: A feature MUST NOT antecipar a Fase 3 do roadmap (fonte única dos modelos) nem a Fase 4 (oráculo de paridade entre caminho completo e parcial).
 - **FR-041**: A feature MUST NOT entregar C1 (topologia em que cada parte é uma biblioteca separada), geração de múltiplas funcionalidades por execução ou migração de aplicações.
 - **FR-042**: A fixture de contrato MUST permanecer com 43 testes verdes após a migração do shell.
+- **FR-043**: Quando a aplicação de destino não tiver pasta de testes, o parcial MUST falhar com mensagem que informe a ausência da pasta e MUST remover apenas os arquivos que gerou.
 
 ### Key Entities
 
@@ -503,7 +514,7 @@ Como mantenedor do gerador, quando a Fase 2 termina, quero um cenário completo 
 - A Fase 1 do roadmap está entregue no commit 765dfa9 (merge do PR #15), com uma aplicação C2, um descritor de build, a infraestrutura no pacote base e a primeira funcionalidade como pacote.
 - Existe uma aplicação C2 com pelo menos 1 funcionalidade para receber a nova.
 - O módulo parcial é independente e é construído e instalado separadamente do build principal.
-- O cenário de aceite usa uma aplicação com a pasta de testes ligada; o parcial não declara opção de pasta de testes e não muda essa escolha.
+- O parcial exige que a aplicação de destino tenha pasta de testes; o cenário de aceite usa a pasta ligada e o parcial não muda essa escolha.
 - O contrato de referência do cenário combinado inclui Long:id e String:nome, com atributos customizados informados explicitamente.
 - O ambiente consegue instalar e executar o gerador e compilar a aplicação gerada nas duas versões de linguagem declaradas.
 - A documentação histórica inclui specs arquivadas, specs de ciclos anteriores, contratos antigos e registros de bugs; ela não é reescrita nesta feature.
