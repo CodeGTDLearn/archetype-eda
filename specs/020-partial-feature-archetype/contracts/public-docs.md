@@ -175,7 +175,7 @@ O comentário descreve a cópia para `src/test/resources/<pacote base>/<entity_p
 | Documento | Por quê |
 |---|---|
 | `specs/_archive/**` | histórico |
-| Specs de ciclos anteriores (`specs/018-*`, `specs/019-*`, ...) | histórico |
+| Specs de ciclos anteriores (`specs/018-*`, ...) | histórico |
 | `.specify/bugs/**` | registro de bug |
 | `graphify-out/**` | mapa do projeto |
 | `specs/020-partial-feature-archetype/spec.md` | fonte de requisitos |
