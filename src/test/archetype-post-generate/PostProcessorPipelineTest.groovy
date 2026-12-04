@@ -81,7 +81,7 @@ String outA = h.runFull(rootA, flagsA)
 
 check("2.1 the pipeline does not break", outA != null)
 check("2.2 the GENERATOR persisted the contract",
-        new File(rootA, "src/test/resources/contracts/contract.json").isFile())
+        new File(rootA, "src/test/resources/it/pkg/myentity/contract/contract.json").isFile())
 check("2.3 the GENERATOR wrote the enum",
         new File(rootA, "src/main/java/it/pkg/myentity/Status.java").isFile())
 check("2.4 the SNIPPET pruned the JWT artifacts",
@@ -108,7 +108,7 @@ String outB = h.runFull(rootB, flagsB)
 
 check("3.1 the pipeline does not break with the src/test tree off", outB != null)
 check("3.2 the contract is NOT persisted with the src/test tree off",
-        !new File(rootB, "src/test/resources/contracts/contract.json").exists())
+        !new File(rootB, "src/test/resources/it/pkg/myentity/contract/contract.json").exists())
 check("3.3 the report is NOT printed when the log flag is false",
         !outB.contains("POS-PROCESSOR"))
 

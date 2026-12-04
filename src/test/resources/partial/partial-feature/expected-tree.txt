@@ -1,0 +1,15 @@
+src/main/java/<base>/produto/Produto.java
+src/main/java/<base>/produto/ProdutoController.java
+src/main/java/<base>/produto/ProdutoRepository.java
+src/main/java/<base>/produto/ProdutoService.java
+src/test/java/<base>/produto/contract/ContractAttributes.java
+src/test/java/<base>/produto/contract/ContractJson.java
+src/test/java/<base>/produto/contract/ContractKeyDiscardTest.java
+src/test/java/<base>/produto/contract/ContractKeyNormalizationTest.java
+src/test/java/<base>/produto/contract/ContractKeys.java
+src/test/java/<base>/produto/contract/ContractNames.java
+src/test/java/<base>/produto/contract/ContractNavigation.java
+src/test/java/<base>/produto/contract/EntityFields.java
+src/test/java/<base>/produto/contract/MalformedContractTest.java
+src/test/java/<base>/produto/contract/TechnicalIdMappingTest.java
+src/test/resources/<base>/produto/contract/contract.json

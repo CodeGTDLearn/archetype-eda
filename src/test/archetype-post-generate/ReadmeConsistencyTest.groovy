@@ -94,7 +94,7 @@ check("3.1 every fixture of the tree is documented: ${undocumentedFixtures}", un
 // ---------------------------------------------------------------------------
 // Every suite of the tree is wired in the runner
 // ---------------------------------------------------------------------------
-def helpers = ["PostProcessorHarness.groovy", "TemplateRenderer.groovy"]
+def helpers = ["PostProcessorHarness.groovy", "TemplateRenderer.groovy", "PartialHarness.groovy"]
 def suites = suitesDir.listFiles().findAll { File f ->
     f.isFile() && f.name.endsWith(".groovy") && !f.name.startsWith("run-") && !helpers.contains(f.name)
 }*.name
@@ -340,6 +340,51 @@ check("3.8.10 the README publishes the configuration test location",
         text.contains("src/test/java/<PACKAGE BASE>/config/properties/"))
 check("3.8.11 the README carries no old test paths",
         !text.contains("src/test/java/<Entity>/config/properties/"))
+
+// ---------------------------------------------------------------------------
+// 3.9 The partial is documented in the README: coordinates, install command,
+//     the 9 options, the 2 filesets, the per-feature contract, the POM merge
+//     warning, and none of the forbidden promises.
+// ---------------------------------------------------------------------------
+def partialStart = text.indexOf('<a id="archetype-parcial" name=')
+def partialEnd = text.indexOf('<a id="acrescentando-novas-flags" name=', partialStart)
+def partialSection = (partialStart >= 0 && partialEnd > partialStart)
+        ? text.substring(partialStart, partialEnd) : ""
+
+def partialOptions = [
+        "entity_name", "entity_package_name", "enable_custom_entity_attributes",
+        "custom_entity_attributes_list", "custom_entity_attribute_imports",
+        "contract_enum_definitions", "contract_nested_type_definitions",
+        "entity_contract_file_path", "enable_lombok_support"
+]
+def missingPartialOptions = partialOptions.findAll { String option ->
+    !partialSection.contains("`${option}`")
+}
+
+check("3.9.1 the README carries the partial section", !partialSection.isEmpty())
+check("3.9.2 the index links the partial section", text.contains('href="#archetype-parcial"'))
+check("3.9.3 the README cites the partial artifact",
+        text.contains("com.eda-archetype:eda-feature-archetype:0.0.1-SNAPSHOT"))
+check("3.9.4 the README cites the partial install command",
+        text.contains("mvn -B -f feature-archetype/pom.xml clean install"))
+check("3.9.5 the README cites the 9 partial options: ${missingPartialOptions}",
+        partialSection.contains("9 opções") && missingPartialOptions.isEmpty())
+check("3.9.6 the README cites the 2 partial filesets",
+        partialSection.contains("2 filesets"))
+check("3.9.7 the README publishes the per-feature contract",
+        partialSection.contains("src/test/resources/<pacote base>/<entity_package_name>/contract/contract.json"))
+check("3.9.8 the README warns about the POM merge",
+        partialSection.toLowerCase().contains("merge do pom mínimo") &&
+                partialSection.contains("GAV da aplicação não muda"))
+def oldContractPath = "src/test/resources/" + "contracts/contract.json"
+check("3.9.9 the README does not cite the old contract path",
+        !text.contains(oldContractPath))
+check("3.9.10 the README does not publish verification counts",
+        !(text =~ /(?m)^.*\b\d+\s+(?:verificações|verificacoes|checks)\b.*$/).find())
+check("3.9.11 the README does not promise roadmap Phase 3 or Phase 4",
+        !text.contains("Fase 3") && !text.contains("Fase 4") &&
+                !text.toLowerCase().contains("fonte única de modelos") &&
+                !text.toLowerCase().contains("oráculo de paridade"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

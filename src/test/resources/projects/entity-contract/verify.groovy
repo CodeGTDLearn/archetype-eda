@@ -18,7 +18,7 @@ if (!projectRoot.exists()) projectRoot = basedirFile
 // ---------------------------------------------------------------------------
 // 1) contract persisted byte-identically
 // ---------------------------------------------------------------------------
-def contractFile = new File(projectRoot, 'src/test/resources/contracts/contract.json')
+def contractFile = new File(projectRoot, 'src/test/resources/it/pkg/contractentity/contract/contract.json')
 if (!contractFile.isFile()) {
     throw new IllegalStateException("verify.groovy: the contract was NOT persisted")
 }
@@ -180,7 +180,7 @@ def sabotageRoot = File.createTempDir('entity-contract-sabotage-', '')
 sabotageRoot.deleteOnExit()
 copyTree(projectRoot, sabotageRoot)
 
-def sabotageContract = new File(sabotageRoot, 'src/test/resources/contracts/contract.json')
+def sabotageContract = new File(sabotageRoot, 'src/test/resources/it/pkg/contractentity/contract/contract.json')
 def originalContract = sabotageContract.getText('UTF-8')
 def entityRelativePath = projectRoot.toPath().relativize(entityFile.toPath()).toString()
 def sabotageEntity = new File(sabotageRoot, entityRelativePath)

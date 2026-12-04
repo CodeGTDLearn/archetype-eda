@@ -30,6 +30,21 @@ def boolean isPackageKnown(String basePackage) {
 }
 
 /**
+ * The contract folder of a functionality, derived from ONE rule:
+ *
+ *     <root>/<base package with slashes>/<entity folder with slashes>/contract
+ *
+ * Every consumer passes the root that belongs to it: srcTestResources to persist
+ * or verify the contract, srcTestJava to emit or retain the schema tests.
+ */
+def Path resolveContractFolder(Path root, String basePackage, String entityFolder) {
+    return root
+            .resolve((basePackage ?: '').trim().replace('.', '/'))
+            .resolve((entityFolder ?: '').trim().replace('.', '/'))
+            .resolve('contract')
+}
+
+/**
  * Writes <folder>/<simpleName>.java only when the file does not exist.
  * Returns the written Path, or null when the file was preserved.
  */

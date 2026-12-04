@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    name: build + unit suites + integration fixtures
+    name: build + suites + partial + e2e + fixtures
     runs-on: windows-latest
 
     steps:
@@ -23,15 +23,26 @@ jobs:
           java-version: '21'
           cache: 'maven'
 
-      # The unit suites of the post-processor and the install of the artifact
+      # The unit suites of the post-processor and the install of the shell
       # happen in the SAME command: the integration fixtures run in the
       # `integration-test` phase, which is BEFORE the `install` phase.
-      - name: Install the archetype (runs the unit suites)
+      - name: Install the shell archetype (runs the unit suites)
         run: mvn -B clean install "-Darchetype.test.skip=true"
 
+      # The partial is a separate module. The combined scenario and the shell
+      # fixtures resolve it from the LOCAL REPOSITORY, so it must be installed
+      # after the shell and before any generation that uses it.
+      - name: Install the partial archetype
+        run: mvn -B -f feature-archetype/pom.xml clean install
+
+      # End-to-end: generate the shell, add the partial feature and call both
+      # routes. It needs both archetypes installed by the steps above.
+      - name: Combined end-to-end scenario (opt-in)
+        run: mvn -B test "-Deda.combined=true"
+
       # The archetype:integration-test goal resolves the archetype from the
-      # LOCAL REPOSITORY - so the artifact must be installed first (the step
-      # above), otherwise the fixtures would validate a stale (or absent)
+      # LOCAL REPOSITORY - so the artifact must be installed first (the first
+      # step), otherwise the fixtures would validate a stale (or absent)
       # archetype.
       - name: Integration fixtures
         run: mvn -B clean integration-test

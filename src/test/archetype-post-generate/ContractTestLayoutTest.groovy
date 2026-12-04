@@ -91,7 +91,7 @@ fixed.each { String name ->
 def harnessFile = new File("src/test/archetype-post-generate/PostProcessorHarness.groovy")
 def harness = new GroovyClassLoader(this.class.classLoader).parseClass(harnessFile).newInstance()
 File root = File.createTempDir("contract-layout-", ""); root.deleteOnExit()
-File contracts = new File(root, "src/test/resources/contracts"); contracts.mkdirs()
+File contracts = new File(root, "src/test/resources/it/pkg/contractentity/contract"); contracts.mkdirs()
 new File(contracts, "contract.json").text = "{}"
 def props = [
         "package": "it.pkg",
