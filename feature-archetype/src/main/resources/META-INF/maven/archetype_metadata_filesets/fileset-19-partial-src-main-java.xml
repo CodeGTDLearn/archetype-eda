@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FILESET-19-PARTIAL-SRC-MAIN-JAVA.XML __________________________ -->
+<!-- SRC\MAIN JAVA: copia os 4 modelos principais da funcionalidade. -->
+<fileSet filtered="true" packaged="true" encoding="UTF-8">
+    <directory>src/main/java</directory>
+    <includes>
+        <include>**/*.java</include>
+    </includes>
+</fileSet>

@@ -3,10 +3,12 @@
 // GENERATOR-04-CONTRACT_SCHEMA_TESTS.GROOVY -----------------------------------
 // FR-024..FR-029: emits one test file per SUBJECT of the persisted contract.
 // Fixed templates live in archetype-resources; this generator only emits the
-// files that vary with the flags. The guard is derived: it runs only when
-// src/test/resources/contracts/contract.json was persisted by generator-03.
+// files that vary with the flags. The guard is derived: it runs only when the
+// per-feature contract was persisted by generator-03:
+//
+//     src/test/resources/<pacote base>/<entity_package_name>/contract/contract.json
 
-def _contractFile = srcTestResources.resolve("contracts").resolve("contract.json").toFile()
+def _contractFile = resolveContractFolder(srcTestResources, "${properties?.package}".trim(), entity_folder).resolve("contract.json").toFile()
 if (!_contractFile.isFile()) {
     println "Contract schema tests skipped: no persisted contract"
     log_text += "\nCONTRACT_SCHEMA_TESTS: skipped (no persisted contract)\n"
@@ -18,7 +20,7 @@ if (!_contractFile.isFile()) {
     } else {
         def _entityPackage = resolveEntityPackage(_basePackage, entity_package_name)
         def _contractPackage = _entityPackage + ".contract"
-        Path _folder = srcTestJava.resolve(_entityPackage.replace('.', '/')).resolve("contract")
+        Path _folder = resolveContractFolder(srcTestJava, _basePackage, entity_package_name)
         _folder.toFile().mkdirs()
 
         def _javaLang = ['String', 'Boolean', 'Integer', 'Long', 'Double', 'Float',

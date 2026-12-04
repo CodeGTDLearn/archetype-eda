@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE archetype-descriptor [
+    <!ENTITY property-13-entity_name SYSTEM "archetype_metadata_required_properties/property-13-entity_name.xml">
+    <!ENTITY property-14-entity_package_name SYSTEM "archetype_metadata_required_properties/property-14-entity_package_name.xml">
+    <!ENTITY property-15-enable_custom_entity_attributes SYSTEM "archetype_metadata_required_properties/property-15-enable_custom_entity_attributes.xml">
+    <!ENTITY property-16-custom_entity_attributes_list SYSTEM "archetype_metadata_required_properties/property-16-custom_entity_attributes_list.xml">
+    <!ENTITY property-17-custom_entity_attribute_imports SYSTEM "archetype_metadata_required_properties/property-17-custom_entity_attribute_imports.xml">
+    <!ENTITY property-18-contract_enum_definitions SYSTEM "archetype_metadata_required_properties/property-18-contract_enum_definitions.xml">
+    <!ENTITY property-19-contract_nested_type_definitions SYSTEM "archetype_metadata_required_properties/property-19-contract_nested_type_definitions.xml">
+    <!ENTITY property-20-entity_contract_file_path SYSTEM "archetype_metadata_required_properties/property-20-entity_contract_file_path.xml">
+    <!ENTITY property-32-enable_lombok_support SYSTEM "archetype_metadata_required_properties/property-32-enable_lombok_support.xml">
+    <!ENTITY fileset-19-partial-src-main-java SYSTEM "archetype_metadata_filesets/fileset-19-partial-src-main-java.xml">
+    <!ENTITY fileset-20-partial-src-test-java SYSTEM "archetype_metadata_filesets/fileset-20-partial-src-test-java.xml">
+]>
+
+<archetype-descriptor
+        xsi:schemaLocation="http://maven.apache.org/plugins/maven-archetype-plugin/archetype-catalog/1.1.0
+        http://maven.apache.org/xsd/archetype-catalog-1.1.0.xsd"
+        xmlns="http://maven.apache.org/plugins/maven-archetype-plugin/archetype-catalog/1.1.0"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        name="eda-feature-archetype"
+        partial="true">
+
+    <requiredProperties>
+        &property-13-entity_name;
+        &property-14-entity_package_name;
+        &property-15-enable_custom_entity_attributes;
+        &property-16-custom_entity_attributes_list;
+        &property-17-custom_entity_attribute_imports;
+        &property-18-contract_enum_definitions;
+        &property-19-contract_nested_type_definitions;
+        &property-20-entity_contract_file_path;
+        &property-32-enable_lombok_support;
+    </requiredProperties>
+
+    <fileSets>
+        &fileset-19-partial-src-main-java;
+        &fileset-20-partial-src-test-java;
+    </fileSets>
+</archetype-descriptor>

@@ -6,8 +6,9 @@
 <!--                 contrato extraido do prompt e emite o caminho aqui). Quando o -->
 <!--                 arquivo existe E enable_folder_src_test_java=true, o -->
 <!--                 pos-processador copia o contrato para -->
-<!--                 src/test/resources/contracts/contract.json no projeto -->
-<!--                 gerado - o contrato passa a ser a base do modulo. -->
+<!--                 src/test/resources/<pacote base>/<entity_package_name>/ -->
+<!--                 contract/contract.json no projeto gerado - o contrato passa -->
+<!--                 a ser a base do modulo. Um contrato existente nao e sobrescrito. -->
 <!--   PROMPT      : (interno - preenchido pelo agente, via procedimento para especificação) -->
 <!--   TYPE        : path -->
 <!--   DEFAULT     : none -->

@@ -75,6 +75,8 @@
   - <a href="#instalacao-pre-requisitos">Pré-requisitos</a>
   - <a href="#instalacao-instalar-e-publicar-este-archetype">Instalar e publicar este archetype</a>
 
+- <a href="#archetype-parcial">Archetype Parcial 🧩</a>
+
 - <a href="#acrescentando-novas-flags">Acrescentando Novas Flags ao Catálogo ➕️</a>
   - <a href="#acrescentando-novas-flags-areas-alteradas-pela-adicao">1) Areas alteradas pela adição:</a>
 
@@ -1066,7 +1068,8 @@ C:\Temp\eda-sandbox
 * O contrato pode trazer a coleção `attributes` explícita, que tem precedência sobre os campos avulsos.
 * Cada atributo pode declarar o seu `type`; um tipo do projeto é preservado, nomeia o atributo
   e viaja em `custom_entity_attribute_imports` e/ou `contract_enum_definitions`.
-* O contrato materializado é copiado para `src/test/resources/contracts/contract.json` no projeto
+* O contrato materializado é copiado para
+  `src/test/resources/<pacote base>/<entity_package_name>/contract/contract.json` no projeto
   gerado (quando `enable_folder_src_test_java = true`) — é a base dos testes de esquema do módulo.
 
 <a id="procedimento-para-especificacao-spec-onde-usar-cada-abordagem" name="procedimento-para-especificacao-spec-onde-usar-cada-abordagem"></a>
@@ -1526,6 +1529,63 @@ mvn clean install
 
 
 
+
+<a id="archetype-parcial" name="archetype-parcial"></a>
+## Archetype Parcial 🧩 <a href="#indice">↑ topo</a>
+
+> O parcial acrescenta uma funcionalidade a uma aplicação já gerada. Ele não substitui o shell.
+
+* **Artefato:** `com.eda-archetype:eda-feature-archetype:0.0.1-SNAPSHOT`.
+* **Instalação (depois do shell):**
+
+  ```bash
+  mvn -B clean install "-Darchetype.test.skip=true"   # shell
+  mvn -B -f feature-archetype/pom.xml clean install    # parcial
+  ```
+
+  * O parcial é um módulo Maven separado (`feature-archetype/`), com POM próprio e fora do build raiz.
+* **Catálogo do parcial:** 9 opções e 2 filesets; não é o catálogo do shell (35 opções e 18 filesets).
+  * Opções: `entity_name`, `entity_package_name`, `enable_custom_entity_attributes`,
+    `custom_entity_attributes_list`, `custom_entity_attribute_imports`, `contract_enum_definitions`,
+    `contract_nested_type_definitions`, `entity_contract_file_path`, `enable_lombok_support`.
+  * Filesets: `fileset-19-partial-src-main-java.xml` (4 modelos principais) e
+    `fileset-20-partial-src-test-java.xml` (10 modelos de contrato).
+* **Contrato por funcionalidade:** `src/test/resources/<pacote base>/<entity_package_name>/contract/contract.json`.
+  * Cada funcionalidade tem o seu próprio contrato; um contrato existente nunca é sobrescrito.
+* **POM da aplicação:** o parcial faz merge do POM mínimo no `pom.xml` da aplicação.
+  * O POM pode ser reformatado; nenhuma seção do build do módulo é copiada; o GAV da aplicação não muda.
+* **Identificador sentinela:** `__eda_partial_sentinel__`.
+  * O plugin exige um `artifactId`, mas o parcial **não** cria pasta com esse nome.
+  * Se a pasta `__eda_partial_sentinel__` aparecer, o `outputDirectory` não apontava para a raiz da aplicação.
+* **`outputDirectory`:** deve apontar para a raiz da aplicação (a pasta que contém o `pom.xml`).
+  * A regra de raiz é: `outputDirectory/artifactId` quando essa pasta tem `pom.xml`; senão `outputDirectory` quando ele tem `pom.xml`; senão `outputDirectory/artifactId`.
+* **Ordem dos parâmetros do comando:**
+  1. coordenadas do arquétipo (`-DarchetypeGroupId`, `-DarchetypeArtifactId`, `-DarchetypeVersion`);
+  2. GAV da geração (`-DgroupId`, `-DartifactId=__eda_partial_sentinel__`, `-Dversion`);
+  3. pacote e destino (`-Dpackage`, `-DoutputDirectory`, `-DinteractiveMode=false`);
+  4. opções da funcionalidade (`-Dentity_name`, `-Dentity_package_name` e as demais);
+  5. contrato (`-Dentity_contract_file_path`).
+
+Exemplo:
+
+```bash
+mvn -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
+  -DarchetypeGroupId=com.eda-archetype \
+  -DarchetypeArtifactId=eda-feature-archetype \
+  -DarchetypeVersion=0.0.1-SNAPSHOT \
+  -DgroupId=com.exemplo -DartifactId=__eda_partial_sentinel__ -Dversion=0.0.1-SNAPSHOT \
+  -Dpackage=com.exemplo -DoutputDirectory=<raiz-da-aplicacao> -DinteractiveMode=false \
+  -Dentity_name=Produto -Dentity_package_name=produto \
+  -Denable_custom_entity_attributes=true \
+  "-Dcustom_entity_attributes_list=Long:id,String:nome" \
+  -Dcustom_entity_attribute_imports=none \
+  -Dcontract_enum_definitions=none \
+  -Dcontract_nested_type_definitions=none \
+  -Dentity_contract_file_path=<contrato.json> \
+  -Denable_lombok_support=false
+```
+
+* No PowerShell, os `-D` com vírgula ficam entre aspas duplas.
 
 <a id="acrescentando-novas-flags" name="acrescentando-novas-flags"></a>
 ## Acrescentando Novas Flags ao Catálogo ➕️ <a href="#indice">↑ topo</a>
@@ -2151,6 +2211,9 @@ if (keep_binding_properties == 'false') {
     * **Tipos aninhados** — objetos aninhados e casos-limite.
     * **Logback** — console granular, sem ELK.
     * **Outros** — formato de config (yml), Java 21, tudo ligado, normalização do `id`.
+  * **`src/test/resources/partial/partial-feature/`** — fixture própria do parcial: 1 cenário fixo
+    (`scenario.properties`, `sample-contract.json` e `expected-tree.txt`) que acrescenta Produto a uma
+    aplicação com Cliente e confere a árvore esperada.
   * **`archetype-resources/src/test/java/`** — **não cobre o archetype**: 
     * são as **14 classes JUnit fixas que viajam para dentro do projeto gerado**: 10 de binding (`ApplicationProperties*Test`, `ListProperties*Test`, `MapProperties*Test`) e 4 transversais de contrato (`ContractKeyDiscardTest`, `ContractKeyNormalizationTest`, `MalformedContractTest`, `TechnicalIdMappingTest`), além de 6 classes de apoio do contrato.
     * o `generator-04-contract_schema_tests` emite, em runtime, um teste por sujeito do contrato (campos simples, tipos aninhados e enums) quando o `contract.json` foi persistido.
@@ -2164,7 +2227,7 @@ if (keep_binding_properties == 'false') {
 ### 2.1) SCHEMA TEST ENTIDADE-CONTRATO (gerado na aplicacao) <a href="#indice">↑ topo</a>
 
   * **Premissa**: o schema test e um artefato DA APLICACAO GERADA. O archetype apenas o materializa/remove e verifica a entrega.
-  * **Ativacao derivada** (sem flag nova): o pacote `src/test/java/<PACKAGE BASE>/<entity_package_name>/contract/` so existe quando `enable_folder_src_test_java=true` **e** `src/test/resources/contracts/contract.json` foi persistido. É o **único** local dos testes de contrato. Caso contrario, `snippet-20-contract_schema_test.groovy` remove o pacote.
+  * **Ativacao derivada** (sem flag nova): o pacote `src/test/java/<PACKAGE BASE>/<entity_package_name>/contract/` so existe quando `enable_folder_src_test_java=true` **e** `src/test/resources/<PACKAGE BASE>/<entity_package_name>/contract/contract.json` foi persistido. É o **único** local dos testes de contrato. Caso contrario, `snippet-20-contract_schema_test.groovy` remove o pacote.
   * **Conteudo**: um arquivo de teste por sujeito - campos simples, cada tipo aninhado e cada enum - mais os arquivos das regras transversais (id tecnico, campos excedentes, round-trip, contrato salvo, contrato malformado, normalizacao de chaves, mapeamento de tipos e reconciliacao de aninhados/enums). Apoio: classes pequenas de leitura de campos, do contrato, de normalizacao de chaves e de navegacao.
   * **Execucao**: pelo ciclo de testes da propria aplicacao (`mvnw test`), para sempre. Cada divergencia produz uma falha propria, agrupada no arquivo de regra, em ordem deterministica, com atributo, tipo esperado/encontrado, direcao (contrato->entidade ou entidade->contrato) e caminho hierarquico.
   * **Regras espelhadas**: `llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03` (atributos, precedência `attributes` > `fields` > topo), `04` (sistema de tipos e enums) e `05` (modelo aninhado até 25 níveis) — e a regra do `id` em `03` §1.3, que espelha a descrição de `custom_entity_attributes_list` no catálogo (`id` → `<entidade>Id`, campo técnico, fora de `custom_entity_attributes_list`).
@@ -2777,8 +2840,11 @@ C:\Temp\eda-005-destino-d
     `%LOCALAPPDATA%\eda-archetype\contracts\<sha256>.json` (no POSIX: `$XDG_CACHE_HOME` ou
     `~/.cache`) e emite o caminho aqui (`03/09` §2-§5).
     Quando o arquivo existe **E** `enable_folder_src_test_java = true`, o pós-processador
-    copia o contrato para `src/test/resources/contracts/contract.json` no projeto gerado —
-    o contrato passa a ser a **base do módulo** e a referência dos testes de esquema futuros.
+    copia o contrato para
+    `src/test/resources/<pacote base>/<entity_package_name>/contract/contract.json` no projeto
+    gerado — o contrato passa a ser a **base do módulo** e a referência dos testes de esquema
+    futuros. Cada funcionalidade tem o seu próprio contrato; um contrato existente não é
+    sobrescrito.
   * Validação: `none` ou um caminho (absoluto ou relativo) para arquivo `.json`.
   * **Depende de:** `enable_folder_src_test_java = true` (a pasta de contratos pertence à
     árvore de testes)
@@ -2928,7 +2994,8 @@ C:\Temp\eda-005-destino-d
     Quando `true`, o `pom.xml` gerado recebe `h2` (scope `runtime`) e
     `spring-boot-starter-test` (scope `test`).
     Sem dependência.
-  * **Consequência:** a pasta `src/test/resources/contracts/` — onde o contrato do
+  * **Consequência:** a pasta
+    `src/test/resources/<PACKAGE BASE>/<entity_package_name>/contract/` — onde o contrato do
     módulo é persistido — **só existe quando esta flag é `true`**. Com a flag `false` não há
     pasta de contratos e o contrato não é persistido.
 
@@ -2966,8 +3033,24 @@ entity_name
   └─→ entity_package_name (derivada pelo agente a partir de entity_name)
 
 enable_folder_src_test_java = true
-  └─→ entity_contract_file_path (contrato copiado para src/test/resources/contracts/)
+  └─→ entity_contract_file_path
+        (contrato copiado para src/test/resources/<PACKAGE BASE>/<entity_package_name>/contract/)
 ```
+
+<a id="flags-do-mvn-archetype-generate-bloco-do-parcial" name="flags-do-mvn-archetype-generate-bloco-do-parcial"></a>
+### 11. Bloco do parcial (9 opções e 2 filesets) <a href="#indice">↑ topo</a>
+
+> O parcial tem catálogo próprio. Não misture estas opções com as 35 do shell.
+
+* **Opções (9):** `entity_name`, `entity_package_name`, `enable_custom_entity_attributes`,
+  `custom_entity_attributes_list`, `custom_entity_attribute_imports`, `contract_enum_definitions`,
+  `contract_nested_type_definitions`, `entity_contract_file_path`, `enable_lombok_support`.
+* **Filesets (2):** `fileset-19-partial-src-main-java.xml` (4 modelos principais) e
+  `fileset-20-partial-src-test-java.xml` (10 modelos de contrato).
+* **Somente leitura:** o parcial não sobrescreve arquivo existente; a guarda remove os 14
+  arquivos e falha quando a aplicação não é compatível.
+* **Contrato:** `src/test/resources/<pacote base>/<entity_package_name>/contract/contract.json`.
+* **Detalhe do comando:** [Archetype Parcial](#archetype-parcial).
 
 
 

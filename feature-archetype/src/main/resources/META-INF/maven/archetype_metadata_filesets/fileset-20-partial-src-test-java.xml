@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FILESET-20-PARTIAL-SRC-TEST-JAVA.XML __________________________ -->
+<!-- SRC\TEST JAVA: copia os 10 modelos de contrato da funcionalidade. -->
+<fileSet filtered="true" packaged="true" encoding="UTF-8">
+    <directory>src/test/java</directory>
+    <includes>
+        <include>__entity_package_name__/contract/**/*.java</include>
+    </includes>
+</fileSet>

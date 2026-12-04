@@ -194,7 +194,7 @@ Nenhuma violação de princípio foi identificada. A tabela de justificativa de 
 
 ## Faseamento
 
-FASEAMENTO: DETECTADO (12 fases, via título)
+FASEAMENTO: DETECTADO (12 fases, via títulos das seções de fase)
 
 | Fase | Nome | User Story | Prioridade | Depende de | Testes |
 |---|---|---|---|---|---|
@@ -348,7 +348,7 @@ Regras do faseamento:
 
 **Entregáveis**:
 
-- POM de build do módulo com as dependências de teste do módulo.
+- POM de build do módulo sem dependências de teste; as suítes rodam no módulo raiz.
 - POM mínimo estático.
 - Verificação semântica do POM antes/depois da geração parcial.
 

@@ -415,14 +415,14 @@ Como mantenedor do gerador, quando a Fase 2 termina, quero um cenário completo 
 - O pacote base informado diverge do pacote da entrada da aplicação: a guarda falha e remove apenas o que a execução gerou.
 - A entrada da aplicação não existe: a guarda trata como pacote ausente e falha.
 - entity_package_name contém ponto: a validação falha e limpa os arquivos gerados.
-- O contrato não informa Long:id: a verificação de correspondência entre contrato e modelo falha.
+- O contrato não informa Long:id: o teste TechnicalIdMappingTest do pacote da funcionalidade falha, conforme FR-012 e FR-042.
 - A pasta de testes da aplicação está desligada: o parcial falha com mensagem clara e limpa o que gerou, sem criar estrutura de testes.
 - A autenticação está desligada na aplicação: o parcial não gera autenticação nova e não recria chaves.
 - A geração é repetida com o mesmo nome de entidade: a segunda execução falha por arquivo existente.
 - O módulo do parcial está desatualizado no repositório local de artefatos: uma reinstalação limpa deve ser confirmada antes de culpar o código.
 - Uma funcionalidade anterior tem contrato no local antigo: a migração do shell não altera projetos já gerados; apenas o shell passa a gerar no local novo.
 - Um teste de fumaça encontra a porta ocupada: a porta aleatória evita o conflito.
-- Uma rota não corresponde ao pacote: a verificação de coincidência entre pasta de rotas e pacote falha.
+- Uma pasta não corresponde ao pacote declarado: a verificação de correspondência entre a pasta e o package falha.
 - A documentação histórica é editada por engano: a migração deve ser revertida e limitada à documentação corrente.
 - A aplicação é compilada nas duas versões de linguagem declaradas: as duas compilações devem passar.
 
@@ -443,14 +443,14 @@ Como mantenedor do gerador, quando a Fase 2 termina, quero um cenário completo 
 - **FR-011**: O conjunto principal MUST gerar entidade, CRUD e endpoints; MUST NOT gerar peças de autenticação nem testes.
 - **FR-012**: O conjunto de teste MUST gerar os 10 arquivos de contrato e MUST NOT gerar outros testes.
 - **FR-013**: A funcionalidade gerada MUST NOT conter pasta de configuração.
-- **FR-014**: Os nomes das pastas de rotas MUST coincidir com os nomes dos pacotes.
+- **FR-014**: Os nomes das pastas do código gerado MUST coincidir com os nomes dos pacotes (exemplo: o pacote it.e2e.cliente fica em src/main/java/it/e2e/cliente).
 - **FR-015**: O POM mínimo mesclado MUST conter apenas modelVersion, coordenadas e packaging; MUST NOT trazer propriedades, dependências, seções de build, perfis ou relatórios do módulo.
 - **FR-016**: O POM de build do módulo MUST ficar separado e MUST NOT vazar para a aplicação.
 - **FR-017**: O pós-processador do parcial MUST trabalhar a partir da raiz do diretório de saída e MUST NOT depender da opção de pasta de testes.
 - **FR-018**: O log do pós-processamento do parcial MUST ser controlado pela função própria do parcial.
 - **FR-019**: O parcial MUST ler a entrada da aplicação e comparar o pacote encontrado com o pacote informado.
 - **FR-020**: Em divergência ou ausência de pacote, o parcial MUST falhar e MUST remover apenas os 4 arquivos principais e os 10 arquivos de contrato gerados na execução.
-- **FR-021**: A limpeza MUST remover diretórios vazios e MUST NOT apagar arquivos inesperados.
+- **FR-021**: A limpeza MUST remover diretórios vazios e MUST NOT apagar arquivos inesperados; a regra vale para os gatilhos de FR-020, FR-028 e FR-043.
 - **FR-022**: A leitura do contrato MUST ser relativa ao próprio pacote da funcionalidade.
 - **FR-023**: A derivação do caminho do contrato MUST ser única e compartilhada por persistência, testes de esquema e retenção do pacote.
 - **FR-024**: O shell MUST passar a gerar e ler o contrato no local por funcionalidade.
@@ -466,7 +466,7 @@ Como mantenedor do gerador, quando a Fase 2 termina, quero um cenário completo 
 - **FR-034**: A integração contínua MUST instalar o módulo do parcial, rodar as suítes do parcial e o cenário combinado.
 - **FR-035**: O gate de cobertura MUST cobrir apenas o código principal do shell e MUST NOT incluir o módulo do parcial.
 - **FR-036**: Todas as suítes e fixtures MUST terminar verdes.
-- **FR-037**: A aplicação gerada MUST compilar nas duas versões de linguagem declaradas.
+- **FR-037**: A aplicação gerada MUST compilar com java_version=17 e com java_version=21.
 - **FR-038**: O comportamento atual do CRUD e da autenticação MUST ser preservado.
 - **FR-039**: Projetos já gerados MUST NOT ser migrados nem alterados por esta feature.
 - **FR-040**: A feature MUST NOT antecipar a Fase 3 do roadmap (fonte única dos modelos) nem a Fase 4 (oráculo de paridade entre caminho completo e parcial).
@@ -506,7 +506,7 @@ Como mantenedor do gerador, quando a Fase 2 termina, quero um cenário completo 
 - **SC-011**: 100% das execuções válidas geram 1 pacote; 100% das inválidas falham com mensagem clara e limpeza.
 - **SC-012**: As rotas /api/clientes e /api/produtos respondem no cenário combinado.
 - **SC-013**: A integração contínua fica verde no fluxo completo.
-- **SC-014**: 3 de 4 fases do roadmap permanecem não executadas: a Fase 1 já foi entregue e as Fases 3 e 4 continuam fora.
+- **SC-014**: 2 de 4 fases do roadmap permanecem não executadas: as Fases 3 e 4; a Fase 1 já foi entregue e a Fase 2 é esta feature.
 - **SC-015**: 0 projetos já gerados migrados.
 
 ## Assumptions

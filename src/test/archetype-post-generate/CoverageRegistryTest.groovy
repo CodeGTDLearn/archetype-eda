@@ -28,7 +28,7 @@ check("1.1 the production tree exposes the four post-processor asset folders", [
 ].every { dir -> dir.isDirectory() && dir.listFiles().any { it.name.endsWith(".groovy") } } && !prodFiles.isEmpty())
 
 // Test helpers: shared infrastructure, not suites (they carry no check).
-def helpers = ["PostProcessorHarness.groovy", "TemplateRenderer.groovy"]
+def helpers = ["PostProcessorHarness.groovy", "TemplateRenderer.groovy", "PartialHarness.groovy"]
 
 def suiteFiles = []
 new File("src/test/archetype-post-generate").eachFileRecurse { File f ->
@@ -187,6 +187,30 @@ def bodyAssets = listOf(bodyDir).collect { it.name.replace(".groovy", "").toLowe
 def bodyNotEvaluated = bodyAssets.findAll { !harnessText.contains(it) && !allowlist.contains(it + ".groovy") }
 check("5.2 every body fragment is evaluated by the harness or is composition-only: ${bodyNotEvaluated}",
         bodyNotEvaluated.isEmpty())
+
+// ---------------------------------------------------------------------------
+// 6) The PARTIAL module stays outside the coverage gate
+//
+//    The gate only covers the production tree of the shell (src/main). The
+//    partial is a separate Maven module; its assets are exercised by the
+//    Partial* suites and must not enter this registry.
+// ---------------------------------------------------------------------------
+def partialModule = new File("feature-archetype")
+def partialAssets = []
+new File(partialModule, "src/main/resources/META-INF").eachFileRecurse { File f ->
+    if (f.isFile() && f.name.endsWith(".groovy")) partialAssets << f
+}
+def partialSuites = suiteFiles.findAll { it.name.startsWith("Partial") && it.name != "PartialHarness.groovy" }
+check("6.1 the partial module is outside the coverage tree",
+        partialModule.isDirectory() && prodFiles.every { File f ->
+            !f.absolutePath.replace('\\', '/').contains('/feature-archetype/')
+        })
+check("6.2 the partial assets are exercised through the PartialHarness: ${partialAssets.size()} fragments",
+        partialAssets.size() >= 20 && partialSuites.every { File f ->
+            f.getText("UTF-8").contains("PartialHarness")
+        })
+check("6.3 the partial suites are wired in the runner: ${partialSuites*.name}",
+        !partialSuites.isEmpty() && partialSuites.every { runnerText.contains(it.name) })
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

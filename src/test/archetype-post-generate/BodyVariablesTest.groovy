@@ -7,8 +7,9 @@ import java.nio.file.Path
 def body = new File("src/main/resources/META-INF/archetype_post_generate_body")
 def files = ["body-03-logging-variables.groovy", "body-04-global-variables.groovy", "body-05-path-root-variables.groovy",
              "body-06-path-src-main-variables.groovy", "body-07-path-src-test-variables.groovy",
-             "body-08-path-logback-variables.groovy", "body-09-path-security-variables.groovy"]
-def source = files.collect { new File(body, it).getText("UTF-8") }.join("\n")
+             "body-08-path-logback-variables.groovy", "body-09-path-security-variables.groovy",
+             "body-14-java-source-functions.groovy"]
+def source = "import java.nio.file.Path\n" + files.collect { new File(body, it).getText("UTF-8") }.join("\n")
 
 int failures = 0
 def check = { String n, boolean c -> if (c) { println "PASS: ${n}" } else { println "FAIL: ${n}"; failures++ } }
@@ -30,7 +31,10 @@ def names = ["projectRootFolder", "srcMainJava", "srcMainJavaBaseFolder", "srcMa
              "srcTestJavaConfigPropertiesMapFolder", "filePathAppKey", "filePathAppPub",
              "folderJwtPath", "logbackAppenderSmtpPathFile", "logbackAppenderRolFilePathFile",
              "rootGitIgnoreFile", "rootGitFolder", "rootDockerFolder", "rootELKFolder", "log_text"]
-def capture = "captured = [" + names.collect { "${it}: ${it}" }.join(", ") + "]"
+def capture = "def contractFolder = resolveContractFolder(srcTestResources, 'it.pkg', 'myentity')\n" +
+        "def contractFile = contractFolder.resolve('contract.json')\n" +
+        "captured = [" + names.collect { "${it}: ${it}" }.join(", ") +
+        ", contractFolder: contractFolder, contractFile: contractFile]"
 new GroovyShell(binding).evaluate(source + "\n" + capture)
 def p = (Map) binding.getVariable("captured")
 
@@ -62,6 +66,10 @@ check("1.23 rootDockerFolder", eq("rootDockerFolder", "${root.absolutePath}/dock
 check("1.24 rootELKFolder", eq("rootELKFolder", "${root.absolutePath}/ELK"))
 check("1.25 the log buffer starts with the post-processor header",
         p["log_text"]?.toString()?.contains("ARCHETYPE-POST-GENERATE LOG:  STARTING"))
+check("1.26 resolveContractFolder derives the per-feature contract folder",
+        eq("contractFolder", "${root.absolutePath}/src/test/resources/it/pkg/myentity/contract"))
+check("1.27 resolveContractFolder derives the per-feature contract file",
+        eq("contractFile", "${root.absolutePath}/src/test/resources/it/pkg/myentity/contract/contract.json"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

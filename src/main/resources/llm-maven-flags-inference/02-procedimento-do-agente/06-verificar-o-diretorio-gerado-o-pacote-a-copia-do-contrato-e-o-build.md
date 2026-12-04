@@ -49,10 +49,11 @@ Nunca edite o arquivo.
 Quando `enable_folder_src_test_java=true`, confirme:
 
 ```text
-src/test/resources/contracts/contract.json
+src/test/resources/<pacote base>/<entity_package_name>/contract/contract.json
 ```
 
-O arquivo deve ser byte a byte igual ao contrato materializado.
+O contrato fica no pacote da própria funcionalidade. O arquivo deve ser byte a
+byte igual ao contrato materializado.
 
 ### 1.4 Compilar
 

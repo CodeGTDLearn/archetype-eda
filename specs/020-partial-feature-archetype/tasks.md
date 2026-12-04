@@ -58,7 +58,7 @@ MODE: PHASED
 | Fase 11 | Suítes do parcial e fixture própria | US11 | P11 | Phase 13 | Fase 10 | Criar suítes e fixture do parcial |
 | Fase 12 | Teste ponta a ponta, integração contínua e documentação corrente | US12 | P12 | Phase 14 | Fase 11 | Teste ponta a ponta e integração contínua |
 
-**FASEAMENTO: DETECTADO (12 fases, via plano (tabela))**
+**FASEAMENTO: DETECTADO (12 fases, via tabela de faseamento do plano)**
 
 **Pré-requisitos**:
 - Phase 1: Setup (preparação compartilhada).
@@ -160,9 +160,9 @@ Mapeamento:
 
 **Purpose**: criar o esqueleto do módulo parcial, sem implementar nenhuma fase da feature.
 
-- [ ] T001 Criar a árvore de diretórios do módulo em `feature-archetype/src/main/groovy/`, `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_required_properties/`, `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_filesets/`, `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/`, `feature-archetype/src/main/resources/META-INF/archetype_post_generate_variables/`, `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/`, `feature-archetype/src/main/resources/META-INF/archetype_post_generate_snippets/`, `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/` e `feature-archetype/src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/`.
-- [ ] T002 Criar `feature-archetype/pom.xml` com GAV `com.eda-archetype:eda-feature-archetype:0.0.1-SNAPSHOT`, `packaging=maven-archetype`, sem `<parent>`, com a extensão `archetype-packaging:3.4.1`, `maven-archetype-plugin:3.4.1` em `pluginManagement`, `xml-maven-plugin:1.2.1` e `groovy-maven-plugin:2.1.1` com Groovy 4.0.28; não declarar dependência de produção nem de teste, conforme `data-model.md` §1 `PartialArtifact`.
-- [ ] T003 Confirmar que `pom.xml` raiz continua com um único módulo e não lista `feature-archetype`; executar `mvn -B -f feature-archetype/pom.xml validate` e exigir sucesso.
+- [X] T001 Criar a árvore de diretórios do módulo em `feature-archetype/src/main/groovy/`, `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_required_properties/`, `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_filesets/`, `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/`, `feature-archetype/src/main/resources/META-INF/archetype_post_generate_variables/`, `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/`, `feature-archetype/src/main/resources/META-INF/archetype_post_generate_snippets/`, `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/` e `feature-archetype/src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/`.
+- [X] T002 Criar `feature-archetype/pom.xml` com GAV `com.eda-archetype:eda-feature-archetype:0.0.1-SNAPSHOT`, `packaging=maven-archetype`, sem `<parent>`, com a extensão `archetype-packaging:3.4.1`, `maven-archetype-plugin:3.4.1` em `pluginManagement`, `xml-maven-plugin:1.2.1` e `groovy-maven-plugin:2.1.1` com Groovy 4.0.28; não declarar dependência de produção nem de teste, conforme `data-model.md` §1 `PartialArtifact`.
+- [X] T003 Confirmar que `pom.xml` raiz continua com um único módulo e não lista `feature-archetype`; executar `mvn -B -f feature-archetype/pom.xml validate` e exigir sucesso.
 
 **Checkpoint**: o módulo existe, tem build próprio e não interfere no build raiz.
 
@@ -174,10 +174,10 @@ Mapeamento:
 
 **⚠️ CRITICAL**: nenhuma tarefa da Phase 3 começa antes de T004–T007.
 
-- [ ] T004 [P] Copiar `src/main/resources/META-INF/maven/archetype-metadata-identity.xsl` para `feature-archetype/src/main/resources/META-INF/maven/archetype-metadata-identity.xsl`, mantendo a transformação de identidade que achata as entidades XML.
-- [ ] T005 [P] Configurar `xml-maven-plugin:1.2.1` em `feature-archetype/pom.xml` para rodar em `generate-resources` com `forceCreation=true`, transformar `archetype-metadata.xml` em `target/classes/META-INF/maven/archetype-metadata.xml` e excluir `META-INF/maven/archetype-metadata.xml` da cópia de recursos.
-- [ ] T006 [P] Criar `feature-archetype/src/main/resources/META-INF/maven/archetype-metadata.xml` com a estrutura `<archetype partial="true">` e as seções `<requiredProperties>` e `<fileSets>` vazias, apenas para validar a transformação.
-- [ ] T007 Executar `mvn -B -f feature-archetype/pom.xml generate-resources` e exigir `feature-archetype/target/classes/META-INF/maven/archetype-metadata.xml` sem `DOCTYPE` e sem entidade pendente.
+- [X] T004 [P] Copiar `src/main/resources/META-INF/maven/archetype-metadata-identity.xsl` para `feature-archetype/src/main/resources/META-INF/maven/archetype-metadata-identity.xsl`, mantendo a transformação de identidade que achata as entidades XML.
+- [X] T005 [P] Configurar `xml-maven-plugin:1.2.1` em `feature-archetype/pom.xml` para rodar em `generate-resources` com `forceCreation=true`, transformar `archetype-metadata.xml` em `target/classes/META-INF/maven/archetype-metadata.xml` e excluir `META-INF/maven/archetype-metadata.xml` da cópia de recursos.
+- [X] T006 [P] Criar `feature-archetype/src/main/resources/META-INF/maven/archetype-metadata.xml` com a estrutura `<archetype partial="true">` e as seções `<requiredProperties>` e `<fileSets>` vazias, apenas para validar a transformação.
+- [X] T007 Executar `mvn -B -f feature-archetype/pom.xml generate-resources` e exigir `feature-archetype/target/classes/META-INF/maven/archetype-metadata.xml` sem `DOCTYPE` e sem entidade pendente.
 
 **Checkpoint**: o descritor achatado é gerado corretamente; as fases de user story podem começar.
 
@@ -191,18 +191,18 @@ Mapeamento:
 
 **Tests**: não informado; nenhuma tarefa de teste novo nesta fase.
 
-- [ ] T008 [US1] Criar os 2 fragmentos de identidade `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-13-entity_name.xml` (default `MyEntity`, regex `^[A-Z][a-zA-Z0-9_]+$`) e `property-14-entity_package_name.xml` (default `myentity`, mesma regex do shell nesta fase).
-- [ ] T009 [US1] Criar os 2 fragmentos de fileset `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_filesets/fileset-19-partial-src-main-java.xml` (diretório `src/main/java`, inclusão `**/*.java`, `packaged=true`, `filtered=true`, `encoding=UTF-8`) e `fileset-20-partial-src-test-java.xml` (diretório `src/test/java`, inclusão `__entity_package_name__/contract/**/*.java`, mesmas flags), conforme `data-model.md` §4 `FileSet`.
-- [ ] T010 [US1] Atualizar `feature-archetype/src/main/resources/META-INF/maven/archetype-metadata.xml` para referenciar as 2 opções de identidade e os 2 filesets, mantendo `partial="true"`, conforme `data-model.md` §2 `PartialDescriptor`.
-- [ ] T011 [US1] Criar `feature-archetype/src/main/resources/archetype-resources/pom.xml` com exatamente `modelVersion`, `groupId`, `artifactId`, `version` e `packaging`; não incluir dependências, build, perfis ou relatórios.
-- [ ] T012 [P] [US1] Criar o modelo mínimo `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java` com `id` e um campo simples, sem autenticação e sem pasta de configuração.
-- [ ] T013 [P] [US1] Criar o modelo mínimo `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Controller.java` com `POST` e `GET`, usando a rota `/api/` + `__entity_name__` em minúsculas + `s`.
-- [ ] T014 [P] [US1] Criar o modelo mínimo `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Repository.java`.
-- [ ] T015 [P] [US1] Criar o modelo mínimo `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Service.java`.
-- [ ] T016 [US1] Criar os fragmentos `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-01-imports.groovy`, `body-02-header.groovy`, `body-03-logging-variables.groovy` e `body-04-global-variables.groovy`, com os imports, o cabeçalho, as variáveis de log e `project_package`/`entity_folder`.
-- [ ] T017 [US1] Criar os fragmentos `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-05-path-root-variables.groovy`, `body-06-path-src-main-variables.groovy`, `body-07-path-src-test-variables.groovy`, `body-11-footer.groovy`, `body-12-file-functions.groovy`, `body-13-folder-functions.groovy` e `body-14-java-source-functions.groovy`, com a regra de raiz e os caminhos de `src/main/java`, `src/test/java` e `src/test/resources`.
-- [ ] T018 [US1] Criar `feature-archetype/src/main/groovy/PartialFeatureArchetypePostGenerateComposer.groovy` com a ordem `body-01` a `body-07`, `VARIABLES`, `GENERATORS`, `SNIPPETS`, `body-11` a `body-14`; nesta fase, aceitar grupos vazios de variáveis, geradores e snippets.
-- [ ] T019 [US1] Executar a instalação limpa `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B -f feature-archetype/pom.xml clean install`; gerar o shell com Cliente e acrescentar Produto pelo comando da seção 3 de `specs/020-partial-feature-archetype/contracts/invocation-and-guard.md`, usando `target/it-partial/app-clientes`; exigir 1 pacote novo, 0 `pom.xml`, 0 entradas, 0 autenticações, 0 pasta `config` no pacote novo e `mvn -B -f target/it-partial/app-clientes/pom.xml clean compile` verde, conforme `quickstart.md` cenário 1 e `data-model.md` §7 `FeaturePackage`.
+- [X] T008 [US1] Criar os 2 fragmentos de identidade `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-13-entity_name.xml` (default `MyEntity`, regex `^[A-Z][a-zA-Z0-9_]+$`) e `property-14-entity_package_name.xml` (default `myentity`, mesma regex do shell nesta fase).
+- [X] T009 [US1] Criar os 2 fragmentos de fileset `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_filesets/fileset-19-partial-src-main-java.xml` (diretório `src/main/java`, inclusão `**/*.java`, `packaged=true`, `filtered=true`, `encoding=UTF-8`) e `fileset-20-partial-src-test-java.xml` (diretório `src/test/java`, inclusão `__entity_package_name__/contract/**/*.java`, mesmas flags), conforme `data-model.md` §4 `FileSet`.
+- [X] T010 [US1] Atualizar `feature-archetype/src/main/resources/META-INF/maven/archetype-metadata.xml` para referenciar as 2 opções de identidade e os 2 filesets, mantendo `partial="true"`, conforme `data-model.md` §2 `PartialDescriptor`.
+- [X] T011 [US1] Criar `feature-archetype/src/main/resources/archetype-resources/pom.xml` com exatamente `modelVersion`, `groupId`, `artifactId`, `version` e `packaging`; não incluir dependências, build, perfis ou relatórios.
+- [X] T012 [P] [US1] Criar o modelo mínimo `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java` com `id` e um campo simples, sem autenticação e sem pasta de configuração.
+- [X] T013 [P] [US1] Criar o modelo mínimo `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Controller.java` com `POST` e `GET`, usando a rota `/api/` + `__entity_name__` em minúsculas + `s`.
+- [X] T014 [P] [US1] Criar o modelo mínimo `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Repository.java`.
+- [X] T015 [P] [US1] Criar o modelo mínimo `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Service.java`.
+- [X] T016 [US1] Criar os fragmentos `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-01-imports.groovy`, `body-02-header.groovy`, `body-03-logging-variables.groovy` e `body-04-global-variables.groovy`, com os imports, o cabeçalho, as variáveis de log e `project_package`/`entity_folder`.
+- [X] T017 [US1] Criar os fragmentos `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-05-path-root-variables.groovy`, `body-06-path-src-main-variables.groovy`, `body-07-path-src-test-variables.groovy`, `body-11-footer.groovy`, `body-12-file-functions.groovy`, `body-13-folder-functions.groovy` e `body-14-java-source-functions.groovy`, com a regra de raiz e os caminhos de `src/main/java`, `src/test/java` e `src/test/resources`.
+- [X] T018 [US1] Criar `feature-archetype/src/main/groovy/PartialFeatureArchetypePostGenerateComposer.groovy` com a ordem `body-01` a `body-07`, `VARIABLES`, `GENERATORS`, `SNIPPETS`, `body-11` a `body-14`; nesta fase, aceitar grupos vazios de variáveis, geradores e snippets.
+- [X] T019 [US1] Executar a instalação limpa `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B -f feature-archetype/pom.xml clean install`; gerar o shell com Cliente e acrescentar Produto pelo comando da seção 3 de `specs/020-partial-feature-archetype/contracts/invocation-and-guard.md`, usando `target/it-partial/app-clientes`; exigir 1 pacote novo, 0 `pom.xml`, 0 entradas, 0 autenticações, 0 pasta `config` no pacote novo e `mvn -B -f target/it-partial/app-clientes/pom.xml clean compile` verde; repetir a geração do shell com `-Djava_version=17` e com `-Djava_version=21` e exigir compilação verde nas duas versões, conforme `quickstart.md` cenário 1 e `data-model.md` §7 `FeaturePackage`.
 
 **Checkpoint**: a Fase 1 está funcional e testável isoladamente; é o MVP desta especificação.
 
@@ -216,11 +216,11 @@ Mapeamento:
 
 **Tests**: não informado; nenhuma tarefa de teste novo nesta fase.
 
-- [ ] T020 [P] [US2] Copiar do shell para `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_required_properties/` os 7 fragmentos restantes: `property-15-enable_custom_entity_attributes.xml`, `property-16-custom_entity_attributes_list.xml`, `property-17-custom_entity_attribute_imports.xml`, `property-18-contract_enum_definitions.xml`, `property-19-contract_nested_type_definitions.xml`, `property-20-entity_contract_file_path.xml` e `property-32-enable_lombok_support.xml`, mantendo nomes, tipos, defaults e regex do shell.
-- [ ] T021 [US2] Ajustar `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-14-entity_package_name.xml` para default `myentity` e regex `^[a-z][a-z0-9_]*$`, a única diferença planejada em relação ao shell, conforme `data-model.md` §3 `ReusedOption.entity_package_name` e FR-027.
-- [ ] T022 [US2] Garantir no `feature-archetype/src/main/resources/META-INF/maven/archetype-metadata.xml` as 9 referências de `<requiredProperty>`: `entity_name`, `entity_package_name`, `enable_custom_entity_attributes`, `custom_entity_attributes_list`, `custom_entity_attribute_imports`, `contract_enum_definitions`, `contract_nested_type_definitions`, `entity_contract_file_path` e `enable_lombok_support`, sem duplicar as 2 já criadas na Phase 3.
-- [ ] T023 [P] [US2] Criar os 6 bindings `feature-archetype/src/main/resources/META-INF/archetype_post_generate_variables/variables-13-entity_name.groovy`, `variables-14-entity_package_name.groovy`, `variables-17-custom_entity_attribute_imports.groovy`, `variables-18-contract_enum_definitions.groovy`, `variables-19-contract_nested_type_definitions.groovy` e `variables-20-entity_contract_file_path.groovy`, com o mesmo conteúdo do shell.
-- [ ] T024 [US2] Ler o descritor do parcial e o catálogo do shell; exigir 9 de 9 opções, 2 de 2 filesets, defaults iguais (inclusive `enable_custom_entity_attributes=false`), regex estrita de `entity_package_name`, 0 opções novas e 35 opções/18 filesets no shell, conforme `quickstart.md` cenário 2.
+- [X] T020 [P] [US2] Copiar do shell para `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_required_properties/` os 7 fragmentos restantes: `property-15-enable_custom_entity_attributes.xml`, `property-16-custom_entity_attributes_list.xml`, `property-17-custom_entity_attribute_imports.xml`, `property-18-contract_enum_definitions.xml`, `property-19-contract_nested_type_definitions.xml`, `property-20-entity_contract_file_path.xml` e `property-32-enable_lombok_support.xml`, mantendo nomes, tipos, defaults e regex do shell.
+- [X] T021 [US2] Ajustar `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-14-entity_package_name.xml` para default `myentity` e regex `^[a-z][a-z0-9_]*$`, a única diferença planejada em relação ao shell, conforme `data-model.md` §3 `ReusedOption.entity_package_name` e FR-027.
+- [X] T022 [US2] Garantir no `feature-archetype/src/main/resources/META-INF/maven/archetype-metadata.xml` as 9 referências de `<requiredProperty>`: `entity_name`, `entity_package_name`, `enable_custom_entity_attributes`, `custom_entity_attributes_list`, `custom_entity_attribute_imports`, `contract_enum_definitions`, `contract_nested_type_definitions`, `entity_contract_file_path` e `enable_lombok_support`, sem duplicar as 2 já criadas na Phase 3.
+- [X] T023 [P] [US2] Criar os 6 bindings `feature-archetype/src/main/resources/META-INF/archetype_post_generate_variables/variables-13-entity_name.groovy`, `variables-14-entity_package_name.groovy`, `variables-17-custom_entity_attribute_imports.groovy`, `variables-18-contract_enum_definitions.groovy`, `variables-19-contract_nested_type_definitions.groovy` e `variables-20-entity_contract_file_path.groovy`, com o mesmo conteúdo do shell.
+- [X] T024 [US2] Ler o descritor do parcial e o catálogo do shell; exigir 9 de 9 opções, 2 de 2 filesets, defaults iguais (inclusive `enable_custom_entity_attributes=false`), regex estrita de `entity_package_name`, 0 opções novas e 35 opções/18 filesets no shell, conforme `quickstart.md` cenário 2.
 
 **Checkpoint**: a interface do parcial está declarada e espelha o shell, com uma única diferença planejada.
 
@@ -234,9 +234,9 @@ Mapeamento:
 
 **Tests**: não informado; nenhuma tarefa de teste novo nesta fase.
 
-- [ ] T025 [P] [US3] Confirmar que `feature-archetype/pom.xml` não declara dependência de produção nem de teste e que o build do módulo fica só nele, conforme `data-model.md` §1 `PartialArtifact` e `contracts/verification-suites.md` §1.
-- [ ] T026 [P] [US3] Revisar `feature-archetype/src/main/resources/archetype-resources/pom.xml` e remover qualquer elemento além de `modelVersion`, `groupId`, `artifactId`, `version` e `packaging`, conforme `data-model.md` §1 e `contracts/generated-tree.md` §4.
-- [ ] T027 [US3] Executar o parcial numa cópia de `target/it-partial/app-clientes`; comparar as seções `properties`, `dependencies`, `build`, `profiles`, `reporting` e `distributionManagement` antes/depois; exigir 1 POM, 0 seções do módulo, GAV da aplicação inalterado e `mvn -B -f feature-archetype/pom.xml clean install` verde, conforme `quickstart.md` cenário 3.
+- [X] T025 [P] [US3] Confirmar que `feature-archetype/pom.xml` não declara dependência de produção nem de teste e que o build do módulo fica só nele, conforme `data-model.md` §1 `PartialArtifact` e `contracts/verification-suites.md` §1.
+- [X] T026 [P] [US3] Revisar `feature-archetype/src/main/resources/archetype-resources/pom.xml` e remover qualquer elemento além de `modelVersion`, `groupId`, `artifactId`, `version` e `packaging`, conforme `data-model.md` §1 e `contracts/generated-tree.md` §4.
+- [X] T027 [US3] Executar o parcial numa cópia de `target/it-partial/app-clientes`; comparar as seções `properties`, `dependencies`, `build`, `profiles`, `reporting` e `distributionManagement` antes/depois; exigir 1 POM, 0 seções do módulo, GAV da aplicação inalterado e `mvn -B -f feature-archetype/pom.xml clean install` verde, conforme `quickstart.md` cenário 3.
 
 **Checkpoint**: o POM da aplicação permanece íntegro e o módulo compila sozinho.
 
@@ -250,13 +250,13 @@ Mapeamento:
 
 **Tests**: não informado; nenhuma tarefa de teste novo nesta fase.
 
-- [ ] T028 [P] [US4] Copiar o modelo completo `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java` para `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java`, removendo qualquer referência a autenticação e a pasta `config`.
-- [ ] T029 [P] [US4] Copiar `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Controller.java` para `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Controller.java`, mantendo as rotas `POST`/`GET` e sem peças de autenticação.
-- [ ] T030 [P] [US4] Copiar `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Repository.java` para `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Repository.java`.
-- [ ] T031 [P] [US4] Copiar `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Service.java` para `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Service.java`.
-- [ ] T032 [US4] Criar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/generator-01-contract_enum_definitions.groovy` para emitir enums no pacote calculado por `project_package`/`entity_folder` ou no subpacote `nested`, sem sobrescrever arquivo existente e sem ler `enable_folder_src_test_java`.
-- [ ] T033 [P] [US4] Criar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/generator-02-contract_nested_type_definitions.groovy` para emitir POJOs aninhados no subpacote `nested` do pacote calculado por `project_package`/`entity_folder`, com getters e setters explícitos, sem Lombok e sem JPA.
-- [ ] T034 [US4] Gerar uma funcionalidade rica (`Long:id`, `String:nome`, um enum e um tipo aninhado) com `enable_lombok_support=true` e `false`; exigir compilação nos dois casos, getters/setters explícitos com Lombok desligado, 0 pasta `config` e rotas `POST`/`GET` respondendo, conforme `quickstart.md` cenário 4.
+- [X] T028 [P] [US4] Copiar o modelo completo `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java` para `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java`, removendo qualquer referência a autenticação e a pasta `config`.
+- [X] T029 [P] [US4] Copiar `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Controller.java` para `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Controller.java`, mantendo as rotas `POST`/`GET` e sem peças de autenticação.
+- [X] T030 [P] [US4] Copiar `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Repository.java` para `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Repository.java`.
+- [X] T031 [P] [US4] Copiar `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Service.java` para `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__Service.java`.
+- [X] T032 [US4] Criar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/generator-01-contract_enum_definitions.groovy` para emitir enums no pacote calculado por `project_package`/`entity_folder` ou no subpacote `nested`, sem sobrescrever arquivo existente e sem ler `enable_folder_src_test_java`.
+- [X] T033 [P] [US4] Criar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/generator-02-contract_nested_type_definitions.groovy` para emitir POJOs aninhados no subpacote `nested` do pacote calculado por `project_package`/`entity_folder`, com getters e setters explícitos, sem Lombok e sem JPA.
+- [X] T034 [US4] Gerar uma funcionalidade rica (`Long:id`, `String:nome`, um enum e um tipo aninhado) com `enable_lombok_support=true` e `false`; exigir compilação nos dois casos, getters/setters explícitos com Lombok desligado, 0 pasta `config`, rotas `POST`/`GET` respondendo e cada arquivo `.java` na pasta correspondente ao `package` declarado, conforme `quickstart.md` cenário 4.
 
 **Checkpoint**: o pacote novo tem conteúdo útil e compila com e sem Lombok.
 
@@ -270,12 +270,12 @@ Mapeamento:
 
 **Tests**: não informado; nenhuma tarefa de teste novo nesta fase.
 
-- [ ] T035 [P] [US5] Copiar byte a byte do shell para `feature-archetype/src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/` os 9 modelos de contrato idênticos: `ContractAttributes.java`, `ContractKeyDiscardTest.java`, `ContractKeyNormalizationTest.java`, `ContractKeys.java`, `ContractNames.java`, `ContractNavigation.java`, `EntityFields.java`, `MalformedContractTest.java` e `TechnicalIdMappingTest.java`.
-- [ ] T036 [P] [US5] Criar `feature-archetype/src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/ContractJson.java` com `CONTRACT_RESOURCE = "contract.json"`, relativo ao próprio pacote, sem citar `contracts/contract.json`, conforme `data-model.md` §5 `TemplateModel`.
-- [ ] T037 [P] [US5] Criar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/generator-03-entity_contract_file_path.groovy` para copiar `entity_contract_file_path` para `srcTestResources.resolve(project_package).resolve(entity_folder).resolve("contract").resolve("contract.json")`, sem sobrescrever destino existente e sem depender de `enable_folder_src_test_java`.
-- [ ] T038 [P] [US5] Criar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/generator-04-contract_schema_tests.groovy` para ler o contrato persistido no pacote da funcionalidade e emitir os testes de esquema em `srcTestJava.resolve(project_package).resolve(entity_folder).resolve("contract")`, sem sobrescrever arquivo existente.
-- [ ] T039 [P] [US5] Criar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_snippets/snippet-20-contract_schema_test.groovy` para manter o pacote de contrato quando há contrato e removê-lo quando não há, usando o caminho por funcionalidade.
-- [ ] T040 [US5] Gerar Cliente e depois Produto, cada um com contrato próprio; exigir 10 de 10 arquivos de contrato no pacote novo, 0 arquivos no local antigo, 1 contrato por funcionalidade e o contrato de Cliente byte a byte igual ao anterior, conforme `quickstart.md` cenário 5 e `data-model.md` §8 `FeatureContract`.
+- [X] T035 [P] [US5] Copiar byte a byte do shell para `feature-archetype/src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/` os 9 modelos de contrato idênticos: `ContractAttributes.java`, `ContractKeyDiscardTest.java`, `ContractKeyNormalizationTest.java`, `ContractKeys.java`, `ContractNames.java`, `ContractNavigation.java`, `EntityFields.java`, `MalformedContractTest.java` e `TechnicalIdMappingTest.java`.
+- [X] T036 [P] [US5] Criar `feature-archetype/src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/ContractJson.java` com `CONTRACT_RESOURCE = "contract.json"`, relativo ao próprio pacote, sem citar `contracts/contract.json`, conforme `data-model.md` §5 `TemplateModel`.
+- [X] T037 [P] [US5] Criar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/generator-03-entity_contract_file_path.groovy` para copiar `entity_contract_file_path` para `srcTestResources.resolve(project_package).resolve(entity_folder).resolve("contract").resolve("contract.json")`, sem sobrescrever destino existente e sem depender de `enable_folder_src_test_java`.
+- [X] T038 [P] [US5] Criar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/generator-04-contract_schema_tests.groovy` para ler o contrato persistido no pacote da funcionalidade e emitir os testes de esquema em `srcTestJava.resolve(project_package).resolve(entity_folder).resolve("contract")`, sem sobrescrever arquivo existente.
+- [X] T039 [P] [US5] Criar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_snippets/snippet-20-contract_schema_test.groovy` para manter o pacote de contrato quando há contrato e removê-lo quando não há, usando o caminho por funcionalidade.
+- [X] T040 [US5] Gerar Cliente e depois Produto, cada um com contrato próprio; exigir 10 de 10 arquivos de contrato no pacote novo, 0 arquivos no local antigo, 1 contrato por funcionalidade e o contrato de Cliente byte a byte igual ao anterior, conforme `quickstart.md` cenário 5 e `data-model.md` §8 `FeatureContract`.
 
 **Checkpoint**: o parcial pode ser repetido sem destruir o contrato da funcionalidade anterior.
 
@@ -289,12 +289,12 @@ Mapeamento:
 
 **Tests**: não informado; nenhuma tarefa de teste novo nesta fase.
 
-- [ ] T041 [US6] Adicionar `resolveContractFolder(Path root, String basePackage, String entityFolder)` a `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-14-java-source-functions.groovy`, devolvendo `root/<base com barras>/<entityFolder com barras>/contract`, conforme `data-model.md` §9 `ContractPathDerivation`.
-- [ ] T042 [P] [US6] Refatorar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/generator-03-entity_contract_file_path.groovy` para gravar via `resolveContractFolder(srcTestResources, ...)`, sem caminho inline.
-- [ ] T043 [P] [US6] Refatorar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/generator-04-contract_schema_tests.groovy` para ler via `resolveContractFolder(srcTestResources, ...).resolve("contract.json")` e gravar via `resolveContractFolder(srcTestJava, ...)`.
-- [ ] T044 [P] [US6] Refatorar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_snippets/snippet-20-contract_schema_test.groovy` para verificar o contrato via `srcTestResources` e reter/remover o pacote via `srcTestJava`, sempre pela função única.
-- [ ] T045 [US6] Remover do módulo parcial qualquer literal `contracts/contract.json`, `srcTestResources.resolve("contracts")` ou montagem manual equivalente; exigir 0 ocorrências em `feature-archetype/src/main/resources/META-INF/`.
-- [ ] T046 [US6] Demonstrar com `entity_package_name=produto` e `entity_package_name=catalogo`; exigir 1 derivação, 0 caminhos divergentes e os três consumidores acompanhando o mesmo sufixo de pacote, conforme `quickstart.md` cenário 6.
+- [X] T041 [US6] Adicionar `resolveContractFolder(Path root, String basePackage, String entityFolder)` a `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-14-java-source-functions.groovy`, devolvendo `root/<base com barras>/<entityFolder com barras>/contract`, conforme `data-model.md` §9 `ContractPathDerivation`.
+- [X] T042 [P] [US6] Refatorar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/generator-03-entity_contract_file_path.groovy` para gravar via `resolveContractFolder(srcTestResources, ...)`, sem caminho inline.
+- [X] T043 [P] [US6] Refatorar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_generators/generator-04-contract_schema_tests.groovy` para ler via `resolveContractFolder(srcTestResources, ...).resolve("contract.json")` e gravar via `resolveContractFolder(srcTestJava, ...)`.
+- [X] T044 [P] [US6] Refatorar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_snippets/snippet-20-contract_schema_test.groovy` para verificar o contrato via `srcTestResources` e reter/remover o pacote via `srcTestJava`, sempre pela função única.
+- [X] T045 [US6] Remover do módulo parcial qualquer literal `contracts/contract.json`, `srcTestResources.resolve("contracts")` ou montagem manual equivalente; exigir 0 ocorrências em `feature-archetype/src/main/resources/META-INF/`.
+- [X] T046 [US6] Demonstrar com `entity_package_name=produto` e `entity_package_name=catalogo`; exigir 1 derivação, 0 caminhos divergentes e os três consumidores acompanhando o mesmo sufixo de pacote, conforme `quickstart.md` cenário 6.
 
 **Checkpoint**: o caminho do contrato tem uma única fonte e não pode divergir entre consumidores.
 
@@ -308,13 +308,13 @@ Mapeamento:
 
 **Tests**: não informado; nenhuma tarefa de teste novo nesta fase.
 
-- [ ] T047 [US7] Consolidar em `feature-archetype/src/main/groovy/PartialFeatureArchetypePostGenerateComposer.groovy` a ordem canônica `body-01` a `body-07`, `VARIABLES`, `GENERATORS`, `SNIPPETS`, `body-11` a `body-14`, validando os marcadores `// <ARQUIVO-GROOVY>` e os imports declarados.
-- [ ] T048 [US7] Implementar `partialPostGenerateLogEnabled()` em `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-03-logging-variables.groovy`, lendo `System.getProperty("eda.feature.post.generate.log", "false")`, sem criar opção de catálogo.
-- [ ] T049 [US7] Remover do módulo parcial qualquer leitura de `show_archetype_post_generate_log`; exigir 0 ocorrências em `feature-archetype/src/main/resources/META-INF/`.
-- [ ] T050 [P] [US7] Garantir em `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-05-path-root-variables.groovy` a regra: usar `outputDirectory` + `/` + `artifactId` se essa pasta tiver `pom.xml`; senão usar `outputDirectory` se ele tiver `pom.xml`; senão usar `outputDirectory` + `/` + `artifactId`; usar essa raiz em todos os caminhos.
-- [ ] T051 [P] [US7] Fazer o compositor exigir os grupos `VARIABLES`, `GENERATORS` e `SNIPPETS` não vazios e falhar se qualquer fragmento citar opção fora das 9 + `package`, conforme `contracts/post-processor.md` §1 e §8.
-- [ ] T052 [US7] Registrar no log o caminho resolvido do contrato uma única vez, usando `partialPostGenerateLogEnabled()`.
-- [ ] T053 [US7] Demonstrar o parcial com `-Deda.feature.post.generate.log=true` e `false`; exigir log ligado/desligado sem erro, nenhuma pasta `__eda_partial_sentinel__` e nenhuma opção não declarada lida, conforme `quickstart.md` cenário 7.
+- [X] T047 [US7] Consolidar em `feature-archetype/src/main/groovy/PartialFeatureArchetypePostGenerateComposer.groovy` a ordem canônica `body-01` a `body-07`, `VARIABLES`, `GENERATORS`, `SNIPPETS`, `body-11` a `body-14`, validando os marcadores `// <ARQUIVO-GROOVY>` e os imports declarados.
+- [X] T048 [US7] Implementar `partialPostGenerateLogEnabled()` em `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-03-logging-variables.groovy`, lendo `System.getProperty("eda.feature.post.generate.log", "false")`, sem criar opção de catálogo.
+- [X] T049 [US7] Remover do módulo parcial qualquer leitura de `show_archetype_post_generate_log`; exigir 0 ocorrências em `feature-archetype/src/main/resources/META-INF/`.
+- [X] T050 [P] [US7] Garantir em `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-05-path-root-variables.groovy` a regra: usar `outputDirectory` + `/` + `artifactId` se essa pasta tiver `pom.xml`; senão usar `outputDirectory` se ele tiver `pom.xml`; senão usar `outputDirectory` + `/` + `artifactId`; usar essa raiz em todos os caminhos.
+- [X] T051 [P] [US7] Fazer o compositor exigir os grupos `VARIABLES`, `GENERATORS` e `SNIPPETS` não vazios e falhar se qualquer fragmento citar opção fora das 9 + `package`, conforme `contracts/post-processor.md` §1 e §8.
+- [X] T052 [US7] Registrar no log o caminho resolvido do contrato uma única vez, usando `partialPostGenerateLogEnabled()`.
+- [X] T053 [US7] Demonstrar o parcial com `-Deda.feature.post.generate.log=true` e `false`; exigir log ligado/desligado sem erro, nenhuma pasta `__eda_partial_sentinel__` e nenhuma opção não declarada lida, conforme `quickstart.md` cenário 7.
 
 **Checkpoint**: o pós-processador trabalha na raiz certa e o log é próprio do parcial.
 
@@ -328,12 +328,12 @@ Mapeamento:
 
 **Tests**: não informado; nenhuma tarefa de teste novo nesta fase.
 
-- [ ] T054 [US8] Criar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-08-partial-guard.groovy` para verificar `entity_package_name` (`^[a-z][a-z0-9_]*$`), exatamente 1 `ApiStarter.java`, o `package` do `ApiStarter` igual ao informado e a existência de `src/test/resources`, conforme `data-model.md` §12 `GuardResult`.
-- [ ] T055 [US8] Registrar `body-08-partial-guard.groovy` no `SECTIONS` de `feature-archetype/src/main/groovy/PartialFeatureArchetypePostGenerateComposer.groovy` entre `body-07` e `VARIABLES`, antes de qualquer gerador.
-- [ ] T056 [US8] Implementar em `body-08-partial-guard.groovy` a limpeza segura com a lista fechada de 14 caminhos (4 principais + 10 de contrato) e a remoção de diretórios vazios de baixo para cima, parando antes de `src/main/java` e removendo `src/test/java` somente se ficar vazia, conforme `data-model.md` §13 `CleanupSet`.
-- [ ] T057 [US8] Emitir mensagens claras para entrada ausente, entrada duplicada, pacote divergente, pasta de testes ausente e nome inválido, com a regra, o caminho examinado e a ação esperada, conforme `contracts/invocation-and-guard.md` §6.
-- [ ] T058 [US8] Garantir que a guarda roda depois da cópia e antes dos geradores, não apaga arquivo pré-existente e não remove `src/main/java` nem `src/test/java` com conteúdo.
-- [ ] T059 [US8] Demonstrar com `package=br.com.outro` e com uma cópia sem `src/test/resources`; exigir falha clara, 14 arquivos recém-gerados removidos, diretórios vazios removidos, arquivos pré-existentes intactos e `diff -r` sem diferença, conforme `quickstart.md` cenário 8.
+- [X] T054 [US8] Criar `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-08-partial-guard.groovy` para verificar `entity_package_name` (`^[a-z][a-z0-9_]*$`), exatamente 1 `ApiStarter.java`, o `package` do `ApiStarter` igual ao informado e a existência de `src/test/resources`, conforme `data-model.md` §12 `GuardResult`.
+- [X] T055 [US8] Registrar `body-08-partial-guard.groovy` no `SECTIONS` de `feature-archetype/src/main/groovy/PartialFeatureArchetypePostGenerateComposer.groovy` entre `body-07` e `VARIABLES`, antes de qualquer gerador.
+- [X] T056 [US8] Implementar em `body-08-partial-guard.groovy` a limpeza segura com a lista fechada de 14 caminhos (4 principais + 10 de contrato) e a remoção de diretórios vazios de baixo para cima, parando antes de `src/main/java` e removendo `src/test/java` somente se ficar vazia, conforme `data-model.md` §13 `CleanupSet`.
+- [X] T057 [US8] Emitir mensagens claras para entrada ausente, entrada duplicada, pacote divergente, pasta de testes ausente e nome inválido, com a regra, o caminho examinado e a ação esperada, conforme `contracts/invocation-and-guard.md` §6.
+- [X] T058 [US8] Garantir que a guarda roda depois da cópia e antes dos geradores, não apaga arquivo pré-existente e não remove `src/main/java` nem `src/test/java` com conteúdo.
+- [X] T059 [US8] Demonstrar com `package=br.com.outro` e com uma cópia sem `src/test/resources`; exigir falha clara, 14 arquivos recém-gerados removidos, diretórios vazios removidos, arquivos pré-existentes intactos e `diff -r` sem diferença, conforme `quickstart.md` cenário 8.
 
 **Checkpoint**: uma geração inválida não deixa resíduo nem apaga trabalho alheio.
 
@@ -349,27 +349,27 @@ Mapeamento:
 
 ### Implementação no shell
 
-- [ ] T060 [US9] Adicionar `resolveContractFolder(Path root, String basePackage, String entityFolder)` a `src/main/resources/META-INF/archetype_post_generate_body/body-14-java-source-functions.groovy`.
-- [ ] T061 [P] [US9] Atualizar `src/main/resources/META-INF/archetype_post_generate_generators/generator-03-entity_contract_file_path.groovy` para gravar em `srcTestResources.resolve(project_package).resolve(entity_folder).resolve("contract").resolve("contract.json")`, manter a guarda `enable_folder_src_test_java=true` e não sobrescrever destino existente.
-- [ ] T062 [P] [US9] Atualizar `src/main/resources/META-INF/archetype_post_generate_generators/generator-04-contract_schema_tests.groovy` para ler o contrato e gravar os testes via `resolveContractFolder(...)`, mantendo a emissão por assunto.
-- [ ] T063 [P] [US9] Atualizar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-20-contract_schema_test.groovy` para verificar o contrato via `srcTestResources` e reter/remover o pacote via `srcTestJava`, usando a função única.
-- [ ] T064 [P] [US9] Atualizar `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/ContractJson.java` para `CONTRACT_RESOURCE = "/" + ContractJson.class.getPackageName().replace('.', '/') + "/contract.json"`.
-- [ ] T065 [P] [US9] Atualizar o comentário de `src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-20-entity_contract_file_path.xml` para o caminho `<pacote base>/<entity_package_name>/contract/contract.json`, sem mudar nome, tipo, default ou regex.
+- [X] T060 [US9] Adicionar `resolveContractFolder(Path root, String basePackage, String entityFolder)` a `src/main/resources/META-INF/archetype_post_generate_body/body-14-java-source-functions.groovy`.
+- [X] T061 [P] [US9] Atualizar `src/main/resources/META-INF/archetype_post_generate_generators/generator-03-entity_contract_file_path.groovy` para gravar em `srcTestResources.resolve(project_package).resolve(entity_folder).resolve("contract").resolve("contract.json")`, manter a guarda `enable_folder_src_test_java=true` e não sobrescrever destino existente.
+- [X] T062 [P] [US9] Atualizar `src/main/resources/META-INF/archetype_post_generate_generators/generator-04-contract_schema_tests.groovy` para ler o contrato e gravar os testes via `resolveContractFolder(...)`, mantendo a emissão por assunto.
+- [X] T063 [P] [US9] Atualizar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-20-contract_schema_test.groovy` para verificar o contrato via `srcTestResources` e reter/remover o pacote via `srcTestJava`, usando a função única.
+- [X] T064 [P] [US9] Atualizar `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/ContractJson.java` para `CONTRACT_RESOURCE = "/" + ContractJson.class.getPackageName().replace('.', '/') + "/contract.json"`.
+- [X] T065 [P] [US9] Atualizar o comentário de `src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-20-entity_contract_file_path.xml` para o caminho `<pacote base>/<entity_package_name>/contract/contract.json`, sem mudar nome, tipo, default ou regex.
 
 ### Atualização das suítes existentes
 
-- [ ] T066 [P] [US9] Atualizar `src/test/archetype-post-generate/CatalogSyncContractTest.groovy` para o caminho novo e para a comparação shell × parcial.
-- [ ] T067 [P] [US9] Atualizar `src/test/archetype-post-generate/ContractSchemaTestGeneratorTest.groovy` para ler o contrato no caminho por funcionalidade.
-- [ ] T068 [P] [US9] Atualizar `src/test/archetype-post-generate/ContractTestLayoutTest.groovy` para o layout do pacote de contrato no novo local.
-- [ ] T069 [P] [US9] Atualizar `src/test/archetype-post-generate/PostProcessorPipelineTest.groovy` para o pipeline do shell com a função de derivação.
-- [ ] T070 [P] [US9] Atualizar `src/test/archetype-post-generate/SnippetContractSchemaTestTest.groovy` para `snippet-20` no caminho por funcionalidade.
-- [ ] T071 [P] [US9] Atualizar `src/test/archetype-post-generate/SnippetEntityContractTest.groovy` para `generator-03` no caminho por funcionalidade.
-- [ ] T072 [P] [US9] Atualizar `src/test/archetype-post-generate/BodyVariablesTest.groovy` para as variáveis de caminho do shell.
+- [X] T066 [P] [US9] Atualizar `src/test/archetype-post-generate/CatalogSyncContractTest.groovy` para o caminho novo e para a comparação shell × parcial.
+- [X] T067 [P] [US9] Atualizar `src/test/archetype-post-generate/ContractSchemaTestGeneratorTest.groovy` para ler o contrato no caminho por funcionalidade.
+- [X] T068 [P] [US9] Atualizar `src/test/archetype-post-generate/ContractTestLayoutTest.groovy` para o layout do pacote de contrato no novo local.
+- [X] T069 [P] [US9] Atualizar `src/test/archetype-post-generate/PostProcessorPipelineTest.groovy` para o pipeline do shell com a função de derivação.
+- [X] T070 [P] [US9] Atualizar `src/test/archetype-post-generate/SnippetContractSchemaTestTest.groovy` para `snippet-20` no caminho por funcionalidade.
+- [X] T071 [P] [US9] Atualizar `src/test/archetype-post-generate/SnippetEntityContractTest.groovy` para `generator-03` no caminho por funcionalidade.
+- [X] T072 [P] [US9] Atualizar `src/test/archetype-post-generate/BodyVariablesTest.groovy` para as variáveis de caminho do shell.
 
 ### Fixtures e aceite
 
-- [ ] T073 [US9] Atualizar `src/test/resources/projects/entity-contract/archetype.properties`, `src/test/resources/projects/entity-contract/verify.groovy` e `src/test/resources/projects/custom-attributes/verify.groovy` para o caminho por funcionalidade.
-- [ ] T074 [US9] Gerar o shell com 1 funcionalidade e rodar as suítes e a fixture de contrato; exigir o contrato no novo local, 43 testes verdes na fixture `entity-contract`, 0 referências ao caminho antigo no código e na documentação corrente e documentação histórica inalterada, conforme `quickstart.md` cenário 9 e FR-042.
+- [X] T073 [US9] Atualizar `src/test/resources/projects/entity-contract/archetype.properties`, `src/test/resources/projects/entity-contract/verify.groovy` e `src/test/resources/projects/custom-attributes/verify.groovy` para o caminho por funcionalidade.
+- [X] T074 [US9] Gerar o shell com 1 funcionalidade e rodar as suítes e a fixture de contrato; exigir o contrato no novo local, 43 testes verdes na fixture `entity-contract`, 0 referências ao caminho antigo no código e na documentação corrente e documentação histórica inalterada, conforme `quickstart.md` cenário 9 e FR-042.
 
 **Checkpoint**: o shell e o parcial usam o mesmo local de contrato; o caminho antigo não é mais referência corrente.
 
@@ -383,11 +383,11 @@ Mapeamento:
 
 **Tests**: não informado; nenhuma tarefa de teste novo nesta fase.
 
-- [ ] T075 [P] [US10] Confirmar a regex `^[a-z][a-z0-9_]*$` em `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-14-entity_package_name.xml`.
-- [ ] T076 [P] [US10] Revalidar `entity_package_name` em `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-08-partial-guard.groovy` antes dos geradores e usar a limpeza segura em caso de falha.
-- [ ] T077 [P] [US10] Documentar em `README.md` o identificador sentinela `__eda_partial_sentinel__`, o `outputDirectory` na raiz da aplicação e a ordem dos parâmetros do comando do parcial.
-- [ ] T078 [P] [US10] Confirmar em `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-15-enable_custom_entity_attributes.xml` o default `false` e garantir que a ausência de atributos customizados não deixa lixo, conforme `data-model.md` §3 `ReusedOption.enable_custom_entity_attributes`.
-- [ ] T079 [US10] Demonstrar nome com ponto (`produto.fiscal`), nome simples (`produto`) e ausência de atributos customizados; exigir falha clara com 0 resíduo, 1 pacote no caso válido, default `false` e 0 pasta `__eda_partial_sentinel__`, conforme `quickstart.md` cenário 10.
+- [X] T075 [P] [US10] Confirmar a regex `^[a-z][a-z0-9_]*$` em `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-14-entity_package_name.xml`.
+- [X] T076 [P] [US10] Revalidar `entity_package_name` em `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-08-partial-guard.groovy` antes dos geradores e usar a limpeza segura em caso de falha.
+- [X] T077 [P] [US10] Documentar em `README.md` o identificador sentinela `__eda_partial_sentinel__`, o `outputDirectory` na raiz da aplicação e a ordem dos parâmetros do comando do parcial.
+- [X] T078 [P] [US10] Confirmar em `feature-archetype/src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-15-enable_custom_entity_attributes.xml` o default `false` e garantir que a ausência de atributos customizados não deixa lixo, conforme `data-model.md` §3 `ReusedOption.enable_custom_entity_attributes`.
+- [X] T079 [US10] Demonstrar nome com ponto (`produto.fiscal`), nome simples (`produto`) e ausência de atributos customizados; exigir falha clara com 0 resíduo, 1 pacote no caso válido, default `false` e 0 pasta `__eda_partial_sentinel__`, conforme `quickstart.md` cenário 10.
 
 **Checkpoint**: entradas inválidas falham cedo e entradas válidas geram exatamente 1 pacote.
 
@@ -401,18 +401,18 @@ Mapeamento:
 
 **Tests**: criar as 5 suítes, o helper e a fixture do parcial; nenhuma contagem de verificações vai para o README.
 
-- [ ] T080 [US11] Criar `src/test/archetype-post-generate/PartialHarness.groovy` para montar uma aplicação temporária, instalar/acionar o parcial, ler a árvore e expor contagens para as suítes.
-- [ ] T081 [P] [US11] Criar `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` para provar GAV, `partial=true`, 9 opções, 2 filesets, 14 modelos, 9 contratos idênticos, diferença controlada do `ContractJson`, 0 caminho antigo, 0 opção nova e 35/18 no shell; incluir a checagem condicional do JAR instalado quando `eda.verify.installed.jar=true`.
-- [ ] T082 [P] [US11] Criar `src/test/archetype-post-generate/PartialInvocationGuardTest.groovy` para provar sentinela, raiz, guarda de pacote, guarda de pasta de testes, nome inválido, limpeza dos 14 e arquivos pré-existentes intactos.
-- [ ] T083 [P] [US11] Criar `src/test/archetype-post-generate/PartialPostProcessorCompositionTest.groovy` para provar ordem, marcadores, imports, log próprio e ausência de opção não declarada.
-- [ ] T084 [P] [US11] Criar `src/test/archetype-post-generate/PartialPostProcessorBehaviorTest.groovy` para provar POM mínimo, derivação única, `generator-03` sem sobrescrita, `generator-04` no caminho novo e `snippet-20` mantendo/removendo.
-- [ ] T085 [P] [US11] Criar `src/test/archetype-post-generate/PartialTemplatesTest.groovy` para provar 4 modelos principais com Lombok/custom ligados e desligados, 10 modelos de contrato, `ContractJson` relativo e enums/aninhados gerados.
-- [ ] T086 [US11] Registrar as 5 suítes no array `suites` de `src/test/groovy/run-archetype-post-generate-tests.groovy`, depois de `PartialHarness` existir.
-- [ ] T087 [P] [US11] Atualizar `src/test/archetype-post-generate/CoverageRegistryTest.groovy` para reconhecer o helper e os novos assets, sem incluir `feature-archetype/` no gate de cobertura.
-- [ ] T088 [P] [US11] Criar `src/test/resources/partial/partial-feature/scenario.properties`, `src/test/resources/partial/partial-feature/sample-contract.json` e `src/test/resources/partial/partial-feature/expected-tree.txt`, com as 9 opções, o contrato de amostra e as contagens esperadas, conforme `data-model.md` §15 `Fixture`.
-- [ ] T089 [US11] Executar `mvn -B test "-Dtest=Partial*Test"` e conferir as suítes verdes; executar a fixture e exigir 1 pacote, 4 arquivos principais, 10 de contrato e 1 contrato, conforme `quickstart.md` cenário 11.
-- [ ] T090 [US11] Introduzir uma alteração indevida no descritor ou na guarda e repetir `mvn -B test "-Dtest=PartialModuleDefinitionTest"`; exigir falha da verificação e depois reverter a alteração.
-- [ ] T091 [US11] Executar `mvn -B test "-Deda.verify.installed.jar=true"` e exigir o descritor achatado sem `DOCTYPE`, 9 opções, 2 filesets, 14 modelos e nenhuma dependência de teste no POM do artefato.
+- [X] T080 [US11] Criar `src/test/archetype-post-generate/PartialHarness.groovy` para montar uma aplicação temporária, instalar/acionar o parcial, ler a árvore e expor contagens para as suítes.
+- [X] T081 [P] [US11] Criar `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` para provar GAV, `partial=true`, 9 opções, 2 filesets, 14 modelos, 9 contratos idênticos, diferença controlada do `ContractJson`, 0 caminho antigo, 0 opção nova e 35/18 no shell; incluir a checagem condicional do JAR instalado quando `eda.verify.installed.jar=true`.
+- [X] T082 [P] [US11] Criar `src/test/archetype-post-generate/PartialInvocationGuardTest.groovy` para provar sentinela, raiz, guarda de pacote, guarda de pasta de testes, nome inválido, pacote já existente, repetição com o mesmo nome, limpeza dos 14 e arquivos pré-existentes intactos.
+- [X] T083 [P] [US11] Criar `src/test/archetype-post-generate/PartialPostProcessorCompositionTest.groovy` para provar ordem, marcadores, imports, log próprio e ausência de opção não declarada.
+- [X] T084 [P] [US11] Criar `src/test/archetype-post-generate/PartialPostProcessorBehaviorTest.groovy` para provar POM mínimo, derivação única, `generator-03` sem sobrescrita, `generator-04` no caminho novo e `snippet-20` mantendo/removendo.
+- [X] T085 [P] [US11] Criar `src/test/archetype-post-generate/PartialTemplatesTest.groovy` para provar 4 modelos principais com Lombok/custom ligados e desligados, 10 modelos de contrato, `ContractJson` relativo e enums/aninhados gerados.
+- [X] T086 [US11] Registrar as 5 suítes no array `suites` de `src/test/groovy/run-archetype-post-generate-tests.groovy`, depois de `PartialHarness` existir.
+- [X] T087 [P] [US11] Atualizar `src/test/archetype-post-generate/CoverageRegistryTest.groovy` para reconhecer o helper e os novos assets, sem incluir `feature-archetype/` no gate de cobertura.
+- [X] T088 [P] [US11] Criar `src/test/resources/partial/partial-feature/scenario.properties`, `src/test/resources/partial/partial-feature/sample-contract.json` e `src/test/resources/partial/partial-feature/expected-tree.txt`, com as 9 opções, o contrato de amostra e as contagens esperadas, conforme `data-model.md` §15 `Fixture`.
+- [X] T089 [US11] Executar `mvn -B test "-Dtest=Partial*Test"` e conferir as suítes verdes; executar a fixture e exigir 1 pacote, 4 arquivos principais, 10 de contrato e 1 contrato, conforme `quickstart.md` cenário 11.
+- [X] T090 [US11] Alterar `partial="true"` para `partial="false"` em `feature-archetype/src/main/resources/META-INF/maven/archetype-metadata.xml`, executar `mvn -B -f feature-archetype/pom.xml clean install` e repetir `mvn -B test "-Dtest=PartialModuleDefinitionTest"`; exigir falha da verificação e reverter a alteração para `partial="true"`.
+- [X] T091 [US11] Executar `mvn -B test "-Deda.verify.installed.jar=true"` e exigir o descritor achatado sem `DOCTYPE`, 9 opções, 2 filesets, 14 modelos e nenhuma dependência de teste no POM do artefato.
 
 **Checkpoint**: as suítes e a fixture protegem o parcial e falham quando o contrato é violado.
 
@@ -426,15 +426,15 @@ Mapeamento:
 
 **Tests**: criar o teste ponta a ponta e a ordem do CI; atualizar a suíte de documentação.
 
-- [ ] T092 [P] [US12] Criar `src/test/archetype-post-generate/CombinedScenarioTest.groovy` com pasta temporária, geração do shell com Cliente (`Long:id`, `String:nome`, autenticação desligada, pasta de testes ligada, contrato próprio), instalação do parcial, inclusão de Produto com contrato próprio, conferência da árvore, `mvn -B test` no app, empacotamento, H2 em memória, porta aleatória, chamadas `POST`/`GET` à API em `/api/clientes` e `/api/produtos` e encerramento no `finally`; retornar cedo quando `eda.combined` não for `true`.
-- [ ] T093 [P] [US12] Atualizar `.github/workflows/ci.yml` para a ordem: `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B -f feature-archetype/pom.xml clean install`, `mvn -B test "-Deda.combined=true"`, `mvn -B clean integration-test` e `mvn -B test "-Deda.verify.installed.jar=true"`.
-- [ ] T094 [P] [US12] Atualizar `README.md` conforme `contracts/public-docs.md` §2: coordenadas e instalação do parcial, comando com sentinela, 9 opções e 2 filesets, contrato por funcionalidade, aviso do merge do POM e ausência de contagem de verificações e de promessa das Fases 3/4 do roadmap.
-- [ ] T095 [P] [US12] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` para o caminho `<pacote base>/<entity_package_name>/contract/contract.json`, mantendo `enable_folder_src_test_java=true` e as paradas existentes.
-- [ ] T096 [P] [US12] Atualizar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` para o caminho por funcionalidade, mantendo `STOP-DER-04` e as condições de cópia.
-- [ ] T097 [P] [US12] Atualizar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` para falhar quando o README citar o caminho antigo, não citar o artefato/comando/9 opções/2 filesets, publicar contagem de verificações ou prometer as Fases 3/4 do roadmap.
-- [ ] T098 [US12] Varrer o código e a documentação corrente por `src/test/resources/contracts/contract.json`, excluindo os documentos de projeto da própria feature (`specs/020-partial-feature-archetype/plan.md`, `spec.md`, `research.md`, `data-model.md`, `quickstart.md` e `contracts/`), `specs/018-*`, `specs/019-*`, `specs/_archive/`, `.specify/bugs/`, `graphify-out/`, `target/` e `.git/`; exigir 0 ocorrências.
-- [ ] T099 [US12] Confirmar que `specs/_archive/`, as specs de ciclos anteriores, `.specify/bugs/`, `graphify-out/`, os projetos já gerados e o comportamento do CRUD/autenticação não foram alterados; confirmar que a Fase 3 (fonte única) e a Fase 4 (oráculo de paridade) do roadmap não foram antecipadas.
-- [ ] T100 [US12] Executar o cenário combinado `mvn -B test "-Deda.combined=true"` e a ordem completa do CI; exigir 1 pacote novo, 0 aplicações/POM/entrada/autenticação duplicados, árvore intacta exceto pacote e contrato novos, duas rotas respondendo, testes verdes e CI verde, conforme `quickstart.md` cenário 12.
+- [X] T092 [P] [US12] Criar `src/test/archetype-post-generate/CombinedScenarioTest.groovy` com pasta temporária, geração do shell com Cliente (`Long:id`, `String:nome`, autenticação desligada, pasta de testes ligada, contrato próprio), instalação do parcial, inclusão de Produto com contrato próprio, conferência da árvore, comparação do POM antes/depois (1 POM e 0 seções do módulo), `mvn -B test` no app, empacotamento, H2 em memória, porta aleatória, chamadas `POST`/`GET` à API em `/api/clientes` e `/api/produtos` e encerramento no `finally`, com remoção da pasta temporária; retornar cedo quando `eda.combined` não for `true`.
+- [X] T093 [P] [US12] Atualizar `.github/workflows/ci.yml` para a ordem: `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B -f feature-archetype/pom.xml clean install`, `mvn -B test "-Deda.combined=true"`, `mvn -B clean integration-test` e `mvn -B test "-Deda.verify.installed.jar=true"`.
+- [X] T094 [P] [US12] Atualizar `README.md` conforme `contracts/public-docs.md` §2: coordenadas e instalação do parcial, comando com sentinela, 9 opções e 2 filesets, contrato por funcionalidade, aviso do merge do POM e ausência de contagem de verificações e de promessa das Fases 3/4 do roadmap.
+- [X] T095 [P] [US12] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` para o caminho `<pacote base>/<entity_package_name>/contract/contract.json`, mantendo `enable_folder_src_test_java=true` e as paradas existentes.
+- [X] T096 [P] [US12] Atualizar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` para o caminho por funcionalidade, mantendo `STOP-DER-04` e as condições de cópia.
+- [X] T097 [P] [US12] Atualizar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` para falhar quando o README citar o caminho antigo, não citar o artefato/comando/9 opções/2 filesets, publicar contagem de verificações ou prometer as Fases 3/4 do roadmap.
+- [X] T098 [US12] Varrer o código e a documentação corrente por `src/test/resources/contracts/contract.json`, excluindo os documentos de projeto da própria feature (`specs/020-partial-feature-archetype/plan.md`, `spec.md`, `research.md`, `data-model.md`, `quickstart.md` e `contracts/`), `specs/018-*`, `specs/019-*`, `specs/_archive/`, `.specify/bugs/`, `graphify-out/`, `target/` e `.git/`; exigir 0 ocorrências.
+- [X] T099 [US12] Confirmar que `specs/_archive/`, as specs de ciclos anteriores, `.specify/bugs/`, `graphify-out/`, os projetos já gerados e o comportamento do CRUD/autenticação não foram alterados; confirmar que a Fase 3 (fonte única) e a Fase 4 (oráculo de paridade) do roadmap não foram antecipadas.
+- [X] T100 [US12] Executar o cenário combinado `mvn -B test "-Deda.combined=true"` e a ordem completa do CI; exigir 1 pacote novo, 0 aplicações/POM/entrada/autenticação duplicados, árvore intacta exceto pacote e contrato novos, duas rotas respondendo, testes verdes e CI verde, conforme `quickstart.md` cenário 12.
 
 **Checkpoint**: a Fase 2 do roadmap está provada de ponta a ponta, protegida pelo CI e documentada.
 
@@ -444,9 +444,9 @@ Mapeamento:
 
 **Purpose**: fechamento do ciclo; não antecipa as Fases 3 e 4 do roadmap.
 
-- [ ] T101 Executar a sequência final em `pom.xml`: `mvn -B clean test`, `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B -f feature-archetype/pom.xml clean install`, `mvn -B clean integration-test`, `mvn -B test "-Deda.combined=true"` e `mvn -B test "-Deda.verify.installed.jar=true"`; registrar o resultado de cada comando.
-- [ ] T102 [P] Auditar as invariantes de `specs/020-partial-feature-archetype/data-model.md` §Invariantes globais e o resumo de contagens: 9 opções e 2 filesets no parcial; 35 opções e 18 filesets no shell; 14 modelos; 9 contratos idênticos; 1 `ContractJson` diferente; 14 arquivos removidos pela guarda; 1 fixture do parcial; 26 fixtures do shell.
-- [ ] T103 [P] Auditar o escopo final: 0 projetos já gerados migrados, 0 documentos históricos alterados, 0 artefatos de `graphify-out/` alterados, 0 opções novas, 0 promessas das Fases 3/4 do roadmap e nenhuma alteração no comportamento do CRUD ou da autenticação.
+- [X] T101 Executar a sequência final em `pom.xml`: `mvn -B clean test`, `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B -f feature-archetype/pom.xml clean install`, `mvn -B clean integration-test`, `mvn -B test "-Deda.combined=true"` e `mvn -B test "-Deda.verify.installed.jar=true"`; registrar o resultado de cada comando.
+- [X] T102 [P] Auditar as invariantes de `specs/020-partial-feature-archetype/data-model.md` §Invariantes globais e o resumo de contagens: 9 opções e 2 filesets no parcial; 35 opções e 18 filesets no shell; 14 modelos; 9 contratos idênticos; 1 `ContractJson` diferente; 14 arquivos removidos pela guarda; 1 fixture do parcial; 26 fixtures do shell.
+- [X] T103 [P] Auditar o escopo final: 0 projetos já gerados migrados, 0 documentos históricos alterados, 0 artefatos de `graphify-out/` alterados, 0 opções novas, 0 promessas das Fases 3/4 do roadmap e nenhuma alteração no comportamento do CRUD ou da autenticação; 0 topologia C1 e 0 geração de múltiplas funcionalidades por execução.
 
 **Checkpoint**: o ciclo está fechado, verificado e sem antecipação de escopo.
 

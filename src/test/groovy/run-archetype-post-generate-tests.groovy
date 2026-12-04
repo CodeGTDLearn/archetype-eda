@@ -52,6 +52,14 @@ List<String> suites = [
         // body
         "src/test/archetype-post-generate/BodyFunctionsTest.groovy",
         "src/test/archetype-post-generate/BodyVariablesTest.groovy",
+        // partial archetype
+        "src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy",
+        "src/test/archetype-post-generate/PartialInvocationGuardTest.groovy",
+        "src/test/archetype-post-generate/PartialPostProcessorCompositionTest.groovy",
+        "src/test/archetype-post-generate/PartialPostProcessorBehaviorTest.groovy",
+        "src/test/archetype-post-generate/PartialTemplatesTest.groovy",
+        // combined end-to-end (opt-in)
+        "src/test/archetype-post-generate/CombinedScenarioTest.groovy",
         // snippets
         "src/test/archetype-post-generate/SnippetAuthenticationTest.groovy",
         "src/test/archetype-post-generate/SnippetBindingExternalPropertiesTest.groovy",

@@ -1,0 +1,7 @@
+{
+  "entityName": "Produto",
+  "attributes": [
+    { "name": "id", "value": 1 },
+    { "name": "nome", "value": "Caneta" }
+  ]
+}

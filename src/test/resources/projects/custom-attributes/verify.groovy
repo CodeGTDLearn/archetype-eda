@@ -177,7 +177,7 @@ if (!referencedSource.contains('package it.pkg.config.properties.credentials;'))
 // so the contracts folder MUST NOT exist in the generated project, even
 // though entity_contract_file_path points to a real contract file.
 // ---------------------------------------------------------------------------
-def contractsFolder = new File(projectRoot, "src/test/resources/contracts")
+def contractsFolder = new File(projectRoot, "src/test/resources/it/pkg/contractentity/contract")
 if (contractsFolder.exists()) {
     throw new IllegalStateException(
         "verify.groovy: the contracts folder MUST NOT exist when " +

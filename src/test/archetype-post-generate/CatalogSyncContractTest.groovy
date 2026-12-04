@@ -171,7 +171,27 @@ check("4.3 03-regras distinguishes the package from the artifact",
         prompt03.contains("pedidoitem") && prompt03.contains("pedido-item") && prompt03.contains("kebab-case"))
 check("4.4 the catalog describes the absolute path", catalogText.contains("absoluto"))
 check("4.5 the catalog regex still accepts none and a relative .json",
-        pathRegex != null && pathRegex.matcher("none").matches() && pathRegex.matcher("./contracts/contract.json").matches())
+        pathRegex != null && pathRegex.matcher("none").matches() && pathRegex.matcher("./it/pkg/myentity/contract/contract.json").matches())
+
+// ---------------------------------------------------------------------------
+// 6. shell x partial: the 9 reused options keep the same names and defaults
+// ---------------------------------------------------------------------------
+def partialCatalog = new File("feature-archetype/target/classes/META-INF/maven/archetype-metadata.xml")
+def partialText = partialCatalog.isFile() ? partialCatalog.getText("UTF-8") : ""
+def partialDefault = { String flag ->
+    def m = partialText =~ /(?s)<requiredProperty key="${flag}">\s*<defaultValue>(.*?)<\/defaultValue>/
+    m.find() ? m.group(1) : null
+}
+def reusedOptions = ["entity_name", "entity_package_name", "enable_custom_entity_attributes",
+                     "custom_entity_attributes_list", "custom_entity_attribute_imports",
+                     "contract_enum_definitions", "contract_nested_type_definitions",
+                     "entity_contract_file_path", "enable_lombok_support"]
+check("6.1 the partial catalog is built", partialCatalog.isFile())
+check("6.2 the partial declares exactly 9 properties",
+        (partialText =~ /<requiredProperty /).count == 9)
+def partialDefaultMismatch = reusedOptions.findAll { partialDefault(it) != catalogDefault(it) }
+        .collect { "${it}: partial=${partialDefault(it)} shell=${catalogDefault(it)}" }
+check("6.3 the 9 partial defaults mirror the shell: ${partialDefaultMismatch}", partialDefaultMismatch.isEmpty())
 
 // ---------------------------------------------------------------------------
 // 5. the packaged procedure keeps the 2 / 7 / 10 / 6 / 4 distribution
