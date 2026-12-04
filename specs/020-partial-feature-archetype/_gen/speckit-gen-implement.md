@@ -56,7 +56,9 @@ GATE DE PARADA
 - Se o teste falhar: imprima `PARADA · TESTE FALHOU` e pare; não pergunte sobre a próxima fase.
 - Após cada fase de feature com próxima fase, conte no tasks.md as fases de feature com todas as tarefas [X] (`X` concluídas de `TOTAL`) e chame a ferramenta question uma única vez:
   - header: `Próxima fase`
-  - question: `Fase <N> — <nome> concluída - OK.` + quebra de linha + `Fase <N+1> — <nome>? (Clique Enter para Prosseguir...)` + quebra de linha + `Fases concluídas: <X> de <TOTAL>`
+  - question: `Fase <N> — <nome> concluída - OK.` + quebra de linha + `Fase <N+1> — <nome>? (Clique Enter para Prosseguir...)` + quebra de linha + BLOCO DE HISTÓRICO + quebra de linha + `Fases concluídas: <X> de <TOTAL>`
+  - BLOCO DE HISTÓRICO: uma linha por fase de feature, na ordem do PHASE-MAP v1 do tasks.md, no formato `<N> <marcador> <nome>`, com `<N>` alinhado à direita em 2 colunas; e uma linha final `   <marcador> Polish`. Marcadores: `✅` fase com todas as tarefas [X]; `↪️` fase que será executada a seguir; `⏳` nas demais. Recalcule do tasks.md a cada pergunta; sem data, commit, teste ou arquivo. Exemplo de 3 fases: ` 1 ✅ <nome>`, ` 2 ↪️ <nome>`, ` 3 ⏳ <nome>`, `   ⏳ Polish`.
+  - Expanda o BLOCO DE HISTÓRICO; nunca imprima o nome do bloco.
   - options: `Prosseguir` — `Executar a próxima fase agora.`; `Encerrar aqui` — `Encerrar a execução aqui.`
 - Se a ferramenta question não existir: imprima o fallback (alternativa textual usada quando a ferramenta não existe; exemplo: o bloco de pergunta impresso no chat) abaixo e encerre o turno.
 - Se a resposta não for `Prosseguir` nem `Encerrar aqui`: imprima `ERRO · RESPOSTA INVÁLIDA`; repita a pergunta uma vez; se continuar inválida, imprima `FIM · EXECUÇÃO ENCERRADA` com o resumo.
@@ -67,6 +69,7 @@ PRÓXIMA FASE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Fase <N> — <nome> concluída - OK.
 Fase <N+1> — <nome>? (Clique Enter para Prosseguir...)
+BLOCO DE HISTÓRICO
 Fases concluídas: <X> de <TOTAL>
 
   [1] Prosseguir — executar a próxima fase.

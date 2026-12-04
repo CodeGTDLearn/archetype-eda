@@ -58,7 +58,7 @@ MODE: PHASED
 | Fase 11 | Suítes do parcial e fixture própria | US11 | P11 | Phase 13 | Fase 10 | Criar suítes e fixture do parcial |
 | Fase 12 | Teste ponta a ponta, integração contínua e documentação corrente | US12 | P12 | Phase 14 | Fase 11 | Teste ponta a ponta e integração contínua |
 
-**FASEAMENTO: DETECTADO (12 fases, via tabela de faseamento do plano)**
+**FASEAMENTO: DETECTADO (12 fases, via títulos das seções de fase)**
 
 **Pré-requisitos**:
 - Phase 1: Setup (preparação compartilhada).
@@ -202,7 +202,7 @@ Mapeamento:
 - [X] T016 [US1] Criar os fragmentos `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-01-imports.groovy`, `body-02-header.groovy`, `body-03-logging-variables.groovy` e `body-04-global-variables.groovy`, com os imports, o cabeçalho, as variáveis de log e `project_package`/`entity_folder`.
 - [X] T017 [US1] Criar os fragmentos `feature-archetype/src/main/resources/META-INF/archetype_post_generate_body/body-05-path-root-variables.groovy`, `body-06-path-src-main-variables.groovy`, `body-07-path-src-test-variables.groovy`, `body-11-footer.groovy`, `body-12-file-functions.groovy`, `body-13-folder-functions.groovy` e `body-14-java-source-functions.groovy`, com a regra de raiz e os caminhos de `src/main/java`, `src/test/java` e `src/test/resources`.
 - [X] T018 [US1] Criar `feature-archetype/src/main/groovy/PartialFeatureArchetypePostGenerateComposer.groovy` com a ordem `body-01` a `body-07`, `VARIABLES`, `GENERATORS`, `SNIPPETS`, `body-11` a `body-14`; nesta fase, aceitar grupos vazios de variáveis, geradores e snippets.
-- [X] T019 [US1] Executar a instalação limpa `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B -f feature-archetype/pom.xml clean install`; gerar o shell com Cliente e acrescentar Produto pelo comando da seção 3 de `specs/020-partial-feature-archetype/contracts/invocation-and-guard.md`, usando `target/it-partial/app-clientes`; exigir 1 pacote novo, 0 `pom.xml`, 0 entradas, 0 autenticações, 0 pasta `config` no pacote novo e `mvn -B -f target/it-partial/app-clientes/pom.xml clean compile` verde; repetir a geração do shell com `-Djava_version=17` e com `-Djava_version=21` e exigir compilação verde nas duas versões, conforme `quickstart.md` cenário 1 e `data-model.md` §7 `FeaturePackage`.
+- [X] T019 [US1] Executar a instalação limpa `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B -f feature-archetype/pom.xml clean install`; gerar o shell com Cliente e acrescentar Produto pelo comando da seção 3 de `specs/020-partial-feature-archetype/contracts/invocation-and-guard.md`, usando `target/it-partial/app-clientes`; exigir 1 pacote novo, 0 `pom.xml`, 0 entradas, 0 autenticações, 0 pasta `config` no pacote novo e `mvn -B -f target/it-partial/app-clientes/pom.xml clean compile` verde; repetir a geração do shell com `-Djava_version=17` em `target/it-partial/app-clientes-17` e com `-Djava_version=21` em `target/it-partial/app-clientes-21`, exigindo `mvn -B -f target/it-partial/app-clientes-17/pom.xml clean compile` e `mvn -B -f target/it-partial/app-clientes-21/pom.xml clean compile` verdes, conforme `quickstart.md` cenário 1 e `data-model.md` §7 `FeaturePackage`.
 
 **Checkpoint**: a Fase 1 está funcional e testável isoladamente; é o MVP desta especificação.
 
