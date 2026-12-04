@@ -32,7 +32,9 @@ version:    0.0.1-SNAPSHOT
 packaging:  maven-archetype
 ```
 
-O `pom.xml` do parcial declara a extensão `org.apache.maven.archetype:archetype-packaging:3.4.1`, o plugin `maven-archetype-plugin:3.4.1` em `pluginManagement` e o `groovy-maven-plugin:2.1.1` para compor o pós-processador (programa que ajusta o projeto depois da geração) na fase `process-resources`. O plugin Groovy usa Groovy 4.0.28, a mesma versão já usada no módulo raiz. O parcial não declara dependência de produção nem de teste.
+O `pom.xml` do parcial declara a extensão `org.apache.maven.archetype:archetype-packaging:3.4.1`, o plugin `maven-archetype-plugin:3.4.1` em `pluginManagement`, o `xml-maven-plugin:1.2.1` na fase `generate-resources` e o `groovy-maven-plugin:2.1.1` para compor o pós-processador (programa que ajusta o projeto depois da geração) na fase `process-resources`. O `xml-maven-plugin` executa a transformação de identidade (`archetype-metadata-identity.xsl`) sobre o agregador `archetype-metadata.xml` e achata as entidades XML em um descritor único em `target/classes/META-INF/maven/`. O plugin Groovy usa Groovy 4.0.28, a mesma versão já usada no módulo raiz. O parcial não declara dependência de produção nem de teste.
+
+O catálogo segue a convenção do shell: um agregador com entidades XML, 9 fragmentos `property-*.xml`, 2 fragmentos de fileset e a transformação de identidade. O JAR do parcial leva o descritor achatado, sem `DOCTYPE`; o plugin não resolve entidades externas a partir do JAR. O `pom.xml` exclui `META-INF/maven/archetype-metadata.xml` da cópia de recursos, para o agregador não sobrescrever o descritor achatado — o mesmo ajuste que o build raiz já faz.
 
 Comandos:
 
@@ -119,7 +121,7 @@ O `package` informado é o pacote base (prefixo dos pacotes da aplicação; exem
 
 - O operador precisa informar `outputDirectory` e `package` corretamente.
 - O comando é mais longo; a documentação corrente precisa trazê-lo completo.
-- A raiz é resolvida pela regra `outputDirectory` quando `outputDirectory/pom.xml` existe; senão `outputDirectory/artifactId`.
+- A raiz segue a ordem do plugin: `outputDirectory/<artifactId>` se tiver `pom.xml`; senão `outputDirectory` se tiver `pom.xml`; senão `outputDirectory/<artifactId>`.
 
 ## D3 — Cópia do plugin, guarda pós-cópia e limpeza
 
@@ -249,24 +251,24 @@ O contrato fica em:
 src/test/resources/<pacote base>/<entity_package_name>/contract/contract.json
 ```
 
-A derivação é uma função única em `body-14`:
+A derivação é uma função única em `body-14`, com a raiz como parâmetro:
 
 ```groovy
-Path resolveContractFolder(Path srcTestResources, String basePackage, String entityFolder) {
-    return srcTestResources
+Path resolveContractFolder(Path root, String basePackage, String entityFolder) {
+    return root
             .resolve((basePackage ?: '').replace('.', '/'))
-            .resolve(entityFolder)
+            .resolve((entityFolder ?: '').trim().replace('.', '/'))
             .resolve('contract')
 }
 ```
 
 Consumidores:
 
-| Consumidor | Uso da função |
-|---|---|
-| `generator-03` | resolve a pasta de destino e grava `contract.json` sem sobrescrever |
-| `generator-04` | resolve a pasta e lê `contract.json` para emitir os testes de esquema |
-| `snippet-20` | resolve a pasta e decide manter ou remover o pacote de teste |
+| Consumidor | Raiz | Uso da função |
+|---|---|---|
+| `generator-03` | `src/test/resources` | resolve a pasta de destino e grava `contract.json` sem sobrescrever |
+| `generator-04` | `src/test/resources` e `src/test/java` | lê `contract.json` e grava os testes de esquema no mesmo sufixo de pacote |
+| `snippet-20` | `src/test/java` | resolve a pasta e decide manter ou remover o pacote de teste |
 
 No shell, `generator-03` continua guardado por `enable_folder_src_test_java=true`. No parcial, não há essa opção; o `generator-03` grava sempre que `entity_contract_file_path` aponta para um arquivo existente.
 
@@ -312,7 +314,7 @@ archetype_post_generate_body/
 ├── body-12-file-functions.groovy
 ├── body-13-folder-functions.groovy
 └── body-14-java-source-functions.groovy
-archetype_post_generate_variables/     # 9 bindings
+archetype_post_generate_variables/     # 6 bindings usados pelo pós-processador
 archetype_post_generate_generators/    # 01, 02, 03, 04
 archetype_post_generate_snippets/      # 20
 ```
@@ -321,9 +323,15 @@ Regra de raiz, espelhando o plugin:
 
 ```groovy
 Path output = Paths.get(request.outputDirectory)
-Path projectRootFolder = output.resolve("pom.xml").toFile().isFile()
-        ? output
-        : output.resolve(request.artifactId)
+Path candidate = output.resolve(request.artifactId)
+Path projectRootFolder
+if (candidate.resolve("pom.xml").toFile().isFile()) {
+    projectRootFolder = candidate
+} else if (output.resolve("pom.xml").toFile().isFile()) {
+    projectRootFolder = output
+} else {
+    projectRootFolder = candidate
+}
 ```
 
 Log próprio:
@@ -411,7 +419,7 @@ Manter as suítes no módulo raiz. Criar 5 suítes do parcial + 1 helper + 1 su�
 | `PartialHarness` | helper | montagem e execução das suítes |
 | `CombinedScenarioTest` | combinado | shell + parcial, árvore, build, rotas e guardas |
 
-A fixture `src/test/resources/partial/partial-feature/` tem `scenario.properties` e `expected-tree.txt`. Ela fica fora de `src/test/resources/projects/` para não entrar na matriz de fixtures do shell. As suítes usam o harness e não declaram dependência no módulo parcial.
+A fixture `src/test/resources/partial/partial-feature/` tem `scenario.properties`, `sample-contract.json` e `expected-tree.txt`. Ela fica fora de `src/test/resources/projects/` para não entrar na matriz de fixtures do shell. As suítes usam o harness e não declaram dependência no módulo parcial.
 
 Ordem do CI:
 
@@ -525,11 +533,12 @@ Sem `<parent>`, `<properties>`, `<dependencies>`, `<build>`, `<profiles>`, `<rep
 | Risco | Mitigação |
 |---|---|
 | O plugin mudar de comportamento em outra versão | versão fixada em 3.4.1 no comando e no `pom.xml`; suítes de definição e combinado |
-| Uma colisão de mesmo nome abortar a cópia e deixar arquivos anteriores | o plugin recusa sobrescrever; a entidade é o primeiro modelo e a recuperação manual é documentada |
+| Uma colisão de mesmo nome abortar a cópia e deixar arquivos anteriores | o plugin recusa sobrescrever; a recuperação manual é documentada |
 | O contrato antigo voltar em uma suíte ou documento | varredura global e verificação estática do caminho antigo |
 | O POM da aplicação ser reformatado | comparação semântica por seções; GAV preservado |
 | O combinado ficar instável por porta ou processo | porta livre, espera com timeout, `destroy` no `finally`, H2 em memória |
 | O artefato em cache mascarar o resultado | instalação limpa e ordem shell → parcial → combinado, conforme o Princípio VI |
+| `outputDirectory` sem `pom.xml` | o plugin cria `<outputDirectory>/__eda_partial_sentinel__`; a guarda falha por ausência de `ApiStarter` e a remoção dessa pasta é manual e documentada |
 
 ## Próximos artefatos
 

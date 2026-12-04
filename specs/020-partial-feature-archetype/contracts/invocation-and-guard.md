@@ -13,6 +13,7 @@
 | `packaging` | `maven-archetype` |
 | Módulo | `feature-archetype/` |
 | Build | `mvn -B -f feature-archetype/pom.xml clean install` |
+| Catálogo | agregador + 9 fragmentos de opção + 2 fragmentos de fileset, achatado por `archetype-metadata-identity.xsl` com `xml-maven-plugin:1.2.1` |
 
 O módulo não tem `<parent>` e não é listado no `pom.xml` raiz. O shell é instalado antes:
 
@@ -78,6 +79,15 @@ mvn -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
 
 ## 4. Catálogo do parcial (9 opções e 2 conjuntos)
 
+O catálogo tem duas formas:
+
+| Forma | Onde | Papel |
+|---|---|---|
+| Fonte | `src/main/resources/META-INF/maven/archetype-metadata.xml` + fragmentos | editável; agregador com entidades XML |
+| Empacotada | `target/classes/META-INF/maven/archetype-metadata.xml` | descritor achatado; vai no JAR |
+
+A transformação usa `archetype-metadata-identity.xsl` e roda em `generate-resources`. O descritor empacotado não tem `DOCTYPE` nem entidades pendentes. O `pom.xml` exclui o agregador da cópia de recursos; sem isso, o `process-resources` sobrescreveria o descritor achatado. `forceCreation=true` força a regeneração quando só um fragmento muda.
+
 ### Opções
 
 | Nome | Tipo | Default | Regex no parcial |
@@ -113,8 +123,8 @@ mvn -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
 
 | Situação | Comportamento | Consequência |
 |---|---|---|
-| `<app>/pom.xml` existe | modo parcial usa a raiz | arquivos vão para `<app>` |
-| `<app>/<artifactId>/pom.xml` existe | usa a subpasta | não ocorre com o sentinela |
+| `<app>/<artifactId>/pom.xml` existe | usa a subpasta, mesmo que a raiz tenha POM | não ocorre no caminho feliz; ocorre se uma execução anterior deixou a pasta |
+| `<app>/pom.xml` existe (e a subpasta não tem POM) | modo parcial usa a raiz | arquivos vão para `<app>` |
 | Nenhum POM | cria `<app>/<artifactId>` e um POM | não ocorre no caminho suportado |
 | Arquivo de destino já existe | `OutputFileExists` (`Don't override file ...`) | o plugin não sobrescreve |
 | `archetype-resources/pom.xml` ausente | falha | o POM mínimo é obrigatório |
@@ -133,7 +143,7 @@ body-05 raiz
 body-06 caminhos de main
 body-07 caminhos de test
 body-08 GUARDA                     <-- antes de qualquer gerador
-VARIABLES (9 bindings)
+VARIABLES (6 bindings)
 GENERATORS (01 enums, 02 aninhados, 03 contrato, 04 testes de esquema)
 SNIPPETS (20 retenção do pacote de contrato)
 body-11 footer
@@ -174,7 +184,7 @@ A guarda remove exatamente:
 <app>/src/test/java/<base>/<entity>/contract/TechnicalIdMappingTest.java
 ```
 
-Depois remove, de baixo para cima, somente diretórios vazios. Para em `src/main/java` e `src/test/java`; nunca remove essas duas raízes.
+Depois remove, de baixo para cima, somente diretórios vazios. Para antes de `src/main/java`; remove `src/test/java` se ela ficar vazia. Nunca remove `src/main/java`.
 
 **Nunca remove**:
 
@@ -182,7 +192,7 @@ Depois remove, de baixo para cima, somente diretórios vazios. Para em `src/main
 - Arquivo pré-existente.
 - Pasta com conteúdo.
 - `src/main/java`.
-- `src/test/java`.
+- `src/test/java` com conteúdo.
 - `src/test/resources`.
 
 ### Mensagens

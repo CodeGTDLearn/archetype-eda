@@ -18,7 +18,7 @@ body-05-path-root-variables.groovy
 body-06-path-src-main-variables.groovy
 body-07-path-src-test-variables.groovy
 body-08-partial-guard.groovy
-VARIABLES (ordem alfabética dos 9 bindings)
+VARIABLES (ordem alfabética dos 6 bindings)
 GENERATORS (generator-01, generator-02, generator-03, generator-04)
 SNIPPETS (snippet-20)
 body-11-footer.groovy
@@ -52,9 +52,15 @@ def entity_folder = "${properties?.entity_package_name}"
 
 ```groovy
 Path output = Paths.get(request.outputDirectory)
-Path projectRootFolder = output.resolve("pom.xml").toFile().isFile()
-        ? output
-        : output.resolve(request.artifactId)
+Path candidate = output.resolve(request.artifactId)
+Path projectRootFolder
+if (candidate.resolve("pom.xml").toFile().isFile()) {
+    projectRootFolder = candidate
+} else if (output.resolve("pom.xml").toFile().isFile()) {
+    projectRootFolder = output
+} else {
+    projectRootFolder = candidate
+}
 ```
 
 ### Caminhos
@@ -68,9 +74,9 @@ Path srcTestResources = projectRootFolder.resolve("src/test/resources")
 **Regras**:
 
 - `project_package` é o pacote base com pontos trocados por barras.
-- `entity_folder` é o `entity_package_name` literal.
+- `entity_folder` é o `entity_package_name`; a derivação do contrato troca pontos por barras.
 - O parcial não declara `enable_folder_src_test_java`; os caminhos de teste são sempre calculados.
-- A raiz não é uma pasta sentinela.
+- No caminho suportado, a raiz é a aplicação, não uma pasta sentinela.
 
 ## 3. Log
 
@@ -161,22 +167,26 @@ Regras:
 
 ## 6. Derivação única
 
+A função devolve o caminho relativo `<base>/<entity>/contract` sob a raiz recebida. O mesmo sufixo serve para recursos (`src/test/resources`) e para código Java (`src/test/java`); cada consumidor passa a raiz que lhe pertence.
+
 ```groovy
-Path resolveContractFolder(Path srcTestResources, String basePackage, String entityFolder) {
-    return srcTestResources
+Path resolveContractFolder(Path root, String basePackage, String entityFolder) {
+    return root
             .resolve((basePackage ?: '').replace('.', '/'))
-            .resolve(entityFolder)
+            .resolve((entityFolder ?: '').trim().replace('.', '/'))
             .resolve('contract')
 }
 ```
 
 ### Consumidores
 
-| Consumidor | Chamada |
-|---|---|
-| `generator-03` | `resolveContractFolder(srcTestResources, basePackage, entity_folder)` |
-| `generator-04` | idem |
-| `snippet-20` | idem |
+| Consumidor | Raiz | Chamada |
+|---|---|---|
+| `generator-03` (grava o contrato) | `srcTestResources` | `resolveContractFolder(srcTestResources, basePackage, entity_folder)` |
+| `generator-04` (lê o contrato) | `srcTestResources` | `resolveContractFolder(srcTestResources, basePackage, entity_folder).resolve('contract.json')` |
+| `generator-04` (grava os testes) | `srcTestJava` | `resolveContractFolder(srcTestJava, basePackage, entity_folder)` |
+| `snippet-20` (verifica o contrato) | `srcTestResources` | `resolveContractFolder(srcTestResources, basePackage, entity_folder).resolve('contract.json')` |
+| `snippet-20` (retém o pacote) | `srcTestJava` | `resolveContractFolder(srcTestJava, basePackage, entity_folder)` |
 
 **Proibições**:
 
@@ -193,23 +203,23 @@ Mudar `entity_package_name` e conferir que os três consumidores apontam para o 
 
 ### `body-14-java-source-functions.groovy`
 
-Adicionar `resolveContractFolder(...)` como função compartilhada do shell.
+Adicionar `resolveContractFolder(Path root, String basePackage, String entityFolder)` como função compartilhada do shell.
 
 ### `generator-03` do shell
 
-- Trocar `srcTestResources.resolve("contracts")` por `resolveContractFolder(...)`.
-- Manter a guarda `enable_folder_src_test_java == 'true'`.
-- Manter a escrita sem sobrescrita.
+- Trocar `srcTestResources.resolve("contracts")` por `resolveContractFolder(srcTestResources, ...)`.
+- Acrescentar a escrita sem sobrescrita (hoje o destino é sobrescrito) e manter a guarda `enable_folder_src_test_java == 'true'`.
 - Atualizar o comentário do caminho.
 
 ### `generator-04` do shell
 
-- Trocar `srcTestResources.resolve("contracts").resolve("contract.json")` por `resolveContractFolder(...).resolve("contract.json")`.
+- Trocar `srcTestResources.resolve("contracts").resolve("contract.json")` pela leitura via `resolveContractFolder(srcTestResources, ...).resolve("contract.json")`.
+- Trocar a escrita em `srcTestJava.resolve(_entityPackage.replace('.', '/')).resolve("contract")` por `resolveContractFolder(srcTestJava, ...)`.
 - Manter a emissão de testes por assunto.
 
 ### `snippet-20` do shell
 
-- Trocar a verificação do caminho antigo pela função.
+- Trocar a verificação do caminho antigo pela chamada com `srcTestResources` e a remoção do pacote pela chamada com `srcTestJava`.
 - Manter a remoção do pacote quando não há contrato.
 
 ### `ContractJson` do shell
@@ -218,6 +228,8 @@ Adicionar `resolveContractFolder(...)` como função compartilhada do shell.
 public static final String CONTRACT_RESOURCE =
         "/" + ContractJson.class.getPackageName().replace('.', '/') + "/contract.json";
 ```
+
+O caminho é derivado do pacote real da classe, então acompanha o pacote base sem valor fixo. Nomes de pacote de entidade com pontos continuam fora do suporte do shell (limitação anterior); o parcial os rejeita.
 
 ### Comentário da opção
 
@@ -243,7 +255,7 @@ public static final String CONTRACT_RESOURCE =
 | `generator-03` | `entity_contract_file_path`, `entity_package_name`, `package` |
 | `generator-04` | `custom_entity_attributes_list`, `enable_custom_entity_attributes`, `contract_enum_definitions`, `contract_nested_type_definitions`, `entity_name`, `entity_package_name`, `package` |
 | `snippet-20` | `entity_package_name`, `package` |
-| `variables-13/14/17/18/19/20/32` | as 9 opções |
+| `variables-13/14/17/18/19/20` | as opções lidas pelo pós-processador (`entity_name`, `entity_package_name`, imports, enums, aninhados e caminho do contrato) |
 
 **Regra**: nenhum fragmento lê opção fora das 9 + `package`. Em especial, o parcial não lê `enable_folder_src_test_java`, `api_port`, `enable_jwt_authentication`, `show_archetype_post_generate_log` nem qualquer opção de configuração.
 

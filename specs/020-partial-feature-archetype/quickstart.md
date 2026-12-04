@@ -99,7 +99,8 @@ ls <app>/src/main/java/it/e2e/
 
 | Sintoma | Causa provável |
 |---|---|
-| Pasta `__eda_partial_sentinel__` criada | `outputDirectory` não aponta para a raiz do app ou o `pom.xml` não existe |
+| Pasta `__eda_partial_sentinel__` criada | `outputDirectory` não aponta para a raiz do app ou o `pom.xml` não existe; apague a pasta antes de repetir |
+| Pasta `__eda_partial_sentinel__` já existia | uma execução anterior falhou; apague a pasta, senão o plugin gera dentro dela |
 | Arquivos no lugar errado | `-Dpackage` diferente do pacote empacotado no shell |
 | `OutputFileExists` | já existe arquivo com o mesmo nome; o plugin não sobrescreve |
 
@@ -333,7 +334,7 @@ diff -r <app> <pasta de trabalho>/app-antes
 - Diretórios vazios removidos.
 - Nenhum arquivo pré-existente apagado.
 - `diff` sem diferença.
-- Nenhuma pasta de teste criada para mascarar a ausência.
+- Nenhum arquivo de teste permanece; `src/test/java` não fica vazia para mascarar a ausência.
 
 ## Cenário 9 — migração do shell
 
@@ -447,8 +448,8 @@ mvn -B test "-Dtest=PartialModuleDefinitionTest"
 
 ### Passos
 
-1. Gerar o shell com Cliente (Cenário 1).
-2. Acrescentar Produto (Cenário 1).
+1. Gerar o shell com Cliente (Cenário 1), com `Long:id,String:nome` e um contrato de Cliente.
+2. Acrescentar Produto (Cenário 4), com `Long:id,String:nome` e um contrato de Produto diferente.
 3. Compilar e testar:
 
 ```bash

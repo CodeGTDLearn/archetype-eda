@@ -7,7 +7,7 @@
 
 - As verificações do parcial usam o runner (programa que executa as suítes; exemplo: `run-archetype-post-generate-tests.groovy`) do módulo raiz.
 - O módulo parcial não declara dependência de teste; ele é um artefato de empacotamento.
-- A verificação estática do shell lê o módulo parcial **sem construí-lo**.
+- A verificação estática do shell lê os fontes do módulo parcial **sem construí-lo**; o descritor achatado é conferido na checagem opt-in do JAR instalado.
 - O cenário combinado usa os artefatos instalados no repositório local.
 - A fixture do parcial fica em `src/test/resources/partial/`, fora da matriz de fixtures do shell.
 - Nenhuma contagem de verificações é publicada no README.
@@ -16,12 +16,12 @@
 
 | Suíte | Categoria | Escopo | O que prova | Fase |
 |---|---|---|---|---|
-| `PartialModuleDefinitionTest.groovy` | definição | shell | GAV `com.eda-archetype:eda-feature-archetype:0.0.1-SNAPSHOT`; `partial=true`; 9 opções; 2 conjuntos; 14 modelos; 9 contratos idênticos; diferença controlada do `ContractJson`; 0 caminho antigo; nenhuma opção nova; shell com 35/18 | 11 |
+| `PartialModuleDefinitionTest.groovy` | definição | shell | GAV `com.eda-archetype:eda-feature-archetype:0.0.1-SNAPSHOT`; `partial=true`; 9 opções; 2 conjuntos; 14 modelos; 9 contratos idênticos; diferença controlada do `ContractJson`; 0 caminho antigo; nenhuma opção nova; shell com 35/18. O descritor achatado e a ausência de `DOCTYPE` ficam na checagem do JAR instalado | 11 |
 | `PartialInvocationGuardTest.groovy` | acionamento | parcial | sentinela não cria pasta; raiz correta; guarda de pacote; guarda de pasta de testes; nome inválido; limpeza dos 14; arquivos pré-existentes intactos | 11 |
 | `PartialPostProcessorCompositionTest.groovy` | montagem | parcial | compositor junta os fragmentos na ordem; marcadores e imports válidos; log próprio; nenhuma opção não declarada | 11 |
 | `PartialPostProcessorBehaviorTest.groovy` | comportamento | parcial | POM mínimo; derivação única; `generator-03` não sobrescreve; `generator-04` lê o caminho novo; `snippet-20` mantém/remove | 11 |
 | `PartialTemplatesTest.groovy` | modelos | parcial | 4 principais renderizam com Lombok/custom ligados e desligados; 10 de contrato presentes; `ContractJson` relativo; enums/aninhados gerados | 11 |
-| `CombinedScenarioTest.groovy` | combinado | shell + parcial | shell com Cliente; parcial acrescenta Produto; árvore; build; rotas `/api/clientes` e `/api/produtos`; guardas | 12 |
+| `CombinedScenarioTest.groovy` | combinado | shell + parcial | shell com Cliente; parcial acrescenta Produto; árvore; build; rotas `/api/clientes` e `/api/produtos`; guardas. Retorna cedo sem `-Deda.combined=true` | 12 |
 
 ### Helper
 
@@ -42,7 +42,8 @@
 | `BodyVariablesTest.groovy` | variáveis de caminho do shell |
 | `ReadmeConsistencyTest.groovy` | tópicos do parcial e ausência do caminho antigo |
 | `CoverageRegistryTest.groovy` | novo helper e novos assets |
-| `FixturesMatrixTest.groovy` | confirma que a matriz do shell continua com 26 fixtures e ignora `src/test/resources/partial/` |
+
+`FixturesMatrixTest.groovy` não muda: ele varre `src/test/resources/projects/`, e a fixture do parcial fica em `src/test/resources/partial/`.
 
 **Fora da atualização**:
 
@@ -56,6 +57,7 @@
 ```text
 src/test/resources/partial/partial-feature/
 ├── scenario.properties      # app + 9 opções + contrato
+├── sample-contract.json     # origem do contrato usada pelo harness
 └── expected-tree.txt        # caminhos e contagens esperadas
 ```
 
@@ -137,6 +139,8 @@ mvn -B clean integration-test
 ```bash
 mvn -B test "-Deda.verify.installed.jar=true"
 ```
+
+Confere o descritor achatado sem `DOCTYPE` no JAR instalado, as 9 opções, os 2 conjuntos, os 14 modelos e a ausência de dependência de teste no POM do artefato.
 
 ### Log do parcial
 

@@ -91,9 +91,15 @@ O pós-processador usa a mesma regra:
 
 ```groovy
 Path output = Paths.get(request.outputDirectory)
-Path projectRootFolder = output.resolve("pom.xml").toFile().isFile()
-        ? output
-        : output.resolve(request.artifactId)
+Path candidate = output.resolve(request.artifactId)
+Path projectRootFolder
+if (candidate.resolve("pom.xml").toFile().isFile()) {
+    projectRootFolder = candidate
+} else if (output.resolve("pom.xml").toFile().isFile()) {
+    projectRootFolder = output
+} else {
+    projectRootFolder = candidate
+}
 ```
 
 **Proibições**:

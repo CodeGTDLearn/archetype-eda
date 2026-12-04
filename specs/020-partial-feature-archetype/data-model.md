@@ -61,10 +61,12 @@ A configuração do gerador parcial.
 | `fileSets` | lista | exatamente 2 (principal e teste) |
 | `modules` | lista | vazia; módulos são ignorados no modo parcial |
 | `name` | texto | nome do descritor |
+| `assembly` | texto | agregador com entidades XML + 9 fragmentos de opção + 2 fragmentos de fileset, achatado por `archetype-metadata-identity.xsl` |
 
 **Invariantes**:
 
 - O descritor é marcado como parcial.
+- O descritor empacotado no JAR é o resultado achatado da transformação, sem `DOCTYPE`.
 - O conjunto principal está em `src/main/java` e copia `**/*.java`.
 - O conjunto de teste está em `src/test/java` e copia `__entity_package_name__/contract/**/*.java`.
 - Ambos os conjuntos são `packaged=true` e `filtered=true`.
@@ -138,7 +140,7 @@ O app C2 existente que recebe a funcionalidade.
 
 | Campo | Tipo | Regra |
 |---|---|---|
-| `root` | caminho | `outputDirectory` quando `outputDirectory/pom.xml` existe |
+| `root` | caminho | `outputDirectory/<artifactId>` se essa pasta tiver `pom.xml`; senão `outputDirectory` se ele tiver `pom.xml`; senão `outputDirectory/<artifactId>` |
 | `pom` | arquivo | exatamente 1 `pom.xml` na raiz |
 | `entry` | arquivo | exatamente 1 `ApiStarter.java` em `src/main/java` |
 | `basePackage` | texto | `package` declarado no `ApiStarter` |
@@ -204,18 +206,19 @@ A regra única que calcula a pasta do contrato.
 
 | Entrada | Tipo | Regra |
 |---|---|---|
-| `srcTestResources` | caminho | `<root>/src/test/resources` |
+| `root` | caminho | `src/test/resources` (persistência e leitura do JSON) ou `src/test/java` (testes de esquema e retenção) |
 | `basePackage` | texto | `package` da aplicação |
-| `entityFolder` | texto | `entity_package_name` |
+| `entityFolder` | texto | `entity_package_name`; pontos viram barras |
 
 | Saída | Tipo | Regra |
 |---|---|---|
-| `contractFolder` | caminho | `srcTestResources/<base com barras>/<entityFolder>/contract` |
-| `contractFile` | arquivo | `contractFolder/contract.json` |
+| `contractFolder` | caminho | `root/<base com barras>/<entityFolder com barras>/contract` |
+| `contractFile` | arquivo | `contractFolder/contract.json`, quando `root` é `src/test/resources` |
 
 **Invariantes**:
 
-- Persistência, testes de esquema e retenção usam a mesma função.
+- Persistência, testes de esquema e retenção usam a mesma função e o mesmo sufixo `<base>/<entity>/contract`.
+- A raiz varia por consumidor: recursos para o JSON, Java para os arquivos de teste.
 - Nenhum consumidor monta o caminho à mão.
 - Nenhum caminho fixo ou duplicado.
 - Mudar o pacote muda os três consumidores juntos.
@@ -228,10 +231,10 @@ O programa que ajusta a aplicação depois da cópia.
 |---|---|---|
 | `composer` | arquivo | `PartialFeatureArchetypePostGenerateComposer.groovy` |
 | `bodyFragments` | lista | `body-01` a `body-08`, `body-11` a `body-14` |
-| `variables` | lista | 9 bindings |
+| `variables` | lista | 6 bindings (`variables-13`, `-14`, `-17`, `-18`, `-19`, `-20`) |
 | `generators` | lista | `generator-01` a `generator-04` |
 | `snippets` | lista | `snippet-20` |
-| `rootRule` | texto | `outputDirectory` se `pom.xml` existe; senão `outputDirectory/artifactId` |
+| `rootRule` | texto | `outputDirectory/<artifactId>` se essa pasta tiver `pom.xml`; senão `outputDirectory` se ele tiver `pom.xml`; senão `outputDirectory/<artifactId>` |
 | `logControl` | texto | `partialPostGenerateLogEnabled()` via `eda.feature.post.generate.log` |
 
 **Invariantes**:
@@ -306,14 +309,14 @@ A lista fechada do que a guarda pode remover.
 |---|---:|---|
 | Principais | 4 | `<root>/src/main/java/<base>/<entity>/<Entity>.java`, `...Controller.java`, `...Repository.java`, `...Service.java` |
 | Contrato | 10 | `<root>/src/test/java/<base>/<entity>/contract/<10 nomes>.java` |
-| Diretórios | variável | `<entity>/contract`, `<entity>`, e diretórios vazios acima até `src/main/java` e `src/test/java` |
+| Diretórios | variável | `<entity>/contract`, `<entity>`, diretórios vazios acima até `src/main/java` e, se ficar vazia, `src/test/java` |
 
 **Invariantes**:
 
 - A lista é fechada; nenhum caminho fora dela é removido.
 - Só remove arquivos que o parcial acabou de gerar.
 - Só remove diretórios vazios.
-- Nunca remove `src/main/java` nem `src/test/java`.
+- Nunca remove `src/main/java`. Remove `src/test/java` somente se ela ficar vazia.
 - Nunca remove arquivo pré-existente.
 
 ## 14. VerificationSuite
@@ -344,6 +347,7 @@ Um cenário fixo do parcial.
 | `name` | texto | `partial-feature` |
 | `location` | caminho | `src/test/resources/partial/partial-feature/` |
 | `properties` | arquivo | `scenario.properties` com as 9 opções |
+| `contract` | arquivo | `sample-contract.json` usado como origem do contrato |
 | `expectedTree` | arquivo | `expected-tree.txt` com caminhos e contagens |
 | `app` | `TargetApplication` | app temporário gerado pelo harness |
 | `expectedPackages` | número | 1 pacote novo |

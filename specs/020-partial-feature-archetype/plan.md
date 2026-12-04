@@ -20,15 +20,15 @@ A abordagem técnica tem sete partes:
 6. A migração do shell para o mesmo local de contrato, com uma única regra de derivação de caminho usada por persistência, testes de esquema e retenção do pacote.
 7. Verificações automáticas, cenário combinado (teste do fluxo completo; exemplo: gerar o app, acrescentar a segunda funcionalidade e chamar as duas rotas), CI (Continuous Integration: execução automática do build a cada mudança; exemplo: rodar os testes a cada envio) e documentação corrente.
 
-O trabalho tem exatamente 12 fases. Cada fase entrega um incremento demonstrável. As Fases 3 e 4 do roadmap (fonte única dos modelos e oráculo de paridade) não são antecipadas.
+O trabalho tem exatamente 12 fases. Cada fase entrega um incremento demonstrável. As Fases 3 e 4 do roadmap (fonte única dos modelos e oráculo de paridade — referência usada para comparar resultados; exemplo: gerar o caminho completo para conferir o parcial) não são antecipadas.
 
 ## Technical Context
 
 **Language/Version**: Java 17 na constitution (documento com os princípios obrigatórios do projeto); JDK 21 no CI (Java Development Kit: conjunto de ferramentas para compilar e rodar Java; exemplo: `java` e `javac`); Maven 3.9.16 (ferramenta de build que compila, testa e empacota; exemplo: o comando `mvn install`); Groovy 4.0.28 (linguagem dos scripts de pós-processamento; exemplo: o script que compõe o pós-processador); modelos em Java, XML (eXtensible Markup Language: formato de texto com marcações para dados; exemplo: o catálogo de opções) e JSON (JavaScript Object Notation: formato de texto para dados estruturados; exemplo: o contrato de uma funcionalidade). Fontes: `.specify/memory/constitution.md`, `pom.xml`, `README.md`, `.github/workflows/ci.yml`.
 
-**Primary Dependencies**: Maven Archetype Plugin 3.4.1 (extensão do Maven que gera projetos a partir de um molde; exemplo: o programa que cria o app); `archetype-packaging` 3.4.1; `xml-maven-plugin` 1.2.1; `groovy-maven-plugin` 2.1.1; Groovy 4.0.28; `groovy-json` 4.0.28; JUnit 4.13.2 (biblioteca de testes do gerador); Velocity 2.4.1 em escopo de teste (motor de modelos que substitui variáveis; exemplo: o programa que preenche o nome da entidade). Nenhuma dependência nova de produção: o parcial reutiliza as versões já fixadas no build raiz. Fontes: `pom.xml`, `specs/019-partial-feature-archetype/research.md` (fatos verificados do plugin).
+**Primary Dependencies**: Maven Archetype Plugin 3.4.1 (extensão do Maven que gera projetos a partir de um molde; exemplo: o programa que cria o app); `archetype-packaging` 3.4.1; `xml-maven-plugin` 1.2.1; `groovy-maven-plugin` 2.1.1; Groovy 4.0.28; `groovy-xml` 4.0.28 como dependência do plugin Groovy (lê XML nas suítes) e `groovy-json` 4.0.28 em escopo de teste do módulo raiz; JUnit 4.13.2 (biblioteca de testes do gerador); Velocity 2.4.1 em escopo de teste (motor de modelos que substitui variáveis; exemplo: o programa que preenche o nome da entidade). Nenhuma dependência nova de produção: o parcial reutiliza as versões já fixadas no build raiz. Fontes: `pom.xml`, `specs/019-partial-feature-archetype/research.md` (fatos verificados do plugin).
 
-**Storage**: sistema de arquivos e JAR (Java ARchive: arquivo compactado com código e recursos; exemplo: o artefato instalável do molde). O artefato é identificado por GAV (grupo, artefato e versão que identificam um artefato Maven; exemplo: `com.eda-archetype:eda-feature-archetype:0.0.1-SNAPSHOT`). O gerador não usa banco de dados; o armazenamento da aplicação gerada não muda nesta feature. Fontes: `specs/018-c2-shell-first-feature/plan.md`, `spec.md`.
+**Storage**: sistema de arquivos, POM (Project Object Model: arquivo de configuração do Maven; exemplo: o `pom.xml`) e JAR (Java ARchive: arquivo compactado com código e recursos; exemplo: o artefato instalável do molde). O artefato é identificado por GAV (grupo, artefato e versão que identificam um artefato Maven; exemplo: `com.eda-archetype:eda-feature-archetype:0.0.1-SNAPSHOT`). O gerador não usa banco de dados; o armazenamento da aplicação gerada não muda nesta feature. Fontes: `specs/018-c2-shell-first-feature/plan.md`, `spec.md`.
 
 **Testing**: 46 suítes Groovy registradas hoje no runner (programa que executa as suítes; exemplo: `run-archetype-post-generate-tests.groovy`) — 48 arquivos `.groovy`, incluindo 2 auxiliares — em `src/test/archetype-post-generate/`; 26 cenários fixos (fixtures: combinações de opções usadas nos testes; exemplo: o cenário `entity-contract`) em `src/test/resources/projects/`; JUnit 5 nos projetos gerados. A Fase 11 acrescenta as suítes do parcial e uma fixture própria; a Fase 12 acrescenta o cenário combinado opt-in. Comandos de aceite: `mvn -B clean test`, `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B -f feature-archetype/pom.xml clean install`, `mvn -B test "-Deda.combined=true"`, `mvn -B clean integration-test` e `mvn -B test "-Deda.verify.installed.jar=true"`. Fontes: `pom.xml`, `README.md`, `src/test/groovy/run-archetype-post-generate-tests.groovy` e contagem dos diretórios.
 
@@ -59,7 +59,7 @@ O trabalho tem exatamente 12 fases. Cada fase entrega um incremento demonstráve
 | V. Credenciais Nunca Entram no Repositório | Nenhuma credencial ou segredo é introduzido. O parcial não gera autenticação; o cenário combinado usa autenticação desligada e H2 em memória (banco de dados que vive só durante o teste; exemplo: o banco criado ao iniciar a aplicação). | ✅ PASS |
 | VI. Validar Antes de Culpar o Código | O plano exige instalação limpa do shell e do parcial antes do cenário combinado e da checagem opt-in do JAR instalado. A ordem do CI e o quickstart registram essa regra. | ✅ PASS |
 
-**Gate 3 (princípios adicionais)**: `Nenhum`. O texto de entrada não trouxe princípio extra, então o plano não acrescenta nenhum.
+**Princípios adicionais**: nenhum. O texto de entrada não trouxe princípio extra, então o plano não acrescenta nenhum.
 
 **Reavaliação pós-desenho**: depois de definir `research.md`, `data-model.md`, `contracts/` e `quickstart.md`, os seis princípios continuam atendidos. Não há violação a justificar no Complexity Tracking. A duplicação temporária dos 14 modelos é uma dívida planejada da Fase 2, não uma violação de princípio; a Fase 3 do roadmap a elimina.
 
@@ -99,11 +99,12 @@ feature-archetype/                                   # NOVO: projeto Maven separ
 └── src/main/resources/
     ├── META-INF/
     │   ├── maven/
-    │   │   ├── archetype-metadata.xml               # partial="true", 9 opções, 2 filesets
+    │   │   ├── archetype-metadata.xml               # agregador com as entidades XML; vira o descritor achatado
+    │   │   ├── archetype-metadata-identity.xsl      # transformação de identidade copiada do shell
     │   │   ├── archetype_metadata_required_properties/   # 9 definições
     │   │   └── archetype_metadata_filesets/              # 2 definições
     │   ├── archetype_post_generate_body/            # corpo, caminhos, guarda e funções
-    │   ├── archetype_post_generate_variables/       # bindings das 9 opções
+    │   ├── archetype_post_generate_variables/       # 6 bindings usados pelo pós-processador
     │   ├── archetype_post_generate_generators/
     │   │   ├── generator-01-contract_enum_definitions.groovy
     │   │   ├── generator-02-contract_nested_type_definitions.groovy
@@ -176,6 +177,7 @@ src/test/resources/projects/
 src/test/resources/partial/                            # NOVO: fixture do parcial, fora da matriz do shell
 └── partial-feature/
     ├── scenario.properties
+    ├── sample-contract.json
     └── expected-tree.txt
 
 .github/workflows/ci.yml                               # instala o parcial, roda o combinado e as fixtures
@@ -237,8 +239,9 @@ Regras do faseamento:
 
 **Entregáveis**:
 
-- `feature-archetype/pom.xml` com GAV `com.eda-archetype:eda-feature-archetype:0.0.1-SNAPSHOT`, `packaging=maven-archetype`, extensão `archetype-packaging:3.4.1`, `maven-archetype-plugin:3.4.1` em `pluginManagement` e `groovy-maven-plugin:2.1.1`.
-- Descritor `partial="true"` com os dois conjuntos de arquivos declarados e apenas as opções de identidade (`entity_name`, `entity_package_name`).
+- `feature-archetype/pom.xml` com GAV `com.eda-archetype:eda-feature-archetype:0.0.1-SNAPSHOT`, `packaging=maven-archetype`, extensão `archetype-packaging:3.4.1`, `maven-archetype-plugin:3.4.1` em `pluginManagement`, `xml-maven-plugin:1.2.1` na fase `generate-resources` e `groovy-maven-plugin:2.1.1`.
+- Descritor `partial="true"` montado a partir dos fragmentos, com os dois conjuntos de arquivos declarados e apenas as opções de identidade (`entity_name`, `entity_package_name`).
+- `archetype-metadata-identity.xsl` copiado do shell: a transformação de identidade que achata as entidades XML.
 - `archetype-resources/pom.xml` mínimo e descartável.
 - 4 modelos principais mínimos: entidade com `id` e um campo simples, controlador com `POST`/`GET`, repositório e serviço.
 - Compositor inicial e fragmentos de corpo suficientes para resolver a raiz e o log.
@@ -247,11 +250,12 @@ Regras do faseamento:
 **Passos técnicos**:
 
 1. Criar `feature-archetype/pom.xml` sem `<parent>` e sem ser listado no `pom.xml` raiz.
-2. Criar `archetype-metadata.xml` com `partial="true"`, o fileset principal (`src/main/java`, `**/*.java`, `packaged=true`, `filtered=true`) e o fileset de teste (`src/test/java`, `__entity_package_name__/contract/**/*.java`, `packaged=true`, `filtered=true`). O fileset de teste fica declarado, mas ainda sem arquivos.
-3. Criar o `archetype-resources/pom.xml` mínimo com `modelVersion`, coordenadas e `packaging`; nada de dependências, build, perfis ou relatórios.
-4. Criar os 4 modelos principais mínimos, sem peças de autenticação, configuração ou rotas compartilhadas.
-5. Criar `PartialFeatureArchetypePostGenerateComposer.groovy` e os fragmentos de corpo (`body-01` a `body-07`, `body-11` a `body-14`), com a regra de raiz: `outputDirectory` quando `outputDirectory/pom.xml` existe; senão `outputDirectory/artifactId`.
-6. Demonstrar a chamada direta na raiz da aplicação:
+2. Criar o agregador `archetype-metadata.xml` com `partial="true"`, as entidades XML e as referências aos fragmentos; criar as 2 definições de identidade (`entity_name`, `entity_package_name`) e os 2 fragmentos de fileset. O fileset de teste fica declarado, mas ainda sem arquivos.
+3. Copiar `archetype-metadata-identity.xsl` e configurar o `xml-maven-plugin` com `forceCreation=true` na fase `generate-resources`, para transformar o agregador em `target/classes/META-INF/maven/archetype-metadata.xml`; excluir `META-INF/maven/archetype-metadata.xml` da cópia de recursos, para o agregador não sobrescrever o descritor achatado. O JAR leva o descritor achatado, sem `DOCTYPE`.
+4. Criar o `archetype-resources/pom.xml` mínimo com `modelVersion`, coordenadas e `packaging`; nada de dependências, build, perfis ou relatórios.
+5. Criar os 4 modelos principais mínimos, sem peças de autenticação, configuração ou rotas compartilhadas.
+6. Criar `PartialFeatureArchetypePostGenerateComposer.groovy` e os fragmentos de corpo (`body-01` a `body-07`, `body-11` a `body-14`), com a regra de raiz do plugin: `outputDirectory/<artifactId>` se essa pasta tiver `pom.xml`; senão `outputDirectory` se ele tiver `pom.xml`; senão `outputDirectory/<artifactId>`. Nesta fase o compositor aceita grupos vazios de variáveis, geradores e snippets; os grupos entram nas fases seguintes.
+7. Demonstrar a chamada direta na raiz da aplicação:
    ```bash
    mvn -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
      -DarchetypeGroupId=com.eda-archetype \
@@ -262,7 +266,7 @@ Regras do faseamento:
      -DoutputDirectory=<app> -DinteractiveMode=false \
      -Dentity_name=Produto -Dentity_package_name=produto
    ```
-   O identificador sentinela não cria pasta porque `outputDirectory/pom.xml` existe e o plugin usa a raiz.
+   O identificador sentinela não cria pasta porque a pasta do sentinela não existe e `outputDirectory/pom.xml` existe; o plugin usa a raiz.
 
 **Dados e contratos**:
 
@@ -298,17 +302,17 @@ Regras do faseamento:
 
 **Entregáveis**:
 
-- 9 fragmentos `property-*.xml` no parcial.
-- 9 entradas em `<requiredProperties>`.
-- 9 fragmentos `variables-*.xml` que ligam as opções ao pós-processador.
+- 9 fragmentos `property-*.xml` no parcial e as 9 referências no agregador `<requiredProperties>`.
+- 6 fragmentos `variables-*.xml`: os bindings que o shell tem para as opções lidas pelo pós-processador.
+- 2 fragmentos `fileset-*.xml`.
 - Comparação automática entre o catálogo do parcial e o do shell.
 
 **Passos técnicos**:
 
 1. Copiar `entity_name`, `enable_custom_entity_attributes`, `custom_entity_attributes_list`, `custom_entity_attribute_imports`, `contract_enum_definitions`, `contract_nested_type_definitions`, `entity_contract_file_path` e `enable_lombok_support` com os mesmos defaults e regex do shell.
 2. Copiar `entity_package_name` com o mesmo default `myentity`, mas trocar a regex para `^[a-z][a-z0-9_]*$`.
-3. Declarar as 9 opções em `archetype-metadata.xml`.
-4. Criar os bindings `variables-13`, `variables-14`, `variables-17`, `variables-18`, `variables-19`, `variables-20` e os equivalentes das opções booleanas, sem introduzir nome novo.
+3. Declarar as 9 opções no agregador `archetype-metadata.xml`.
+4. Criar os bindings que o shell tem para essas opções: `variables-13`, `variables-14`, `variables-17`, `variables-18`, `variables-19` e `variables-20`. `enable_custom_entity_attributes`, `custom_entity_attributes_list` e `enable_lombok_support` são lidas diretamente pelos modelos e pelo `generator-04`, como no shell.
 5. Comparar nome, tipo, default e regex de cada opção com o shell; registrar a única diferença planejada (regex de `entity_package_name`).
 6. Recontar o shell: 35 opções e 18 conjuntos.
 
@@ -407,7 +411,7 @@ Regras do faseamento:
 
 - [data-model.md](./data-model.md): `TemplateModel`, `FeaturePackage` e `ReusedOption`.
 - [contracts/generated-tree.md](./contracts/generated-tree.md): seção 1 (árvore da funcionalidade).
-- [contracts/post-processor.md](./contracts/post-processor.md): seções 3 e 4 (enums e aninhados).
+- [contracts/post-processor.md](./contracts/post-processor.md): seção 4 (enums e aninhados).
 - [quickstart.md](./quickstart.md): cenário 4.
 
 **Validação**:
@@ -480,21 +484,22 @@ Regras do faseamento:
 **Fronteiras técnicas**:
 
 - Uma única função `resolveContractFolder(...)` em `body-14` do parcial.
+- A função recebe a raiz (`src/test/resources` ou `src/test/java`) e devolve o mesmo sufixo `<pacote base>/<entityFolder>/contract` sob ela.
 - `generator-03`, `generator-04` e `snippet-20` chamam essa função; nenhum deles monta o caminho à mão.
 - Nenhum caminho fixo ou duplicado.
 
 **Entregáveis**:
 
 - Função única de derivação no parcial.
-- Refatoração dos três consumidores.
-- Verificação de que os três apontam para o mesmo local quando o pacote muda.
+- Refatoração dos três consumidores; `generator-04` e `snippet-20` usam as duas raízes.
+- Verificação de que o sufixo é o mesmo quando o pacote muda.
 
 **Passos técnicos**:
 
-1. Criar `resolveContractFolder(Path srcTestResources, String pacoteBase, String entityFolder)` em `body-14`.
-2. Trocar os caminhos inline de `generator-03`, `generator-04` e `snippet-20` pela chamada da função.
+1. Criar `resolveContractFolder(Path root, String pacoteBase, String entityFolder)` em `body-14`, normalizando pontos em barras no pacote base e no `entityFolder`.
+2. Trocar os caminhos inline de `generator-03`, `generator-04` e `snippet-20` pela chamada da função com a raiz certa: `srcTestResources` para o JSON, `srcTestJava` para os arquivos de teste e a retenção.
 3. Remover qualquer literal `contracts/contract.json` do parcial.
-4. Demonstrar com dois valores de `entity_package_name`; os três consumidores devem acompanhar o mesmo local.
+4. Demonstrar com dois valores de `entity_package_name`; os três consumidores devem acompanhar o mesmo sufixo de pacote.
 5. Registrar no log o caminho resolvido uma única vez.
 
 **Dados e contratos**:
@@ -506,7 +511,7 @@ Regras do faseamento:
 **Validação**:
 
 - 1 derivação e 0 caminhos divergentes.
-- Mudar o pacote da entidade e conferir que persistência, testes de esquema e retenção mudam juntos.
+- Mudar o pacote da entidade e conferir que persistência, testes de esquema e retenção mudam juntos, cada um com sua raiz.
 - 0 ocorrências de caminho fixo no parcial.
 
 **Riscos**:
@@ -523,7 +528,7 @@ Regras do faseamento:
 **Fronteiras técnicas**:
 
 - O compositor monta o pós-processador a partir de fragmentos copiados e adaptados.
-- A raiz é `outputDirectory` quando `outputDirectory/pom.xml` existe; senão `outputDirectory/artifactId`.
+- A raiz é `outputDirectory/<artifactId>` quando essa pasta tem `pom.xml`; senão `outputDirectory` quando ele tem `pom.xml`; senão `outputDirectory/<artifactId>`.
 - O parcial não declara `enable_folder_src_test_java` nem qualquer opção fora das 9.
 - O log do pós-processamento é controlado pela função própria do parcial.
 
@@ -536,11 +541,11 @@ Regras do faseamento:
 
 **Passos técnicos**:
 
-1. Definir no compositor a ordem: `body-01` a `body-07`, `body-08` (guarda, na Fase 8), `VARIABLES`, `GENERATORS`, `SNIPPETS`, `body-11` a `body-14`.
+1. Definir no compositor a ordem: `body-01` a `body-07`, `VARIABLES`, `GENERATORS`, `SNIPPETS`, `body-11` a `body-14`. A guarda entra como `body-08`, entre `body-07` e `VARIABLES`, na Fase 8.
 2. Implementar `partialPostGenerateLogEnabled()` lendo `System.getProperty("eda.feature.post.generate.log", "false")`.
 3. Substituir qualquer leitura de `show_archetype_post_generate_log` pela função do parcial.
 4. Resolver a raiz com a regra do plugin e usá-la em todos os caminhos.
-5. Validar que nenhum fragmento cita opção fora das 9 + `package`.
+5. Validar que nenhum fragmento cita opção fora das 9 + `package` e exigir os três grupos (`VARIABLES`, `GENERATORS`, `SNIPPETS`) não vazios, como no shell. Antes da Fase 7, o compositor tolera grupo vazio; a partir daqui, não.
 6. Demonstrar o parcial com `-Deda.feature.post.generate.log=true` e `false`.
 
 **Dados e contratos**:
@@ -578,20 +583,21 @@ Regras do faseamento:
 
 **Entregáveis**:
 
-- `body-08-partial-guard.groovy`.
+- `body-08-partial-guard.groovy` e a entrada correspondente no `SECTIONS` do compositor.
 - Função de limpeza segura reutilizável.
 - Mensagens claras para pacote divergente, entrada ausente e pasta de testes ausente.
 - Demonstração com arquivos pré-existentes.
 
 **Passos técnicos**:
 
-1. Localizar exatamente 1 `ApiStarter.java` em `src/main/java` e ler a declaração `package`.
-2. Comparar com `properties?.package`; se ausente, duplicado ou divergente, falhar.
-3. Verificar se `src/test/resources` existe como diretório; se não existir, falhar.
-4. Construir a lista fechada dos 14 caminhos gerados.
-5. Remover os 14 arquivos existentes e, de baixo para cima, os diretórios vazios; parar em `src/main/java` e `src/test/java`.
-6. Lançar exceção com a regra, o caminho examinado e a ação esperada.
-7. Demonstrar com uma aplicação que tem arquivos pré-existentes: a falha mantém os arquivos e remove só o que o parcial gerou.
+1. Criar `body-08-partial-guard.groovy` e registrá-lo no compositor entre `body-07` e `VARIABLES`.
+2. Localizar exatamente 1 `ApiStarter.java` em `src/main/java` e ler a declaração `package`.
+3. Comparar com `properties?.package`; se ausente, duplicado ou divergente, falhar.
+4. Verificar se `src/test/resources` existe como diretório; se não existir, falhar.
+5. Construir a lista fechada dos 14 caminhos gerados.
+6. Remover os 14 arquivos existentes e, de baixo para cima, os diretórios vazios; parar antes de `src/main/java`; remover `src/test/java` se ficar vazia.
+7. Lançar exceção com a regra, o caminho examinado e a ação esperada.
+8. Demonstrar com uma aplicação que tem arquivos pré-existentes: a falha mantém os arquivos e remove só o que o parcial gerou.
 
 **Dados e contratos**:
 
@@ -611,6 +617,7 @@ Regras do faseamento:
 
 - A guarda rodar depois dos geradores e deixar arquivos extras: mitigado pela ordem `body-08` antes de `VARIABLES` e `GENERATORS`.
 - A limpeza apagar arquivo alheio: mitigada pela lista fechada de 14 caminhos.
+- `outputDirectory` sem `pom.xml` criar a pasta sentinela: a guarda falha por ausência de `ApiStarter`; a remoção da pasta é manual e documentada.
 - A pasta de testes criada pelo plugin mascarar a ausência: mitigada pelo marcador `src/test/resources`, que o parcial não cria antes da guarda.
 
 ## Fase 9 — Migração do shell para o contrato por funcionalidade
@@ -637,7 +644,7 @@ Regras do faseamento:
 **Passos técnicos**:
 
 1. Adicionar a função única de derivação em `body-14` do shell.
-2. Atualizar `generator-03` para gravar em `<srcTestResources>/<pacote base>/<entity_folder>/contract/contract.json`, mantendo a guarda `enable_folder_src_test_java=true`.
+2. Atualizar `generator-03` para gravar em `<srcTestResources>/<pacote base>/<entity_folder>/contract/contract.json`, manter a guarda `enable_folder_src_test_java=true` e não sobrescrever um destino existente.
 3. Atualizar `generator-04` e `snippet-20` para usar a função.
 4. Trocar `CONTRACT_RESOURCE = "/contracts/contract.json"` por:
    ```java
@@ -703,7 +710,7 @@ Regras do faseamento:
 **Dados e contratos**:
 
 - [data-model.md](./data-model.md): `ReusedOption`, `GenerationAttempt` e `InputValidation`.
-- [contracts/invocation-and-guard.md](./contracts/invocation-and-guard.md): seções 2, 4 e 5.
+- [contracts/invocation-and-guard.md](./contracts/invocation-and-guard.md): seções 2, 4, 6 e 8.
 - [quickstart.md](./quickstart.md): cenário 10.
 
 **Validação**:
@@ -739,14 +746,15 @@ Regras do faseamento:
 - `PartialPostProcessorBehaviorTest`: POM mínimo, derivação única, `generator-03/04`, `snippet-20`.
 - `PartialTemplatesTest`: 4 principais e 10 de contrato com lombok/custom ligados e desligados.
 - `PartialHarness`: helper de montagem e execução.
-- Fixture `src/test/resources/partial/partial-feature/` com `scenario.properties` e `expected-tree.txt`.
+- Fixture `src/test/resources/partial/partial-feature/` com `scenario.properties`, `sample-contract.json` e `expected-tree.txt`.
+- Checagem opt-in do JAR instalado: descritor achatado sem `DOCTYPE`, 9/2, 14 modelos e nenhuma dependência de teste.
 
 **Passos técnicos**:
 
 1. Criar as 5 suítes e o helper em `src/test/archetype-post-generate/`.
 2. Registrar as suítes no runner.
 3. Atualizar `CoverageRegistryTest` para reconhecer o helper e os novos assets.
-4. Criar a fixture `partial-feature` com as 9 opções e as contagens esperadas.
+4. Criar a fixture `partial-feature` com as 9 opções, um contrato de amostra e as contagens esperadas.
 5. Rodar `mvn -B test` e conferir todas as suítes verdes.
 6. Introduzir uma alteração indevida no descritor ou na guarda e confirmar que a suíte falha.
 
@@ -761,6 +769,7 @@ Regras do faseamento:
 - Todas as suítes do parcial verdes.
 - A fixture gera o número esperado de arquivos e pacotes.
 - Uma alteração indevida no descritor ou na guarda faz a verificação falhar.
+- A checagem opt-in do JAR instalado confere o descritor achatado sem `DOCTYPE`.
 
 **Riscos**:
 
@@ -778,7 +787,7 @@ Regras do faseamento:
 
 - O cenário combinado gera o shell com 1 funcionalidade, instala o parcial e acrescenta 1 segunda funcionalidade.
 - A autenticação fica desligada e a pasta de testes ligada.
-- O teste de fumaça inicia a aplicação em porta aleatória e chama `/api/clientes` e `/api/produtos`.
+- O teste de fumaça inicia a aplicação em porta aleatória e chama as rotas `/api/clientes` e `/api/produtos` (API: Interface de Programação de Aplicações; exemplo: o endereço que um programa chama para pedir dados).
 - A integração contínua instala o módulo, roda as suítes do parcial e o teste ponta a ponta.
 - O gate de cobertura cobre apenas o código principal do shell.
 - O README, a documentação de inferência de opções e o comentário da opção do contrato são atualizados.
@@ -792,7 +801,7 @@ Regras do faseamento:
 
 **Passos técnicos**:
 
-1. Criar `CombinedScenarioTest` com pasta temporária, geração do shell com Cliente, instalação do parcial, inclusão de Produto e conferência da árvore.
+1. Criar `CombinedScenarioTest` com pasta temporária, geração do shell com Cliente (`Long:id,String:nome`, autenticação desligada, pasta de testes ligada, contrato próprio), instalação do parcial, inclusão de Produto com os mesmos atributos e contrato próprio, e conferência da árvore. A suíte retorna cedo quando `eda.combined` não é `true`.
 2. Comparar o POM antes/depois; exigir 1 POM e 0 seções do módulo.
 3. Rodar `mvn -B test` no app; os testes de contrato das duas funcionalidades passam.
 4. Empacotar e iniciar o app com H2 em memória e porta livre; chamar `POST`/`GET` de `/api/clientes` e `/api/produtos`.
@@ -834,8 +843,8 @@ Regras do faseamento:
 
 O resultado está em [research.md](./research.md). As decisões são:
 
-- **D1**: o parcial é um projeto Maven separado em `feature-archetype/`, com `pom.xml` próprio, fora do build raiz; instalação `mvn -B -f feature-archetype/pom.xml clean install`.
-- **D2**: o parcial é acionado por `mvn archetype:generate` direto na raiz da aplicação, com `artifactId` sentinela; o plugin usa a raiz quando `outputDirectory/pom.xml` existe.
+- **D1**: o parcial é um projeto Maven separado em `feature-archetype/`, com `pom.xml` próprio e catálogo montado por `xml-maven-plugin`, fora do build raiz; instalação `mvn -B -f feature-archetype/pom.xml clean install`.
+- **D2**: o parcial é acionado por `mvn archetype:generate` direto na raiz da aplicação, com `artifactId` sentinela; o plugin usa a raiz quando ela tem `pom.xml` e a pasta do sentinela não tem POM; se a pasta do sentinela tiver POM, usa a pasta.
 - **D3**: o plugin parcial não sobrescreve arquivo existente; ele falha com `OutputFileExists`. A guarda roda no pós-processador, depois da cópia e antes dos geradores, e limpa os 14 arquivos.
 - **D4**: o parcial tem 14 modelos copiados; 9 dos 10 de contrato são idênticos ao shell; o `ContractJson` difere só na localização.
 - **D5**: o contrato fica em `src/test/resources/<pacote base>/<entity_package_name>/contract/contract.json`; a derivação é única no parcial e no shell.
