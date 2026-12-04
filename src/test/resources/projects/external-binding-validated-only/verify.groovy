@@ -16,7 +16,7 @@ def basedirFile = new File(_basedir as String)
 def projectRoot = new File(basedirFile, "project/${expectedArtifactId}")
 if (!projectRoot.exists()) projectRoot = basedirFile
 
-def mainPkg = 'src/main/java/it/pkg/myentity/config/properties'
+def mainPkg = 'src/main/java/it/pkg/config/properties'
 
 // the default sub-module survives (the mutability is 'none': both flavours)
 [

@@ -7,37 +7,37 @@
 if (enable_binding_external_properties == 'true' && binding_external_properties_mutability == 'immutable') {
 
     List<String> filesToDelete = binding_source_artifacts.immutable.root
-    deleteFilesFromListFromFolder(srcMainJavaEntityConfigPropertiesFolder, filesToDelete)
+    deleteFilesFromListFromFolder(srcMainJavaConfigPropertiesFolder, filesToDelete)
     log_text += "\nIMMUTABLE_BINDING_PROPERTY:\n " +
-            filesToDelete.toString() + "\n $srcMainJavaEntityConfigPropertiesFolder\n"
+            filesToDelete.toString() + "\n $srcMainJavaConfigPropertiesFolder\n"
 
 
     List<String> listFilesToDelete = binding_source_artifacts.immutable.list
-    deleteFilesFromListFromFolder(srcMainJavaEntityConfigPropertiesListFolder, listFilesToDelete)
+    deleteFilesFromListFromFolder(srcMainJavaConfigPropertiesListFolder, listFilesToDelete)
     log_text += "\nIMMUTABLE_BINDING_PROPERTY_LIST:\n " +
-            listFilesToDelete.toString() + "\n $srcMainJavaEntityConfigPropertiesListFolder\n"
+            listFilesToDelete.toString() + "\n $srcMainJavaConfigPropertiesListFolder\n"
 
 
     List<String> mapFilesToDelete = binding_source_artifacts.immutable.map
-    deleteFilesFromListFromFolder(srcMainJavaEntityConfigPropertiesMapFolder, mapFilesToDelete)
+    deleteFilesFromListFromFolder(srcMainJavaConfigPropertiesMapFolder, mapFilesToDelete)
     log_text += "\nIMMUTABLE_BINDING_PROPERTY_MAP:\n " +
-            mapFilesToDelete.toString() + "\n $srcMainJavaEntityConfigPropertiesMapFolder\n"
+            mapFilesToDelete.toString() + "\n $srcMainJavaConfigPropertiesMapFolder\n"
 }
 
 if (enable_binding_external_properties == 'true' && binding_external_properties_mutability == 'mutable') {
 
     List<String> filesToDelete = binding_source_artifacts.mutable.root
-    deleteFilesFromListFromFolder(srcMainJavaEntityConfigPropertiesFolder, filesToDelete)
+    deleteFilesFromListFromFolder(srcMainJavaConfigPropertiesFolder, filesToDelete)
     log_text += "\nMUTABLE_BINDING_PROPERTY:\n " +
-            filesToDelete.toString() + "\n $srcMainJavaEntityConfigPropertiesFolder\n"
+            filesToDelete.toString() + "\n $srcMainJavaConfigPropertiesFolder\n"
 
     List<String> listFilesToDelete = binding_source_artifacts.mutable.list
-    deleteFilesFromListFromFolder(srcMainJavaEntityConfigPropertiesListFolder, listFilesToDelete)
+    deleteFilesFromListFromFolder(srcMainJavaConfigPropertiesListFolder, listFilesToDelete)
     log_text += "\nMUTABLE_BINDING_PROPERTY_LIST:\n " +
-            listFilesToDelete.toString() + "\n $srcMainJavaEntityConfigPropertiesListFolder\n"
+            listFilesToDelete.toString() + "\n $srcMainJavaConfigPropertiesListFolder\n"
 
     List<String> mapFilesToDelete = binding_source_artifacts.mutable.map
-    deleteFilesFromListFromFolder(srcMainJavaEntityConfigPropertiesMapFolder, mapFilesToDelete)
+    deleteFilesFromListFromFolder(srcMainJavaConfigPropertiesMapFolder, mapFilesToDelete)
     log_text += "\nMUTABLE_BINDING_PROPERTY_MAP:\n " +
-            mapFilesToDelete.toString() + "\n $srcMainJavaEntityConfigPropertiesMapFolder\n"
+            mapFilesToDelete.toString() + "\n $srcMainJavaConfigPropertiesMapFolder\n"
 }

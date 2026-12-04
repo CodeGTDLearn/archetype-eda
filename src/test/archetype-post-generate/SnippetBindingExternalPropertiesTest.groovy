@@ -3,14 +3,14 @@ int failures = 0
 def check = { String n, boolean c -> if (c) { println "PASS: ${n}" } else { println "FAIL: ${n}"; failures++ } }
 
 def seed = { File root ->
-    def b = "src/main/java/it/pkg/myentity/config/properties"
+    def b = "src/main/java/it/pkg/config/properties"
     ["ApplicationProperties.java", "ApplicationPropertiesRecord.java"].each { h.seed(root, "${b}/${it}", "x") }
     ["ListObjects.java", "ListProperties.java", "ListPropertiesImmutable.java", "ListPropertiesRecord.java"].each { h.seed(root, "${b}/list_properties/${it}", "x") }
     ["MapItem.java", "MapProperties.java", "MapPropertiesImmutable.java", "MapPropertiesRecord.java"].each { h.seed(root, "${b}/map_properties/${it}", "x") }
     ["application_list.properties", "application_list.yml", "application_map.properties", "application_map.yml"].each { h.seed(root, "src/main/resources/properties/${it}", "x") }
 }
 def fresh = { String prefix -> def r = File.createTempDir(prefix, ""); r.deleteOnExit(); seed(r); r }
-def base = "src/main/java/it/pkg/myentity/config/properties"
+def base = "src/main/java/it/pkg/config/properties"
 
 def r1 = fresh("bp-off-")
 h.run(r1, [enable_binding_external_properties: "false"], "snippet-02-enable_binding_external_properties.groovy")

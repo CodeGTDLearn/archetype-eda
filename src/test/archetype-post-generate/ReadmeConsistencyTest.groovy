@@ -307,6 +307,40 @@ check("3.7.10 02/04 carries the application name in the command line",
 check("3.7.11 02/03 states artifactId = application name",
         prompt03Text.contains("`artifactId` = application name"))
 
+// ---------------------------------------------------------------------------
+// 3.8 The README publishes the C2 shell: initial topology, package-base
+//     prefix, core/feature split, authentication division and the single
+//     contract location.
+// ---------------------------------------------------------------------------
+def namesStart = text.indexOf('<a id="modularizacao-da-aplicacao-os-nomes-que-nao-sao-a-mesma-coisa" name=')
+def namesEnd = text.indexOf('<a id="modularizacao-da-aplicacao-regras-de-inferencia-do-pacote" name=', namesStart)
+def names = (namesStart >= 0 && namesEnd > namesStart) ? text.substring(namesStart, namesEnd) : ''
+
+check("3.8.1 the modularization section states C2 is the initial topology",
+        modular.contains("C2") && modular.contains("topologia inicial"))
+check("3.8.2 the modularization section states C1 is a future extraction",
+        modular.contains("C1") && modular.contains("extração futura"))
+check("3.8.3 the modularization section does not defer the topology",
+        !modular.contains("decisão posterior"))
+check("3.8.4 the names section makes the package base the prefix of the shared core",
+        names.contains("<PACKAGE BASE>") && names.contains("núcleo compartilhado"))
+check("3.8.5 the names section makes the package base the prefix of the feature",
+        names.contains("<PACKAGE BASE>.<entity_package_name>") && names.contains("funcionalidade"))
+check("3.8.6 the README publishes the 4 + 3 authentication split",
+        text.contains("4 peças") && (text.contains("3 peças") || text.contains("4 + 3") || text.contains("3 vinculadas")))
+check("3.8.7 the README publishes the core folders and the CRUD location",
+        text.contains("config/authentication") && text.contains("config/properties") &&
+                text.contains("config/routes") && text.contains("CRUD"))
+check("3.8.8 the README carries no feature-level config folder",
+        !text.contains("<Entity>/config/"))
+check("3.8.9 the README publishes the single contract location",
+        text.contains("src/test/java/<PACKAGE BASE>/<entity_package_name>/contract/") &&
+                !text.contains("src/test/java/<entity_package_name>/contract/"))
+check("3.8.10 the README publishes the configuration test location",
+        text.contains("src/test/java/<PACKAGE BASE>/config/properties/"))
+check("3.8.11 the README carries no old test paths",
+        !text.contains("src/test/java/<Entity>/config/properties/"))
+
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"
 if (failures > 0) throw new RuntimeException("${failures} CHECK(S) FAILED")

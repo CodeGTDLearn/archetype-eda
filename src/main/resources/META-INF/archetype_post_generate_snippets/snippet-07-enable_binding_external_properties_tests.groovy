@@ -9,8 +9,8 @@ if (enable_binding_external_properties_tests == 'false' ||
                 enable_list_binding_external_properties == 'false' &&
                 enable_map_binding_external_properties == 'false')
 ) {
-    log_text += "\nFOLDER_BINDING_PROPERTIES_TEST:\n $srcTestJavaEntityConfigPropertiesFolder\n"
-    deleteFolder(srcTestJavaEntityConfigPropertiesFolder.toFile())
+    log_text += "\nFOLDER_BINDING_PROPERTIES_TEST:\n $srcTestJavaConfigPropertiesFolder\n"
+    deleteFolder(srcTestJavaConfigPropertiesFolder.toFile())
 
     deleteFolder(srcTestResourcesPropertiesFolder.toFile())
     log_text += "\nBINDING_PROPERTY_RESOURCES_TEST:\n $srcTestResourcesPropertiesFolder\n"

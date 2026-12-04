@@ -12,17 +12,17 @@ if (enable_binding_external_properties == 'false' ||
                 enable_map_binding_external_properties == 'false')
 ) {
 
-    deleteFolder(srcMainJavaEntityConfigPropertiesListFolder.toFile())
-    log_text += "\nFOLDER_BINDING_PROPERTIES_LIST:\n $srcMainJavaEntityConfigPropertiesListFolder\n"
+    deleteFolder(srcMainJavaConfigPropertiesListFolder.toFile())
+    log_text += "\nFOLDER_BINDING_PROPERTIES_LIST:\n $srcMainJavaConfigPropertiesListFolder\n"
 
-    deleteFolder(srcMainJavaEntityConfigPropertiesMapFolder.toFile())
-    log_text += "\nFOLDER_BINDING_PROPERTIES_MAP:\n $srcMainJavaEntityConfigPropertiesMapFolder\n"
+    deleteFolder(srcMainJavaConfigPropertiesMapFolder.toFile())
+    log_text += "\nFOLDER_BINDING_PROPERTIES_MAP:\n $srcMainJavaConfigPropertiesMapFolder\n"
 
     deleteFolder(srcMainResourcesProperties.toFile())
     log_text += "\nBINDING_PROPERTY_RESOURCES:\n $srcMainResourcesProperties\n"
 
     List<String> filesToDelete = binding_source_artifacts.default.root
-    deleteFilesFromListFromFolder(srcMainJavaEntityConfigPropertiesFolder, filesToDelete)
+    deleteFilesFromListFromFolder(srcMainJavaConfigPropertiesFolder, filesToDelete)
     log_text += "\nDEFAULT_BINDING_PROPERTY:\n " +
-            filesToDelete.toString() + "\n $srcMainJavaEntityConfigPropertiesFolder\n"
+            filesToDelete.toString() + "\n $srcMainJavaConfigPropertiesFolder\n"
 }

@@ -41,7 +41,7 @@ if (!testJava.isDirectory()) {
 [
         'docker',
         'src/main/resources/logback-spring-config',
-        'src/main/java/it/pkg/myentity/config/authentication',
+        'src/main/java/it/pkg/config/authentication',
         'src/main/resources/properties'
 ].each { String rel ->
     File f = new File(projectRoot, rel)
@@ -56,6 +56,13 @@ File entity = new File(projectRoot, 'src/main/java/it/pkg/entitynamepackage/MyEn
 if (!entity.isFile()) {
     throw new IllegalStateException(
             "verify.groovy: the entity was not generated: ${entity.path}")
+}
+
+// the test tree mirrors the Java package: no feature-level config folder
+File oldTestConfig = new File(projectRoot, 'src/test/java/it/pkg/entitynamepackage/config')
+if (oldTestConfig.exists()) {
+    throw new IllegalStateException(
+            "verify.groovy: the feature must not carry a config folder in the test tree: ${oldTestConfig.path}")
 }
 
 

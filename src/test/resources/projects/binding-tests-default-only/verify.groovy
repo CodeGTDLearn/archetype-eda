@@ -16,8 +16,8 @@ def basedirFile = new File(_basedir as String)
 def projectRoot = new File(basedirFile, "project/${expectedArtifactId}")
 if (!projectRoot.exists()) projectRoot = basedirFile
 
-def mainPkg = 'src/main/java/it/pkg/myentity/config/properties'
-def testPkg = 'src/test/java/myentity/config/properties'
+def mainPkg = 'src/main/java/it/pkg/config/properties'
+def testPkg = 'src/test/java/it/pkg/config/properties'
 
 // the default sub-module is OFF: its sources are pruned
 [
@@ -49,7 +49,7 @@ def testPkg = 'src/test/java/myentity/config/properties'
 }
 
 // the binding module itself is ON: the starter carries the scan
-def starter = new File(projectRoot, 'src/main/java/it/pkg/myentity/ApiStarter.java')
+def starter = new File(projectRoot, 'src/main/java/it/pkg/ApiStarter.java')
 if (!starter.isFile()) {
     throw new IllegalStateException("verify.groovy: the starter was not generated: ${starter.path}")
 }

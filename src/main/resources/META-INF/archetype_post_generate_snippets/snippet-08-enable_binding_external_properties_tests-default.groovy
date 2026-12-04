@@ -7,8 +7,8 @@ if (enable_binding_external_properties_tests == 'true' && enable_default_binding
 
     List<String> filesToDelete = binding_test_source_artifacts.default.root
 
-    deleteFilesFromListFromFolder(srcTestJavaEntityConfigPropertiesFolder, filesToDelete)
+    deleteFilesFromListFromFolder(srcTestJavaConfigPropertiesFolder, filesToDelete)
     log_text += "\nDEFAULT_BINDING_PROPERTY_TEST:\n " +
-            filesToDelete.toString() + "\n $srcTestJavaEntityConfigPropertiesFolder\n"
+            filesToDelete.toString() + "\n $srcTestJavaConfigPropertiesFolder\n"
 
 }

@@ -15,8 +15,8 @@ def basedirFile = new File(_basedir as String)
 def projectRoot = new File(basedirFile, "project/${expectedArtifactId}")
 if (!projectRoot.exists()) projectRoot = basedirFile
 
-def mainPkg = 'src/main/java/it/pkg/myentity/config/properties'
-def testPkg = 'src/test/java/myentity/config/properties'
+def mainPkg = 'src/main/java/it/pkg/config/properties'
+def testPkg = 'src/test/java/it/pkg/config/properties'
 
 // the map sub-module is ON: its sources survive
 [

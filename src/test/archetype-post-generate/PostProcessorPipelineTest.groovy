@@ -62,7 +62,13 @@ contractSource.setText('{"entity_name":"Cliente","nome":"Maria Silva"}', "UTF-8"
 // ---------------------------------------------------------------------------
 File rootA = File.createTempDir("pipeline-full-", "")
 rootA.deleteOnExit()
-h.seed(rootA, "src/main/java/it/pkg/myentity/config/authentication/MyEntitySecurityConfig.java", "class X {}")
+h.seed(rootA, "src/main/java/it/pkg/config/authentication/AuthenticationController.java", "class X {}")
+h.seed(rootA, "src/main/java/it/pkg/config/authentication/AuthenticationService.java", "class X {}")
+h.seed(rootA, "src/main/java/it/pkg/config/authentication/JwtService.java", "class X {}")
+h.seed(rootA, "src/main/java/it/pkg/config/authentication/SecurityConfig.java", "class X {}")
+h.seed(rootA, "src/main/java/it/pkg/myentity/MyEntityAuthenticationRepository.java", "class X {}")
+h.seed(rootA, "src/main/java/it/pkg/myentity/MyEntityUserDetails.java", "class X {}")
+h.seed(rootA, "src/main/java/it/pkg/myentity/MyEntityUserDetailsService.java", "class X {}")
 h.seed(rootA, "src/main/resources/security/appJwt.key", "PRIVATE")
 
 Map flagsA = new LinkedHashMap<String, String>(baseFlags)
@@ -80,7 +86,10 @@ check("2.3 the GENERATOR wrote the enum",
         new File(rootA, "src/main/java/it/pkg/myentity/Status.java").isFile())
 check("2.4 the SNIPPET pruned the JWT artifacts",
         !new File(rootA, "src/main/resources/security/appJwt.key").exists() &&
-                !new File(rootA, "src/main/java/it/pkg/myentity/config/authentication").exists())
+                !new File(rootA, "src/main/java/it/pkg/config/authentication").exists() &&
+                !new File(rootA, "src/main/java/it/pkg/myentity/MyEntityAuthenticationRepository.java").exists() &&
+                !new File(rootA, "src/main/java/it/pkg/myentity/MyEntityUserDetails.java").exists() &&
+                !new File(rootA, "src/main/java/it/pkg/myentity/MyEntityUserDetailsService.java").exists())
 check("2.5 the FOOTER printed the report (the log flag reaches the binding)",
         outA.contains("POS-PROCESSOR") && outA.contains("ENDING"))
 check("2.6 the report mentions the generated enum",

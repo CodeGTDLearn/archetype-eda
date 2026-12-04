@@ -11,7 +11,7 @@ def h = new GroovyClassLoader(this.class.classLoader).parseClass(new File("src/t
 int failures = 0
 def check = { String n, boolean c -> if (c) { println "PASS: ${n}" } else { println "FAIL: ${n}"; failures++ } }
 
-def contractDirRelative = "src/test/java/myentity/contract"
+def contractDirRelative = "src/test/java/it/pkg/myentity/contract"
 
 def prepare = { File root, boolean withContract, boolean withTestTree ->
     if (withTestTree) {

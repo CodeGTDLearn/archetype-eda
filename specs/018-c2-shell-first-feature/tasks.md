@@ -96,8 +96,8 @@ Mapeamento:
 
 **Purpose**: confirmar a linha de base antes de mover qualquer arquivo.
 
-- [ ] T001 [P] Confirmar a linha de base: 35 opções em `src/main/resources/META-INF/maven/archetype_metadata_required_properties/`, 18 conjuntos de arquivos em `src/main/resources/META-INF/maven/archetype_metadata_filesets/`, 46 suítes registradas em `src/test/groovy/run-archetype-post-generate-tests.groovy`, 26 fixtures em `src/test/resources/projects/` e 29 arquivos do procedimento em `src/main/resources/llm-maven-flags-inference/`.
-- [ ] T002 [P] Estabelecer a linha de base verde com `mvn -B clean test`, usando `pom.xml`, para que qualquer falha posterior seja atribuída à mudança e não ao estado inicial.
+- [X] T001 [P] Confirmar a linha de base: 35 opções em `src/main/resources/META-INF/maven/archetype_metadata_required_properties/`, 18 conjuntos de arquivos em `src/main/resources/META-INF/maven/archetype_metadata_filesets/`, 46 suítes registradas em `src/test/groovy/run-archetype-post-generate-tests.groovy`, 26 fixtures em `src/test/resources/projects/` e 29 arquivos do procedimento em `src/main/resources/llm-maven-flags-inference/`.
+- [X] T002 [P] Estabelecer a linha de base verde com `mvn -B clean test`, usando `pom.xml`, para que qualquer falha posterior seja atribuída à mudança e não ao estado inicial.
 
 **Checkpoint**: contagens e build inicial conhecidos.
 
@@ -109,15 +109,15 @@ Mapeamento:
 
 **⚠️ CRITICAL**: nenhuma tarefa da Phase 3 começa antes de T003–T011.
 
-- [ ] T003 [P] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-06-path-src-main-variables.groovy`: criar `srcMainJavaBaseFolder` e `srcMainJavaConfigFolder`; renomear as variáveis `...EntityConfig...` para `...Config...`; apontar `folderJwtPath` para `<srcMainJavaConfigFolder>/authentication`.
-- [ ] T004 [P] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-07-path-src-test-variables.groovy`: criar `srcTestJavaConfigPropertiesFolder`, `srcTestJavaConfigPropertiesListFolder` e `srcTestJavaConfigPropertiesMapFolder` sob `<srcTestJava>/<project_package>/config`.
-- [ ] T005 [P] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-09-path-security-variables.groovy`: apontar a segurança para o núcleo (`<srcMainJavaConfigFolder>/authentication`) e não para a funcionalidade.
-- [ ] T006 [P] Marcar `src/main/resources/META-INF/maven/archetype_metadata_filesets/fileset-16-enable_folder_src_test_java-src-test-java.xml` com `packaged="true"` para o caminho físico dos testes espelhar o pacote Java.
-- [ ] T007 Atualizar os snippets de código principal para consumir as variáveis do núcleo, após T003: `snippet-02-enable_binding_external_properties.groovy`, `snippet-03-enable_binding_external_properties-default.groovy`, `snippet-04-enable_binding_external_properties-list.groovy`, `snippet-05-enable_binding_external_properties-map.groovy` e `snippet-06-enable_binding_external_properties-mutability.groovy`, em `src/main/resources/META-INF/archetype_post_generate_snippets/`.
-- [ ] T008 Atualizar os snippets de testes para consumir as variáveis do núcleo, após T004: `snippet-07-enable_binding_external_properties_tests.groovy`, `snippet-08-enable_binding_external_properties_tests-default.groovy`, `snippet-09-enable_binding_external_properties_tests-list.groovy`, `snippet-10-enable_binding_external_properties_tests-map.groovy`, `snippet-11-enable_binding_external_properties_tests-mutability.groovy` e `snippet-12-enable_binding_external_properties_tests-validated.groovy`, em `src/main/resources/META-INF/archetype_post_generate_snippets/`.
-- [ ] T009 Atualizar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-01-enable_jwt_authentication.groovy` para remover, com a autenticação desligada, a pasta `<srcMainJavaConfigFolder>/authentication`, os 3 arquivos `<Entity>AuthenticationRepository.java`, `<Entity>UserDetails.java` e `<Entity>UserDetailsService.java` em `<srcMainJavaEntityFolder>`, e as 2 chaves em `src/main/resources/security/`, após T003 e T005.
-- [ ] T010 Atualizar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-20-contract_schema_test.groovy` para usar `<srcTestJava>/<project_package>/<entity_package_name>/contract`, o mesmo caminho do `generator-04`, após T004.
-- [ ] T011 Confirmar e alinhar `src/main/resources/META-INF/archetype_post_generate_generators/generator-04-contract_schema_tests.groovy` à derivação única `<srcTestJava>/<project_package>/<entity_package_name>/contract`, após T004.
+- [X] T003 [P] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-06-path-src-main-variables.groovy`: criar `srcMainJavaBaseFolder` e `srcMainJavaConfigFolder`; renomear as variáveis `...EntityConfig...` para `...Config...`; apontar `folderJwtPath` para `<srcMainJavaConfigFolder>/authentication`.
+- [X] T004 [P] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-07-path-src-test-variables.groovy`: criar `srcTestJavaConfigPropertiesFolder`, `srcTestJavaConfigPropertiesListFolder` e `srcTestJavaConfigPropertiesMapFolder` sob `<srcTestJava>/<project_package>/config`.
+- [X] T005 [P] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-09-path-security-variables.groovy`: apontar a segurança para o núcleo (`<srcMainJavaConfigFolder>/authentication`) e não para a funcionalidade.
+- [X] T006 [P] Marcar `src/main/resources/META-INF/maven/archetype_metadata_filesets/fileset-16-enable_folder_src_test_java-src-test-java.xml` com `packaged="true"` para o caminho físico dos testes espelhar o pacote Java.
+- [X] T007 Atualizar os snippets de código principal para consumir as variáveis do núcleo, após T003: `snippet-02-enable_binding_external_properties.groovy`, `snippet-03-enable_binding_external_properties-default.groovy`, `snippet-04-enable_binding_external_properties-list.groovy`, `snippet-05-enable_binding_external_properties-map.groovy` e `snippet-06-enable_binding_external_properties-mutability.groovy`, em `src/main/resources/META-INF/archetype_post_generate_snippets/`.
+- [X] T008 Atualizar os snippets de testes para consumir as variáveis do núcleo, após T004: `snippet-07-enable_binding_external_properties_tests.groovy`, `snippet-08-enable_binding_external_properties_tests-default.groovy`, `snippet-09-enable_binding_external_properties_tests-list.groovy`, `snippet-10-enable_binding_external_properties_tests-map.groovy`, `snippet-11-enable_binding_external_properties_tests-mutability.groovy` e `snippet-12-enable_binding_external_properties_tests-validated.groovy`, em `src/main/resources/META-INF/archetype_post_generate_snippets/`.
+- [X] T009 Atualizar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-01-enable_jwt_authentication.groovy` para remover, com a autenticação desligada, a pasta `<srcMainJavaConfigFolder>/authentication`, os 3 arquivos `<Entity>AuthenticationRepository.java`, `<Entity>UserDetails.java` e `<Entity>UserDetailsService.java` em `<srcMainJavaEntityFolder>`, e as 2 chaves em `src/main/resources/security/`, após T003 e T005.
+- [X] T010 Atualizar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-20-contract_schema_test.groovy` para usar `<srcTestJava>/<project_package>/<entity_package_name>/contract`, o mesmo caminho do `generator-04`, após T004.
+- [X] T011 Confirmar e alinhar `src/main/resources/META-INF/archetype_post_generate_generators/generator-04-contract_schema_tests.groovy` à derivação única `<srcTestJava>/<project_package>/<entity_package_name>/contract`, após T004.
 
 **Checkpoint**: pós-processador e fileset prontos para os caminhos do núcleo.
 
@@ -133,53 +133,53 @@ Mapeamento:
 
 ### Movimentação dos templates
 
-- [ ] T012 [P] [US1] Mover `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/ApiStarter.java` para `src/main/resources/archetype-resources/src/main/java/ApiStarter.java`; trocar o pacote para `${package}` e `@ConfigurationPropertiesScan(basePackages = "${package}.config.properties")`.
-- [ ] T013 [P] [US1] Mover `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/properties/**` (`ApplicationProperties.java`, `ApplicationPropertiesRecord.java`, `credentials/`, `list_properties/` e `map_properties/`) para `src/main/resources/archetype-resources/src/main/java/config/properties/**`; trocar os pacotes para `${package}.config.properties...`.
-- [ ] T014 [P] [US1] Renomear e mover `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/safe_routes/AdminRoutes.java` e `.../ApiRoutes.java` para `src/main/resources/archetype-resources/src/main/java/config/routes/`; trocar o pacote para `${package}.config.routes` e preservar as constantes.
-- [ ] T015 [P] [US1] Renomear e mover as peças genéricas `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/authentication/__entity_name__AuthenticationController.java` e `.../__entity_name__AuthenticationService.java` para `src/main/resources/archetype-resources/src/main/java/config/authentication/AuthenticationController.java` e `.../AuthenticationService.java`; remover o prefixo da entidade e o alias de injeção.
-- [ ] T016 [P] [US1] Renomear e mover as peças genéricas `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/authentication/__entity_name__JwtService.java` e `.../__entity_name__SecurityConfig.java` para `src/main/resources/archetype-resources/src/main/java/config/authentication/JwtService.java` e `.../SecurityConfig.java`; manter o cabeçalho `#set( $symbol_dollar = '$' )` e os `@Value("${jwt.*}")` literais.
-- [ ] T017 [P] [US1] Mover as 3 peças vinculadas `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/authentication/__entity_name__AuthenticationRepository.java`, `.../__entity_name__UserDetails.java` e `.../__entity_name__UserDetailsService.java` para a raiz de `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/`; trocar o pacote para `${package}.${entity_package_name}` e remover o import da própria entidade.
-- [ ] T018 [US1] Remover a pasta vazia `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/` depois das movimentações.
+- [X] T012 [P] [US1] Mover `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/ApiStarter.java` para `src/main/resources/archetype-resources/src/main/java/ApiStarter.java`; trocar o pacote para `${package}` e `@ConfigurationPropertiesScan(basePackages = "${package}.config.properties")`.
+- [X] T013 [P] [US1] Mover `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/properties/**` (`ApplicationProperties.java`, `ApplicationPropertiesRecord.java`, `credentials/`, `list_properties/` e `map_properties/`) para `src/main/resources/archetype-resources/src/main/java/config/properties/**`; trocar os pacotes para `${package}.config.properties...`.
+- [X] T014 [P] [US1] Renomear e mover `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/safe_routes/AdminRoutes.java` e `.../ApiRoutes.java` para `src/main/resources/archetype-resources/src/main/java/config/routes/`; trocar o pacote para `${package}.config.routes` e preservar as constantes.
+- [X] T015 [P] [US1] Renomear e mover as peças genéricas `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/authentication/__entity_name__AuthenticationController.java` e `.../__entity_name__AuthenticationService.java` para `src/main/resources/archetype-resources/src/main/java/config/authentication/AuthenticationController.java` e `.../AuthenticationService.java`; remover o prefixo da entidade e o alias de injeção.
+- [X] T016 [P] [US1] Renomear e mover as peças genéricas `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/authentication/__entity_name__JwtService.java` e `.../__entity_name__SecurityConfig.java` para `src/main/resources/archetype-resources/src/main/java/config/authentication/JwtService.java` e `.../SecurityConfig.java`; manter o cabeçalho `#set( $symbol_dollar = '$' )` e os `@Value("${jwt.*}")` literais.
+- [X] T017 [P] [US1] Mover as 3 peças vinculadas `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/authentication/__entity_name__AuthenticationRepository.java`, `.../__entity_name__UserDetails.java` e `.../__entity_name__UserDetailsService.java` para a raiz de `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/`; trocar o pacote para `${package}.${entity_package_name}` e remover o import da própria entidade.
+- [X] T018 [US1] Remover a pasta vazia `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/` depois das movimentações.
 
 ### Testes de configuração e contrato
 
-- [ ] T019 [P] [US1] Mover os 4 testes da raiz `ApplicationPropertiesRecordTest.java`, `ApplicationPropertiesRecordValidationTest.java`, `ApplicationPropertiesTest.java` e `ApplicationPropertiesValidationTest.java` de `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/config/properties/` para `src/main/resources/archetype-resources/src/test/java/config/properties/`; trocar os pacotes para `${package}.config.properties`.
-- [ ] T020 [P] [US1] Mover os 3 testes de `list_properties` (`ListPropertiesImmutableTest.java`, `ListPropertiesRecordTest.java` e `ListPropertiesTest.java`) de `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/config/properties/list_properties/` para `src/main/resources/archetype-resources/src/test/java/config/properties/list_properties/`; trocar os pacotes para `${package}.config.properties.list_properties`.
-- [ ] T021 [P] [US1] Mover os 3 testes de `map_properties` (`MapPropertiesImmutableTest.java`, `MapPropertiesRecordTest.java` e `MapPropertiesTest.java`) de `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/config/properties/map_properties/` para `src/main/resources/archetype-resources/src/test/java/config/properties/map_properties/`; trocar os pacotes para `${package}.config.properties.map_properties`.
-- [ ] T022 [US1] Manter os 10 arquivos de contrato em `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/` com o pacote `${package}.${entity_package_name}.contract`; confirmar que `snippet-20` e `generator-04` apontam para o mesmo local e que não existe segunda pasta `contract`.
+- [X] T019 [P] [US1] Mover os 4 testes da raiz `ApplicationPropertiesRecordTest.java`, `ApplicationPropertiesRecordValidationTest.java`, `ApplicationPropertiesTest.java` e `ApplicationPropertiesValidationTest.java` de `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/config/properties/` para `src/main/resources/archetype-resources/src/test/java/config/properties/`; trocar os pacotes para `${package}.config.properties`.
+- [X] T020 [P] [US1] Mover os 3 testes de `list_properties` (`ListPropertiesImmutableTest.java`, `ListPropertiesRecordTest.java` e `ListPropertiesTest.java`) de `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/config/properties/list_properties/` para `src/main/resources/archetype-resources/src/test/java/config/properties/list_properties/`; trocar os pacotes para `${package}.config.properties.list_properties`.
+- [X] T021 [P] [US1] Mover os 3 testes de `map_properties` (`MapPropertiesImmutableTest.java`, `MapPropertiesRecordTest.java` e `MapPropertiesTest.java`) de `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/config/properties/map_properties/` para `src/main/resources/archetype-resources/src/test/java/config/properties/map_properties/`; trocar os pacotes para `${package}.config.properties.map_properties`.
+- [X] T022 [US1] Manter os 10 arquivos de contrato em `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/` com o pacote `${package}.${entity_package_name}.contract`; confirmar que `snippet-20` e `generator-04` apontam para o mesmo local e que não existe segunda pasta `contract`.
 
 ### Atualização das suítes
 
-- [ ] T023 [P] [US1] Atualizar `src/test/archetype-post-generate/BodyVariablesTest.groovy` para os nomes e caminhos `srcMainJavaBaseFolder`, `srcMainJavaConfigFolder`, `srcMainJavaConfigProperties*`, `srcTestJavaConfigProperties*` e `folderJwtPath`.
-- [ ] T024 [P] [US1] Atualizar `src/test/archetype-post-generate/SnippetAuthenticationTest.groovy`: semear `src/main/java/it/pkg/config/authentication/*` e os 3 arquivos `MyEntity*` em `src/main/java/it/pkg/myentity/`; com `false`, exigir 0 arquivos e 0 chaves; com `true`, exigir os 7 arquivos e as 2 chaves.
-- [ ] T025 [P] [US1] Atualizar `src/test/archetype-post-generate/SnippetBindingExternalPropertiesTest.groovy` para `base = src/main/java/it/pkg/config/properties`.
-- [ ] T026 [P] [US1] Atualizar `src/test/archetype-post-generate/SnippetBindingExternalPropertiesTestTest.groovy` para `base = src/test/java/it/pkg/config/properties`.
-- [ ] T027 [P] [US1] Atualizar `src/test/archetype-post-generate/SnippetAbsentPropertyTest.groovy` para a lista de artefatos: autenticação genérica em `it/pkg/config/authentication`, 3 arquivos da entidade, configuração em `it/pkg/config/properties` e testes em `it/pkg/config/properties`.
-- [ ] T028 [P] [US1] Atualizar `src/test/archetype-post-generate/SnippetContractSchemaTestTest.groovy` para `contractDirRelative = src/test/java/it/pkg/myentity/contract`.
-- [ ] T029 [P] [US1] Atualizar `src/test/archetype-post-generate/PostProcessorPipelineTest.groovy`: semear a pasta genérica e os 3 arquivos da entidade; exigir a remoção dos 4 + 3 arquivos com JWT desligado.
-- [ ] T030 [P] [US1] Atualizar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` com as quatro asserções de documentação: C2 como topologia inicial, pacote base como prefixo do núcleo e da funcionalidade, divisão núcleo/funcionalidade e local do contrato; proibir "decisão posterior" na seção de modularização.
+- [X] T023 [P] [US1] Atualizar `src/test/archetype-post-generate/BodyVariablesTest.groovy` para os nomes e caminhos `srcMainJavaBaseFolder`, `srcMainJavaConfigFolder`, `srcMainJavaConfigProperties*`, `srcTestJavaConfigProperties*` e `folderJwtPath`.
+- [X] T024 [P] [US1] Atualizar `src/test/archetype-post-generate/SnippetAuthenticationTest.groovy`: semear `src/main/java/it/pkg/config/authentication/*` e os 3 arquivos `MyEntity*` em `src/main/java/it/pkg/myentity/`; com `false`, exigir 0 arquivos e 0 chaves; com `true`, exigir os 7 arquivos e as 2 chaves.
+- [X] T025 [P] [US1] Atualizar `src/test/archetype-post-generate/SnippetBindingExternalPropertiesTest.groovy` para `base = src/main/java/it/pkg/config/properties`.
+- [X] T026 [P] [US1] Atualizar `src/test/archetype-post-generate/SnippetBindingExternalPropertiesTestTest.groovy` para `base = src/test/java/it/pkg/config/properties`.
+- [X] T027 [P] [US1] Atualizar `src/test/archetype-post-generate/SnippetAbsentPropertyTest.groovy` para a lista de artefatos: autenticação genérica em `it/pkg/config/authentication`, 3 arquivos da entidade, configuração em `it/pkg/config/properties` e testes em `it/pkg/config/properties`.
+- [X] T028 [P] [US1] Atualizar `src/test/archetype-post-generate/SnippetContractSchemaTestTest.groovy` para `contractDirRelative = src/test/java/it/pkg/myentity/contract`.
+- [X] T029 [P] [US1] Atualizar `src/test/archetype-post-generate/PostProcessorPipelineTest.groovy`: semear a pasta genérica e os 3 arquivos da entidade; exigir a remoção dos 4 + 3 arquivos com JWT desligado.
+- [X] T030 [P] [US1] Atualizar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` com as quatro asserções de documentação: C2 como topologia inicial, pacote base como prefixo do núcleo e da funcionalidade, divisão núcleo/funcionalidade e local do contrato; proibir "decisão posterior" na seção de modularização.
 
 ### Atualização das fixtures
 
-- [ ] T031 [P] [US1] Atualizar `src/test/resources/projects/basic/verify.groovy` para `src/main/java/it/pkg/config/authentication` (ausente) e para a árvore de testes nova.
-- [ ] T032 [P] [US1] Atualizar `src/test/resources/projects/full/verify.groovy` para `src/main/java/it/pkg/config/authentication/SecurityConfig.java` e para as 7 peças de autenticação (4 no núcleo + 3 na funcionalidade).
-- [ ] T033 [P] [US1] Atualizar `src/test/resources/projects/minimal/verify.groovy` e `src/test/resources/projects/defaults-only/verify.groovy` para os caminhos `src/main/java/it/pkg/config/...` e `src/main/java/it/pkg/ApiStarter.java`, mantendo a entidade em `it/pkg/...`.
-- [ ] T034 [P] [US1] Atualizar `src/test/resources/projects/binding-tests-default-only/verify.groovy`, `src/test/resources/projects/binding-tests-list-only/verify.groovy` e `src/test/resources/projects/binding-tests-map-only/verify.groovy` para `mainPkg=it/pkg/config/properties`, `testPkg=src/test/java/it/pkg/config/properties` e `src/main/java/it/pkg/ApiStarter.java`.
-- [ ] T035 [P] [US1] Atualizar `src/test/resources/projects/external-binding-default-only/verify.groovy`, `src/test/resources/projects/external-binding-list-only/verify.groovy`, `src/test/resources/projects/external-binding-map-only/verify.groovy`, `src/test/resources/projects/external-binding-mutable-only/verify.groovy` e `src/test/resources/projects/external-binding-validated-only/verify.groovy` para `mainPkg=it/pkg/config/properties`.
-- [ ] T036 [P] [US1] Atualizar `src/test/resources/projects/custom-attributes/verify.groovy`: trocar o FQN para `it.pkg.config.properties.credentials.AdminCredentials`, o caminho para `src/main/java/it/pkg/config/properties/credentials/AdminCredentials.java` e o `package` do arquivo referenciado para `it.pkg.config.properties.credentials`.
+- [X] T031 [P] [US1] Atualizar `src/test/resources/projects/basic/verify.groovy` para `src/main/java/it/pkg/config/authentication` (ausente) e para a árvore de testes nova.
+- [X] T032 [P] [US1] Atualizar `src/test/resources/projects/full/verify.groovy` para `src/main/java/it/pkg/config/authentication/SecurityConfig.java` e para as 7 peças de autenticação (4 no núcleo + 3 na funcionalidade).
+- [X] T033 [P] [US1] Atualizar `src/test/resources/projects/minimal/verify.groovy` e `src/test/resources/projects/defaults-only/verify.groovy` para os caminhos `src/main/java/it/pkg/config/...` e `src/main/java/it/pkg/ApiStarter.java`, mantendo a entidade em `it/pkg/...`.
+- [X] T034 [P] [US1] Atualizar `src/test/resources/projects/binding-tests-default-only/verify.groovy`, `src/test/resources/projects/binding-tests-list-only/verify.groovy` e `src/test/resources/projects/binding-tests-map-only/verify.groovy` para `mainPkg=it/pkg/config/properties`, `testPkg=src/test/java/it/pkg/config/properties` e `src/main/java/it/pkg/ApiStarter.java`.
+- [X] T035 [P] [US1] Atualizar `src/test/resources/projects/external-binding-default-only/verify.groovy`, `src/test/resources/projects/external-binding-list-only/verify.groovy`, `src/test/resources/projects/external-binding-map-only/verify.groovy`, `src/test/resources/projects/external-binding-mutable-only/verify.groovy` e `src/test/resources/projects/external-binding-validated-only/verify.groovy` para `mainPkg=it/pkg/config/properties`.
+- [X] T036 [P] [US1] Atualizar `src/test/resources/projects/custom-attributes/verify.groovy`: trocar o FQN para `it.pkg.config.properties.credentials.AdminCredentials`, o caminho para `src/main/java/it/pkg/config/properties/credentials/AdminCredentials.java` e o `package` do arquivo referenciado para `it.pkg.config.properties.credentials`.
 
 ### Documentação pública
 
-- [ ] T037 [US1] Atualizar `README.md` nos quatro pontos de `specs/018-c2-shell-first-feature/contracts/public-docs.md`: C2 como topologia inicial e C1 (topologia em que cada parte é uma biblioteca separada) como extração futura; pacote base como prefixo do núcleo e da funcionalidade; subseção núcleo/funcionalidade e efeito de `enable_jwt_authentication`; local único do contrato e efeito de `enable_folder_src_test_java`.
+- [X] T037 [US1] Atualizar `README.md` nos quatro pontos de `specs/018-c2-shell-first-feature/contracts/public-docs.md`: C2 como topologia inicial e C1 (topologia em que cada parte é uma biblioteca separada) como extração futura; pacote base como prefixo do núcleo e da funcionalidade; subseção núcleo/funcionalidade e efeito de `enable_jwt_authentication`; local único do contrato e efeito de `enable_folder_src_test_java`.
 
 ### Aceite da Fase 1
 
-- [ ] T038 [US1] Executar `mvn -B clean test` (arquivo `pom.xml`) e exigir as 46 suítes verdes.
-- [ ] T039 [US1] Executar `mvn -B clean install "-Darchetype.test.skip=true"` (arquivo `pom.xml`) e exigir a instalação limpa do artefato.
-- [ ] T040 [US1] Executar `mvn -B clean integration-test` (arquivo `pom.xml`) e exigir as 26 fixtures verdes.
-- [ ] T041 [US1] Executar `mvn -B test "-Deda.verify.installed.jar=true"` (arquivo `pom.xml`) e exigir os 29 arquivos do procedimento no JAR instalado.
-- [ ] T042 [US1] Procurar `it/pkg/myentity/config/`, `src/test/java/myentity/`, `safe_routes` e `MyEntitySecurityConfig` em `src/test/archetype-post-generate/`, `src/test/resources/projects/` e `README.md`; exigir 0 ocorrências.
-- [ ] T043 [US1] Conferir a árvore gerada contra `specs/018-c2-shell-first-feature/contracts/generated-tree.md` nos cenários A (autenticação ligada), B (autenticação desligada), C (testes espelhados) e D (binding), conforme `specs/018-c2-shell-first-feature/quickstart.md`.
+- [X] T038 [US1] Executar `mvn -B clean test` (arquivo `pom.xml`) e exigir as 46 suítes verdes.
+- [X] T039 [US1] Executar `mvn -B clean install "-Darchetype.test.skip=true"` (arquivo `pom.xml`) e exigir a instalação limpa do artefato.
+- [X] T040 [US1] Executar `mvn -B clean integration-test` (arquivo `pom.xml`) e exigir as 26 fixtures verdes.
+- [X] T041 [US1] Executar `mvn -B test "-Deda.verify.installed.jar=true"` (arquivo `pom.xml`) e exigir os 29 arquivos do procedimento no JAR instalado.
+- [X] T042 [US1] Procurar `it/pkg/myentity/config/`, `src/test/java/myentity/`, `safe_routes` e `MyEntitySecurityConfig` em `src/test/archetype-post-generate/`, `src/test/resources/projects/` e `README.md`; exigir 0 ocorrências.
+- [X] T043 [US1] Conferir a árvore gerada contra `specs/018-c2-shell-first-feature/contracts/generated-tree.md` nos cenários A (autenticação ligada), B (autenticação desligada), C (testes espelhados) e D (binding), conforme `specs/018-c2-shell-first-feature/quickstart.md`.
 
 **Checkpoint**: a Fase 1 está funcional e testável isoladamente; as Fases 2 e 3 continuam apenas especificadas.
 
@@ -227,11 +227,27 @@ Mapeamento:
 
 **Purpose**: fechamento da Fase 1; não antecipa as Fases 2 e 3.
 
-- [ ] T052 [P] Auditar as invariantes I1–I20 de `specs/018-c2-shell-first-feature/data-model.md`: 1 aplicação, 1 `pom.xml`, 1 `ApiStarter.java`, 4 + 3 peças de autenticação, 0 pasta `config/` na funcionalidade, 1 local de contrato, 35 opções, 18 filesets, 122 templates, 29 arquivos de procedimento, 46 suítes e 26 fixtures, usando `src/main/resources/archetype-resources/`, `src/main/resources/META-INF/maven/`, `src/test/archetype-post-generate/` e `src/test/resources/projects/`.
-- [ ] T053 [P] Executar o roteiro de `specs/018-c2-shell-first-feature/quickstart.md` nos cenários A–F e registrar o resultado.
-- [ ] T054 Confirmar em `specs/018-c2-shell-first-feature/tasks.md` que as Phases 4 e 5 permanecem roteiro, que nenhuma entrega das Fases 2 e 3 foi implementada e que nenhuma fase foi declarada MVP.
+- [X] T052 [P] Auditar as invariantes I1–I20 de `specs/018-c2-shell-first-feature/data-model.md`: 1 aplicação, 1 `pom.xml`, 1 `ApiStarter.java`, 4 + 3 peças de autenticação, 0 pasta `config/` na funcionalidade, 1 local de contrato, 35 opções, 18 filesets, 122 templates, 29 arquivos de procedimento, 46 suítes e 26 fixtures, usando `src/main/resources/archetype-resources/`, `src/main/resources/META-INF/maven/`, `src/test/archetype-post-generate/` e `src/test/resources/projects/`.
+- [X] T053 [P] Executar o roteiro de `specs/018-c2-shell-first-feature/quickstart.md` nos cenários A–F e registrar o resultado.
+- [X] T054 Confirmar em `specs/018-c2-shell-first-feature/tasks.md` que as Phases 4 e 5 permanecem roteiro, que nenhuma entrega das Fases 2 e 3 foi implementada e que nenhuma fase foi declarada MVP.
 
 **Checkpoint**: Fase 1 fechada; Fases 2 e 3 preservadas para ciclos futuros.
+
+### Registro de validação da Fase 1 (Phase 3)
+
+Executado em 2026-12-03, branch `018-c2-shell-first-feature`.
+
+| Cenário / comando | Evidência | Resultado |
+|---|---|---|
+| A — autenticação ligada (`full`) | 1 `pom.xml`, 1 `ApiStarter.java` no pacote base, 4 peças genéricas em `config/authentication`, 3 vinculadas em `myentity/`, 0 pasta `myentity/config/`, 2 chaves e 2 propriedades `jwt.*` | ✅ |
+| B — autenticação desligada (`basic`) | 0 peça genérica, 0 peça vinculada, 0 chave, 0 pasta `security/`; `ApiStarter`, entidade e CRUD presentes | ✅ |
+| C — testes espelhados e contrato único (`full`, `entity-contract`) | pacotes `it.pkg.config.properties...` no caminho físico; `src/test/java/it/pkg/contractentity/contract` com 27 arquivos e 1 única pasta `contract` | ✅ |
+| D — binding e propriedades (8 fixtures) | caminhos `src/main/java/it/pkg/config/properties` e `src/test/java/it/pkg/config/properties`; 0 pasta `myentity/config/` | ✅ |
+| E — matriz | `mvn -B clean test` — 46/46 suítes; `mvn -B clean integration-test` — 26/26 fixtures | ✅ |
+| F — JAR instalado | `mvn -B test "-Deda.verify.installed.jar=true"` — 29 arquivos do procedimento no JAR | ✅ |
+| Instalação limpa | `mvn -B clean install "-Darchetype.test.skip=true"` | ✅ |
+| Varredura estática | `it/pkg/myentity/config/`, `src/test/java/myentity/`, `safe_routes`, `MyEntitySecurityConfig` — 0 ocorrências | ✅ |
+| Contagens | 35 opções, 18 filesets, 122 templates, 29 arquivos de procedimento, 46 suítes, 26 fixtures | ✅ |
 
 ---
 
