@@ -434,3 +434,7 @@ Task: "Criar PartialSingleSourceGuardTest.groovy"
 | Divergência | Diferença entre cópias do mesmo modelo; exemplo: uma cópia local que não bate com o shell. | Phase 7 |
 | Normalizada | Sem os blocos de autenticação e com a condição dos acessórios do parcial; exemplo: a entidade derivada. | Phase 3 |
 | Autenticação | Processo de provar quem é o usuário; exemplo: campos de usuário e senha. | Phase 3 |
+
+## Phase 11: Convergence
+
+- [ ] T072 Fazer a guarda enumerar a árvore de modelos do parcial e falhar com qualquer modelo além do POM mínimo, não só com os 14 caminhos conhecidos, per spec: Edge Cases (partial)
