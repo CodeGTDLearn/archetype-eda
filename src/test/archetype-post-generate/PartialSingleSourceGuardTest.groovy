@@ -5,7 +5,8 @@
  * derived root is produced from the shell source, and that the derivation is
  * stable (13 identical copies + 1 transformed entity). The guard also exercises
  * synthetic trees: the previous tree (14 copies), the final tree, a reinserted
- * copy, a divergent model, an extra transformation and a removed marker.
+ * copy, a divergent model, an extra transformation, a removed marker and a file
+ * outside the 14 known paths.
  *
  * The partial tree can be overridden with
  *   -Deda.single.source.tree=<path>
@@ -53,6 +54,23 @@ def GOLDEN = new File("src/test/resources/partial/single-source/entity-expected.
  * boolean; `violations` turns them into messages.
  */
 class DivergenceGuard {
+    /**
+     * Enumerates the whole partial tree. The only file allowed is the minimal
+     * pom.xml, so any model outside the 14 known paths is caught too.
+     */
+    static List<String> unexpectedFiles(File partialSource) {
+        List<String> found = []
+        if (partialSource.isDirectory()) {
+            partialSource.eachFileRecurse { File file ->
+                if (file.isFile()) {
+                    String relative = partialSource.toPath().relativize(file.toPath()).toString().replace('\\', '/')
+                    if (relative != "pom.xml") found << relative
+                }
+            }
+        }
+        return found.sort()
+    }
+
     static int copyCount(File partialSource, List<String> models) {
         return models.count { String relative -> new File(partialSource, relative).isFile() }
     }
@@ -89,6 +107,10 @@ def resolvePartialSource = {
 
 def violations = { File partialSource, File shellRoot, File derivedRoot ->
     List<String> found = []
+    List<String> unexpected = DivergenceGuard.unexpectedFiles(partialSource)
+    if (!unexpected.isEmpty()) {
+        found << "the partial tree has ${unexpected.size()} unexpected file(s) besides the minimal pom.xml: ${unexpected.join(', ')}"
+    }
     int copies = DivergenceGuard.copyCount(partialSource, ALL_MODELS)
     if (copies > 0) {
         found << "${copies} local model copy/copies remain under ${partialSource}"
@@ -158,6 +180,8 @@ check("1.5 the derived entity matches the golden",
         DivergenceGuard.entityMatchesGolden(derivedRoot, GOLDEN, ENTITY))
 check("1.6 the derived ContractJson matches the shell",
         DivergenceGuard.contractJsonMatchesShell(derivedRoot, shellRoot, CONTRACT_JSON))
+check("1.7 the real partial tree contains only the minimal pom.xml",
+        new File(partialSource, "pom.xml").isFile() && DivergenceGuard.unexpectedFiles(partialSource).isEmpty())
 
 // ---------------------------------------------------------------------------
 // 2) Synthetic trees
@@ -210,6 +234,15 @@ try {
 }
 check("2.6 a removed marker makes the derivation fail",
         markerError != null && markerError.message.contains("expected exactly 1"))
+
+def extraFileTree = newTemp("guard-extra-file-")
+new File(extraFileTree, "pom.xml").setText("<project/>", "UTF-8")
+File extraFile = new File(extraFileTree, "src/main/java/__entity_package_name__/Extra.java")
+extraFile.parentFile.mkdirs()
+extraFile.setText("class Extra {}", "UTF-8")
+def extraFileViolations = violations(extraFileTree, shellRoot, derivedRoot)
+check("2.7 a model outside the 14 known paths fails",
+        extraFileViolations.any { it.contains("unexpected") && it.contains("Extra.java") })
 
 // ---------------------------------------------------------------------------
 // 3) The alternate tree property

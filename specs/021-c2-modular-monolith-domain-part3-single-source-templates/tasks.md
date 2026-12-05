@@ -437,4 +437,4 @@ Task: "Criar PartialSingleSourceGuardTest.groovy"
 
 ## Phase 11: Convergence
 
-- [ ] T072 Fazer a guarda enumerar a árvore de modelos do parcial e falhar com qualquer modelo além do POM mínimo, não só com os 14 caminhos conhecidos, per spec: Edge Cases (partial)
+- [X] T072 Fazer a guarda enumerar a árvore de modelos do parcial e falhar com qualquer modelo além do POM mínimo, não só com os 14 caminhos conhecidos, per spec: Edge Cases (partial)
