@@ -176,19 +176,21 @@ check("4.5 the catalog regex still accepts none and a relative .json",
 // ---------------------------------------------------------------------------
 // 6. shell x partial: the 9 reused options keep the same names and defaults
 // ---------------------------------------------------------------------------
-def partialCatalog = new File("feature-archetype/target/classes/META-INF/maven/archetype-metadata.xml")
-def partialText = partialCatalog.isFile() ? partialCatalog.getText("UTF-8") : ""
-def partialDefault = { String flag ->
-    def m = partialText =~ /(?s)<requiredProperty key="${flag}">\s*<defaultValue>(.*?)<\/defaultValue>/
-    m.find() ? m.group(1) : null
-}
+// The partial is a SEPARATE module: its build output does not exist when the
+// shell suites run (CI builds the shell first, from a clean checkout). Read the
+// versioned descriptor and resolve its ENTITY includes without Maven.
+def partialHarness = new GroovyClassLoader(this.class.classLoader)
+        .parseClass(new File("src/test/archetype-post-generate/PartialHarness.groovy")).newInstance()
+def partialDescriptor = partialHarness.metadataFile()
+def partialDefaults = partialDescriptor.isFile() ? partialHarness.catalogDefaults(partialDescriptor) : [:]
+def partialDefault = { String flag -> partialDefaults[flag] }
 def reusedOptions = ["entity_name", "entity_package_name", "enable_custom_entity_attributes",
                      "custom_entity_attributes_list", "custom_entity_attribute_imports",
                      "contract_enum_definitions", "contract_nested_type_definitions",
                      "entity_contract_file_path", "enable_lombok_support"]
-check("6.1 the partial catalog is built", partialCatalog.isFile())
+check("6.1 the partial descriptor exists in the sources", partialDescriptor.isFile())
 check("6.2 the partial declares exactly 9 properties",
-        (partialText =~ /<requiredProperty /).count == 9)
+        partialDescriptor.isFile() && partialHarness.requiredPropertyCount(partialDescriptor) == 9)
 def partialDefaultMismatch = reusedOptions.findAll { partialDefault(it) != catalogDefault(it) }
         .collect { "${it}: partial=${partialDefault(it)} shell=${catalogDefault(it)}" }
 check("6.3 the 9 partial defaults mirror the shell: ${partialDefaultMismatch}", partialDefaultMismatch.isEmpty())
