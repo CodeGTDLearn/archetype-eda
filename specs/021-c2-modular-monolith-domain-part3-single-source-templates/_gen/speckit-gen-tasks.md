@@ -61,6 +61,7 @@ Dependências:
 Testes:
 - Use a coluna Testes como fonte.
 - TDD (Test-Driven Development: escrever o teste antes do código; exemplo: o teste que falha antes da implementação): tarefas de teste antes da implementação.
+- **Ambiguidade registrada**: a spec e o plano citam testes, mas não exigem TDD estrito; as tarefas de teste podem vir antes ou junto da implementação, conforme a fase.
 - Atualizar suítes existentes: tarefas de atualização na fase indicada.
 - Sem testes novos: nenhuma tarefa de teste.
 - Não informado: aplicar spec, plano e constitution (documento com os princípios obrigatórios do projeto; exemplo: `.specify/memory/constitution.md`); default sem testes novos.

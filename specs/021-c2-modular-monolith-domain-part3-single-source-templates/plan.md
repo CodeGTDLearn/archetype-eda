@@ -156,7 +156,7 @@ Nenhuma violação de princípio foi identificada. A tabela de justificativa de 
 
 ## Faseamento
 
-FASEAMENTO: DETECTADO (7 fases, via títulos das seções de fase)
+FASEAMENTO: DETECTADO (7 fases, via plano (tabela))
 
 | Fase | Nome | User Story | Prioridade | Depende de | Testes |
 |---|---|---|---|---|---|
@@ -214,7 +214,7 @@ Regras do faseamento:
 4. Declarar os 14 caminhos relativos e os marcadores como constantes acessíveis à função `derive` (por exemplo, `static final` ou `@Field`), não como variável local do script:
    - principais: `src/main/java/__entity_package_name__/__entity_name__.java`, `__entity_name__Controller.java`, `__entity_name__Repository.java`, `__entity_name__Service.java`;
    - contrato: os 10 arquivos `Contract*.java`, `EntityFields.java`, `MalformedContractTest.java` e `TechnicalIdMappingTest.java` em `src/test/java/__entity_package_name__/contract/`.
-5. Validar que os 14 arquivos existem na origem; falhar com o caminho examinado e a ação esperada se algum faltar.
+5. Validar que a origem do shell existe e que os 14 arquivos existem; falhar com regra, caminho e ação se a origem ou um arquivo faltar (ordem shell → parcial).
 6. Validar os marcadores da entidade, cada um exatamente uma vez:
    - a linha `#if(${enable_lombok_support} == "false" && ${enable_custom_entity_attributes} == "true")`;
    - o início do bloco de campos e construtor de autenticação `#if(${enable_custom_entity_attributes} == "false")`;
@@ -224,7 +224,7 @@ Regras do faseamento:
 8. Transformar a entidade:
    - trocar a condição inicial dos acessórios do identificador para `#if(${enable_lombok_support} == "false")`;
    - remover o bloco de campos e construtor de autenticação;
-   - remover o bloco final de acessórios padrão (identificador, usuário e senha);
+   - remover os métodos de acesso de usuário e senha do bloco final de acessórios padrão, preservando o método de acesso do identificador; manter o `#end` do bloco;
    - garantir que o arquivo termina com exatamente uma quebra de linha CRLF, a convenção do parcial.
 9. Escrever os 14 arquivos sob `<saída>/archetype-resources/...`; não escrever o POM mínimo, que continua sendo recurso próprio do parcial.
 10. Reportar no log: 14 escritos, 13 copiados, 1 transformado. Em falha, lançar exceção com a regra, o caminho e a ação.
@@ -243,11 +243,12 @@ Regras do faseamento:
 
 - Uma execução da derivação produz os 14 arquivos.
 - 13 arquivos são byte a byte idênticos à origem do shell.
-- A entidade derivada não contém `username`, `password`, o construtor de três argumentos nem os acessórios de usuário e senha.
+- A entidade derivada não contém `username`, `password`, o construtor de três argumentos nem os acessórios de usuário e senha; preserva o método de acesso do identificador.
 - A condição dos acessórios do identificador é `#if(${enable_lombok_support} == "false")`.
 - A entidade derivada é byte a byte idêntica à entidade atual do parcial, incluindo a quebra de linha final CRLF.
 - O `ContractJson.java` derivado é byte a byte idêntico ao do shell e contém a forma `ContractJson.class.getPackageName().replace('.', '/')`.
 - Remover ou alterar um trecho obrigatório faz a derivação falhar com mensagem clara.
+- A origem do shell ausente ou a ordem shell → parcial invertida faz a derivação falhar com mensagem clara.
 - A saída do shell permanece inalterada; nenhum arquivo é escrito sob `src/main/resources/archetype-resources/` do shell.
 - 0 cópias manuais são criadas.
 
@@ -260,6 +261,7 @@ Regras do faseamento:
 - Conferir a contagem: 14 principais + contrato; 4 principais; 10 de contrato.
 - Conferir a quebra de linha final da entidade com uma leitura de bytes.
 - Provar a falha removendo um marcador em uma cópia temporária da entidade.
+- Provar a falha com origem do shell inexistente e com a ordem shell → parcial invertida.
 
 **Riscos**:
 
@@ -422,7 +424,7 @@ Regras do faseamento:
 **Fronteiras técnicas**:
 
 - O portão lê a fonte derivada; ele não lê as cópias locais.
-- As verificações de comportamento (Lombok ligado e desligado, atributos customizados ligados e desligados, tipos aninhados, enums, ausência de autenticação e de configuração) permanecem.
+- As verificações de comportamento (Lombok ligado e desligado, atributos customizados ligados e desligados, tipos aninhados, enums, ausência de autenticação e de configuração, método de acesso do identificador) permanecem.
 - O portão de definição deixa de afirmar a "diferença controlada" do `ContractJson` e passa a afirmar a identidade com o shell.
 - Nenhuma verificação é removida para acomodar a mudança.
 
@@ -432,6 +434,7 @@ Regras do faseamento:
   - usa `h.derivedTemplate` para os 4 modelos principais e os 10 de contrato;
   - afirma que o `ContractJson` usa a forma do shell;
   - afirma que a entidade não tem usuário e senha e usa a condição do parcial;
+  - afirma que o método de acesso do identificador permanece com atributos customizados desligados;
   - mantém as verificações de comportamento.
 - `PartialModuleDefinitionTest.groovy` atualizado:
   - usa `h.derivedTemplate` para os 14 modelos e `h.partialResource("pom.xml")` para o POM mínimo;
@@ -448,6 +451,7 @@ Regras do faseamento:
 3. Acrescentar verificações:
    - ausência de `username` e `password` na entidade derivada;
    - presença da condição `#if(${enable_lombok_support} == "false")`;
+   - presença do método de acesso do identificador com atributos customizados desligados;
    - `ContractJson` byte a byte idêntico ao shell;
    - entidade derivada byte a byte idêntica ao golden da Fase 5 (ou à entidade atual do parcial, até o golden existir).
 4. Em `PartialModuleDefinitionTest`, trocar `h.template` por `h.derivedTemplate` para os 14 modelos.
@@ -474,6 +478,7 @@ Regras do faseamento:
 - O portão lê os 14 modelos da fonte derivada e passa.
 - O `ContractJson` é afirmado na forma do shell.
 - A entidade derivada não tem usuário e senha e usa a condição do parcial.
+- O método de acesso do identificador permanece com atributos customizados desligados.
 - As verificações de comportamento continuam ativas e com a mesma semântica.
 - O portão de definição passa com a matriz nova (13 idênticos, 1 transformado).
 - Nenhum teste lê as cópias locais.
@@ -524,6 +529,7 @@ Regras do faseamento:
 - `src/test/resources/partial/single-source/entity-expected.java`: entidade esperada (golden).
 - Registro da guarda em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
 - Atualização de qualquer suíte que ainda leia a origem (nenhuma deve sobrar depois da Fase 4).
+- A árvore alternativa `-Deda.single.source.tree=<path>` é aceita pela guarda; o padrão é `feature-archetype/src/main/resources/archetype-resources/`.
 
 **Passos técnicos**:
 
@@ -594,14 +600,13 @@ Regras do faseamento:
 
 - Somente o teste de consistência do README muda; o README em si ainda não ganha a seção da Fase 3.
 - O termo "fonte única de modelos" passa a ser permitido.
-- "Fase 3", "Fase 4" e "oráculo de paridade" continuam proibidos; a spec só autoriza o termo "fonte única de modelos", e o README documenta o mecanismo sem o rótulo da fase do roadmap.
+- "Fase 4" (Fase 4 do roadmap) e "oráculo de paridade" continuam proibidos; a spec só autoriza o termo "fonte única de modelos", e o README documenta o mecanismo sem o rótulo da fase do roadmap.
 - As demais verificações do README (9 opções, 2 filesets, contrato por funcionalidade, merge do POM, caminho antigo e contagem de verificações) permanecem.
 
 **Entregáveis**:
 
 - `ReadmeConsistencyTest.groovy` atualizado na verificação 3.9.11:
   - remove a cláusula que proíbe "fonte única de modelos";
-  - mantém a proibição de "Fase 3";
   - mantém a proibição de "Fase 4";
   - mantém a proibição de "oráculo de paridade".
 - Comentário explicando o termo liberado e os termos ainda proibidos.
@@ -626,7 +631,7 @@ Regras do faseamento:
 
 - O teste passa com o README atual.
 - O termo "fonte única de modelos" é permitido.
-- "Fase 3", "Fase 4" e "oráculo de paridade" continuam fazendo o teste falhar.
+- "Fase 4" (Fase 4 do roadmap) e "oráculo de paridade" continuam fazendo o teste falhar.
 - O README não muda nesta fase.
 - As demais verificações do README não enfraquecem.
 
@@ -639,7 +644,7 @@ Regras do faseamento:
 **Riscos**:
 
 - Liberar mais do que o previsto: mitigado pelas três cláusulas exatas e pelos testes negativos.
-- Liberar "Fase 3" por engano: mitigado pela cláusula explícita.
+- Liberar "Fase 4" por engano: mitigado pela cláusula explícita.
 - O README atual já conter um termo proibido: mitigado pela execução do teste antes da mudança.
 
 ## Fase 7 — Documentação da Fonte Única
@@ -652,7 +657,7 @@ Regras do faseamento:
 
 - Somente a seção `Archetype Parcial` do README muda.
 - A documentação histórica não é reescrita.
-- O texto não menciona "Fase 3", "Fase 4" nem "oráculo de paridade".
+- O texto não menciona "Fase 4" (Fase 4 do roadmap) nem "oráculo de paridade".
 - O catálogo de 9 opções e 2 filesets, o contrato por funcionalidade, o merge do POM e o comando continuam documentados.
 
 **Entregáveis**:
@@ -672,7 +677,7 @@ Regras do faseamento:
 2. Acrescentar o item da fonte única, em linguagem simples e direta.
 3. Explicar a transformação da entidade e a ausência de cópias.
 4. Referenciar a guarda e a derivação no build.
-5. Não mencionar "Fase 3", "Fase 4" nem "oráculo de paridade".
+5. Não mencionar "Fase 4" (Fase 4 do roadmap) nem "oráculo de paridade".
 6. Rodar o teste de consistência do README.
 7. Rodar `mvn -B clean test`.
 
@@ -686,7 +691,7 @@ Regras do faseamento:
 
 - A seção `Archetype Parcial` contém a fonte única, a transformação da entidade, a ausência de cópias e a guarda.
 - O teste de consistência passa.
-- 0 menções a "Fase 3", "Fase 4" ou "oráculo de paridade".
+- 0 menções a "Fase 4" (Fase 4 do roadmap) ou "oráculo de paridade".
 - A documentação histórica permanece inalterada.
 - Os portões de aceite passam.
 
@@ -732,7 +737,7 @@ Regras do faseamento:
 | As cópias locais vencerem o recurso gerado | Exclusões explícitas na Fase 2; remoção na Fase 5; guarda de 0 cópias. |
 | O arnês reler a origem por engano | `derivedTemplate` explícito; portões trocados na Fase 4; guarda. |
 | A guarda remover verificação de comportamento | Contagem antes/depois; revisão do diff; critérios de aceite por fase. |
-| O README liberar termos futuros | Teste negativo com "Fase 3", "Fase 4" e "oráculo de paridade". |
+| O README liberar termos futuros | Teste negativo com "Fase 4" (Fase 4 do roadmap) e "oráculo de paridade". |
 | O artefato em cache mascarar o resultado | Instalação limpa e ordem shell → parcial → combinado, conforme o Princípio VI. |
 | A origem do shell não estar disponível | Falha clara; ordem shell → parcial no quickstart e no CI. |
 

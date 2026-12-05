@@ -178,29 +178,29 @@ Como mantenedor do gerador, quando a fonte única já está em uso, quero remove
 
 Como mantenedor do gerador, quando a documentação da fonte única for publicada, quero que o teste de consistência permita o termo, para que o README possa explicar a mudança.
 
-**Why this priority**: é a fase que remove o bloqueio documental sem liberar a antecipação da Fase 4.
+**Why this priority**: é a fase que remove o bloqueio documental sem liberar a antecipação da Fase 4 do roadmap.
 
-**Independent Test**: rodar o teste de consistência (verificação automática que compara o README com as regras de documentação) com o README atual e conferir que ele passa; inserir "Fase 4" ou "oráculo de paridade" e conferir que ele falha.
+**Independent Test**: rodar o teste de consistência (verificação automática que compara o README com as regras de documentação) com o README atual e conferir que ele passa; inserir "Fase 4" (Fase 4 do roadmap) ou "oráculo de paridade" e conferir que ele falha.
 
-**Objetivo**: permitir que a documentação da fonte única seja publicada, mantendo proibida a antecipação da Fase 4 e do oráculo de paridade.
+**Objetivo**: permitir que a documentação da fonte única seja publicada, mantendo proibida a antecipação da Fase 4 do roadmap e do oráculo de paridade.
 
 **O que entra**:
 
 - Remoção da proibição do termo "fonte única de modelos" no teste de consistência.
-- Manutenção das proibições de "Fase 4" e de "oráculo de paridade".
+- Manutenção das proibições do termo "Fase 4" (Fase 4 do roadmap) e de "oráculo de paridade".
 - README ainda sem a seção da Fase 3.
 
 **O que fica para a fase seguinte**: documentar a fonte única no README.
 
-**Resultado mensurável**: teste verde com o README atual; o termo "fonte única de modelos" é permitido; "Fase 4" e "oráculo de paridade" continuam proibidos.
+**Resultado mensurável**: teste verde com o README atual; o termo "fonte única de modelos" é permitido; o termo "Fase 4" (Fase 4 do roadmap) e "oráculo de paridade" continuam proibidos.
 
-**Aceite**: o teste passa sem alterar o README; inserir "Fase 4" ou "oráculo de paridade" ainda faz o teste falhar.
+**Aceite**: o teste passa sem alterar o README; inserir "Fase 4" (Fase 4 do roadmap) ou "oráculo de paridade" ainda faz o teste falhar.
 
 **Acceptance Scenarios**:
 
 1. **Given** o README atual, **When** o teste de consistência roda, **Then** ele passa.
 2. **Given** o README com "fonte única de modelos", **When** o teste roda, **Then** ele passa.
-3. **Given** o README com "Fase 4", **When** o teste roda, **Then** ele falha.
+3. **Given** o README com "Fase 4" (Fase 4 do roadmap), **When** o teste roda, **Then** ele falha.
 4. **Given** o README com "oráculo de paridade", **When** o teste roda, **Then** ele falha.
 
 ---
@@ -284,9 +284,9 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 - **FR-020**: A verificação opt-in do artefato instalado MUST encontrar 14 modelos.
 - **FR-021**: A guarda MUST falhar na árvore anterior à remoção e MUST passar na árvore final, provando que detecta a cópia.
 - **FR-022**: O teste de consistência do README MUST permitir o termo "fonte única de modelos".
-- **FR-023**: O teste de consistência do README MUST continuar proibindo "Fase 4" e "oráculo de paridade".
+- **FR-023**: O teste de consistência do README MUST continuar proibindo o termo "Fase 4" (Fase 4 do roadmap) e "oráculo de paridade".
 - **FR-024**: O README MUST documentar a origem única dos 14 modelos, a transformação da entidade, a ausência de cópias e a guarda.
-- **FR-025**: O README MUST NOT mencionar a Fase 4 ou o oráculo de paridade.
+- **FR-025**: O README MUST NOT mencionar a Fase 4 do roadmap ou o oráculo de paridade.
 - **FR-026**: O catálogo do shell MUST permanecer com 35 opções (flags: escolhas passadas ao gerador para ligar ou desligar uma capacidade) e 18 filesets (grupos de arquivos copiados juntos numa geração).
 - **FR-027**: O catálogo do parcial MUST permanecer com 9 opções e 2 filesets.
 - **FR-028**: Nenhuma opção nova MUST ser introduzida.
@@ -304,6 +304,7 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 ### Key Entities
 
 - **Modelo compartilhado**: cada um dos 14 modelos que o parcial usa; 4 são principais e 10 são de contrato.
+- **Contrato de transformação**: regra fixa que deriva os 14 modelos e transforma a entidade; 13 cópias e 1 transformação.
 - **Origem única**: a fonte do shell de onde os 14 modelos são derivados.
 - **Entidade derivada**: a entidade do shell sem os dois blocos de autenticação e com a condição dos acessórios do parcial.
 - **Leitor do contrato**: parte do código gerado que localiza e lê o contrato da funcionalidade.
@@ -324,7 +325,7 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 - **SC-004**: 0 projetos já gerados migrados; 0 mudanças de comportamento; a saída do shell permanece inalterada.
 - **SC-005**: A guarda falha quando uma cópia ou uma transformação extra é introduzida e passa na árvore final.
 - **SC-006**: 100% das suítes, fixtures, do cenário combinado e dos portões de aceite declarados ficam verdes.
-- **SC-007**: O README documenta a fonte única; 0 menções à Fase 4 ou ao oráculo de paridade.
+- **SC-007**: O README documenta a fonte única; 0 menções à Fase 4 do roadmap ou ao oráculo de paridade.
 - **SC-008**: 0 alterações na documentação histórica.
 - **SC-009**: O artefato do parcial contém 14 modelos; o leitor do contrato usa a forma do shell.
 - **SC-010**: A guarda é de fonte e de modelos, não uma comparação byte a byte das saídas geradas.
@@ -341,7 +342,7 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 - Nenhum projeto já gerado é migrado ou alterado.
 - A documentação histórica não é reescrita.
 - O mantenedor único aprova a mudança.
-- As suítes, fixtures e o cenário combinado existentes são a referência de aceite; a fixture de contrato tem 43 testes.
+- As suítes, fixtures e o cenário combinado existentes são a referência de aceite; a fixture de contrato tem 43 testes, verificados por `src/test/resources/projects/entity-contract/verify.groovy:123`.
 - O POM mínimo continua sendo um recurso próprio do parcial, fora dos 14 modelos.
 
 ## Out of Scope
@@ -370,7 +371,8 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 | Cópia local | Arquivo de modelo guardado dentro do parcial em vez de vir da origem. | Fases 2 e 5; Requisitos |
 | Guarda | Verificação automática que falha quando um estado indesejado volta. | Fases 5 e 7; Requisitos |
 | Entidade | Representação de um conceito do negócio que vira cadastro. | Fases 1–5 |
-| Contrato | Descrição dos dados e das escolhas de uma funcionalidade. | Fases 1–5 |
+| Contrato de dados | Descrição dos dados e das escolhas de uma funcionalidade. | Fases 1–5 |
+| Contrato de transformação | Regra fixa que diz o que é copiado e o que é transformado; exemplo: a lista dos 14 caminhos. | Fase 1; Requisitos |
 | Autenticação | Processo de provar quem é o usuário. | Fase 1; Requisitos |
 | Build | Processo de compilar, testar e empacotar. | Fases 2 e 5 |
 | POM (Project Object Model) | Arquivo que declara como o projeto é compilado e empacotado. | Fase 3; Requisitos |
