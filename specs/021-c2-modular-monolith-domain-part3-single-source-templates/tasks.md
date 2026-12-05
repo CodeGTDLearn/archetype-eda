@@ -72,7 +72,7 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 **Purpose**: Confirmar o ambiente e os pré-requisitos de produto. Não há escopo novo nesta fase.
 
-- [ ] T001 Confirmar os pré-requisitos: Fases 1 e 2 do roadmap (plano de longo prazo em etapas) entregues; branch `021-c2-modular-monolith-domain-part3-single-source-templates`; árvore `src/main/resources/archetype-resources/` com os 14 modelos.
+- [X] T001 Confirmar os pré-requisitos: Fases 1 e 2 do roadmap (plano de longo prazo em etapas) entregues; branch `021-c2-modular-monolith-domain-part3-single-source-templates`; árvore `src/main/resources/archetype-resources/` com os 14 modelos.
 
 ---
 
@@ -82,9 +82,9 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 **⚠️ CRITICAL**: Nenhuma fase de user story começa antes desta confirmação.
 
-- [ ] T002 Confirmar o catálogo: 35 opções e 18 filesets em `src/main/resources/META-INF/maven/`; 9 opções e 2 filesets em `feature-archetype/src/main/resources/META-INF/maven/`.
-- [ ] T003 [P] Confirmar a linha de base: `mvn -B clean test` verde com 52 suítes em `src/test/archetype-post-generate/`, 26 fixtures (cenários de teste fixos com uma combinação de opções) em `src/test/resources/projects/` e 43 testes na fixture de contrato, conforme `src/test/resources/projects/entity-contract/verify.groovy`.
-- [ ] T004 [P] Confirmar que `feature-archetype/pom.xml` e `src/test/groovy/run-archetype-post-generate-tests.groovy` existem.
+- [X] T002 Confirmar o catálogo: 35 opções e 18 filesets em `src/main/resources/META-INF/maven/`; 9 opções e 2 filesets em `feature-archetype/src/main/resources/META-INF/maven/`.
+- [X] T003 [P] Confirmar a linha de base: `mvn -B clean test` verde com 52 suítes em `src/test/archetype-post-generate/`, 26 fixtures (cenários de teste fixos com uma combinação de opções) em `src/test/resources/projects/` e 43 testes na fixture de contrato, conforme `src/test/resources/projects/entity-contract/verify.groovy`.
+- [X] T004 [P] Confirmar que `feature-archetype/pom.xml` e `src/test/groovy/run-archetype-post-generate-tests.groovy` existem.
 
 **Checkpoint**: Base confirmada. As fases de user story podem começar na ordem obrigatória.
 
