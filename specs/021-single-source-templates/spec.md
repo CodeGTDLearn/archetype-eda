@@ -89,7 +89,7 @@ Como mantenedor do gerador, quando escrevo os testes do parcial, quero que o arn
 **O que entra**:
 
 - Acesso aos 14 modelos derivados pela mesma regra da Fase 1.
-- Reutilização do resultado da derivação, sem repetir o trabalho a cada chamada.
+- Cache (guarda temporária do resultado para não repetir o trabalho) do diretório derivado.
 - Acesso separado aos recursos próprios do parcial.
 - Comentário e documentação do arnês atualizados.
 
@@ -296,7 +296,7 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 - **FR-032**: O parcial MUST continuar como módulo separado (parte do gerador construída e instalada sozinha), construído e instalado depois do shell.
 - **FR-033**: A guarda da Fase 3 MUST ser de fonte e de modelos, não uma comparação byte a byte das saídas geradas.
 - **FR-034**: A documentação histórica (registros de ciclos antigos que não devem ser reescritos) MUST permanecer inalterada.
-- **FR-035**: Todas as suítes, fixtures (cenários de teste fixos com uma combinação de opções), o cenário combinado (teste que gera o shell e acrescenta uma segunda funcionalidade) e os portões de aceite declarados MUST ficar verdes.
+- **FR-035**: As suítes e os portões de aceite declarados MUST ficar verdes: build raiz, instalação do shell, build e instalação do parcial, cenário combinado (teste que gera o shell e acrescenta uma segunda funcionalidade), fixtures (cenários de teste fixos com uma combinação de opções) e verificação opt-in do artefato instalado.
 - **FR-036**: A feature MUST NOT entregar a Fase 4, o oráculo de paridade (referência que compara a saída do caminho completo com a do parcial), C1 (topologia em que cada parte é uma biblioteca separada), geração de múltiplas funcionalidades por execução, compartilhamento das 3 peças de autenticação do shell, unificação do POM mínimo com o POM do shell ou comparação byte a byte das saídas geradas.
 - **FR-037**: A derivação MUST falhar com mensagem clara se a origem do shell não estiver disponível ou se a ordem shell → parcial for violada.
 - **FR-038**: A integração contínua MUST instalar o shell e o parcial, MUST rodar as suítes e o cenário combinado e MUST manter os portões de aceite declarados verdes.
@@ -341,7 +341,7 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 - Nenhum projeto já gerado é migrado ou alterado.
 - A documentação histórica não é reescrita.
 - O mantenedor único aprova a mudança.
-- As suítes, fixtures e o cenário combinado existentes são a referência de aceite.
+- As suítes, fixtures e o cenário combinado existentes são a referência de aceite; a fixture de contrato tem 43 testes.
 - O POM mínimo continua sendo um recurso próprio do parcial, fora dos 14 modelos.
 
 ## Out of Scope
@@ -367,6 +367,7 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 | Modelo (template) | Texto usado como molde para gerar arquivos. | Título; Fases 1–7 |
 | Fonte única | Uma só origem para os modelos, consumida pelos dois caminhos. | Título; Fases 1–7 |
 | Divergência | Diferença entre cópias do mesmo modelo. | Fase 5; Requisitos |
+| Cópia local | Arquivo de modelo guardado dentro do parcial em vez de vir da origem. | Fases 2 e 5; Requisitos |
 | Guarda | Verificação automática que falha quando um estado indesejado volta. | Fases 5 e 7; Requisitos |
 | Entidade | Representação de um conceito do negócio que vira cadastro. | Fases 1–5 |
 | Contrato | Descrição dos dados e das escolhas de uma funcionalidade. | Fases 1–5 |
@@ -397,4 +398,5 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 | Cenário combinado | Teste que gera o shell e acrescenta uma segunda funcionalidade. | Requisitos |
 | Guarda de pacote | Verificação que compara o pacote da aplicação com o pacote pedido. | Referência (contexto do produto) |
 | Atributos customizados | Campos adicionais definidos pelo usuário. | Fase 4 |
+| Cache | Guarda temporária do resultado para não repetir o trabalho. | Fase 3 |
 | Teste de consistência | Verificação automática que compara o README com as regras de documentação. | Fases 6 e 7 |
