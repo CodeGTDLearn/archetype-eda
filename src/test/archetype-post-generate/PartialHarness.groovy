@@ -9,10 +9,18 @@ import java.security.MessageDigest
  * requiring the module to be built:
  *   - composes the post-processor from the same fragments, in the same order
  *     and with the same single-source imports rule as the composer;
+ *   - derives the 14 shared models from the shell source through
+ *     DeriveSharedTemplates.groovy into a throw-away directory (cached per
+ *     harness instance and removed at JVM exit);
+ *   - keeps the partial's own resources (for example, the minimal pom.xml)
+ *     accessible through partialResource(String);
  *   - creates a throw-away target application (pom.xml + ApiStarter.java +
  *     src/test/resources) and simulates the fileset copy of the 14 models;
  *   - evaluates the composed fragment with the same binding the plugin builds
  *     (`request.outputDirectory`, `request.artifactId`, `request.properties`).
+ *
+ * In this phase, template(String) still reads the source tree so the older
+ * suites keep working; the newer suites use derivedTemplate(String).
  *
  * It is a test helper, not a suite (it is not listed in the runners).
  */
@@ -88,7 +96,51 @@ class PartialHarness {
 
     static File variable(String name) { new File(ASSETS, "archetype_post_generate_variables/" + name) }
 
+    /** Cache of the derived model root; the derivation runs once per instance. */
+    private File derivedRootCache = null
+
     static File template(String relative) { new File(TEMPLATES, relative) }
+
+    /**
+     * Derives the 14 shared models from the shell source into a throw-away
+     * directory and returns the `archetype-resources` root. The first call
+     * runs DeriveSharedTemplates.groovy; the next calls reuse the cache.
+     * The temporary tree is removed at JVM exit.
+     */
+    File derivedRoot() {
+        if (derivedRootCache != null && derivedRootCache.isDirectory()) {
+            return derivedRootCache
+        }
+        File script = new File(MODULE, "src/main/groovy/DeriveSharedTemplates.groovy")
+        if (!script.isFile()) {
+            throw new IllegalStateException("Missing derivation script: ${script.path}")
+        }
+        File shellRoot = new File("src/main/resources/archetype-resources").absoluteFile
+        File temp = File.createTempDir("partial-derived-", "")
+        File root = new File(temp, "archetype-resources")
+        Object derivation = new GroovyShell(PartialHarness.class.classLoader).parse(script)
+        derivation.derive(shellRoot, temp)
+        if (!root.isDirectory()) {
+            throw new IllegalStateException("The derivation did not produce ${root.path}")
+        }
+        derivedRootCache = root
+        registerForDeletion(temp)
+        return root
+    }
+
+    /** A derived model path relative to the derived `archetype-resources` root. */
+    File derivedTemplate(String relative) { new File(derivedRoot(), relative) }
+
+    /** A resource that belongs to the partial itself (for example, the minimal pom.xml). */
+    static File partialResource(String relative) { new File(TEMPLATES, relative) }
+
+    /** Registers the whole temporary tree for deletion at JVM exit (children first). */
+    private static void registerForDeletion(File file) {
+        file.deleteOnExit()
+        if (file.isDirectory()) {
+            file.listFiles()?.each { File child -> registerForDeletion(child) }
+        }
+    }
 
     static File propertyFragment(String key) {
         File dir = new File(MODULE, "src/main/resources/META-INF/maven/archetype_metadata_required_properties")

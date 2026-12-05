@@ -58,6 +58,7 @@ List<String> suites = [
         "src/test/archetype-post-generate/PartialPostProcessorCompositionTest.groovy",
         "src/test/archetype-post-generate/PartialPostProcessorBehaviorTest.groovy",
         "src/test/archetype-post-generate/PartialTemplatesTest.groovy",
+        "src/test/archetype-post-generate/PartialSingleSourceGuardTest.groovy",
         // combined end-to-end (opt-in)
         "src/test/archetype-post-generate/CombinedScenarioTest.groovy",
         // snippets

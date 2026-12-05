@@ -2,8 +2,10 @@
  * Template gate for the PARTIAL archetype.
  *
  * Renders the 4 main models with the real Velocity engine (TemplateRenderer),
- * with Lombok and custom attributes ON and OFF, and proves the contract models
- * are present, relative and free of configuration/auth pieces.
+ * using the DERIVED models (DeriveSharedTemplates.groovy) instead of the local
+ * copies, with Lombok and custom attributes ON and OFF, and proves the 10
+ * contract models are present with the shell form and free of configuration
+ * and auth pieces.
  *
  * Run from repo root:
  *   groovy src/test/archetype-post-generate/PartialTemplatesTest.groovy
@@ -33,7 +35,7 @@ def flags = { Map overrides ->
     return base
 }
 
-def template = { String name -> h.template("src/main/java/__entity_package_name__/" + name) }
+def template = { String name -> h.derivedTemplate("src/main/java/__entity_package_name__/" + name) }
 def render = { String name, Map overrides -> renderer.render(template(name), builtins, flags(overrides)) }
 
 // ---------------------------------------------------------------------------
@@ -102,6 +104,13 @@ check("4.3 custom OFF does not invent the shell scaffold",
         !entityNoAttrs.contains("username") && !entityNoAttrs.contains("password"))
 check("4.4 custom OFF still renders explicit accessors for the id",
         entityNoAttrs.contains("public Long getProdutoId()"))
+def entityTemplateText = template("__entity_name__.java").getText("UTF-8")
+check("4.5 the derived entity keeps the partial accessors guard",
+        entityTemplateText.contains('#if(${enable_lombok_support} == "false")'))
+check("4.6 the derived entity has no authentication block",
+        !entityTemplateText.contains("private String username;") &&
+                !entityTemplateText.contains("private String password;") &&
+                !entityTemplateText.contains('public ${entity_name}(Long ${id_field}, String username, String password)'))
 
 // ---------------------------------------------------------------------------
 // 5) Nested objects and enums
@@ -140,16 +149,16 @@ check("5.7 the nested POJO carries the contract field",
 // ---------------------------------------------------------------------------
 // 6) The 10 contract models
 // ---------------------------------------------------------------------------
-def contractDir = h.template("src/test/java/__entity_package_name__/contract")
+def contractDir = h.derivedTemplate("src/test/java/__entity_package_name__/contract")
 def contractModels = contractDir.listFiles()?.findAll { it.isFile() && it.name.endsWith(".java") } ?: []
 check("6.1 the 10 contract models are present: ${contractModels.size()}", contractModels.size() == 10)
 def wrongPackage = contractModels.findAll { File f ->
     !f.getText("UTF-8").contains('package ${package}.${entity_package_name}.contract;')
 }.collect { it.name }
 check("6.2 every contract model declares the functional package: ${wrongPackage}", wrongPackage.isEmpty())
-check("6.3 ContractJson resolves contract.json relative to the package",
+check("6.3 ContractJson uses the shell form to resolve contract.json",
         new File(contractDir, "ContractJson.java").getText("UTF-8")
-                .contains('CONTRACT_RESOURCE = "contract.json"'))
+                .contains("ContractJson.class.getPackageName().replace('.', '/')"))
 check("6.4 ContractKeys carries the entity name placeholder",
         new File(contractDir, "ContractKeys.java").getText("UTF-8").contains('"${entity_name}"'))
 check("6.5 the contract models carry no configuration or auth test",

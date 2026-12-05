@@ -4,14 +4,14 @@
  * Proves the module shape without building it:
  *   - GAV, packaging and partial=true;
  *   - exactly 9 reused options and 2 filesets;
- *   - 14 models (4 main + 10 contract), 9 byte-identical to the shell and a
- *     controlled difference in ContractJson;
+ *   - 14 models (4 main + 10 contract) derived from the shell: 13 byte-identical
+ *     and 1 transformed entity;
  *   - no option outside the 9 + `package`, no old contract path;
  *   - the shell keeps 35 options and 18 filesets.
  *
  * Opt-in: with -Deda.verify.installed.jar=true the INSTALLED jar is checked
- * too (flattened descriptor without DOCTYPE, 9/2, 14 models, no test
- * dependency).
+ * too (flattened descriptor without DOCTYPE, 9/2, 14 models, entity without
+ * authentication, ContractJson in the shell form, no test dependency).
  *
  * Run from repo root:
  *   groovy src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy
@@ -64,47 +64,72 @@ def propertyFiles = new File(module, "src/main/resources/META-INF/maven/archetyp
         .listFiles()?.findAll { it.isFile() && it.name.endsWith(".xml") } ?: []
 check("2.4 the 9 option fragments exist: ${propertyFiles*.name}", propertyFiles.size() == 9)
 
-def contractTemplates = h.template("src/test/java/__entity_package_name__/contract")
+def contractTemplates = h.derivedTemplate("src/test/java/__entity_package_name__/contract")
 def contractModels = contractTemplates.listFiles()?.findAll { it.isFile() && it.name.endsWith(".java") } ?: []
 check("2.5 the 10 contract models exist: ${contractModels*.name}", contractModels.size() == 10)
 def mainModels = []
 ["__entity_name__.java", "__entity_name__Controller.java",
  "__entity_name__Repository.java", "__entity_name__Service.java"].each { String name ->
-    if (h.template("src/main/java/__entity_package_name__/" + name).isFile()) mainModels << name
+    if (h.derivedTemplate("src/main/java/__entity_package_name__/" + name).isFile()) mainModels << name
 }
 check("2.6 the 4 main models exist: ${mainModels}", mainModels.size() == 4)
 check("2.7 the module totals 14 models", mainModels.size() + contractModels.size() == 14)
+def minimalPom = h.partialResource("pom.xml")
+def minimalPomText = minimalPom.isFile() ? minimalPom.getText("UTF-8") : ""
+check("2.8 the minimal pom is a partial resource with generation placeholders: ${minimalPom.path}",
+        minimalPom.isFile() && minimalPom.absolutePath != pom.absolutePath &&
+                minimalPomText.contains('<groupId>${groupId}</groupId>') &&
+                minimalPomText.contains('<artifactId>${artifactId}</artifactId>'))
 
 // ---------------------------------------------------------------------------
-// 3) The 9 identical templates and the controlled ContractJson difference
+// 3) The model matrix: 13 byte-identical + 1 transformed entity
 // ---------------------------------------------------------------------------
+def shellMain = new File("src/main/resources/archetype-resources/src/main/java/__entity_package_name__")
 def shellContract = new File("src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract")
-def differing = []
-contractModels.findAll { it.name != "ContractJson.java" }.each { File f ->
-    File shell = new File(shellContract, f.name)
-    if (!shell.isFile() || shell.getText("UTF-8") != f.getText("UTF-8")) {
-        differing << f.name
-    }
+def sameBytes = { File left, File right ->
+    left.isFile() && right.isFile() && h.hash(left) == h.hash(right)
 }
-check("3.1 the 9 contract models are byte-identical to the shell: ${differing}", differing.isEmpty())
 
-def partialJson = new File(contractTemplates, "ContractJson.java")
-def shellJson = new File(shellContract, "ContractJson.java")
-def partialJsonText = partialJson.isFile() ? partialJson.getText("UTF-8") : ""
-def shellJsonText = shellJson.isFile() ? shellJson.getText("UTF-8") : ""
-check("3.2 ContractJson differs from the shell", partialJsonText != shellJsonText)
-check("3.3 the partial ContractJson resolves the resource relative to its own package",
-        partialJsonText.contains('CONTRACT_RESOURCE = "contract.json"'))
-check("3.4 the shell ContractJson resolves the resource from the package path",
-        shellJsonText.contains('ContractJson.class.getPackageName().replace'))
-def normalize = { String text -> text.replaceAll(/\s+/, " ").trim() }
-def partialJsonNormalized = normalize(partialJsonText)
-        .replace('CONTRACT_RESOURCE = "contract.json"', 'CONTRACT_RESOURCE = X')
-def shellJsonNormalized = normalize(shellJsonText)
-        .replace("CONTRACT_RESOURCE = \"/\" + ContractJson.class.getPackageName().replace('.', '/') + \"/contract.json\"",
-                'CONTRACT_RESOURCE = X')
-check("3.5 the controlled difference is limited to CONTRACT_RESOURCE",
-        partialJsonNormalized == shellJsonNormalized)
+def contractDiffering = contractModels.findAll { File f ->
+    !sameBytes(new File(shellContract, f.name), f)
+}.collect { it.name }
+check("3.1 the 10 contract models are byte-identical to the shell: ${contractDiffering}",
+        contractDiffering.isEmpty() && contractModels.size() == 10)
+
+def mainCopies = ["__entity_name__Controller.java", "__entity_name__Repository.java",
+                  "__entity_name__Service.java"]
+def mainDiffering = mainCopies.findAll { String name ->
+    !sameBytes(new File(shellMain, name),
+            h.derivedTemplate("src/main/java/__entity_package_name__/" + name))
+}
+check("3.2 the 3 main copies are byte-identical to the shell: ${mainDiffering}",
+        mainDiffering.isEmpty() && mainCopies.size() == 3)
+
+def derivedEntity = h.derivedTemplate("src/main/java/__entity_package_name__/__entity_name__.java")
+def shellEntity = new File(shellMain, "__entity_name__.java")
+def entityText = derivedEntity.isFile() ? derivedEntity.getText("UTF-8") : ""
+check("3.3 the entity is transformed (differs from the shell)",
+        derivedEntity.isFile() && shellEntity.isFile() && h.hash(shellEntity) != h.hash(derivedEntity))
+check("3.4 the entity has no authentication block",
+        !entityText.contains("private String username;") &&
+                !entityText.contains("private String password;") &&
+                !entityText.contains("getUsername") && !entityText.contains("setUsername") &&
+                !entityText.contains("getPassword") && !entityText.contains("setPassword") &&
+                !entityText.contains('public ${entity_name}(Long ${id_field}, String username, String password)'))
+check("3.5 the entity keeps the partial accessors guard",
+        entityText.contains('#if(${enable_lombok_support} == "false")'))
+def entityBytes = derivedEntity.isFile() ? derivedEntity.bytes : new byte[0]
+def endsWithCrlf = entityBytes.length >= 2 &&
+        entityBytes[entityBytes.length - 2] == (byte) 13 &&
+        entityBytes[entityBytes.length - 1] == (byte) 10
+def doubleCrlf = entityBytes.length >= 4 &&
+        entityBytes[entityBytes.length - 4] == (byte) 13 &&
+        entityBytes[entityBytes.length - 3] == (byte) 10
+check("3.6 the entity ends with exactly one CRLF", endsWithCrlf && !doubleCrlf)
+def identicalCount = (contractModels.size() - contractDiffering.size()) +
+        (mainCopies.size() - mainDiffering.size())
+check("3.7 the matrix is 13 identical + 1 transformed (13 of 14)",
+        identicalCount == 13 && h.hash(shellEntity) != h.hash(derivedEntity))
 
 // ---------------------------------------------------------------------------
 // 4) No old path, no option outside the 9 + package
@@ -177,9 +202,21 @@ if (!"true".equalsIgnoreCase(System.getProperty("eda.verify.installed.jar", "fal
                     (descriptorText =~ /<fileSet\s/).count == 2)
             def models = entries.findAll { it.startsWith("archetype-resources/") && it.endsWith(".java") }
             check("6.6 the jar carries 14 models: ${models.size()}", models.size() == 14)
+            def entityEntry = zip.getEntry("archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java")
+            def entityJarText = entityEntry == null ? "" : zip.getInputStream(entityEntry).getText("UTF-8")
+            check("6.7 the jar entity has no authentication block",
+                    entityEntry != null &&
+                            entityJarText.contains('#if(${enable_lombok_support} == "false")') &&
+                            !entityJarText.contains("private String username;") &&
+                            !entityJarText.contains("private String password;"))
+            def jsonEntry = zip.getEntry("archetype-resources/src/test/java/__entity_package_name__/contract/ContractJson.java")
+            def jsonJarText = jsonEntry == null ? "" : zip.getInputStream(jsonEntry).getText("UTF-8")
+            check("6.8 the jar ContractJson uses the shell form",
+                    jsonEntry != null &&
+                            jsonJarText.contains("ContractJson.class.getPackageName().replace('.', '/')"))
             def packagedPom = zip.getEntry("META-INF/maven/com.eda-archetype/eda-feature-archetype/pom.xml")
             def packagedPomText = packagedPom == null ? "" : zip.getInputStream(packagedPom).getText("UTF-8")
-            check("6.7 the artifact pom declares no test dependency",
+            check("6.9 the artifact pom declares no test dependency",
                     !(packagedPomText =~ /<scope>test<\/scope>/).find() && !packagedPomText.contains("junit"))
         } finally {
             zip.close()
