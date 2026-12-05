@@ -188,7 +188,7 @@ Como mantenedor do gerador, quando a documentação da fonte única for publicad
 
 - Remoção da proibição do termo "fonte única de modelos" no teste de consistência.
 - Manutenção das proibições do termo "Fase 4" (Fase 4 do roadmap) e de "oráculo de paridade".
-- README ainda sem a seção da Fase 3.
+- README ainda sem a seção `Archetype Parcial` da Fase 3 do roadmap.
 
 **O que fica para a fase seguinte**: documentar a fonte única no README.
 
@@ -220,19 +220,19 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 - Item na seção Archetype Parcial com a origem única dos 14 modelos.
 - Explicação da transformação da entidade e da ausência de cópias.
 - Referência à guarda que detecta divergência.
-- Texto sem menção à Fase 4 ou ao oráculo de paridade.
+- Texto sem menção à Fase 4 do roadmap ou ao oráculo de paridade.
 - Terminologia simples e direta.
 
 **O que fica para a fase seguinte**: não há fase seguinte; esta é a fase de fechamento.
 
-**Resultado mensurável**: README documenta 1 origem, 14 modelos, 0 cópias, a transformação da entidade e a guarda; teste de consistência verde; 0 menções à Fase 4 ou ao oráculo de paridade.
+**Resultado mensurável**: README documenta 1 origem, 14 modelos, 0 cópias, a transformação da entidade e a guarda; teste de consistência verde; 0 menções à Fase 4 do roadmap ou ao oráculo de paridade.
 
 **Aceite**: a seção Archetype Parcial contém a fonte única e a guarda; o teste de consistência passa; a documentação histórica não muda; os portões de aceite passam.
 
 **Acceptance Scenarios**:
 
 1. **Given** o README final, **When** a seção Archetype Parcial é lida, **Then** ela contém a fonte única, a transformação da entidade e a guarda.
-2. **Given** o README final, **When** "Fase 4" ou "oráculo de paridade" é procurado, **Then** não há menção.
+2. **Given** o README final, **When** "Fase 4" (Fase 4 do roadmap) ou "oráculo de paridade" é procurado, **Then** não há menção.
 3. **Given** o teste de consistência, **When** ele roda, **Then** passa.
 4. **Given** a documentação histórica, **When** a fase termina, **Then** ela permanece inalterada.
 
@@ -251,7 +251,7 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 - O artefato instalado está desatualizado: a verificação opt-in falha; uma reinstalação limpa deve ser confirmada antes de culpar o código.
 - O build usa uma cópia antiga em cache: a verificação falha; a correção é rodar um build limpo.
 - Um modelo desaparece do artefato: a contagem de 14 falha.
-- O README menciona "Fase 4" ou "oráculo de paridade": o teste de consistência falha.
+- O README menciona "Fase 4" (Fase 4 do roadmap) ou "oráculo de paridade": o teste de consistência falha.
 - O README não documenta a fonte única: o aceite da Fase 7 falha.
 - Uma opção nova é criada: os testes de catálogo falham.
 - Um projeto já gerado é alterado: a restrição de não migração é violada.
@@ -294,10 +294,10 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 - **FR-030**: A saída do shell MUST permanecer inalterada.
 - **FR-031**: A saída do parcial MUST permanecer válida e MUST usar os modelos derivados em todas as partes compartilhadas com o shell.
 - **FR-032**: O parcial MUST continuar como módulo separado (parte do gerador construída e instalada sozinha), construído e instalado depois do shell.
-- **FR-033**: A guarda da Fase 3 MUST ser de fonte e de modelos, não uma comparação byte a byte das saídas geradas.
+- **FR-033**: A guarda da Fase 3 do roadmap MUST ser de fonte e de modelos, não uma comparação byte a byte das saídas geradas.
 - **FR-034**: A documentação histórica (registros de ciclos antigos que não devem ser reescritos) MUST permanecer inalterada.
 - **FR-035**: As suítes e os portões de aceite declarados MUST ficar verdes: build raiz, instalação do shell, build e instalação do parcial, cenário combinado (teste que gera o shell e acrescenta uma segunda funcionalidade), fixtures (cenários de teste fixos com uma combinação de opções) e verificação opt-in do artefato instalado.
-- **FR-036**: A feature MUST NOT entregar a Fase 4, o oráculo de paridade (referência que compara a saída do caminho completo com a do parcial), C1 (topologia em que cada parte é uma biblioteca separada), geração de múltiplas funcionalidades por execução, compartilhamento das 3 peças de autenticação do shell, unificação do POM mínimo com o POM do shell ou comparação byte a byte das saídas geradas.
+- **FR-036**: A feature MUST NOT entregar a Fase 4 do roadmap, o oráculo de paridade (referência que compara a saída do caminho completo com a do parcial), C1 (topologia em que cada parte é uma biblioteca separada), geração de múltiplas funcionalidades por execução, compartilhamento das 3 peças de autenticação do shell, unificação do POM mínimo com o POM do shell ou comparação byte a byte das saídas geradas.
 - **FR-037**: A derivação MUST falhar com mensagem clara se a origem do shell não estiver disponível ou se a ordem shell → parcial for violada.
 - **FR-038**: A integração contínua MUST instalar o shell e o parcial, MUST rodar as suítes e o cenário combinado e MUST manter os portões de aceite declarados verdes.
 
@@ -313,7 +313,7 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 - **Guarda de divergência**: verificação automática que falha quando uma cópia ou uma transformação extra aparece.
 - **Suíte de verificação**: conjunto de verificações automáticas que interrompem a construção quando uma regra é violada.
 - **Documentação corrente**: README e demais documentos atuais que descrevem o produto.
-- **Oráculo de paridade**: referência de comparação entre as saídas do caminho completo e do parcial; fica para a Fase 4.
+- **Oráculo de paridade**: referência de comparação entre as saídas do caminho completo e do parcial; fica para a Fase 4 do roadmap.
 
 ## Success Criteria *(mandatory)*
 
@@ -338,7 +338,7 @@ Como leitor da documentação, quando consulto o README, quero entender que os 1
 - A origem do shell está disponível antes do build do parcial; a ordem shell → parcial é obrigatória.
 - São 14 modelos: 4 principais e 10 de contrato; no estado inicial, 12 são idênticos e 2 divergem.
 - O shell é a origem única dos modelos.
-- A guarda da Fase 3 é de fonte e de modelos; a paridade byte a byte das saídas geradas é a Fase 4.
+- A guarda da Fase 3 do roadmap é de fonte e de modelos; a paridade byte a byte das saídas geradas é a Fase 4 do roadmap.
 - Nenhum projeto já gerado é migrado ou alterado.
 - A documentação histórica não é reescrita.
 - O mantenedor único aprova a mudança.

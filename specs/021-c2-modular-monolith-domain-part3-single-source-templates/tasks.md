@@ -4,7 +4,7 @@
 
 **Prerequisites**: `plan.md` (obrigatório), `spec.md` (obrigatório para as user stories), `research.md`, `data-model.md`, `contracts/`, `quickstart.md`.
 
-**Tests**: A spec e o plano pedem suítes (conjuntos de verificações automáticas), portões (checagens que bloqueiam o avanço) e guarda (verificação que falha se um estado indesejado voltar). As fases 6 a 8 incluem tarefas de teste ou de atualização de teste; as fases 3 a 5 e 9 incluem validações de derivação, build e artefato.
+**Tests**: A spec e o plano pedem suítes (conjuntos de verificações automáticas), portões (checagens que bloqueiam o avanço) e guarda (verificação que falha se um estado indesejado voltar). As Phases 6 a 8 incluem tarefas de teste ou de atualização de teste; as Phases 3 a 5 e 9 incluem validações de derivação, build e artefato.
 
 **Organization**: As tarefas são agrupadas por fase da feature. Cada fase é implementável, testável e demonstrável isoladamente. A ordem é obrigatória: Fase 1 → Fase 7.
 
@@ -276,7 +276,7 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 - [ ] T068 Rodar `mvn -B clean integration-test` na raiz do repositório (`pom.xml`).
 - [ ] T069 Rodar `mvn -B test "-Deda.verify.installed.jar=true"` na raiz do repositório (`pom.xml`).
 - [ ] T070 Revisar e executar a sequência de aceite de `specs/021-c2-modular-monolith-domain-part3-single-source-templates/quickstart.md`.
-- [ ] T071 Confirmar 35/18 em `src/main/resources/META-INF/maven/`, 9/2 em `feature-archetype/src/main/resources/META-INF/maven/`, 53 suítes, 56 arquivos `.groovy`, 0 opções novas, 0 dependências novas de produção e 0 projetos gerados migrados.
+- [ ] T071 Confirmar 35/18 em `src/main/resources/META-INF/maven/`, 9/2 em `feature-archetype/src/main/resources/META-INF/maven/`, 53 suítes, 56 arquivos `.groovy`, 0 opções novas, 0 dependências novas de produção, 0 projetos gerados migrados, 0 entregas de C1, 0 geração de múltiplas funcionalidades por execução, 0 compartilhamento das 3 peças de autenticação do shell, 0 unificação do POM mínimo com o POM do shell e 0 comparação byte a byte das saídas geradas.
 
 ---
 
@@ -324,7 +324,6 @@ As fases de feature são sequenciais. Não trate as user stories como paralelas 
 - T031 e T033: dois portões em arquivos diferentes.
 - T040 e T041: golden e guarda em arquivos diferentes.
 - T046 e T048: remoção das cópias e remoção das exclusões do POM em arquivos diferentes.
-- T071: confirmação de catálogo e restrições, somente leitura.
 
 ---
 
