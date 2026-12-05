@@ -30,6 +30,9 @@
           <exclude>META-INF/maven/archetype-metadata.xml</exclude>
         </excludes>
       </resource>
+      <resource>
+        <directory>${project.build.directory}/generated-resources</directory>
+      </resource>
     </resources>
 
     <plugins>
@@ -74,6 +77,16 @@
           </dependency>
         </dependencies>
         <executions>
+          <execution>
+            <id>derive-shared-templates</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>execute</goal>
+            </goals>
+            <configuration>
+              <source>${project.basedir}/src/main/groovy/DeriveSharedTemplates.groovy</source>
+            </configuration>
+          </execution>
           <execution>
             <id>partial-archetype-post-generate-composer-execute</id>
             <phase>process-resources</phase>

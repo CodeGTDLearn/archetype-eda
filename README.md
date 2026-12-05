@@ -1550,6 +1550,13 @@ mvn clean install
     `contract_nested_type_definitions`, `entity_contract_file_path`, `enable_lombok_support`.
   * Filesets: `fileset-19-partial-src-main-java.xml` (4 modelos principais) e
     `fileset-20-partial-src-test-java.xml` (10 modelos de contrato).
+* **Fonte única de modelos:** a fonte única de modelos do parcial é a árvore `src/main/resources/archetype-resources/` do shell.
+  * A derivação roda no build do parcial (`generate-resources`) e escreve em `target/generated-resources/`.
+  * São 13 idênticos ao shell (controlador, repositório, serviço e os 10 de contrato) + 1 entidade transformada.
+  * A entidade transformada não tem os blocos de autenticação e usa a condição dos acessórios do parcial.
+  * O `ContractJson` também é uma cópia idêntica do shell.
+  * O parcial mantém 0 cópias locais dos 14 modelos; só o POM mínimo continua em `feature-archetype/src/main/resources/archetype-resources/`.
+  * Uma guarda de divergência falha se uma cópia voltar, se um modelo divergir ou se a transformação extra aparecer.
 * **Contrato por funcionalidade:** `src/test/resources/<pacote base>/<entity_package_name>/contract/contract.json`.
   * Cada funcionalidade tem o seu próprio contrato; um contrato existente nunca é sobrescrito.
 * **POM da aplicação:** o parcial faz merge do POM mínimo no `pom.xml` da aplicação.

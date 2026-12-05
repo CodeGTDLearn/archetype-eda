@@ -381,9 +381,11 @@ check("3.9.9 the README does not cite the old contract path",
         !text.contains(oldContractPath))
 check("3.9.10 the README does not publish verification counts",
         !(text =~ /(?m)^.*\b\d+\s+(?:verificações|verificacoes|checks)\b.*$/).find())
+// 3.9.11: "fonte única de modelos" is released for documentation (the
+// single-source feature is now the current work). The README still must not
+// promise the roadmap Phase 3/Phase 4 or the parity oracle.
 check("3.9.11 the README does not promise roadmap Phase 3 or Phase 4",
         !text.contains("Fase 3") && !text.contains("Fase 4") &&
-                !text.toLowerCase().contains("fonte única de modelos") &&
                 !text.toLowerCase().contains("oráculo de paridade"))
 
 println ""

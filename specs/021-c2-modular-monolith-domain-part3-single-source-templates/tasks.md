@@ -98,18 +98,18 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 ### Implementation for User Story 1
 
-- [ ] T005 [US1] Criar `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` com `derive(File shellRoot, File outputRoot)`, as propriedades `eda.shell.archetype.resources` e `eda.partial.derived.resources`, a entrada de build e a resolução do módulo parcial com `project.basedir` e fallback para `feature-archetype/`.
-- [ ] T006 [US1] Declarar em `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` os 14 caminhos (`SharedModel.relativePath`, `SharedModel.group`) e os marcadores (`DerivationContract.requiredMarkers`) como constantes; ver `data-model.md` (`SharedModel`, `DerivationContract`).
-- [ ] T007 [US1] Implementar em `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` a cópia byte a byte dos 13 modelos com `Files.copy(..., REPLACE_EXISTING)`.
-- [ ] T008 [US1] Implementar em `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` a transformação da entidade: trocar a condição inicial, remover os dois blocos de autenticação e garantir `DerivedEntity.endsWithCrlf`.
-- [ ] T009 [US1] Implementar em `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` a validação da origem do shell, dos marcadores e as mensagens de falha com regra, caminho e ação.
-- [ ] T010 [US1] Implementar em `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` o log final: 14 escritos, 13 copiados, 1 transformado; em falha, lançar exceção.
-- [ ] T011 [US1] Revisar `specs/021-c2-modular-monolith-domain-part3-single-source-templates/contracts/derivation-contract.md` contra o script e ajustar se necessário.
+- [X] T005 [US1] Criar `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` com `derive(File shellRoot, File outputRoot)`, as propriedades `eda.shell.archetype.resources` e `eda.partial.derived.resources`, a entrada de build e a resolução do módulo parcial com `project.basedir` e fallback para `feature-archetype/`.
+- [X] T006 [US1] Declarar em `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` os 14 caminhos (`SharedModel.relativePath`, `SharedModel.group`) e os marcadores (`DerivationContract.requiredMarkers`) como constantes; ver `data-model.md` (`SharedModel`, `DerivationContract`).
+- [X] T007 [US1] Implementar em `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` a cópia byte a byte dos 13 modelos com `Files.copy(..., REPLACE_EXISTING)`.
+- [X] T008 [US1] Implementar em `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` a transformação da entidade: trocar a condição inicial, remover os dois blocos de autenticação e garantir `DerivedEntity.endsWithCrlf`.
+- [X] T009 [US1] Implementar em `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` a validação da origem do shell, dos marcadores e as mensagens de falha com regra, caminho e ação.
+- [X] T010 [US1] Implementar em `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` o log final: 14 escritos, 13 copiados, 1 transformado; em falha, lançar exceção.
+- [X] T011 [US1] Revisar `specs/021-c2-modular-monolith-domain-part3-single-source-templates/contracts/derivation-contract.md` contra o script e ajustar se necessário.
 
 ### Validação da User Story 1
 
-- [ ] T012 [US1] Executar a derivação em diretório temporário e conferir 14 modelos; comparar os 13 com `src/main/resources/archetype-resources/` e a entidade com `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java`.
-- [ ] T013 [US1] Provar as falhas: remover um marcador em uma cópia temporária de `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java`, apontar a origem do shell para um diretório inexistente e inverter a ordem shell → parcial; conferir as mensagens claras.
+- [X] T012 [US1] Executar a derivação em diretório temporário e conferir 14 modelos; comparar os 13 com `src/main/resources/archetype-resources/` e a entidade com `feature-archetype/src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java`.
+- [X] T013 [US1] Provar as falhas: remover um marcador em uma cópia temporária de `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java`, apontar a origem do shell para um diretório inexistente e inverter a ordem shell → parcial; conferir as mensagens claras.
 
 **Checkpoint**: A derivação produz 14 modelos, 13 cópias e 1 entidade transformada; a árvore do shell não foi alterada.
 
@@ -123,17 +123,17 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] Atualizar `feature-archetype/pom.xml` com a execução `derive-shared-templates` do `groovy-maven-plugin` em `generate-resources`.
-- [ ] T015 [US2] Adicionar em `feature-archetype/pom.xml` o recurso `${project.build.directory}/generated-resources` depois de `src/main/resources`.
-- [ ] T016 [US2] Excluir em `feature-archetype/pom.xml` os 14 caminhos locais do recurso `src/main/resources`; manter `archetype-resources/pom.xml` e `META-INF/`.
+- [X] T014 [US2] Atualizar `feature-archetype/pom.xml` com a execução `derive-shared-templates` do `groovy-maven-plugin` em `generate-resources`.
+- [X] T015 [US2] Adicionar em `feature-archetype/pom.xml` o recurso `${project.build.directory}/generated-resources` depois de `src/main/resources`.
+- [X] T016 [US2] Excluir em `feature-archetype/pom.xml` os 14 caminhos locais do recurso `src/main/resources`; manter `archetype-resources/pom.xml` e `META-INF/`.
 
 ### Validação da User Story 2
 
-- [ ] T017 [P] [US2] Executar `mvn -B -f feature-archetype/pom.xml clean install` e contar 14 `.java` em `feature-archetype/target/generated-resources/archetype-resources/`.
-- [ ] T018 [P] [US2] Inspecionar `feature-archetype/target/classes/archetype-resources/` e o JAR com `jar tf`; conferir 14 `.java`, 1 `pom.xml`, o descritor `META-INF/maven/archetype-metadata.xml` e 0 duplicados.
-- [ ] T019 [US2] Conferir o `ContractJson.java` do JAR na forma do shell e a entidade sem usuário/senha.
-- [ ] T020 [US2] Rodar `mvn -B clean install "-Darchetype.test.skip=true"` e confirmar que o build do shell continua verde e não usa a derivação.
-- [ ] T021 [US2] Confirmar 35/18 em `src/main/resources/META-INF/maven/` e 9/2 em `feature-archetype/src/main/resources/META-INF/maven/`; 0 opções novas e 0 dependências novas de produção.
+- [X] T017 [P] [US2] Executar `mvn -B -f feature-archetype/pom.xml clean install` e contar 14 `.java` em `feature-archetype/target/generated-resources/archetype-resources/`.
+- [X] T018 [P] [US2] Inspecionar `feature-archetype/target/classes/archetype-resources/` e o JAR com `jar tf`; conferir 14 `.java`, 1 `pom.xml`, o descritor `META-INF/maven/archetype-metadata.xml` e 0 duplicados.
+- [X] T019 [US2] Conferir o `ContractJson.java` do JAR na forma do shell e a entidade sem usuário/senha.
+- [X] T020 [US2] Rodar `mvn -B clean install "-Darchetype.test.skip=true"` e confirmar que o build do shell continua verde e não usa a derivação.
+- [X] T021 [US2] Confirmar 35/18 em `src/main/resources/META-INF/maven/` e 9/2 em `feature-archetype/src/main/resources/META-INF/maven/`; 0 opções novas e 0 dependências novas de produção.
 
 **Checkpoint**: O artefato do parcial contém 14 modelos derivados e não depende das cópias locais.
 
@@ -147,18 +147,18 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 ### Implementation for User Story 3
 
-- [ ] T022 [US3] Adicionar o cache da raiz derivada em `src/test/archetype-post-generate/PartialHarness.groovy`.
-- [ ] T023 [US3] Implementar `derivedRoot()` em `src/test/archetype-post-generate/PartialHarness.groovy` executando `DeriveSharedTemplates.groovy` com a origem do shell e a saída temporária.
-- [ ] T024 [US3] Implementar `derivedTemplate(String relative)` em `src/test/archetype-post-generate/PartialHarness.groovy` como `new File(derivedRoot(), relative)`.
-- [ ] T025 [US3] Implementar `partialResource(String relative)` em `src/test/archetype-post-generate/PartialHarness.groovy` como `new File(TEMPLATES, relative)`.
-- [ ] T026 [US3] Manter `template(String relative)` em `src/test/archetype-post-generate/PartialHarness.groovy` lendo a origem nesta fase, para não quebrar as suítes antigas.
-- [ ] T027 [US3] Atualizar o comentário de abertura de `src/test/archetype-post-generate/PartialHarness.groovy`.
+- [X] T022 [US3] Adicionar o cache da raiz derivada em `src/test/archetype-post-generate/PartialHarness.groovy`.
+- [X] T023 [US3] Implementar `derivedRoot()` em `src/test/archetype-post-generate/PartialHarness.groovy` executando `DeriveSharedTemplates.groovy` com a origem do shell e a saída temporária.
+- [X] T024 [US3] Implementar `derivedTemplate(String relative)` em `src/test/archetype-post-generate/PartialHarness.groovy` como `new File(derivedRoot(), relative)`.
+- [X] T025 [US3] Implementar `partialResource(String relative)` em `src/test/archetype-post-generate/PartialHarness.groovy` como `new File(TEMPLATES, relative)`.
+- [X] T026 [US3] Manter `template(String relative)` em `src/test/archetype-post-generate/PartialHarness.groovy` lendo a origem nesta fase, para não quebrar as suítes antigas.
+- [X] T027 [US3] Atualizar o comentário de abertura de `src/test/archetype-post-generate/PartialHarness.groovy`.
 
 ### Validação da User Story 3
 
-- [ ] T028 [US3] Chamar `derivedTemplate` para a entidade e o `ContractJson`, e `partialResource("pom.xml")`; conferir os três arquivos.
-- [ ] T029 [US3] Conferir em `src/test/archetype-post-generate/PartialHarness.groovy` que a derivação roda uma vez por instância (cache) e que o diretório temporário é removido no fim da JVM.
-- [ ] T030 [US3] Rodar `mvn -B clean test` e confirmar as 52 suítes verdes.
+- [X] T028 [US3] Chamar `derivedTemplate` para a entidade e o `ContractJson`, e `partialResource("pom.xml")`; conferir os três arquivos.
+- [X] T029 [US3] Conferir em `src/test/archetype-post-generate/PartialHarness.groovy` que a derivação roda uma vez por instância (cache) e que o diretório temporário é removido no fim da JVM.
+- [X] T030 [US3] Rodar `mvn -B clean test` e confirmar as 52 suítes verdes.
 
 **Checkpoint**: O arnês lê a fonte derivada e o POM mínimo; as suítes existentes continuam verdes.
 
@@ -174,18 +174,18 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 ### Tests for User Story 4
 
-- [ ] T031 [P] [US4] Atualizar `src/test/archetype-post-generate/PartialTemplatesTest.groovy` para renderizar os 4 principais com Velocity e usar `h.derivedTemplate` nos 4 principais e nos 10 de contrato.
-- [ ] T032 [US4] Atualizar `src/test/archetype-post-generate/PartialTemplatesTest.groovy` para afirmar o `ContractJson` na forma do shell, a entidade sem `username`/`password`, a condição dos acessórios `#if(${enable_lombok_support} == "false")` com atributos customizados desligados e o método de acesso do identificador; ver `data-model.md` (`DerivedEntity`).
-- [ ] T033 [P] [US4] Atualizar `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` para usar `h.derivedTemplate` nos 14 modelos e `h.partialResource("pom.xml")` no POM mínimo.
+- [X] T031 [P] [US4] Atualizar `src/test/archetype-post-generate/PartialTemplatesTest.groovy` para renderizar os 4 principais com Velocity e usar `h.derivedTemplate` nos 4 principais e nos 10 de contrato.
+- [X] T032 [US4] Atualizar `src/test/archetype-post-generate/PartialTemplatesTest.groovy` para afirmar o `ContractJson` na forma do shell, a entidade sem `username`/`password`, a condição dos acessórios `#if(${enable_lombok_support} == "false")` com atributos customizados desligados e o método de acesso do identificador; ver `data-model.md` (`DerivedEntity`).
+- [X] T033 [P] [US4] Atualizar `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` para usar `h.derivedTemplate` nos 14 modelos e `h.partialResource("pom.xml")` no POM mínimo.
 
 ### Implementation for User Story 4
 
-- [ ] T034 [US4] Substituir em `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` a "diferença controlada" pela matriz: 10 de contrato idênticos, 3 principais idênticos, 1 entidade transformada e 13 de 14 idênticos.
-- [ ] T035 [US4] Atualizar a verificação opt-in em `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy`: 14 modelos, entidade sem usuário/senha e `ContractJson` na forma do shell.
-- [ ] T036 [US4] Contar as verificações antes/depois em `src/test/archetype-post-generate/PartialTemplatesTest.groovy` e `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` e garantir que nenhuma verificação de comportamento foi removida, incluindo o método de acesso do identificador, 9/2, 35/18, ausência de caminho antigo e ausência de opção fora das 9.
-- [ ] T037 [US4] Rodar `mvn -B clean test`.
-- [ ] T038 [US4] Revisar o diff de `src/test/archetype-post-generate/PartialTemplatesTest.groovy` e `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy`.
-- [ ] T039 [US4] Confirmar que nenhum teste lê as cópias locais em `feature-archetype/src/main/resources/archetype-resources/`.
+- [X] T034 [US4] Substituir em `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` a "diferença controlada" pela matriz: 10 de contrato idênticos, 3 principais idênticos, 1 entidade transformada e 13 de 14 idênticos.
+- [X] T035 [US4] Atualizar a verificação opt-in em `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy`: 14 modelos, entidade sem usuário/senha e `ContractJson` na forma do shell.
+- [X] T036 [US4] Contar as verificações antes/depois em `src/test/archetype-post-generate/PartialTemplatesTest.groovy` e `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` e garantir que nenhuma verificação de comportamento foi removida, incluindo o método de acesso do identificador, 9/2, 35/18, ausência de caminho antigo e ausência de opção fora das 9.
+- [X] T037 [US4] Rodar `mvn -B clean test`.
+- [X] T038 [US4] Revisar o diff de `src/test/archetype-post-generate/PartialTemplatesTest.groovy` e `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy`.
+- [X] T039 [US4] Confirmar que nenhum teste lê as cópias locais em `feature-archetype/src/main/resources/archetype-resources/`.
 
 **Checkpoint**: Os dois portões leem a fonte derivada e preservam as verificações de comportamento.
 
@@ -199,21 +199,21 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 ### Tests for User Story 5
 
-- [ ] T040 [P] [US5] Criar `src/test/resources/partial/single-source/entity-expected.java` a partir da entidade derivada da Fase 1; conferir CRLF e ausência de autenticação.
-- [ ] T041 [P] [US5] Criar `src/test/archetype-post-generate/PartialSingleSourceGuardTest.groovy` com `violations(File partialSource, File shellRoot, File derivedRoot)`.
-- [ ] T042 [US5] Implementar em `src/test/archetype-post-generate/PartialSingleSourceGuardTest.groovy` as verificações `DivergenceGuard.copyCount`, `DivergenceGuard.derivedCount`, `DivergenceGuard.identicalCount`, `DivergenceGuard.entityMatchesGolden` e `DivergenceGuard.contractJsonMatchesShell`.
-- [ ] T043 [US5] Criar em `src/test/archetype-post-generate/PartialSingleSourceGuardTest.groovy` as árvores sintéticas: árvore anterior (14 cópias) falha; árvore final passa; cópia recolocada falha; modelo divergente falha; transformação extra falha; marcador removido faz a derivação falhar.
-- [ ] T044 [US5] Aceitar em `src/test/archetype-post-generate/PartialSingleSourceGuardTest.groovy` a árvore alternativa `-Deda.single.source.tree=<path>`; o padrão é `feature-archetype/src/main/resources/archetype-resources/`.
-- [ ] T045 [US5] Registrar `src/test/archetype-post-generate/PartialSingleSourceGuardTest.groovy` em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
+- [X] T040 [P] [US5] Criar `src/test/resources/partial/single-source/entity-expected.java` a partir da entidade derivada da Fase 1; conferir CRLF e ausência de autenticação.
+- [X] T041 [P] [US5] Criar `src/test/archetype-post-generate/PartialSingleSourceGuardTest.groovy` com `violations(File partialSource, File shellRoot, File derivedRoot)`.
+- [X] T042 [US5] Implementar em `src/test/archetype-post-generate/PartialSingleSourceGuardTest.groovy` as verificações `DivergenceGuard.copyCount`, `DivergenceGuard.derivedCount`, `DivergenceGuard.identicalCount`, `DivergenceGuard.entityMatchesGolden` e `DivergenceGuard.contractJsonMatchesShell`.
+- [X] T043 [US5] Criar em `src/test/archetype-post-generate/PartialSingleSourceGuardTest.groovy` as árvores sintéticas: árvore anterior (14 cópias) falha; árvore final passa; cópia recolocada falha; modelo divergente falha; transformação extra falha; marcador removido faz a derivação falhar.
+- [X] T044 [US5] Aceitar em `src/test/archetype-post-generate/PartialSingleSourceGuardTest.groovy` a árvore alternativa `-Deda.single.source.tree=<path>`; o padrão é `feature-archetype/src/main/resources/archetype-resources/`.
+- [X] T045 [US5] Registrar `src/test/archetype-post-generate/PartialSingleSourceGuardTest.groovy` em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
 
 ### Implementation for User Story 5
 
-- [ ] T046 [P] [US5] Remover os 14 arquivos em `feature-archetype/src/main/resources/archetype-resources/...`; manter o `pom.xml` mínimo.
-- [ ] T047 [US5] Remover os diretórios vazios em `feature-archetype/src/main/resources/archetype-resources/`.
-- [ ] T048 [P] [US5] Remover as exclusões dos 14 caminhos do `feature-archetype/pom.xml`.
-- [ ] T049 [US5] Rodar `mvn -B clean test`; a guarda passa com 0 cópias e o total é 53 suítes.
-- [ ] T050 [US5] Rodar `mvn -B -f feature-archetype/pom.xml clean install` e `mvn -B test "-Deda.verify.installed.jar=true"`.
-- [ ] T051 [US5] Confirmar que a árvore do parcial tem somente o POM mínimo em `feature-archetype/src/main/resources/archetype-resources/`.
+- [X] T046 [P] [US5] Remover os 14 arquivos em `feature-archetype/src/main/resources/archetype-resources/...`; manter o `pom.xml` mínimo.
+- [X] T047 [US5] Remover os diretórios vazios em `feature-archetype/src/main/resources/archetype-resources/`.
+- [X] T048 [P] [US5] Remover as exclusões dos 14 caminhos do `feature-archetype/pom.xml`.
+- [X] T049 [US5] Rodar `mvn -B clean test`; a guarda passa com 0 cópias e o total é 53 suítes.
+- [X] T050 [US5] Rodar `mvn -B -f feature-archetype/pom.xml clean install` e `mvn -B test "-Deda.verify.installed.jar=true"`.
+- [X] T051 [US5] Confirmar que a árvore do parcial tem somente o POM mínimo em `feature-archetype/src/main/resources/archetype-resources/`.
 
 **Checkpoint**: 0 cópias locais; a guarda detecta cópia, divergência e transformação extra.
 
@@ -227,15 +227,15 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 ### Tests for User Story 6
 
-- [ ] T052 [US6] Atualizar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` na verificação 3.9.11: remover a proibição de "fonte única de modelos".
-- [ ] T053 [US6] Manter em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` as proibições de "Fase 4" (Fase 4 do roadmap) e "oráculo de paridade".
-- [ ] T054 [US6] Adicionar em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` um comentário explicando o termo liberado e os termos ainda proibidos.
+- [X] T052 [US6] Atualizar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` na verificação 3.9.11: remover a proibição de "fonte única de modelos".
+- [X] T053 [US6] Manter em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` as proibições de "Fase 4" (Fase 4 do roadmap) e "oráculo de paridade".
+- [X] T054 [US6] Adicionar em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` um comentário explicando o termo liberado e os termos ainda proibidos.
 
 ### Implementation for User Story 6
 
-- [ ] T055 [US6] Provar o teste positivo com "fonte única de modelos" em uma cópia do `README.md`.
-- [ ] T056 [US6] Provar os testes negativos com "Fase 4" e "oráculo de paridade"; restaurar o `README.md`.
-- [ ] T057 [US6] Rodar `mvn -B clean test` e confirmar que o `README.md` não mudou e que as demais verificações (9/2, 35/18, contrato por funcionalidade, merge do POM, caminho antigo e contagem) continuam ativas.
+- [X] T055 [US6] Provar o teste positivo com "fonte única de modelos" em uma cópia do `README.md`.
+- [X] T056 [US6] Provar os testes negativos com "Fase 4" e "oráculo de paridade"; restaurar o `README.md`.
+- [X] T057 [US6] Rodar `mvn -B clean test` e confirmar que o `README.md` não mudou e que as demais verificações (9/2, 35/18, contrato por funcionalidade, merge do POM, caminho antigo e contagem) continuam ativas.
 
 **Checkpoint**: "fonte única de modelos" é permitido; "Fase 4" (Fase 4 do roadmap) e "oráculo de paridade" continuam proibidos.
 
@@ -249,15 +249,15 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 ### Implementation for User Story 7
 
-- [ ] T058 [US7] Atualizar `README.md`, seção `Archetype Parcial`, com o item da fonte única: origem, 13 cópias + 1 transformação, 0 cópias locais, guarda, `ContractJson` e derivação no build.
+- [X] T058 [US7] Atualizar `README.md`, seção `Archetype Parcial`, com o item da fonte única: origem, 13 cópias + 1 transformação, 0 cópias locais, guarda, `ContractJson` e derivação no build.
 
 ### Validação da User Story 7
 
-- [ ] T059 [US7] Conferir em `README.md` que o texto não menciona "Fase 4" (Fase 4 do roadmap) nem "oráculo de paridade".
-- [ ] T060 [US7] Rodar `mvn -B clean test` e o teste de consistência do `README.md`, conferindo o catálogo 9/2, o contrato por funcionalidade, o merge do POM e o comando.
-- [ ] T061 [US7] Confirmar que `specs/_archive/` e as specs históricas não mudaram.
-- [ ] T062 [US7] Conferir a seção `Archetype Parcial` e os termos esperados: `fonte única de modelos`, `14 modelos`, `13 idênticos`, `entidade transformada`, `0 cópias locais`, `guarda de divergência` e `ContractJson`.
-- [ ] T063 [US7] Confirmar que o `README.md` é a única documentação corrente alterada.
+- [X] T059 [US7] Conferir em `README.md` que o texto não menciona "Fase 4" (Fase 4 do roadmap) nem "oráculo de paridade".
+- [X] T060 [US7] Rodar `mvn -B clean test` e o teste de consistência do `README.md`, conferindo o catálogo 9/2, o contrato por funcionalidade, o merge do POM e o comando.
+- [X] T061 [US7] Confirmar que `specs/_archive/` e as specs históricas não mudaram.
+- [X] T062 [US7] Conferir a seção `Archetype Parcial` e os termos esperados: `fonte única de modelos`, `14 modelos`, `13 idênticos`, `entidade transformada`, `0 cópias locais`, `guarda de divergência` e `ContractJson`.
+- [X] T063 [US7] Confirmar que o `README.md` é a única documentação corrente alterada.
 
 **Checkpoint**: O README documenta a fonte única e a guarda; a documentação histórica permanece intacta.
 
@@ -269,14 +269,14 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 **CI**: a sequência T064-T069 é a mesma do CI (integração contínua: rotina automática que constrói e testa o projeto a cada mudança; exemplo: GitHub Actions), que usa JDK 21 (Java Development Kit: conjunto de ferramentas para compilar e rodar Java; exemplo: `java` e `javac`).
 
-- [ ] T064 Rodar `mvn -B clean test` na raiz do repositório (`pom.xml`).
-- [ ] T065 Rodar `mvn -B clean install "-Darchetype.test.skip=true"` na raiz do repositório (`pom.xml`).
-- [ ] T066 Rodar `mvn -B -f feature-archetype/pom.xml clean install`.
-- [ ] T067 Rodar `mvn -B test "-Deda.combined=true"` na raiz do repositório (`pom.xml`).
-- [ ] T068 Rodar `mvn -B clean integration-test` na raiz do repositório (`pom.xml`).
-- [ ] T069 Rodar `mvn -B test "-Deda.verify.installed.jar=true"` na raiz do repositório (`pom.xml`).
-- [ ] T070 Revisar e executar a sequência de aceite de `specs/021-c2-modular-monolith-domain-part3-single-source-templates/quickstart.md`.
-- [ ] T071 Confirmar 35/18 em `src/main/resources/META-INF/maven/`, 9/2 em `feature-archetype/src/main/resources/META-INF/maven/`, 53 suítes, 56 arquivos `.groovy`, 0 opções novas, 0 dependências novas de produção, 0 projetos gerados migrados, 0 entregas de C1, 0 geração de múltiplas funcionalidades por execução, 0 compartilhamento das 3 peças de autenticação do shell, 0 unificação do POM mínimo com o POM do shell e 0 comparação byte a byte das saídas geradas.
+- [X] T064 Rodar `mvn -B clean test` na raiz do repositório (`pom.xml`).
+- [X] T065 Rodar `mvn -B clean install "-Darchetype.test.skip=true"` na raiz do repositório (`pom.xml`).
+- [X] T066 Rodar `mvn -B -f feature-archetype/pom.xml clean install`.
+- [X] T067 Rodar `mvn -B test "-Deda.combined=true"` na raiz do repositório (`pom.xml`).
+- [X] T068 Rodar `mvn -B clean integration-test` na raiz do repositório (`pom.xml`).
+- [X] T069 Rodar `mvn -B test "-Deda.verify.installed.jar=true"` na raiz do repositório (`pom.xml`).
+- [X] T070 Revisar e executar a sequência de aceite de `specs/021-c2-modular-monolith-domain-part3-single-source-templates/quickstart.md`.
+- [X] T071 Confirmar 35/18 em `src/main/resources/META-INF/maven/`, 9/2 em `feature-archetype/src/main/resources/META-INF/maven/`, 53 suítes, 56 arquivos `.groovy`, 0 opções novas, 0 dependências novas de produção, 0 projetos gerados migrados, 0 entregas de C1, 0 geração de múltiplas funcionalidades por execução, 0 compartilhamento das 3 peças de autenticação do shell, 0 unificação do POM mínimo com o POM do shell e 0 comparação byte a byte das saídas geradas.
 
 ---
 

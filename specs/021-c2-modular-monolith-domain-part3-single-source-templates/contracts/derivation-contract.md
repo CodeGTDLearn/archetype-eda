@@ -70,7 +70,7 @@ Para:
 #if(${enable_lombok_support} == "false")
 ```
 
-A linha deve ocorrer exatamente uma vez.
+A linha deve ocorrer exatamente uma vez antes do bloco de autenticação. A ocorrência posterior, no bloco de acessórios customizados, é preservada e não é reescrita.
 
 ### 4.2 Remover o bloco de campos e construtor de autenticação
 
@@ -125,14 +125,17 @@ Antes de transformar, o script valida que cada marcador ocorre exatamente uma ve
 
 | Marcador | Onde | Falha |
 |---|---|---|
-| `#if(${enable_lombok_support} == "false" && ${enable_custom_entity_attributes} == "true")` | Condição inicial dos acessórios | O shell mudou a condição; a derivação não pode continuar. |
+| `#if(${enable_lombok_support} == "false" && ${enable_custom_entity_attributes} == "true")` | Condição inicial dos acessórios (antes do bloco de autenticação); a ocorrência posterior, no bloco de acessórios customizados, é preservada | Deve haver 1 ocorrência antes e 1 depois do bloco de autenticação. Se a contagem mudar, o shell mudou a condição e a derivação não pode continuar. |
 | `#if(${enable_custom_entity_attributes} == "false")` | Início do bloco de autenticação | O bloco de autenticação sumiu ou foi duplicado. |
 | `## uses de standard attributes / accessors + mutators: id, username and password` | Início do bloco final de acessórios | O bloco final sumiu ou foi duplicado. |
 | `#end` seguido de `}` final | Fim do bloco final | O fechamento da classe mudou. |
 
+A validação da condição inicial é sensível ao contexto: a primeira ocorrência (antes do bloco de autenticação) é reescrita; a segunda (no bloco de acessórios customizados, depois do bloco de autenticação) é preservada. Por isso a regra aceita exatamente duas ocorrências totais, uma de cada lado, em vez de exigir uma única ocorrência global.
+
 A validação também confere:
 
 - os 14 arquivos existem na origem;
+- a condição inicial ocorre uma vez antes do bloco de autenticação e a ocorrência dos acessórios customizados ocorre uma vez depois dele;
 - a entidade tem o `}` final;
 - a saída pode ser limpa e escrita.
 
@@ -156,6 +159,8 @@ Required marker '<marker>' occurs <n> times in <file>; expected exactly 1.
 The shell template changed; update contracts/derivation-contract.md
 before building the partial.
 ```
+
+Para a condição inicial dos acessórios, a mensagem distingue as ocorrências: informa quantas aparecem antes e depois do bloco de autenticação e exige exatamente uma de cada lado.
 
 ```text
 Cannot clean the derived output <path>.
