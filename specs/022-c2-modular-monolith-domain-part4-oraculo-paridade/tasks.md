@@ -67,7 +67,7 @@ MODE: PHASED
 
 - [ ] T003 Criar `src/test/archetype-post-generate/ParityOracleTest.groovy` com o comentário de abertura (o que a suíte prova e como rodá-la), o helper `check(String name, boolean condition)`, o contador de falhas, o resumo `ALL CHECKS PASSED` e o fechamento com exceção quando houver falha
 
-**Checkpoint**: O arquivo da suíte existe e a implementação das user stories pode começar.
+**Checkpoint**: O arquivo da suíte existe e a implementação das user stories pode começar. A checagem de cobertura fica vermelha até T012 registrar a suíte; não rode `mvn -B clean test` antes disso.
 
 ---
 
