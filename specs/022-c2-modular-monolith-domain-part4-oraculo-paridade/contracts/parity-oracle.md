@@ -11,7 +11,7 @@ O projeto é um arquétipo (molde que gera projetos). A interface exposta aqui �
 |---|---|
 | Propriedade | `eda.verify.parity` |
 | Valor que liga | `true`, exatamente |
-| Ausente ou diferente | imprimir `SKIP: ParityOracleTest runs only with -Deda.verify.parity=true` e retornar sem gerar nada |
+| Ausente ou diferente | imprimir `SKIP: ParityOracleTest runs only with -Deda.verify.parity=true` e não gerar nada |
 | Comando | `mvn -B test "-Deda.verify.parity=true"` |
 
 Invariantes:
@@ -44,6 +44,8 @@ Parâmetros das duas gerações:
 | `enable_jwt_authentication` | `false` | não se aplica |
 | `java_version` | `21` | não se aplica |
 | `interactiveMode` | `false` | `false` |
+| `version` | `0.0.1-SNAPSHOT` | `0.0.1-SNAPSHOT` |
+| `outputDirectory` | `<temp>/full` | `<aplicação auxiliar>` |
 
 A aplicação auxiliar do caminho parcial é gerada pelo caminho completo com `artifactId=app-parity-partial`, `entity_name=Cliente` e `entity_package_name=cliente`; o parcial é acionado sobre ela com `outputDirectory` apontando para essa aplicação.
 
@@ -56,7 +58,7 @@ Contrato de dados usado nas duas gerações:
 Invariantes:
 
 - O mesmo arquivo é usado nos dois caminhos, sem cópia divergente.
-- Nenhuma opção fora da tabela é passada.
+- Nenhuma opção de catálogo fora da tabela é passada; `version`, `outputDirectory` e `interactiveMode` são parâmetros padrão do Maven e não entram na contagem de opções.
 
 ## 3. Contrato da fatia comparada
 
@@ -102,6 +104,8 @@ Normalização, nesta ordem:
 | 3 | `produto` (pacote da entidade) | `__entity_package__` |
 | 4 | `Produto` (nome da entidade) | `__entity__` |
 
+`normalizeText(text, basePackage, entityPackage, entityName)` normaliza um texto com um conjunto de nomes. `snapshot(File root, Map names)` normaliza uma árvore. `differences(File left, File right, Map leftNames, Map rightNames)` normaliza cada lado com o seu conjunto e compara os dois snapshots. A comparação real passa o mesmo `ParityScenario` nos dois lados; a checagem sintética passa `{it.parity, produto, Produto}` à esquerda e `{it.outro, outra, Outro}` à direita.
+
 Regras:
 
 - Espaços, quebras de linha e comentários não são normalizados.
@@ -109,6 +113,7 @@ Regras:
 - Rótulos das diferenças: `faltando na esquerda`, `faltando na direita`, `conteúdo difere`.
 - Cada diferença imprime `<rótulo>: <caminho relativo>`.
 - A lista é ordenada por caminho e depois por rótulo.
+- Nomes diferentes entre os lados não geram diferença, porque cada lado é normalizado com o seu próprio conjunto.
 
 Relatório esperado em paridade:
 
@@ -124,7 +129,7 @@ Runner (`src/test/groovy/run-archetype-post-generate-tests.groovy`):
 
 - A suíte é registrada exatamente 1 vez.
 - A posição é imediatamente após `CombinedScenarioTest.groovy`.
-- O registro entra na Fase 1, junto com o arquivo; a Fase 2 confirma o registro, a cobertura, a consistência e as contagens.
+- O registro entra na fase em que a suíte é criada (Foundational no tasks.md), junto com o arquivo; a Fase 1 confirma o registro e a Fase 2 confere a cobertura, a consistência e as contagens.
 - A suíte roda no build padrão e imprime a dispensa do modo real.
 
 CI (`.github/workflows/ci.yml`):

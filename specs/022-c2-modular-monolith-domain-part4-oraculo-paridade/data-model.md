@@ -83,6 +83,7 @@ Invariantes:
 - O mesmo arquivo de contrato é usado nas duas gerações.
 - As opções do caminho completo e do caminho parcial são as da spec (FR-012).
 - A entidade da aplicação auxiliar é diferente da entidade comparada.
+- A comparação real passa o mesmo `ParityScenario` para os dois lados; a checagem sintética de normalização usa um conjunto de nomes por lado.
 
 ## ParityReport
 

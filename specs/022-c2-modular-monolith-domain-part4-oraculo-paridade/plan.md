@@ -131,10 +131,10 @@ Regras do faseamento:
 - Lista ordenada de diferenças com três rótulos: `faltando na esquerda`, `faltando na direita` e `conteúdo difere`.
 - Quatro checagens sintéticas: árvores iguais, linha extra, arquivo extra e arquivo apagado.
 - Checagem de normalização com nomes diferentes de pacote e de entidade nas duas árvores.
-- Registro da suíte na lista oficial do runner, imediatamente após o cenário combinado, para manter o build padrão verde.
+- Confirmação do registro da suíte na lista oficial do runner; o registro é ligado no Foundational do tasks.md, junto com o arquivo, imediatamente após o cenário combinado, para manter o build padrão verde.
 - Resumo `ALL CHECKS PASSED` ao final.
 
-**Fica para a fase seguinte**: a confirmação do registro, com as checagens de cobertura, de consistência e de contagens verdes.
+**Fica para a fase seguinte**: a confirmação da cobertura, da consistência e das contagens.
 
 **Resultado mensurável**: 1 comparador; 4 de 4 checagens sintéticas verdes; 1 checagem de normalização verde; 0 gerações de aplicação acionadas; 1 suíte registrada; 0 suítes órfãs; build padrão verde.
 
@@ -143,7 +143,7 @@ Regras do faseamento:
 **Fronteiras técnicas**:
 
 - A suíte é um script Groovy sem JUnit, no mesmo padrão das demais.
-- A normalização recebe quatro parâmetros: o texto, o pacote base, o pacote da entidade e o nome da entidade.
+- A normalização recebe quatro parâmetros: o texto, o pacote base, o pacote da entidade e o nome da entidade. Cada lado da comparação usa o seu próprio conjunto de nomes; a comparação real passa o mesmo `ParityScenario` nos dois lados.
 - A ordem de substituição é: caminho do pacote base (`it/parity`), pacote base (`it.parity`), pacote da entidade (`produto`) e nome da entidade (`Produto`), do mais longo para o mais curto; o caminho vem antes do pacote para não deixar barras órfãs.
 - A comparação lê em UTF-8 e devolve caminhos relativos com barras `/`.
 - A lista de diferenças é ordenada por caminho e depois por rótulo.
@@ -159,8 +159,8 @@ Regras do faseamento:
 
 1. Criar o arquivo com o comentário de abertura explicando o que a suíte prova e como executá-la.
 2. Implementar `normalizeText(String text, String basePackage, String entityPackage, String entityName)` com as quatro substituições, na ordem do mais longo para o mais curto, usando marcadores estáveis `__base_path__`, `__base__`, `__entity_package__` e `__entity__`.
-3. Implementar `snapshot(File root)` que percorre a raiz, lê cada arquivo em UTF-8, aplica `normalizeText` e devolve um mapa `caminho relativo → texto normalizado`.
-4. Implementar `differences(File left, File right, String basePackage, String entityPackage, String entityName)` que compara os dois mapas e devolve a lista ordenada com os três rótulos.
+3. Implementar `snapshot(File root, Map names)` que percorre a raiz, lê cada arquivo em UTF-8, aplica `normalizeText(text, names.basePackage, names.entityPackage, names.entityName)` e devolve um mapa `caminho relativo → texto normalizado`.
+4. Implementar `differences(File left, File right, Map leftNames, Map rightNames)` que chama `snapshot(left, leftNames)` e `snapshot(right, rightNames)`, compara os dois mapas e devolve a lista ordenada com os três rótulos.
 5. Montar duas árvores temporárias idênticas e afirma lista vazia.
 6. Acrescentar uma linha na árvore da direita e afirma `conteúdo difere`.
 7. Acrescentar um arquivo na árvore da direita e afirma `faltando na esquerda`.
@@ -201,13 +201,13 @@ Regras do faseamento:
 
 ## Fase 2 — Registro da Suíte no Runner
 
-**Nota**: o registro foi feito na Fase 1; esta fase confirma o registro, a cobertura, a consistência e as contagens.
+**Nota**: o registro é ligado no Foundational do tasks.md, junto com o arquivo; a Fase 1 confirma o registro e esta fase confirma a cobertura, a consistência e as contagens.
 
 **Objetivo**: confirmar que a suíte nova está registrada, é executada pelo runner, aparece no build padrão e é contada pelas checagens de cobertura (verificação de que toda suíte está registrada e todo arquivo está coberto) e de consistência.
 
 **Entra**:
 
-- Confirmação da suíte na lista oficial do runner, registrada na Fase 1, imediatamente após o cenário combinado.
+- Confirmação da suíte na lista oficial do runner, registrada no Foundational do tasks.md e confirmada na Fase 1, imediatamente após o cenário combinado.
 - Execução da suíte no build padrão (ela roda as checagens sintéticas nesta fase).
 - Checagens de cobertura e de consistência do README verdes sem alteração do README.
 - Contagem de 54 suítes confirmada no resumo do runner.
@@ -266,10 +266,10 @@ Regras do faseamento:
 
 **Entra**:
 
-- Guarda opt-in por `-Deda.verify.parity=true`, com mensagem `SKIP` e retorno quando ausente.
+- Guarda opt-in por `-Deda.verify.parity=true`, com mensagem `SKIP` e dispensa quando ausente.
 - Cenário fixo: pacote base `it.parity`, entidade `Produto` no pacote `produto`, contrato `{"entityName":"Produto","attributes":[{"name":"id","value":1},{"name":"nome","value":"Cadeira"}]}`, atributos customizados ligados (`Long:id,String:nome`), importações `none`, enums `none`, tipos aninhados `none`, Lombok desligado, pasta de testes ligada, autenticação JWT desligada e `java_version=21`.
 - Geração do caminho completo em `app-parity-full`.
-- Geração de uma aplicação auxiliar completa com `Cliente` em `app-parity-partial` e acionamento do parcial sobre ela com `Produto`.
+- Geração de uma aplicação auxiliar completa com as mesmas opções do caminho completo, `Cliente`/`cliente` e o contrato de `Cliente` do cenário combinado em `app-parity-partial`, e acionamento do parcial sobre ela com `Produto`.
 - Extração da fatia de cada aplicação para um diretório temporário, preservando caminhos relativos.
 - Comparação normalizada, relatório com a contagem e resumo de aprovação.
 
@@ -295,16 +295,16 @@ Regras do faseamento:
 
 **Passos técnicos**:
 
-1. Acrescentar a guarda `if (System.getProperty("eda.verify.parity") != "true") { println "SKIP: ..."; return }`.
-2. Copiar `mavenCommand`, `runProcess` e `deleteTreeWithRetry` da suíte combinada.
+1. Envolver o bloco real no ramo `if` (propriedade igual a `true`) e a dispensa no ramo `else` (`println "SKIP: ..."`), mantendo as checagens sintéticas e o fechamento fora do bloco.
+2. Copiar `mavenCommand`, `runProcess`, `deleteTree` e `deleteTreeWithRetry` da suíte combinada.
 3. Criar `tempRoot` com `File.createTempDir("eda-parity-", "")` e os diretórios `full` e `partial`.
 4. Escrever o contrato do `Produto` no diretório temporário e reutilizar o mesmo arquivo nas duas gerações.
 5. Gerar a aplicação completa com `maven-archetype-plugin:3.4.1:generate`, `-DarchetypeArtifactId=eda-archetype`, grupo `it.parity`, artefato `app-parity-full`, pacote `it.parity`, entidade `Produto`, pacote da entidade `produto` e as opções do cenário.
-6. Gerar a aplicação auxiliar completa com `Cliente`/`cliente` em `app-parity-partial`.
+6. Gerar a aplicação auxiliar completa com as mesmas opções do passo 5, trocando `artifactId`, `entity_name`, `entity_package_name` e o contrato de `Cliente`.
 7. Instalar o parcial e acioná-lo sobre a aplicação auxiliar, com o artefato sentinela e as 9 opções.
 8. Copiar a fatia das duas aplicações para `fullSlice` e `partialSlice`.
-9. Comparar com `differences(fullSlice, partialSlice, "it.parity", "produto", "Produto")`, imprimir a contagem e cada diferença.
-10. Falhar quando a lista não estiver vazia; imprimir `ALL CHECKS PASSED` quando estiver.
+9. Comparar com `differences(fullSlice, partialSlice, scenarioNames, scenarioNames)`, imprimir a contagem e cada diferença.
+10. Registrar `check(...)` com a lista vazia; o fechamento da suíte imprime `ALL CHECKS PASSED` quando todas as checagens passam.
 11. Limpar os diretórios temporários no bloco `finally`.
 
 **Dados e contratos**:
@@ -362,7 +362,7 @@ Regras do faseamento:
 **Passos técnicos**:
 
 1. Depois da comparação positiva, acrescentar uma linha ao arquivo `Produto.java` de `fullSlice`.
-2. Rodar `differences(fullSlice, partialSlice, ...)` de novo e afirmar que a lista não está vazia.
+2. Rodar `differences(fullSlice, partialSlice, scenarioNames, scenarioNames)` de novo e afirmar que a lista não está vazia.
 3. Imprimir `PASS: the oracle detects a mutated feature file` quando a mutação for detetada.
 4. Falhar quando a mutação passar despercebida.
 

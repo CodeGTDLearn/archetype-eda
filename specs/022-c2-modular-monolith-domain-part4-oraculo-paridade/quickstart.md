@@ -69,7 +69,7 @@ Prova que o portão roda sozinho a cada mudança.
 Select-String -Path '.github/workflows/ci.yml' -Pattern 'eda.verify.parity=true'
 ```
 
-2. Publique a branch e confira o workflow verde no GitHub Actions.
+2. Abra o pull request para `main` (ou publique em `main`) e confira o workflow verde no GitHub Actions.
 
 Esperado: 1 ocorrência da propriedade; workflow verde com o passo.
 
