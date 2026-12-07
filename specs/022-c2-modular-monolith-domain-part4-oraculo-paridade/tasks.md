@@ -182,7 +182,7 @@ Nada de produção muda: nenhuma opção, fileset (grupo de arquivos copiados ju
 
 **Tests**: conferir cobertura, consistência e contagens.
 
-- [ ] T017 [P] [US2] Conferir no log de `mvn -B clean test` que `ParityOracleTest.groovy` executa imediatamente após `CombinedScenarioTest.groovy` e antes das suítes de snippets; a checagem estática de 1 ocorrência fica em T016 (FR-010).
+- [ ] T017 [US2] Conferir no log de `mvn -B clean test` que `ParityOracleTest.groovy` executa imediatamente após `CombinedScenarioTest.groovy` e antes das suítes de snippets; a checagem estática de 1 ocorrência fica em T016 (FR-009), e esta checagem de execução pertence à FR-025.
 - [ ] T018 [US2] Rodar `mvn -B clean test` e confirmar as checagens de cobertura em `src/test/archetype-post-generate/CoverageRegistryTest.groovy`: `2.1` (54 suítes registradas = 54 arquivos de suíte no disco, sem duplicata), `2.2` (nenhuma suíte órfã) e `3.1` (toda entrada do runner existe no disco).
 - [ ] T019 [US2] Confirmar que `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` fica verde sem alterar `README.md` e que a checagem `3.3` (o README não fixa contagens de teste) continua verde (FR-010, FR-024).
 - [ ] T020 [US2] Confirmar no resumo de `mvn -B clean test`, gerado por `src/test/groovy/run-archetype-post-generate-tests.groovy`, a linha `54/54 suite(s) passed, 0 failed` e que `src/test/archetype-post-generate/ParityOracleTest.groovy` imprime suas checagens e `ALL CHECKS PASSED` no build padrão (antes da guarda opt-in da Fase 3); nenhuma contagem ou verificação é removida ou enfraquecida (FR-025).
@@ -317,7 +317,7 @@ Phase 8: Polish (depois de todas as fases de feature)
 ### Oportunidades paralelas
 
 - `T003` e `T004` (Setup): linhas de base independentes, sem escrita no projeto.
-- `T017` (US2) e `T018` (US2): leitura estática do runner em paralelo com o build.
+- `T017` (US2) consome o log de `mvn -B clean test`; roda depois de T018/T020, não em paralelo.
 - `T034` (US5) e `T035` (US5): leitura do workflow em paralelo com os portões de catálogo e fixtures.
 - `T039` e `T040` (Polish): auditoria de escopo e revisão da constitution em paralelo.
 - US2 e US3 podem andar em paralelo depois de US1: US2 só lê e roda o build; US3 edita a suíte.
@@ -331,10 +331,6 @@ Phase 8: Polish (depois de todas as fases de feature)
 # Setup: duas linhas de base independentes
 Tarefa: "Registrar 53 suítes, 56 arquivos .groovy e 26 fixtures"
 Tarefa: "Registrar 35/18 no shell, 9/2 no parcial e 26 fixtures"
-
-# US2: leitura estática e build
-Tarefa: "Conferir 1 ocorrência de ParityOracleTest.groovy no runner"
-Tarefa: "Rodar mvn -B clean test e conferir a cobertura"
 
 # US5: workflow e catálogo
 Tarefa: "Conferir 1 ocorrência de eda.verify.parity=true e a ordem dos passos"
