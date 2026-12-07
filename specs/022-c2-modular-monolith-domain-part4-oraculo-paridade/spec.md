@@ -32,12 +32,13 @@ Como mantenedor do gerador (molde que cria projetos a partir de um comando), qua
 - Normalização (troca de nomes esperadamente diferentes por marcadores fixos antes de comparar) de pacote base, pacote da entidade e nome da entidade.
 - Lista ordenada de diferenças com três rótulos: faltando na esquerda, faltando na direita e conteúdo difere.
 - Quatro checagens sintéticas: árvores iguais produzem lista vazia, linha extra produz conteúdo diferente, arquivo extra produz falta na esquerda e arquivo apagado produz falta na direita.
+- Checagem de normalização com nomes diferentes de pacote e de entidade nas duas árvores.
 - Registro da suíte na lista oficial do runner, para que o build padrão a execute e a checagem de cobertura continue verde.
 - Resumo de aprovação ao final.
 
 **O que fica para a fase seguinte**: a confirmação do registro da suíte (conjunto de verificações automáticas) no runner (programa que executa as suítes do projeto), com as checagens de cobertura, de consistência e de contagens verdes.
 
-**Resultado mensurável**: 1 comparador; 4 de 4 checagens sintéticas verdes; 0 gerações de aplicação acionadas; 1 suíte registrada; 0 suítes órfãs; build padrão verde com resumo de aprovação.
+**Resultado mensurável**: 1 comparador; 4 de 4 checagens sintéticas verdes; 1 checagem de normalização verde; 0 gerações de aplicação acionadas; 1 suíte registrada; 0 suítes órfãs; build padrão verde com resumo de aprovação.
 
 **Aceite**: duas árvores iguais passam sem diferenças; cada uma das três mutações sintéticas é detectada com o rótulo correto; nenhuma checagem é satisfeita por omissão; a suíte aparece exatamente 1 vez na lista oficial do runner e a checagem de cobertura passa.
 
@@ -52,6 +53,8 @@ Como mantenedor do gerador (molde que cria projetos a partir de um comando), qua
 ---
 
 ### User Story 2 - Fase 2 — Registro da Suíte no Runner (Priority: P2)
+
+**Nota**: o registro da suíte entra na Fase 1; esta fase confirma o registro, a cobertura, a consistência e as contagens.
 
 Como mantenedor do gerador, quando a suíte nova estiver pronta, quero confirmar que ela é executada pelo runner oficial e contada pelas verificações do projeto, para que ela não exista apenas no papel.
 
@@ -208,7 +211,7 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 - **FR-009**: A suíte nova MUST ser registrada exatamente 1 vez na lista oficial do runner, imediatamente após o cenário combinado, já na Fase 1, para manter o build padrão verde.
 - **FR-010**: Na Fase 2, a confirmação do registro MUST manter as checagens de cobertura e a checagem de consistência do README verdes, sem exigir alteração do README e sem enfraquecer contagens.
 - **FR-011**: O modo de comparação real MUST ser opt-in, MUST imprimir aviso de dispensa e MUST retornar sem gerar aplicações quando não for pedido.
-- **FR-012**: O cenário fixo MUST usar um pacote base e uma entidade fixos, atributos customizados (campos adicionais definidos pelo usuário) ligados, suporte a Lombok (biblioteca que gera métodos de acesso automaticamente) desligado, pasta de testes de Java ligada, autenticação JWT (JSON Web Token: formato de credencial assinada para provar identidade) desligada e Java 21; os dois caminhos MUST receber o mesmo contrato de dados.
+- **FR-012**: O cenário fixo MUST usar o pacote base `it.parity` e a entidade `Produto` no pacote `produto`, atributos customizados (campos adicionais definidos pelo usuário) ligados, suporte a Lombok (biblioteca que gera métodos de acesso automaticamente) desligado, pasta de testes de Java ligada, autenticação JWT (JSON Web Token: formato de credencial assinada para provar identidade) desligada e Java 21; os dois caminhos MUST receber o mesmo contrato de dados.
 - **FR-013**: A fatia comparada MUST ter 4 classes principais, 15 arquivos de contrato (10 fixos e 5 testes) e 1 contrato de dados, com os caminhos relativos preservados.
 - **FR-014**: O caminho parcial MUST gerar uma aplicação auxiliar pelo caminho completo e acionar o parcial sobre ela.
 - **FR-015**: A verificação MUST aplicar uma contraprova com alteração artificial sobre uma cópia da fatia gerada pelo caminho completo e MUST falhar se a alteração não for detectada.
@@ -221,7 +224,7 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 - **FR-022**: A documentação histórica (registros de ciclos antigos que não devem ser reescritos) MUST permanecer inalterada.
 - **FR-023**: Os portões existentes — build raiz, instalação do shell e do parcial, cenário combinado, fixtures e verificação opt-in do artefato instalado (produto final do build) — MUST continuar verdes com o passo novo.
 - **FR-024**: O README MUST NOT ser alterado nesta feature; a documentação do oráculo fica para etapa posterior.
-- **FR-025**: A Fase 1 MUST incluir o registro da suíte no runner, e a Fase 2 MUST confirmar o registro, a cobertura, a consistência e as contagens; nenhuma fase pode depender de um build padrão vermelho.
+- **FR-025**: A Fase 2 MUST confirmar o registro, a cobertura, a consistência e as contagens; nenhuma fase da feature pode depender de um build padrão vermelho.
 
 ### Key Entities
 
@@ -237,7 +240,7 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 
 ### Measurable Outcomes
 
-- **SC-001**: 1 comparador disponível; 4 de 4 checagens sintéticas verdes; 0 gerações acionadas no build padrão.
+- **SC-001**: 1 comparador disponível; 4 de 4 checagens sintéticas verdes; 1 checagem de normalização verde; 0 gerações acionadas no build padrão.
 - **SC-002**: 20 arquivos comparados por execução do modo real; 0 diferenças quando os dois caminhos estão em paridade.
 - **SC-003**: 100% dos casos de divergência (arquivo faltante, arquivo extra e conteúdo diferente) são detectados com o rótulo correto.
 - **SC-004**: 1 de 1 alteração artificial na saída real é detectada pela contraprova.

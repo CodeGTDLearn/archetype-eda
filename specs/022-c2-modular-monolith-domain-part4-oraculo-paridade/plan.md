@@ -201,6 +201,8 @@ Regras do faseamento:
 
 ## Fase 2 — Registro da Suíte no Runner
 
+**Nota**: o registro foi feito na Fase 1; esta fase confirma o registro, a cobertura, a consistência e as contagens.
+
 **Objetivo**: confirmar que a suíte nova está registrada, é executada pelo runner, aparece no build padrão e é contada pelas checagens de cobertura (verificação de que toda suíte está registrada e todo arquivo está coberto) e de consistência.
 
 **Entra**:
@@ -226,7 +228,7 @@ Regras do faseamento:
 **Entregáveis**:
 
 - Confirmação do registro no runner.
-- Ajuste das contagens verificadas pelas checagens de cobertura e de consistência, quando expressas como número.
+- Confirmação das contagens derivadas pelas checagens de cobertura e de consistência.
 
 **Passos técnicos**:
 

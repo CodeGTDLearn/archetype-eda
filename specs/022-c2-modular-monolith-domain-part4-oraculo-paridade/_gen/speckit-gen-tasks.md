@@ -1,14 +1,16 @@
 /speckit.tasks
 
-STATUS DO ARTEFATO: CRIAÇÃO
-- tasks.md não existe.
-- Ação: criar o tasks.md do zero.
+STATUS DO ARTEFATO: REESCRITA COMPLETA
+- tasks.md existente: C:\DEV\SCRIPTS\archetype-v2-eda\specs\022-c2-modular-monolith-domain-part4-oraculo-paridade\tasks.md
+- spec/plan alterado depois do tasks: não
+- Ação: regravar o tasks.md por completo.
+- Não use o tasks.md anterior como base.
 
 1. Contexto da feature
-Feature: Oráculo de Paridade entre as Saídas do Shell e do Parcial
-Plan: specs/022-c2-modular-monolith-domain-part4-oraculo-paridade/plan.md
-Spec: specs/022-c2-modular-monolith-domain-part4-oraculo-paridade/spec.md
-Objetivo: comparar automaticamente a fatia que o caminho completo e o caminho parcial devem produzir igual, e falhar quando houver divergência.
+Feature: 022-c2-modular-monolith-domain-part4-oraculo-paridade — Oráculo de Paridade entre as Saídas do Shell e do Parcial
+Plan: C:\DEV\SCRIPTS\archetype-v2-eda\specs\022-c2-modular-monolith-domain-part4-oraculo-paridade\plan.md
+Spec: C:\DEV\SCRIPTS\archetype-v2-eda\specs\022-c2-modular-monolith-domain-part4-oraculo-paridade\spec.md
+Objetivo: Criar um oráculo de paridade (comparação automática entre duas saídas que deveriam ser iguais) entre o caminho completo e o caminho parcial, comparando apenas a fatia compartilhada (conjunto de arquivos que os dois caminhos devem produzir iguais), provando a detecção com checagens sintéticas e uma contraprova real (alteração artificial feita de propósito para provar que a verificação detecta erro), mantendo o build padrão sem geração e instalando um passo opt-in (modo ligado só quando alguém pede explicitamente) na integração contínua (CI, rotina automática que constrói e testa o projeto a cada mudança).
 
 2. Mapa de fases do SpecKit pleno
 
@@ -16,8 +18,8 @@ PHASE-MAP v1
 MODE: PHASED
 | PHASE | NAME | USER STORY | PRIORITY | TASK PHASE | DEPENDS ON | TESTS |
 |---|---|---|---|---|---|---|
-| Fase 1 | Comparador de Fatias e Prova Sintética | US1 | P1 | Phase 3 | — | Quatro checagens sintéticas novas |
-| Fase 2 | Registro da Suíte no Runner | US2 | P2 | Phase 4 | Fase 1 | Atualizar as checagens de cobertura e de consistência |
+| Fase 1 | Comparador de Fatias e Prova Sintética | US1 | P1 | Phase 3 | — | Quatro checagens sintéticas + normalização; registro no runner |
+| Fase 2 | Registro da Suíte no Runner | US2 | P2 | Phase 4 | Fase 1 | Conferir cobertura, consistência e contagens |
 | Fase 3 | Comparação Ponta a Ponta Opt-in | US3 | P3 | Phase 5 | Fase 1 | Checagens novas do comparador real, executadas só no modo opt-in |
 | Fase 4 | Contraprova Real | US4 | P4 | Phase 6 | Fase 3 | Contraprova real dentro da suíte de paridade |
 | Fase 5 | Portão Opt-in na Integração Contínua | US5 | P5 | Phase 7 | Fase 3 | Sem testes novos; passo novo na CI |
@@ -32,19 +34,15 @@ Pré-requisitos:
 Dependências:
 - Phase 1 Setup: sem dependência.
 - Phase 2 Foundational: depende de Setup; bloqueia todas as fases de user story.
-- Phase 3 (Fase 1): depende de Foundational.
-- Phase 4 (Fase 2): depende de Foundational e da Fase 1.
-- Phase 5 (Fase 3): depende de Foundational e da Fase 1.
-- Phase 6 (Fase 4): depende de Foundational e da Fase 3.
-- Phase 7 (Fase 5): depende de Foundational e da Fase 3.
+- Phase 3+ (Fase N): depende de Foundational + Depende de.
 - Polish: depende de todas as fases de feature.
 
 Testes:
-- Fase 1: quatro checagens sintéticas novas, dentro do próprio arquivo da suíte.
-- Fase 2: atualizar as checagens de cobertura e de consistência que amarram suítes, arquivos e runner.
-- Fase 3: checagens novas do comparador real, executadas só com `-Deda.verify.parity=true`.
-- Fase 4: contraprova real dentro da suíte de paridade.
-- Fase 5: sem testes novos; o passo novo da integração contínua (CI, rotina automática que constrói e testa o projeto a cada mudança) executa a suíte existente.
+- Use a coluna Testes como fonte.
+- TDD (Test-Driven Development: prática de escrever o teste antes do código) quando a spec, o plano ou a constitution exigirem.
+- Atualizar suítes existentes: tarefas de atualização na fase indicada.
+- Sem testes novos: nenhuma tarefa de teste.
+- Não informado: aplicar spec/plano/constitution; padrão sem testes novos.
 
 ## Como executar por fase da feature
 
@@ -69,39 +67,39 @@ Os prompts abaixo são o fallback manual de uma fase.
 Mapeamento:
 - Uma fase de tarefa por fase da feature, na mesma ordem.
 - Preserve os nomes e a ordem exatamente como detectados; não renomeie.
-- Use o idioma detectado: Fase.
+- Use o idioma detectado: Fase ou Phase.
 - Se a coluna Depende de for "—", omita a frase "Requer ...".
-- Substitua `/speckit.implement` pelo comando real quando o projeto usar outro nome.
+- Substitua o comando pelo comando detectado em `## SAÍDA` (neste projeto: /speckit.implement).
 
 3. Artefatos disponíveis
 - plan.md: presente
 - spec.md: presente
 - data-model.md: presente
-- contracts/: presente
+- contracts/: presente (contém `parity-oracle.md`)
 - research.md: presente
 - quickstart.md: presente
 - constitution: presente
 - tasks template: presente
 
 4. Convenções do projeto para as tarefas
-- Estrutura e caminhos: módulo Maven (ferramenta de build que compila, testa e empacota; exemplo: `mvn install`) raiz, que é uma parte separada do build (exemplo: o módulo que produz o shell), mais o projeto separado `feature-archetype/`; as verificações ficam em `src/test/archetype-post-generate/` e o runner em `src/test/groovy/run-archetype-post-generate-tests.groovy`; os cenários fixos (fixtures: combinações de opções usadas nos testes) ficam em `src/test/resources/projects/`. Fontes: `plan.md` (Structure Decision), `pom.xml`, `feature-archetype/pom.xml`.
-- Build: `mvn -B clean install "-Darchetype.test.skip=true"` para o shell e `mvn -B -f feature-archetype/pom.xml clean install` para o parcial. Fontes: `.github/workflows/ci.yml`, `README.md`.
-- Testes: `mvn -B clean test` (suítes do pós-processador, que é o programa que ajusta o projeto depois da geração), `mvn -B test "-Deda.verify.parity=true"` (oráculo de paridade), `mvn -B test "-Deda.combined=true"` (cenário combinado), `mvn -B clean integration-test` (fixtures) e `mvn -B test "-Deda.verify.installed.jar=true"` (artefato instalado, que é o produto final do build). Fontes: `plan.md` (Technical Context), `.github/workflows/ci.yml`.
-- Lint: não identificado (o projeto não declara lint próprio; a checagem é feita pelas suítes). Fontes: `pom.xml`, `.github/workflows/ci.yml`.
-- Framework de testes: suítes Groovy (linguagem dos scripts de verificação) executadas pelo runner na fase `test`, sem JUnit (biblioteca de testes para Java) nas suítes do gerador; os projetos gerados usam JUnit 5. Fontes: `README.md` (linhas 204–205), `src/test/groovy/run-archetype-post-generate-tests.groovy`, `.specify/memory/constitution.md`.
-- Nomes e módulos: suítes seguem `<Assunto>Test.groovy`; cada suíte é registrada uma única vez na lista `suites` do runner; os modos caros são opt-in (modo ligado só quando pedido explicitamente) por propriedade `-D`; o código gerado é organizado por funcionalidade de domínio. Fontes: `plan.md` (Structure Decision), `.specify/memory/constitution.md` (P7), `src/test/groovy/run-archetype-post-generate-tests.groovy`.
-- CI: instala o shell, instala o parcial, roda o cenário combinado, as fixtures e as verificações opt-in; o passo novo de paridade entra depois do cenário combinado e antes das fixtures. Fontes: `.github/workflows/ci.yml` (linhas 29–52), `plan.md` (Fase 5).
-- Fontes consultadas: `plan.md`, `spec.md`, `data-model.md`, `contracts/parity-oracle.md`, `research.md`, `quickstart.md`, `.specify/memory/constitution.md`, `.specify/templates/tasks-template.md`, `pom.xml`, `feature-archetype/pom.xml`, `.github/workflows/ci.yml`, `README.md`, `src/test/groovy/run-archetype-post-generate-tests.groovy`, `src/test/archetype-post-generate/CombinedScenarioTest.groovy`.
+- Estrutura e caminhos: módulo Maven (ferramenta que compila, testa e empacota projetos Java) raiz em `pom.xml`, com empacotamento `maven-archetype`, e projeto Maven separado do parcial em `feature-archetype/pom.xml`; suítes em `src/test/archetype-post-generate/`; runner (programa que executa as suítes) em `src/test/groovy/run-archetype-post-generate-tests.groovy`; fixtures (cenários de teste fixos) em `src/test/resources/projects/`; CI em `.github/workflows/ci.yml`.
+- Build: `mvn -B clean install "-Darchetype.test.skip=true"` para o shell (estrutura inicial completa da aplicação) e `mvn -B -f feature-archetype/pom.xml clean install` para o parcial (gerador que acrescenta uma funcionalidade a uma aplicação já existente).
+- Testes: `mvn -B clean test` para as suítes padrão; `mvn -B test "-Deda.verify.parity=true"` para a comparação real; `mvn -B test "-Deda.combined=true"` para o cenário combinado; `mvn -B clean integration-test` para as fixtures.
+- Lint: não identificado.
+- Framework de testes: scripts Groovy (linguagem de script que roda na máquina virtual Java) 4.0.28, sem JUnit, avaliados pelo runner pelo `groovy-maven-plugin` na fase `test`; o surefire cobre apenas `**/*Test.java`. A constitution declara JUnit 5 para os projetos gerados.
+- Nomes e módulos: groupId `com.eda-archetype`; artifactIds `eda-archetype` (shell) e `eda-feature-archetype` (parcial); versão `0.0.1-SNAPSHOT`; suítes seguem `<Assunto>Test.groovy`; código gerado organizado por funcionalidade (Princípio III da constitution).
+- CI: GitHub Actions em `windows-latest` com JDK 21 (Java Development Kit: conjunto de ferramentas para compilar e rodar Java), distribuição zulu; passos: instalar shell, instalar parcial, cenário combinado opt-in, fixtures, contrato do JAR instalado opt-in.
+- Fontes: `pom.xml`, `.github/workflows/ci.yml`, `src/test/groovy/run-archetype-post-generate-tests.groovy`, `plan.md`, `spec.md`, `data-model.md`, `contracts/parity-oracle.md`, `research.md`, `quickstart.md`, `.specify/memory/constitution.md`, `.specify/templates/tasks-template.md`.
 
 5. Instruções de geração de tarefas
 - Leia plan.md, spec.md, os artefatos disponíveis e a constitution.
-- Use o tasks template como estrutura.
-- Phase 1: Setup.
-- Phase 2: Foundational.
-- Phase 3+: uma fase por user story, usando a tabela da seção 2.
-- Fase final: Polish.
+- Use o tasks template (`.specify/templates/tasks-template.md`) como estrutura.
+- Phase 1: Setup (instalar shell e parcial; registrar a linha de base das suítes).
+- Phase 2: Foundational (criar o esqueleto da suíte de paridade que as fases seguintes reutilizam).
+- Phase 3+: uma fase por user story, usando a tabela da seção 2: Phase 3 (US1), Phase 4 (US2), Phase 5 (US3), Phase 6 (US4) e Phase 7 (US5).
+- Fase final: Polish (Phase 8).
 - Use a tabela da seção 2 como contrato.
-- Reproduza as colunas Depende de e Testes no tasks.md.
+- Reproduza as colunas Depende de e Testes no tasks.md, com o texto exatamente igual ao da tabela desta seção.
 - Inclua a seção "Dependências & Ordem de Execução" com as regras acima.
 - Inclua a linha "Tests:" com o resumo da coluna Testes.
 - Não invente dependências nem testes.
@@ -112,11 +110,10 @@ Mapeamento:
 - Use o formato - [ ] T001 [P?] [US?] Descrição com caminho.
 - Use [P] apenas em tarefas paralelizáveis, com arquivos diferentes e sem dependência de tarefa incompleta.
 - Use [USn] apenas nas fases de user story.
-- Gere tarefas de teste somente se a spec, o plano, a constitution ou a entrada pedirem TDD/testes.
-- Se não houver pedido de testes, não gere tarefas de teste.
+- Gere tarefas de teste somente porque a spec pede testes explicitamente (FR-007, FR-015 e SC-004) e exige uma fronteira de fases verificável (FR-025).
 - Use caminhos exatos de arquivo.
-- Cite `data-model.md` e `Entity.field` nos tasks que implementam campos restritos.
-- Inclua grafo de dependências, exemplos de paralelismo, critérios de teste independentes e MVP.
+- Cite `data-model.md` e `Entity.field` nos tasks que implementam campos restritos (aqui: `Slice.paths`, `ParityScenario` e `MutationProbe`).
+- Inclua grafo de dependências, exemplos de paralelismo, critérios de teste independentes e MVP (Minimum Viable Product: menor versão que entrega valor de ponta a ponta).
 - Não crie uma seção "Faseamento"; use "Mapa de fases".
 - Não use tasks.md anterior.
 - Não invente escopo; derive tudo da spec, do plano e dos artefatos.
@@ -136,23 +133,34 @@ Glossário
 
 | Termo | Explicação simples | Onde aparece |
 |---|---|---|
-| Suíte | Conjunto de checagens automáticas; exemplo: um arquivo de verificação por assunto. | Contexto; Mapa de fases |
-| Runner | Programa que executa as suítes; exemplo: `run-archetype-post-generate-tests.groovy`. | Mapa de fases; Convenções |
-| Opt-in | Modo ligado só quando alguém pede explicitamente. | Mapa de fases |
-| Paridade | Igualdade entre a fatia gerada pelo caminho completo e a gerada pelo parcial. | Contexto |
-| Fatia | Conjunto de arquivos que os dois caminhos devem produzir iguais. | Contexto |
-| Shell | Estrutura inicial completa da aplicação. | Contexto |
-| Parcial | Gerador que acrescenta uma funcionalidade a uma aplicação já existente. | Contexto |
-| Contraprova | Alteração artificial feita de propósito para provar que a verificação detecta erro. | Mapa de fases |
-| Fixture | Cenário de teste fixo com uma combinação de opções; exemplo: `entity-contract`. | Convenções |
-| Integração contínua (CI) | Rotina automática que constrói e testa o projeto a cada mudança. | Mapa de fases; Convenções |
-| Artefato | Produto final do build; exemplo: o JAR (Java ARchive: arquivo compactado com código e recursos) do arquétipo. | Convenções |
-| PHASE-MAP | Tabela que liga cada fase da feature a uma fase de tarefas. | Mapa de fases |
+| Oráculo de paridade | Comparação automática entre duas saídas que deveriam ser iguais; exemplo: saída do shell e saída do parcial. | Contexto; Fases 1–5 |
+| Fatia compartilhada | Conjunto de arquivos que os dois caminhos devem produzir iguais. | Contexto; Fases 1 e 3 |
+| Shell (caminho completo) | Estrutura inicial completa da aplicação, gerada pelo caminho completo. | Convenções; Fases 3 e 5 |
+| Parcial (caminho parcial) | Gerador que acrescenta uma funcionalidade a uma aplicação já existente. | Convenções; Fases 3 e 5 |
+| Suíte | Conjunto de verificações automáticas, normalmente um arquivo por assunto. | Fases 1 e 2 |
+| Runner | Programa que executa as suítes do projeto. | Fase 1; Convenções |
+| Fixture | Cenário de teste fixo com uma combinação de opções; exemplo: `entity-contract`. | Convenções; Fase 5 |
+| Opt-in | Modo ligado só quando alguém pede explicitamente. | Contexto; Fases 3 e 5 |
+| Contraprova | Alteração artificial feita de propósito para provar que a verificação detecta erro. | Contexto; Fase 4 |
+| Normalização | Troca de nomes esperadamente diferentes por marcadores fixos antes de comparar. | Fase 1; Fase 3 |
+| Portão | Checagem automática que bloqueia o avanço quando uma regra falha. | Fase 5 |
+| Integração contínua (CI) | Rotina automática que constrói e testa o projeto a cada mudança. | Contexto; Fase 5 |
+| Catálogo | Lista de opções e filesets que o gerador conhece. | Fase 5 |
+| Fileset | Grupo de arquivos copiados juntos numa geração. | Fase 5 |
+| Artefato | Produto final do build; exemplo: o JAR do arquétipo. | Contexto; Fase 3 |
+| Contrato de dados | Descrição dos dados e das escolhas de uma funcionalidade. | Fase 3 |
+| POM (Project Object Model) | Arquivo que declara como o projeto é compilado e empacotado. | Convenções |
+| TDD (Test-Driven Development) | Prática de escrever o teste antes do código. | Seção 2; Seção 5 |
+| Maven | Ferramenta que compila, testa e empacota projetos Java. | Contexto; Convenções |
+| Groovy | Linguagem de script que roda na máquina virtual Java. | Convenções |
+| JDK (Java Development Kit) | Conjunto de ferramentas para compilar e rodar Java. | Convenções |
+| JUnit | Biblioteca padrão de testes para Java. | Convenções |
+| MVP (Minimum Viable Product) | Menor versão que entrega valor de ponta a ponta. | Seção 5 |
 
 6. Metadiretrizes para o Tasks (não são requisitos do produto)
 - Gere o tasks.md conforme o template.
 - Valide o formato de todas as tarefas.
-- Reporte o total de tarefas, tarefas por user story, oportunidades paralelas, escopo do MVP (Minimum Viable Product: menor versão que entrega valor de ponta a ponta) e validação de formato.
+- Reporte o total de tarefas, tarefas por user story, oportunidades paralelas, escopo do MVP e validação de formato.
 - Siga o status do artefato e a ação indicada no início do texto.
 - Em REESCRITA COMPLETA, regenere o tasks.md por completo, renumere T001... e reavalie fases, dependências, paralelismo, MVP e critérios de teste.
 - Em CRIAÇÃO, crie o tasks.md do zero.

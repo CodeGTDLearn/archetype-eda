@@ -28,7 +28,7 @@ Esperado:
 
 - 54 de 54 suítes passam.
 - A suíte `ParityOracleTest.groovy` aparece no log.
-- A suíte imprime `SKIP: ParityOracleTest runs only with -Deda.verify.parity=true`.
+- A suíte imprime `SKIP: ParityOracleTest runs only with -Deda.verify.parity=true` (a partir da Fase 3, quando a guarda opt-in entra).
 - Nenhuma aplicação é gerada; nenhum diretório `app-parity-*` é criado no repositório.
 
 ## Cenário 2 — Comparação real em paridade
