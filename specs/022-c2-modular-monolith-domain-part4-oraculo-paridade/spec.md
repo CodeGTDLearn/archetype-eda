@@ -8,6 +8,12 @@
 
 **Input**: User description: "Criar um oráculo de paridade entre o caminho completo e o caminho parcial: gerar as duas aplicações com o mesmo cenário fixo, comparar apenas a fatia compartilhada, provar a detecção com checagens sintéticas e com uma contraprova real, manter o build padrão sem geração e instalar o passo opt-in na integração contínua; nenhuma opção nova, nenhuma mudança de catálogo, de código de produção ou de comportamento."
 
+## Clarifications
+
+### Session 2026-12-07
+
+- Q: Como a Fase 1 pode terminar com o build padrão verde se a suíte nova, ao ser criada, ainda não está registrada no runner e a checagem de cobertura reprova qualquer suíte não registrada? → A: Registrar a suíte já na Fase 1; a Fase 2 passa a conferir cobertura, consistência e contagens.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Fase 1 — Comparador de Fatias e Prova Sintética (Priority: P1)
@@ -26,13 +32,14 @@ Como mantenedor do gerador (molde que cria projetos a partir de um comando), qua
 - Normalização (troca de nomes esperadamente diferentes por marcadores fixos antes de comparar) de pacote base, pacote da entidade e nome da entidade.
 - Lista ordenada de diferenças com três rótulos: faltando na esquerda, faltando na direita e conteúdo difere.
 - Quatro checagens sintéticas: árvores iguais produzem lista vazia, linha extra produz conteúdo diferente, arquivo extra produz falta na esquerda e arquivo apagado produz falta na direita.
+- Registro da suíte na lista oficial do runner, para que o build padrão a execute e a checagem de cobertura continue verde.
 - Resumo de aprovação ao final.
 
-**O que fica para a fase seguinte**: o registro da suíte (conjunto de verificações automáticas) no runner (programa que executa as suítes do projeto), para que o build padrão a execute oficialmente.
+**O que fica para a fase seguinte**: a confirmação do registro da suíte (conjunto de verificações automáticas) no runner (programa que executa as suítes do projeto), com as checagens de cobertura, de consistência e de contagens verdes.
 
-**Resultado mensurável**: 1 comparador; 4 de 4 checagens sintéticas verdes; 0 gerações de aplicação acionadas; build padrão verde com resumo de aprovação.
+**Resultado mensurável**: 1 comparador; 4 de 4 checagens sintéticas verdes; 0 gerações de aplicação acionadas; 1 suíte registrada; 0 suítes órfãs; build padrão verde com resumo de aprovação.
 
-**Aceite**: duas árvores iguais passam sem diferenças; cada uma das três mutações sintéticas é detectada com o rótulo correto; nenhuma checagem é satisfeita por omissão.
+**Aceite**: duas árvores iguais passam sem diferenças; cada uma das três mutações sintéticas é detectada com o rótulo correto; nenhuma checagem é satisfeita por omissão; a suíte aparece exatamente 1 vez na lista oficial do runner e a checagem de cobertura passa.
 
 **Acceptance Scenarios**:
 
@@ -44,28 +51,28 @@ Como mantenedor do gerador (molde que cria projetos a partir de um comando), qua
 
 ---
 
-### User Story 2 - Fase 2 — Registro da Suíte no Runner (Priority: P2)
+### User Story 2 - Fase 2 — Confirmação do Registro da Suíte no Runner (Priority: P2)
 
-Como mantenedor do gerador, quando a suíte nova estiver pronta, quero que ela seja executada pelo runner oficial e contada pelas verificações do projeto, para que ela não exista apenas no papel.
+Como mantenedor do gerador, quando a suíte nova estiver pronta, quero confirmar que ela é executada pelo runner oficial e contada pelas verificações do projeto, para que ela não exista apenas no papel.
 
-**Why this priority**: uma suíte não registrada nunca roda. Sem isso, o comparador da Fase 1 não protege nada no build padrão.
+**Why this priority**: um registro não conferido pode ser duplicado ou perdido sem que ninguém perceba. Sem essa conferência, a proteção da Fase 1 não é comprovada no build padrão.
 
 **Independent Test**: ler a lista oficial de suítes, conferir a presença única da suíte nova e rodar o build padrão.
 
-**Objetivo**: a suíte nova passa a ser executada pelo runner oficial, aparece no build padrão e é contada pelas checagens de cobertura (verificação de que toda suíte está registrada e todo arquivo está coberto) e de consistência.
+**Objetivo**: confirmar que a suíte nova está registrada e é executada pelo runner oficial, aparece no build padrão e é contada pelas checagens de cobertura (verificação de que toda suíte está registrada e todo arquivo está coberto) e de consistência.
 
 **O que entra**:
 
-- Inclusão da suíte na lista oficial do runner.
+- Confirmação da suíte na lista oficial do runner, registrada na Fase 1.
 - A suíte é executada logo após o cenário combinado (teste que gera o shell e acrescenta uma segunda funcionalidade).
 - As checagens de cobertura continuam verdes.
 - A checagem de consistência do README (arquivo de apresentação e documentação do projeto) continua verde.
 
 **O que fica para a fase seguinte**: a comparação real das duas gerações.
 
-**Resultado mensurável**: 1 suíte registrada; 0 suítes órfãs; cobertura e consistência do README verdes; o resumo do build padrão inclui a suíte nova.
+**Resultado mensurável**: 1 suíte registrada e confirmada; 0 suítes órfãs; cobertura e consistência do README verdes; o resumo do build padrão inclui a suíte nova.
 
-**Aceite**: o registro aparece exatamente 1 vez na lista oficial; as checagens de cobertura passam; a checagem de consistência passa; o build padrão executa a suíte nova.
+**Aceite**: o registro aparece exatamente 1 vez na lista oficial; as checagens de cobertura passam; a checagem de consistência passa; o build padrão executa a suíte nova; nenhuma contagem é enfraquecida.
 
 **Acceptance Scenarios**:
 
@@ -184,6 +191,7 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 - O passo da integração contínua roda fora de ordem: o portão não vale como prova; a ordem é parte do aceite.
 - O servidor de integração contínua está com o artefato desatualizado: a verificação falha; reinstalação limpa deve ser confirmada antes de diagnosticar o código.
 - Uma trava existente é removida para acomodar a mudança: a remoção é rejeitada.
+- A suíte nova é criada e o registro é esquecido: a checagem de cobertura falha; por isso o registro faz parte da Fase 1.
 
 ## Requirements *(mandatory)*
 
@@ -197,8 +205,8 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 - **FR-006**: O oráculo MUST falhar e listar cada diferença quando houver arquivo faltante, arquivo extra ou conteúdo diferente.
 - **FR-007**: O build padrão MUST executar quatro checagens sintéticas: árvores iguais, linha extra, arquivo extra e arquivo faltante.
 - **FR-008**: O build padrão MUST NOT acionar geração real de aplicação.
-- **FR-009**: A suíte nova MUST ser registrada exatamente 1 vez na lista oficial do runner, imediatamente após o cenário combinado.
-- **FR-010**: As checagens de cobertura e a checagem de consistência do README MUST continuar verdes sem exigir alteração do README.
+- **FR-009**: A suíte nova MUST ser registrada exatamente 1 vez na lista oficial do runner, imediatamente após o cenário combinado, já na Fase 1, para manter o build padrão verde.
+- **FR-010**: Na Fase 2, a confirmação do registro MUST manter as checagens de cobertura e a checagem de consistência do README verdes, sem exigir alteração do README e sem enfraquecer contagens.
 - **FR-011**: O modo de comparação real MUST ser opt-in, MUST imprimir aviso de dispensa e MUST retornar sem gerar aplicações quando não for pedido.
 - **FR-012**: O cenário fixo MUST usar um pacote base e uma entidade fixos, atributos customizados (campos adicionais definidos pelo usuário) ligados, suporte a Lombok (biblioteca que gera métodos de acesso automaticamente) desligado, pasta de testes de Java ligada, autenticação JWT (JSON Web Token: formato de credencial assinada para provar identidade) desligada e Java 21; os dois caminhos MUST receber o mesmo contrato de dados.
 - **FR-013**: A fatia comparada MUST ter 4 classes principais, 15 arquivos de contrato (10 fixos e 5 testes) e 1 contrato de dados, com os caminhos relativos preservados.
@@ -213,6 +221,7 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 - **FR-022**: A documentação histórica (registros de ciclos antigos que não devem ser reescritos) MUST permanecer inalterada.
 - **FR-023**: Os portões existentes — build raiz, instalação do shell e do parcial, cenário combinado, fixtures e verificação opt-in do artefato instalado (produto final do build) — MUST continuar verdes com o passo novo.
 - **FR-024**: O README MUST NOT ser alterado nesta feature; a documentação do oráculo fica para etapa posterior.
+- **FR-025**: A Fase 1 MUST incluir o registro da suíte no runner, e a Fase 2 MUST confirmar o registro, a cobertura, a consistência e as contagens; nenhuma fase pode depender de um build padrão vermelho.
 
 ### Key Entities
 
@@ -233,7 +242,7 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 - **SC-003**: 100% dos casos de divergência (arquivo faltante, arquivo extra e conteúdo diferente) são detectados com o rótulo correto.
 - **SC-004**: 1 de 1 alteração artificial na saída real é detectada pela contraprova.
 - **SC-005**: 0 gerações quando o modo real não é pedido; a dispensa é informada em toda execução do build padrão.
-- **SC-006**: 1 suíte registrada no runner; 0 suítes órfãs; cobertura e consistência do README verdes.
+- **SC-006**: 1 suíte registrada no runner já na Fase 1 e confirmada na Fase 2; 0 suítes órfãs; cobertura e consistência do README verdes.
 - **SC-007**: 1 passo de paridade no pipeline, na ordem definida; workflow verde.
 - **SC-008**: 0 opções novas; 35 de 35 opções e 18 de 18 filesets do shell e 9 de 9 opções e 2 de 2 filesets do parcial preservados; 0 projetos já gerados migrados.
 - **SC-009**: 26 de 26 fixtures preservadas; 0 alterações na documentação histórica.
@@ -250,6 +259,7 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 - O modo real é opt-in e não há meta de desempenho declarada para ele.
 - Nenhum código de produção, opção de catálogo ou comportamento do parcial muda; a entrega é somente de verificação.
 - A documentação do oráculo no README fica para etapa posterior.
+- O registro da suíte no runner entra na Fase 1, porque a checagem de cobertura reprova suíte não registrada; a Fase 2 confere o registro e as contagens.
 - O mantenedor único aprova a mudança.
 
 ## Out of Scope
@@ -274,8 +284,8 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 | Shell | Estrutura inicial completa da aplicação, gerada pelo caminho completo. | Título; Fases 3–5 |
 | Parcial | Gerador que acrescenta uma funcionalidade a uma aplicação já existente. | Título; Fases 3–5 |
 | Integração contínua (CI) | Rotina automática que constrói e testa o projeto a cada mudança. | Fase 5; Requisitos |
-| Suíte | Conjunto de verificações automáticas. | Fase 2 |
-| Runner | Programa que executa as suítes do projeto. | Fase 2 |
+| Suíte | Conjunto de verificações automáticas. | Fases 1–2 |
+| Runner | Programa que executa as suítes do projeto. | Fases 1–2 |
 | Opt-in | Modo ativado só quando alguém pede explicitamente. | Fase 3; Requisitos |
 | Normalização | Troca de nomes esperadamente diferentes por marcadores fixos antes de comparar. | Fase 1; Fase 3 |
 | Contrato de dados | Descrição dos dados e das escolhas de uma funcionalidade. | Fase 3; Requisitos |
@@ -289,7 +299,7 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 | Lombok | Biblioteca que gera métodos de acesso automaticamente. | Requisitos |
 | Autenticação JWT | Formato de credencial assinada para provar identidade. | Requisitos |
 | POM (Project Object Model) | Arquivo que declara como o projeto é compilado e empacotado. | Fora de escopo |
-| Cobertura | Verificação de que toda suíte está registrada e todo arquivo está coberto. | Fase 2 |
+| Cobertura | Verificação de que toda suíte está registrada e todo arquivo está coberto. | Fases 1–2 |
 | C2 | Monolito modular: cada parte é um pacote dentro de uma única aplicação. | Referência (contexto do produto) |
 | Byte a byte | Comparação exata, caractere por caractere. | Fora de escopo |
 | Documentação histórica | Registros de ciclos antigos que não devem ser reescritos. | Requisitos; Fora de escopo |
