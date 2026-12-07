@@ -54,32 +54,32 @@ Como mantenedor do gerador (molde que cria projetos a partir de um comando), qua
 
 ### User Story 2 - Fase 2 — Registro da Suíte no Runner (Priority: P2)
 
-**Nota**: o registro da suíte entra na Fase 1; esta fase confirma o registro, a cobertura, a consistência e as contagens.
+**Nota**: o registro da suíte é ligado no Foundational do tasks.md e confirmado na Fase 1; esta fase confirma a cobertura, a consistência e as contagens.
 
 Como mantenedor do gerador, quando a suíte nova estiver pronta, quero confirmar que ela é executada pelo runner oficial e contada pelas verificações do projeto, para que ela não exista apenas no papel.
 
-**Why this priority**: um registro não conferido pode ser duplicado ou perdido sem que ninguém perceba. Sem essa conferência, a proteção da Fase 1 não é comprovada no build padrão.
+**Why this priority**: uma suíte executada mas não contada pela cobertura pode passar despercebida. Sem essa conferência, a proteção da Fase 1 não é comprovada no build padrão.
 
-**Independent Test**: ler a lista oficial de suítes, conferir a presença única da suíte nova e rodar o build padrão.
+**Independent Test**: rodar o build padrão e conferir que a suíte nova executa e é contada pela cobertura.
 
-**Objetivo**: confirmar que a suíte nova está registrada e é executada pelo runner oficial, aparece no build padrão e é contada pelas checagens de cobertura (verificação de que toda suíte está registrada e todo arquivo está coberto) e de consistência.
+**Objetivo**: confirmar que a suíte nova é executada pelo runner oficial, aparece no build padrão e é contada pelas checagens de cobertura (verificação de que toda suíte está registrada e todo arquivo está coberto) e de consistência.
 
 **O que entra**:
 
-- Confirmação da suíte na lista oficial do runner, registrada na Fase 1.
+- Confirmação de que a suíte nova executa logo após o cenário combinado e é contada pela cobertura.
 - A suíte é executada logo após o cenário combinado (teste que gera o shell e acrescenta uma segunda funcionalidade).
 - As checagens de cobertura continuam verdes.
 - A checagem de consistência do README (arquivo de apresentação e documentação do projeto) continua verde.
 
 **O que fica para a fase seguinte**: a comparação real das duas gerações.
 
-**Resultado mensurável**: 1 suíte registrada e confirmada; 0 suítes órfãs; cobertura e consistência do README verdes; o resumo do build padrão inclui a suíte nova.
+**Resultado mensurável**: 1 suíte executada e contada; 0 suítes órfãs; cobertura e consistência do README verdes; o resumo do build padrão inclui a suíte nova.
 
-**Aceite**: o registro aparece exatamente 1 vez na lista oficial; as checagens de cobertura passam; a checagem de consistência passa; o build padrão executa a suíte nova; nenhuma contagem é enfraquecida.
+**Aceite**: as checagens de cobertura passam; a checagem de consistência passa; o build padrão executa a suíte nova; nenhuma contagem é enfraquecida.
 
 **Acceptance Scenarios**:
 
-1. **Given** o runner oficial, **When** a lista de suítes é lida, **Then** a suíte nova aparece 1 vez, depois do cenário combinado.
+1. **Given** o build padrão, **When** ele roda, **Then** o resumo informa 54/54 suítes e a suíte nova é executada.
 2. **Given** a suíte registrada, **When** o build padrão roda, **Then** a suíte nova é executada e o build fica verde.
 3. **Given** a checagem de cobertura, **When** ela roda, **Then** ela encontra a suíte nova nos dois lados da amarração e passa.
 4. **Given** a checagem de consistência, **When** ela roda, **Then** ela passa sem alteração do README.
@@ -209,7 +209,7 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 - **FR-007**: O build padrão MUST executar quatro checagens sintéticas: árvores iguais, linha extra, arquivo extra e arquivo faltante.
 - **FR-008**: O build padrão MUST NOT acionar geração real de aplicação.
 - **FR-009**: A suíte nova MUST ser registrada exatamente 1 vez na lista oficial do runner, imediatamente após o cenário combinado, na fase em que a suíte é criada (Foundational no tasks.md), antes de qualquer user story, e confirmada na Fase 1, para manter o build padrão verde.
-- **FR-010**: Na Fase 2, a confirmação do registro MUST manter as checagens de cobertura e a checagem de consistência do README verdes, sem exigir alteração do README e sem enfraquecer contagens.
+- **FR-010**: Na Fase 2, a confirmação da cobertura, da consistência e das contagens MUST manter as checagens de cobertura e a checagem de consistência do README verdes, sem exigir alteração do README e sem enfraquecer contagens.
 - **FR-011**: O modo de comparação real MUST ser opt-in, MUST imprimir aviso de dispensa e MUST retornar sem gerar aplicações quando não for pedido.
 - **FR-012**: O cenário fixo MUST usar o pacote base `it.parity` e a entidade `Produto` no pacote `produto`, atributos customizados (campos adicionais definidos pelo usuário) ligados, suporte a Lombok (biblioteca que gera métodos de acesso automaticamente) desligado, pasta de testes de Java ligada, autenticação JWT (JSON Web Token: formato de credencial assinada para provar identidade) desligada e Java 21; os dois caminhos MUST receber o mesmo contrato de dados.
 - **FR-013**: A fatia comparada MUST ter 4 classes principais, 15 arquivos de contrato (10 fixos e 5 testes) e 1 contrato de dados, com os caminhos relativos preservados.

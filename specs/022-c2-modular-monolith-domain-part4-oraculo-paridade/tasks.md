@@ -182,7 +182,7 @@ Nada de produção muda: nenhuma opção, fileset (grupo de arquivos copiados ju
 
 **Tests**: conferir cobertura, consistência e contagens.
 
-- [ ] T017 [P] [US2] Conferir com `Select-String -Path 'src/test/groovy/run-archetype-post-generate-tests.groovy' -Pattern 'ParityOracleTest.groovy'` que existe exatamente 1 ocorrência e que a linha está imediatamente depois de `"src/test/archetype-post-generate/CombinedScenarioTest.groovy"` (`contracts/parity-oracle.md`, seção 5; FR-009).
+- [ ] T017 [P] [US2] Conferir no log de `mvn -B clean test` que `ParityOracleTest.groovy` executa imediatamente após `CombinedScenarioTest.groovy` e antes das suítes de snippets; a checagem estática de 1 ocorrência fica em T016 (FR-010).
 - [ ] T018 [US2] Rodar `mvn -B clean test` e confirmar as checagens de cobertura em `src/test/archetype-post-generate/CoverageRegistryTest.groovy`: `2.1` (54 suítes registradas = 54 arquivos de suíte no disco, sem duplicata), `2.2` (nenhuma suíte órfã) e `3.1` (toda entrada do runner existe no disco).
 - [ ] T019 [US2] Confirmar que `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` fica verde sem alterar `README.md` e que a checagem `3.3` (o README não fixa contagens de teste) continua verde (FR-010, FR-024).
 - [ ] T020 [US2] Confirmar no resumo de `mvn -B clean test`, gerado por `src/test/groovy/run-archetype-post-generate-tests.groovy`, a linha `54/54 suite(s) passed, 0 failed` e que `src/test/archetype-post-generate/ParityOracleTest.groovy` imprime suas checagens e `ALL CHECKS PASSED` no build padrão (antes da guarda opt-in da Fase 3); nenhuma contagem ou verificação é removida ou enfraquecida (FR-025).

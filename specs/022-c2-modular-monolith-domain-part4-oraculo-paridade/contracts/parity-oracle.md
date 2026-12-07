@@ -104,7 +104,7 @@ Normalização, nesta ordem:
 | 3 | `produto` (pacote da entidade) | `__entity_package__` |
 | 4 | `Produto` (nome da entidade) | `__entity__` |
 
-`normalizeText(text, basePackage, entityPackage, entityName)` normaliza um texto com um conjunto de nomes. `snapshot(File root, Map names)` normaliza uma árvore. `differences(File left, File right, Map leftNames, Map rightNames)` normaliza cada lado com o seu conjunto e compara os dois snapshots. A comparação real passa o mesmo `ParityScenario` nos dois lados; a checagem sintética passa `{it.parity, produto, Produto}` à esquerda e `{it.outro, outra, Outro}` à direita.
+`normalizeText(text, basePackage, entityPackage, entityName)` normaliza um texto com um conjunto de nomes. `snapshot(File root, Map names)` normaliza uma árvore; o mapa tem as chaves `basePackage`, `entityPackage` e `entityName`. `differences(File left, File right, Map leftNames, Map rightNames)` normaliza cada lado com o seu conjunto e compara os dois snapshots. A comparação real passa o mesmo `ParityScenario` nos dois lados; a checagem sintética passa `[basePackage:"it.parity", entityPackage:"produto", entityName:"Produto"]` à esquerda e `[basePackage:"it.outro", entityPackage:"outra", entityName:"Outro"]` à direita.
 
 Regras:
 

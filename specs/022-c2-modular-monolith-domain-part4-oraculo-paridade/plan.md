@@ -203,7 +203,7 @@ Regras do faseamento:
 
 **Nota**: o registro é ligado no Foundational do tasks.md, junto com o arquivo; a Fase 1 confirma o registro e esta fase confirma a cobertura, a consistência e as contagens.
 
-**Objetivo**: confirmar que a suíte nova está registrada, é executada pelo runner, aparece no build padrão e é contada pelas checagens de cobertura (verificação de que toda suíte está registrada e todo arquivo está coberto) e de consistência.
+**Objetivo**: confirmar que a suíte nova é executada pelo runner, aparece no build padrão e é contada pelas checagens de cobertura (verificação de que toda suíte está registrada e todo arquivo está coberto) e de consistência.
 
 **Entra**:
 
@@ -220,14 +220,14 @@ Regras do faseamento:
 
 **Fronteiras técnicas**:
 
-- O registro foi feito na Fase 1; a Fase 2 confere a linha na lista `suites` de `src/test/groovy/run-archetype-post-generate-tests.groovy`, logo após `CombinedScenarioTest.groovy`.
+- O registro é ligado no Foundational do tasks.md e confirmado na Fase 1; a Fase 2 confere a execução e a cobertura da suíte, sem repetir a checagem de registro.
 - `CoverageRegistryTest` amarra suítes, arquivos e runner; a Fase 2 confirma que a suíte nova está nos dois lados da amarração sem alterar a regra.
 - `ReadmeConsistencyTest` continua proibindo menções antecipadas de documentação; o README não muda.
 - Nenhuma contagem fixa de suítes é removida; a contagem 54 é confirmada.
 
 **Entregáveis**:
 
-- Confirmação do registro no runner.
+- Confirmação da execução e da cobertura da suíte no runner.
 - Confirmação das contagens derivadas pelas checagens de cobertura e de consistência.
 
 **Passos técnicos**:
@@ -298,7 +298,7 @@ Regras do faseamento:
 1. Envolver o bloco real no ramo `if` (propriedade igual a `true`) e a dispensa no ramo `else` (`println "SKIP: ..."`), mantendo as checagens sintéticas e o fechamento fora do bloco.
 2. Copiar `mavenCommand`, `runProcess`, `deleteTree` e `deleteTreeWithRetry` da suíte combinada.
 3. Criar `tempRoot` com `File.createTempDir("eda-parity-", "")` e os diretórios `full` e `partial`.
-4. Escrever o contrato do `Produto` no diretório temporário e reutilizar o mesmo arquivo nas duas gerações.
+4. Escrever o contrato do `Produto` no diretório temporário, definir `def scenarioNames = [basePackage: "it.parity", entityPackage: "produto", entityName: "Produto"]` e reutilizar o mesmo arquivo nas duas gerações.
 5. Gerar a aplicação completa com `maven-archetype-plugin:3.4.1:generate`, `-DarchetypeArtifactId=eda-archetype`, grupo `it.parity`, artefato `app-parity-full`, pacote `it.parity`, entidade `Produto`, pacote da entidade `produto` e as opções do cenário.
 6. Gerar a aplicação auxiliar completa com as mesmas opções do passo 5, trocando `artifactId`, `entity_name`, `entity_package_name` e o contrato de `Cliente`.
 7. Instalar o parcial e acioná-lo sobre a aplicação auxiliar, com o artefato sentinela e as 9 opções.
