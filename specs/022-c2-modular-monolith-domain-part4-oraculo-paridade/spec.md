@@ -1,6 +1,6 @@
 # Feature Specification: Oráculo de Paridade entre as Saídas do Shell e do Parcial
 
-**Feature Branch**: `022-modular-monolith-domain-part4-oraculo-paridade`
+**Feature Branch**: `022-c2-modular-monolith-domain-part4-oraculo-paridade`
 
 **Created**: 2026-12-07
 

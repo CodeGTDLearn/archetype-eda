@@ -171,7 +171,7 @@ Glossário
 | Documentação histórica | Registros de ciclos antigos que não devem ser reescritos. | Contexto; Fora de escopo |
 
 Metadiretrizes para o Specify (não são requisitos do produto):
-- Identidade da feature (não é um requisito do produto): o usuário forneceu explicitamente `GIT_BRANCH_NAME: 022-modular-monolith-domain-part4-oraculo-paridade` e `SPECIFY_FEATURE_DIRECTORY: specs/022-modular-monolith-domain-part4-oraculo-paridade`; use exatamente esses valores e não gere short name nem numeração próprios.
+- Identidade da feature (não é um requisito do produto): o usuário forneceu explicitamente `GIT_BRANCH_NAME: 022-c2-modular-monolith-domain-part4-oraculo-paridade` e `SPECIFY_FEATURE_DIRECTORY: specs/022-c2-modular-monolith-domain-part4-oraculo-paridade`; use exatamente esses valores e não gere short name nem numeração próprios.
 - Este texto é a descrição da feature; produza a especificação a partir dele.
 - Foque em WHAT e WHY; não detalhe stack, frameworks, APIs ou estrutura de código. Se a demanda citar stack, preserve apenas como restrição declarada.
 - Requisitos funcionais testáveis; critérios de sucesso mensuráveis e agnósticos de tecnologia.
