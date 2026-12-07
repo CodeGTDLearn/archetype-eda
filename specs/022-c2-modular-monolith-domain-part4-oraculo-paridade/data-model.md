@@ -134,8 +134,9 @@ MutationProbe ──altera──> Slice (esquerda) ──compara──> Differen
 | Falha com cada diferença listada | FR-006 |
 | Quatro checagens sintéticas no build padrão | FR-007 |
 | Build padrão sem geração | FR-008 |
-| Registro único no runner, após o cenário combinado | FR-009 |
-| Cobertura e consistência verdes sem alterar README | FR-010 |
+| Registro único no runner, após o cenário combinado, já na Fase 1 | FR-009 |
+| Confirmação do registro na Fase 2, com cobertura e consistência verdes sem alterar README | FR-010 |
+| Fase 1 registra; Fase 2 confirma; nenhuma fase com build vermelho | FR-025 |
 | Modo real opt-in com dispensa | FR-011 |
 | Cenário fixo e mesmo contrato | FR-012 |
 | Fatia de 4 + 15 + 1 | FR-013 |

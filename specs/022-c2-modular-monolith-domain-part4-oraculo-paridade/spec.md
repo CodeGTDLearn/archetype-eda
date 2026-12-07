@@ -51,7 +51,7 @@ Como mantenedor do gerador (molde que cria projetos a partir de um comando), qua
 
 ---
 
-### User Story 2 - Fase 2 — Confirmação do Registro da Suíte no Runner (Priority: P2)
+### User Story 2 - Fase 2 — Registro da Suíte no Runner (Priority: P2)
 
 Como mantenedor do gerador, quando a suíte nova estiver pronta, quero confirmar que ela é executada pelo runner oficial e contada pelas verificações do projeto, para que ela não exista apenas no papel.
 

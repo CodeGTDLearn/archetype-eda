@@ -4,7 +4,7 @@
 **Date**: 2026-12-07
 **Spec**: [spec.md](./spec.md)
 
-Este documento resolve as três lacunas (`NEEDS CLARIFICATION`) e registra as decisões técnicas da feature. Cada decisão traz o motivo e as alternativas descartadas.
+Este documento resolve as lacunas de planejamento (`NEEDS CLARIFICATION`) e a decisão de fronteira entre as Fases 1 e 2, e registra as decisões técnicas da feature. Cada decisão traz o motivo e as alternativas descartadas.
 
 ## R1 — Valores concretos do cenário fixo
 
@@ -39,11 +39,11 @@ Este documento resolve as três lacunas (`NEEDS CLARIFICATION`) e registra as de
 
 **Decision**: nenhuma meta de desempenho é declarada. A suíte usa limites de segurança (tempo máximo) para não travar o build: 120 s por geração de aplicação, 120 s por comparação e 600 s para a instalação do parcial. O tempo medido não é critério de aceite.
 
-**Rationale**: a constitution (P12) proíbe número de desempenho sem medição. O limite de segurança é proteção contra processo travado, não meta de qualidade.
+**Rationale**: a feature não declara meta de desempenho; o limite de segurança é proteção contra processo travado, não meta de qualidade.
 
 **Alternatives considered**:
 
-- Declarar meta de tempo: descartado por violar P12.
+- Declarar meta de tempo: descartado; a feature não mede desempenho e não precisa de um número sem prova.
 - Sem limite algum: descartado; um `mvn` travado bloquearia a CI até o limite do job.
 
 ## R4 — Onde a verificação vive
@@ -114,9 +114,9 @@ Este documento resolve as três lacunas (`NEEDS CLARIFICATION`) e registra as de
 
 ## R10 — Registro no runner e contagens
 
-**Decision**: registrar a suíte após `CombinedScenarioTest.groovy`; atualizar apenas as contagens verificadas pelas checagens de cobertura e de consistência, preservando todas as regras.
+**Decision**: registrar a suíte após `CombinedScenarioTest.groovy` já na Fase 1, junto com o arquivo; a Fase 2 confirma o registro e atualiza apenas as contagens verificadas pelas checagens de cobertura e de consistência, preservando todas as regras.
 
-**Rationale**: o registro em ordem mantém o agrupamento dos cenários opt-in; a atualização mínima evita enfraquecer travas (P9).
+**Rationale**: o registro em ordem mantém o agrupamento dos cenários opt-in; registrar na mesma fase do arquivo mantém o build padrão verde; a atualização mínima evita enfraquecer travas.
 
 **Alternatives considered**:
 
@@ -134,6 +134,18 @@ Este documento resolve as três lacunas (`NEEDS CLARIFICATION`) e registra as de
 - Mutar a árvore do parcial: descartado; a cópia do completo é a mais fácil de restaurar.
 - Mutar o `contract.json`: descartado; um JSON alterado poderia ser normalizado de outro jeito e esconde a prova de texto.
 
+## R12 — Fronteira entre registro e confirmação
+
+**Decision**: o registro da suíte no runner entra na Fase 1, junto com o arquivo; a Fase 2 confirma o registro, a cobertura, a consistência e as contagens.
+
+**Rationale**: a checagem de cobertura reprova suíte não registrada; sem o registro na Fase 1, o build padrão ficaria vermelho e a fase não seria demonstrável. A Fase 2 mantém valor ao confirmar a amarração e as contagens.
+
+**Alternatives considered**:
+
+- Manter o registro na Fase 2 e aceitar o build vermelho: descartado; contraria o critério de build padrão verde.
+- Desenvolver a suíte fora do diretório varrido e movê-la na Fase 2: descartado; adiciona um passo de movimentação sem ganho.
+- Relaxar a checagem de cobertura: descartado; remover trava é proibido.
+
 ## Resumo das lacunas
 
 | Lacuna | Situação | Decisão |
@@ -141,5 +153,6 @@ Este documento resolve as três lacunas (`NEEDS CLARIFICATION`) e registra as de
 | Valores do cenário fixo | Resolvida | R1 |
 | Contagem de 20 arquivos | Resolvida | R2 |
 | Tempo do modo real | Resolvida | R3 |
+| Fronteira entre registro e confirmação | Resolvida | R12 |
 
 Nenhuma `NEEDS CLARIFICATION` permanece aberta.

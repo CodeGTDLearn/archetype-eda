@@ -10,6 +10,8 @@
 
 Criar um oráculo de paridade (comparação automática entre duas saídas que deveriam ser iguais) entre o caminho completo e o caminho parcial. O plano usa o runner de suítes que já existe: uma suíte nova lê e compara a fatia compartilhada (conjunto de arquivos que os dois caminhos devem produzir iguais) de duas aplicações geradas com o mesmo cenário fixo.
 
+O registro da suíte no runner entra já na Fase 1, junto com o arquivo, porque a checagem de cobertura reprova suíte não registrada; a Fase 2 confirma o registro, a cobertura, a consistência e as contagens.
+
 A comparação real é opt-in (modo ligado só quando pedido explicitamente) por `-Deda.verify.parity=true`; o build padrão roda apenas checagens sintéticas sobre árvores temporárias e não gera aplicação. Uma contraprova (alteração artificial feita de propósito para provar a detecção) fecha a prova, e um passo novo na integração contínua (CI, rotina automática que constrói e testa o projeto a cada mudança) transforma o oráculo em portão (checagem que bloqueia o avanço quando uma regra falha).
 
 Nenhuma dependência, opção, fileset (grupo de arquivos copiados juntos numa geração) ou comportamento do gerador muda. A entrega é somente de verificação.
@@ -28,9 +30,9 @@ Nenhuma dependência, opção, fileset (grupo de arquivos copiados juntos numa g
 
 **Project Type**: arquétipo Maven (molde que gera projetos; exemplo: o gerador que cria a aplicação) e promptware (conjunto de instruções em texto que um agente lê). Módulo raiz com `pom.xml` + projeto Maven separado em `feature-archetype/`, sem agregador. Fontes: `pom.xml`, `feature-archetype/pom.xml`.
 
-**Performance Goals**: a feature não declara meta de desempenho própria. O custo é controlado pela separação: o build padrão não gera aplicação; a geração real só roda quando pedida, com 120 s por geração e 600 s para a instalação do parcial. Fontes: `spec.md` (Assumptions, SC-005), decisão registrada em [research.md](./research.md).
+**Performance Goals**: a feature não declara meta de desempenho própria. O custo é controlado pela separação: o build padrão não gera aplicação; a geração real só roda quando pedida, com 120 s por geração, 120 s por comparação e 600 s para a instalação do parcial. Fontes: `spec.md` (Assumptions, SC-005), decisão registrada em [research.md](./research.md).
 
-**Constraints**: nenhuma opção nova; catálogo (lista de opções e filesets que o gerador conhece) com 35 opções e 18 filesets no shell e 9 opções e 2 filesets no parcial preservados; 0 migração; 26 fixtures preservadas; documentação histórica (registros de ciclos antigos que não devem ser reescritos) inalterada; nenhuma trava existente removida; README inalterado; somente a fatia é comparada. Fontes: `spec.md` (FR-017 a FR-024), `.specify/memory/constitution.md` (P4, P9, P13).
+**Constraints**: nenhuma opção nova; catálogo (lista de opções e filesets que o gerador conhece) com 35 opções e 18 filesets no shell e 9 opções e 2 filesets no parcial preservados; 0 migração; 26 fixtures preservadas; documentação histórica (registros de ciclos antigos que não devem ser reescritos) inalterada; nenhuma trava existente removida; README inalterado; somente a fatia é comparada. Fontes: `spec.md` (FR-017 a FR-025), `.specify/memory/constitution.md` (Princípios I–VI).
 
 **Scale/Scope**: 5 fases; 1 suíte nova registrada; 20 arquivos comparados por execução do modo real (4 classes principais, 15 arquivos de contrato e 1 contrato de dados, que é a descrição dos dados e das escolhas de uma funcionalidade); 2 aplicações geradas por execução; 1 passo novo na CI; 0 fixture nova. Fontes: `spec.md` (SC-001 a SC-010, FR-013).
 
@@ -40,17 +42,14 @@ Nenhuma dependência, opção, fileset (grupo de arquivos copiados juntos numa g
 
 | Princípio | Regra aplicável | Situação |
 |---|---|---|
-| P1 — Identidade do gerador | A mudança preserva o produto como gerador, não como aplicação final | ✅ A feature só adiciona verificação |
-| P4 — Entrega sem defeito conhecido | Suítes verdes; nenhum defeito conhecido vai para entrega | ✅ O oráculo acrescenta prova, não remove trava |
-| P5 — Modularidade por flag | Toda capacidade opcional é controlada por flag | ✅ O modo real usa `-Deda.verify.parity=true`; nada aparece sem ela |
-| P6 — Nomenclatura fixa de artefatos | Arquivos de extensão seguem prefixo/sufixo fixos | ✅ A suíte segue o padrão `<Assunto>Test.groovy` do diretório; nenhum artefato novo de build |
-| P7 — Código por funcionalidade | Organização por funcionalidade de domínio | ✅ Nenhum template Java muda |
-| P8 — Reinstalação limpa antes de diagnosticar | Confirmar artefato limpo antes de culpar o código | ✅ A guarda assume instalação limpa e reporta a ordem shell → parcial |
-| P9 — Contratos e regressão | Toda mudança entrega verificação; nenhuma trava removida | ✅ A entrega é a própria verificação; nenhuma trava é alterada |
-| P12 — Desempenho só com prova | Sem número de desempenho sem medição | ✅ Nenhuma meta é declarada; os tempos são limites de segurança |
-| P13 — Faseamento declarado | Fases implementáveis, testáveis e demonstráveis | ✅ 5 fases com objetivo, escopo, resultado e aceite |
-| P15 — Dependências justificadas | Nenhuma dependência sem justificativa e versão fixa | ✅ Nenhuma dependência nova |
-| P16 — Ambientes com as mesmas regras | CI e máquina local usam os mesmos comandos | ✅ O passo da CI repete `mvn -B test "-Deda.verify.parity=true"` |
+| I — Modularidade por Chave de Ativação | Toda capacidade opcional é controlada por flag, de forma consistente nas três camadas | ✅ A feature não cria capacidade no gerador; o modo real é opt-in de build e não altera catálogo, template ou pós-processador |
+| II — Convenção Fixa de Nomenclatura | Artefatos de extensão seguem o prefixo e o sufixo fixos da categoria | ✅ A suíte segue o padrão `<Assunto>Test.groovy` do diretório; nenhum artefato novo de build |
+| III — Pacote por Funcionalidade | O código Java gerado é organizado por funcionalidade, nunca por camada | ✅ Nenhum template Java muda |
+| IV — Binding Duplo de Configuração | Configuração externalizada existe em variante imutável e mutável, testadas | ✅ Nenhuma configuração do gerador é criada ou alterada |
+| V — Credenciais Nunca no Repositório | Nenhum segredo é commitado; valores sensíveis vêm de fora | ✅ Nenhuma credencial é criada, lida ou commitada |
+| VI — Validar Antes de Culpar o Código | Reinstalação limpa e completa antes de diagnosticar o scaffolding | ✅ O quickstart instala shell e parcial antes de diagnosticar; a suíte instala o parcial e a Fase 3 reforça a ordem shell → parcial |
+| Technology Stack & Constraints | Java 17, Maven 3.9.16, Spring Boot 4.0.0 e JUnit 5 nos itens declarados | ✅ Nenhum item da stack é alterado |
+| Governance | Emendas exigem processo formal e registro de impacto | ✅ Nenhuma emenda é necessária; a feature é somente de verificação |
 
 Nenhuma violação. O Constitution Check é reavaliado após o desenho, na seção final deste documento.
 
@@ -106,8 +105,8 @@ FASEAMENTO: DETECTADO (5 fases, via plano (tabela))
 
 | Fase | Nome | User Story | Prioridade | Depende de | Testes |
 |---|---|---|---|---|---|
-| Fase 1 | Comparador de Fatias e Prova Sintética | US1 | P1 | — | Quatro checagens sintéticas novas |
-| Fase 2 | Registro da Suíte no Runner | US2 | P2 | Fase 1 | Atualizar as checagens de cobertura e de consistência |
+| Fase 1 | Comparador de Fatias e Prova Sintética | US1 | P1 | — | Quatro checagens sintéticas + normalização; registro no runner |
+| Fase 2 | Registro da Suíte no Runner | US2 | P2 | Fase 1 | Conferir cobertura, consistência e contagens |
 | Fase 3 | Comparação Ponta a Ponta Opt-in | US3 | P3 | Fase 1 | Checagens novas do comparador real, executadas só no modo opt-in |
 | Fase 4 | Contraprova Real | US4 | P4 | Fase 3 | Contraprova real dentro da suíte de paridade |
 | Fase 5 | Portão Opt-in na Integração Contínua | US5 | P5 | Fase 3 | Sem testes novos; passo novo na CI |
@@ -131,11 +130,13 @@ Regras do faseamento:
 - Normalização (troca de nomes esperadamente diferentes por rótulos fixos antes de comparar) de pacote base, pacote da entidade e nome da entidade.
 - Lista ordenada de diferenças com três rótulos: `faltando na esquerda`, `faltando na direita` e `conteúdo difere`.
 - Quatro checagens sintéticas: árvores iguais, linha extra, arquivo extra e arquivo apagado.
+- Checagem de normalização com nomes diferentes de pacote e de entidade nas duas árvores.
+- Registro da suíte na lista oficial do runner, imediatamente após o cenário combinado, para manter o build padrão verde.
 - Resumo `ALL CHECKS PASSED` ao final.
 
-**Fica para a fase seguinte**: o registro da suíte no runner.
+**Fica para a fase seguinte**: a confirmação do registro, com as checagens de cobertura, de consistência e de contagens verdes.
 
-**Resultado mensurável**: 1 comparador; 4 de 4 checagens sintéticas verdes; 0 gerações de aplicação acionadas; build padrão verde.
+**Resultado mensurável**: 1 comparador; 4 de 4 checagens sintéticas verdes; 1 checagem de normalização verde; 0 gerações de aplicação acionadas; 1 suíte registrada; 0 suítes órfãs; build padrão verde.
 
 **Depende de**: `—`.
 
@@ -152,6 +153,7 @@ Regras do faseamento:
 
 - `src/test/archetype-post-generate/ParityOracleTest.groovy` com `normalizeText`, `snapshot`, `differences` e o bloco de checagens sintéticas.
 - Helpers `check(String name, boolean condition)` e fechamento com exceção quando houver falha.
+- Registro da suíte na lista oficial do runner, após o cenário combinado.
 
 **Passos técnicos**:
 
@@ -165,11 +167,13 @@ Regras do faseamento:
 8. Apagar um arquivo da árvore da direita e afirma `faltando na direita`.
 9. Acrescentar uma checagem com nomes de pacote e de entidade diferentes nas duas árvores e afirma lista vazia.
 10. Imprimir `ALL CHECKS PASSED` quando nenhuma checagem falhar; lançar exceção caso contrário.
+11. Acrescentar `"src/test/archetype-post-generate/ParityOracleTest.groovy"` após `CombinedScenarioTest.groovy` na lista `suites` do runner.
+12. Rodar `mvn -B clean test` e conferir 54/54 suítes no resumo.
 
 **Dados e contratos**:
 
 - [data-model.md](./data-model.md): `Slice`, `SnapshotEntry`, `Difference`, `DifferenceKind`.
-- [contracts/parity-oracle.md](./contracts/parity-oracle.md): seções 4 e 6.
+- [contracts/parity-oracle.md](./contracts/parity-oracle.md): seções 4, 5 e 6.
 - [quickstart.md](./quickstart.md): cenário 1.
 
 **Aceite**:
@@ -177,13 +181,15 @@ Regras do faseamento:
 - Duas árvores iguais passam sem diferenças.
 - Cada uma das três mutações sintéticas é detetada com o rótulo correto.
 - Nomes diferentes de pacote base, pacote da entidade ou entidade não geram diferença.
+- A suíte aparece exatamente 1 vez na lista oficial; a checagem de cobertura passa.
 - `mvn -B clean test` passa e imprime `ALL CHECKS PASSED`.
 - Nenhuma geração de aplicação é acionada.
 
 **Validação**:
 
 - Rodar `mvn -B clean test`.
-- Conferir as quatro checagens e o resumo no log.
+- Conferir as quatro checagens, a checagem de normalização e o resumo no log.
+- Conferir 54/54 suítes no resumo do runner.
 - Conferir que o log não contém chamada de geração Maven.
 
 **Riscos**:
@@ -191,39 +197,41 @@ Regras do faseamento:
 - Substituição em ordem errada deixa barras órfãs: mitigada pela ordem do mais longo para o mais curto e pela checagem de nomes diferentes.
 - Texto lido com codificação errada gera diferença falsa: mitigada pela leitura explícita em UTF-8.
 - Checagem que aprova por omissão: mitigada pelo caso de mutação obrigatório.
+- Registro esquecido: a checagem de cobertura falha; mitigada por registrar a suíte na mesma fase em que o arquivo é criado.
 
 ## Fase 2 — Registro da Suíte no Runner
 
-**Objetivo**: a suíte nova passa a ser executada pelo runner, aparece no build padrão e é contada pelas checagens de cobertura (verificação de que toda suíte está registrada e todo arquivo está coberto) e de consistência.
+**Objetivo**: confirmar que a suíte nova está registrada, é executada pelo runner, aparece no build padrão e é contada pelas checagens de cobertura (verificação de que toda suíte está registrada e todo arquivo está coberto) e de consistência.
 
 **Entra**:
 
-- Inclusão da suíte na lista oficial do runner, imediatamente após o cenário combinado.
-- Execução da suíte no build padrão (ela imprime a dispensa do modo real nesta fase).
+- Confirmação da suíte na lista oficial do runner, registrada na Fase 1, imediatamente após o cenário combinado.
+- Execução da suíte no build padrão (ela roda as checagens sintéticas nesta fase).
 - Checagens de cobertura e de consistência do README verdes sem alteração do README.
+- Contagem de 54 suítes confirmada no resumo do runner.
 
 **Fica para a fase seguinte**: a comparação real das duas gerações.
 
-**Resultado mensurável**: 1 suíte registrada; 0 suítes órfãs; cobertura e consistência verdes; o resumo do build padrão inclui a suíte nova.
+**Resultado mensurável**: 1 suíte registrada e confirmada; 0 suítes órfãs; cobertura e consistência verdes; o resumo do build padrão inclui a suíte nova.
 
 **Depende de**: Fase 1.
 
 **Fronteiras técnicas**:
 
-- O registro é uma linha na lista `suites` de `src/test/groovy/run-archetype-post-generate-tests.groovy`, logo após `CombinedScenarioTest.groovy`.
-- `CoverageRegistryTest` amarra suítes, arquivos e runner; a suíte nova entra nos dois lados da amarração sem alterar a regra.
+- O registro foi feito na Fase 1; a Fase 2 confere a linha na lista `suites` de `src/test/groovy/run-archetype-post-generate-tests.groovy`, logo após `CombinedScenarioTest.groovy`.
+- `CoverageRegistryTest` amarra suítes, arquivos e runner; a Fase 2 confirma que a suíte nova está nos dois lados da amarração sem alterar a regra.
 - `ReadmeConsistencyTest` continua proibindo menções antecipadas de documentação; o README não muda.
-- Nenhuma contagem fixa de suítes é removida; ela é atualizada para 54.
+- Nenhuma contagem fixa de suítes é removida; a contagem 54 é confirmada.
 
 **Entregáveis**:
 
-- Registro no runner.
+- Confirmação do registro no runner.
 - Ajuste das contagens verificadas pelas checagens de cobertura e de consistência, quando expressas como número.
 
 **Passos técnicos**:
 
-1. Acrescentar `"src/test/archetype-post-generate/ParityOracleTest.groovy"` após `CombinedScenarioTest.groovy` na lista `suites`.
-2. Rodar `mvn -B clean test` e ler as falhas das checagens de cobertura e de consistência.
+1. Conferir 1 ocorrência de `"src/test/archetype-post-generate/ParityOracleTest.groovy"` após `CombinedScenarioTest.groovy` na lista `suites`.
+2. Rodar `mvn -B clean test` e conferir as checagens de cobertura e de consistência.
 3. Ajustar apenas as contagens do lado das checagens, preservando as regras: nenhuma verificação removida ou enfraquecida.
 4. Conferir o resumo final do runner com 54 suítes.
 
@@ -236,7 +244,8 @@ Regras do faseamento:
 - O registro aparece exatamente 1 vez na lista oficial, depois do cenário combinado.
 - As checagens de cobertura passam e encontram a suíte nova nos dois lados.
 - A checagem de consistência do README passa sem alteração do README.
-- O build padrão executa a suíte nova e imprime a dispensa do modo real.
+- O build padrão executa a suíte nova.
+- Nenhuma contagem é enfraquecida.
 
 **Validação**:
 
@@ -246,7 +255,7 @@ Regras do faseamento:
 
 **Riscos**:
 
-- Atualizar a contagem em um lado só quebra a amarração: mitigado por rodar a checagem de cobertura depois do registro.
+- Registro removido ou duplicado: a checagem de cobertura falha; mitigado por conferir 1 ocorrência antes de rodar o build.
 - A suíte nova imprimir algo que a checagem de consistência do README proíba: mitigada por manter o texto sem os termos proibidos.
 
 ## Fase 3 — Comparação Ponta a Ponta Opt-in
@@ -447,13 +456,14 @@ Regras do faseamento:
 | Artefato desatualizado no repositório local | Diferença falsa ou falta de arquivo | Instalar shell e parcial antes de rodar; mensagem no quickstart |
 | Nome de pacote ou entidade não normalizado | Diferença falsa em todos os arquivos | Normalização dos três nomes, na ordem do mais longo para o mais curto |
 | Build padrão ficar caro | Suíte cotidiana lenta | Guarda opt-in; só checagens sintéticas por padrão |
-| Comparador que aprova por omissão | Falsa confiança | Quatro checagens sintéticas e contraprova real |
+| Comparador que aprova por omissão | Falsa confiança | Quatro checagens sintéticas, checagem de normalização e contraprova real |
 | Contagem de 20 arquivos desatualizar | Ausência de arquivo passa | Lista fechada da fatia e falha quando a contagem ou o conteúdo divergir |
+| Registro da suíte esquecido na Fase 1 | Checagem de cobertura falha e o build fica vermelho | Registrar na mesma fase em que a suíte é criada; a Fase 2 confirma 1 ocorrência |
 | Passo de CI fora de ordem | Portão inválido | Ordem explícita no contrato |
 
 ## Constitution Check (reavaliação pós-desenho)
 
-O desenho não introduz opção, fileset, dependência, módulo ou template novo. A verificação usa o runner existente, respeita a nomenclatura `<Assunto>Test.groovy`, mantém a organização por funcionalidade e repete na CI o mesmo comando executado localmente. Nenhum princípio é violado; nenhuma justificativa de complexidade é necessária.
+O desenho não introduz opção, fileset, dependência, módulo ou template novo. A verificação usa o runner existente, respeita a nomenclatura `<Assunto>Test.groovy`, mantém a organização por funcionalidade e repete na CI o mesmo comando executado localmente. Os seis princípios da constitution ratificada (I–VI) continuam atendidos, a stack declarada não muda e nenhuma emenda é necessária; nenhuma justificativa de complexidade é requerida.
 
 ## Glossário
 
@@ -463,8 +473,8 @@ O desenho não introduz opção, fileset, dependência, módulo ou template novo
 | Fatia compartilhada | Conjunto de arquivos que os dois caminhos devem produzir iguais. | Summary; Fase 3 |
 | Shell | Estrutura inicial completa da aplicação. | Technical Context; Fase 3 |
 | Parcial | Gerador que acrescenta uma funcionalidade a uma aplicação já existente. | Technical Context; Fase 3 |
-| Suíte | Conjuntos de checagens automáticas; exemplo: um arquivo de verificação por assunto. | Technical Context; Fase 2 |
-| Runner | Programa que executa as suítes; exemplo: `run-archetype-post-generate-tests.groovy`. | Technical Context; Fase 2 |
+| Suíte | Conjuntos de checagens automáticas; exemplo: um arquivo de verificação por assunto. | Technical Context; Fases 1–2 |
+| Runner | Programa que executa as suítes; exemplo: `run-archetype-post-generate-tests.groovy`. | Technical Context; Fases 1–2 |
 | Fixture | Cenário de teste fixo com uma combinação de opções; exemplo: `entity-contract`. | Technical Context |
 | Opt-in | Modo ligado só quando alguém pede explicitamente. | Fase 3 |
 | Contraprova | Alteração artificial feita de propósito para provar que a verificação deteta erro. | Fase 4 |

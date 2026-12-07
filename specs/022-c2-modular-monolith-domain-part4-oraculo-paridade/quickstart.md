@@ -18,7 +18,7 @@ mvn -B -f feature-archetype/pom.xml clean install
 
 ## Cenário 1 — Build padrão sem geração
 
-Prova que o build diário continua barato e que a suíte nova está registrada.
+Prova que o build diário continua barato e que a suíte nova está registrada. O registro é feito na Fase 1; a Fase 2 apenas confirma o registro, a cobertura, a consistência e as contagens.
 
 ```powershell
 mvn -B clean test

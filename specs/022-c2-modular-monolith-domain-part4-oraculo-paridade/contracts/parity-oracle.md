@@ -124,6 +124,7 @@ Runner (`src/test/groovy/run-archetype-post-generate-tests.groovy`):
 
 - A suíte é registrada exatamente 1 vez.
 - A posição é imediatamente após `CombinedScenarioTest.groovy`.
+- O registro entra na Fase 1, junto com o arquivo; a Fase 2 confirma o registro, a cobertura, a consistência e as contagens.
 - A suíte roda no build padrão e imprime a dispensa do modo real.
 
 CI (`.github/workflows/ci.yml`):
