@@ -8,6 +8,14 @@
 
 **Input**: User description: "Remover o mecanismo opcional de autenticação JWT do archetype, incluindo flag, classes, chaves, configuração, dependências, fragmentos, testes e fixtures, preservando o exemplo administrativo e mantendo o build e as guardas de contagem verdes."
 
+## Clarifications
+
+### Session 2026-12-08
+
+- Q: A remoção do JWT deve incluir uma emenda formal à constitution do projeto? → A: B - Tratar como capacidade opcional, sem emenda, registrando o conflito como exceção consciente.
+- Q: Cada fase deve terminar com o build verde, ou as fases podem ser fatias de verificação que só fecham na Fase 6? → A: B - Fases de verificação; o build completo fecha na Fase 6.
+- Q: Quando o operador informar a flag JWT removida, a geração deve continuar sem JWT ou falhar com uma mensagem clara? → A: B - Continuar a geração e ignorar a flag; o módulo nasce sem JWT.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Fase 1 — Retirar o JWT do módulo gerado (Priority: P1)
@@ -31,7 +39,7 @@ Como mantenedor do archetype, quando removo o JWT do módulo gerado, quero que u
 **Acceptance Scenarios**:
 
 1. **Given** uma fixture sem JWT, **When** o módulo é gerado, **Then** a árvore não contém classes de autenticação, par de chaves, configuração de token ou dependência de segurança.
-2. **Given** um operador que informa a flag removida, **When** o módulo é gerado, **Then** a flag não reativa o JWT e o módulo continua sem os artefatos.
+2. **Given** um operador que informa a flag removida, **When** o módulo é gerado, **Then** a geração conclui e o módulo nasce sem os artefatos de JWT.
 3. **Given** o exemplo administrativo, **When** a árvore é inspecionada, **Then** `AdminCredentials` e os arquivos de credenciais administrativas continuam presentes.
 
 ---
@@ -99,16 +107,16 @@ Como mantenedor do archetype, quando removo o JWT da malha de testes, quero que 
 
 **Fica para a fase seguinte**: a documentação e o procedimento.
 
-**Resultado mensurável**: a malha tem 45 suítes; as 26 fixtures, incluindo `full`, passam sem JWT.
+**Resultado mensurável**: a malha tem 45 suítes e a matriz tem 26 fixtures; nenhuma suíte ou fixture exige JWT.
 
-**Independent Test**: executar a bateria de testes unitários e a bateria de integração; ambas devem passar com 45 suítes e 26 fixtures.
+**Independent Test**: inspecionar a malha e a matriz; a suíte de JWT não existe, as 26 fixtures estão íntegras e a fixture `full` está sem JWT.
 
-**Aceite**: as duas baterias passam sem JWT.
+**Aceite**: a malha e a matriz são inspecionadas com sucesso; a bateria completa é executada na Fase 6.
 
 **Acceptance Scenarios**:
 
 1. **Given** a malha de testes, **When** as suítes são contadas, **Then** existem 45 suítes e nenhuma delas é a suíte de JWT.
-2. **Given** as 26 fixtures, **When** a bateria de integração executa, **Then** todas passam e `full` não contém JWT.
+2. **Given** as 26 fixtures, **When** a matriz é inspecionada, **Then** todas estão sem JWT e `full` não contém JWT.
 3. **Given** uma guarda de contagem, **When** o catálogo e o pós-processador são inspecionados, **Then** os números 34, 17 e 61 são os esperados.
 
 ---
@@ -168,7 +176,7 @@ Como mantenedor do archetype, quando fecho a remoção, quero uma prova completa
 
 ### Edge Cases
 
-- **Flag removida informada pelo operador**: a geração não deve recriar JWT; a flag é desconhecida e não tem efeito.
+- **Flag removida informada pelo operador**: a geração continua e a flag é ignorada; o módulo nasce sem JWT e a flag não reativa a capacidade.
 - **Fixture `full`**: era a única com JWT ligado; deve continuar existindo como cenário sem JWT.
 - **Exemplo administrativo**: `AdminCredentials` é usado como tipo por outra fixture; não pode ser removido junto com o JWT.
 - **Renumeração de conjuntos**: os conjuntos de arquivos precisam ficar contíguos; os números de properties, variáveis e fragmentos podem manter lacunas.
@@ -182,7 +190,7 @@ Como mantenedor do archetype, quando fecho a remoção, quero uma prova completa
 
 - **FR-001**: The archetype MUST NOT declare a JWT activation flag in its catalog.
 - **FR-002**: A generated module MUST NOT contain authentication classes, a JWT key pair, JWT configuration keys, or security dependencies.
-- **FR-003**: Supplying the removed flag MUST NOT create or reactivate JWT artifacts.
+- **FR-003**: Supplying the removed flag MUST NOT create or reactivate JWT artifacts; generation MUST continue and the flag MUST be ignored.
 - **FR-004**: The catalog MUST expose 34 flags and 17 file sets.
 - **FR-005**: The file sets MUST remain contiguous and consistent with the catalog entities.
 - **FR-006**: The post-processor MUST contain 61 fragments and no JWT body, variable, or snippet fragment.
@@ -200,6 +208,8 @@ Como mantenedor do archetype, quando fecho a remoção, quero uma prova completa
 - **FR-018**: No dead file-set include, orphan catalog entity, or orphan test marker MAY remain.
 - **FR-019**: Historical specs, SQL demonstration scripts, non-JWT Docker secrets, roadmap, and the generated graph MUST remain untouched.
 - **FR-020**: The README security section MAY remain empty; no new security flag is introduced.
+- **FR-021**: The feature MUST record the constitution stack conflict as a conscious exception and MUST NOT amend the constitution in this delivery.
+- **FR-022**: Each phase MUST declare its own verification slice; the complete build MAY remain red until Phase 6.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -228,8 +238,9 @@ Como mantenedor do archetype, quando fecho a remoção, quero uma prova completa
 
 - The administrative credentials example is kept intentionally because another fixture uses it as a type example.
 - File sets are renumbered to keep the catalog sequence contiguous; properties, variables, and fragments keep their existing numbering gaps.
-- The execution plan treats the removal as one atomic block, but this specification is delivered in six phases for independent verification.
+- The removal is one atomic block; the six phases are verification slices, and the complete build closes only in Phase 6.
 - The four existing acceptance checks remain the gate: unit tests, install, integration tests, and installed-artifact verification.
 - The README security section may remain empty after the removal; no new security flag is introduced to fill it.
 - Historical specs, SQL demonstration scripts, non-JWT Docker secrets, roadmap text, and the generated graph are out of scope and remain untouched.
+- The removal is treated as an optional-capability removal; the conflict with the constitution stack clause is recorded as a conscious exception and does not generate an amendment in this delivery.
 - No new capability is added; the only product change is the removal of JWT and the update of its dependent artifacts.
