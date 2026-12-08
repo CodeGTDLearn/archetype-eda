@@ -40,6 +40,11 @@ jobs:
       - name: Combined end-to-end scenario (opt-in)
         run: mvn -B test "-Deda.combined=true"
 
+      # Parity oracle: compares the shared feature slice of the shell and the
+      # partial. It needs both archetypes installed by the steps above.
+      - name: Parity oracle (opt-in)
+        run: mvn -B test "-Deda.verify.parity=true"
+
       # The archetype:integration-test goal resolves the archetype from the
       # LOCAL REPOSITORY - so the artifact must be installed first (the first
       # step), otherwise the fixtures would validate a stale (or absent)

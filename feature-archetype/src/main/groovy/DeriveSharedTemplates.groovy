@@ -8,7 +8,7 @@
  *     do identificador e reescrita, o bloco de autenticacao e removido e o
  *     bloco final de acessorios padrao e removido.
  *   - A derivacao e textual, deterministica e nao renderiza Velocity.
- *   - A saida e limpa antes de escrever e o resultado termina em CRLF.
+ *   - A saida e limpa antes de escrever e preserva o termino (CRLF ou sem CRLF) do template do shell.
  *
  * Entrada de build: executada pelo groovy-maven-plugin (goal execute). Resolve
  * o modulo parcial, a origem e a saida pelas propriedades
@@ -208,6 +208,7 @@ def derive(File shellRoot, File outputRoot) {
 
     File entitySource = new File(shellRoot, ENTITY_RELATIVE)
     String entityText = new String(Files.readAllBytes(entitySource.toPath()), StandardCharsets.UTF_8)
+    boolean shellEndsWithCrlf = entityText.endsWith(CRLF)
     List<String> lines = splitTemplateLines(entityText)
 
     List<Integer> authStarts = lineIndexes(lines, MARKER_AUTH_START)
@@ -268,7 +269,7 @@ def derive(File shellRoot, File outputRoot) {
     }
 
     Set<Integer> removed = new HashSet<>()
-    (authStart..blankBefore).each { int index -> removed.add(index) }
+    (authStart..authEnd).each { int index -> removed.add(index) }
     (finalStart..finalEnd).each { int index -> removed.add(index) }
 
     List<String> derivedLines = []
@@ -277,7 +278,7 @@ def derive(File shellRoot, File outputRoot) {
             derivedLines.add(index == idGuard ? REPLACEMENT_ENTITY_GUARD : line)
         }
     }
-    String derivedText = derivedLines.join(CRLF) + CRLF
+    String derivedText = derivedLines.join(CRLF) + (shellEndsWithCrlf ? CRLF : '')
 
     [
             'private String username;',
@@ -295,9 +296,10 @@ def derive(File shellRoot, File outputRoot) {
                             "update contracts/derivation-contract.md before building the partial.")
         }
     }
-    if (!derivedText.endsWith(CRLF) || derivedText.endsWith(CRLF + CRLF)) {
+    boolean derivedEndsWithCrlf = derivedText.endsWith(CRLF)
+    if (derivedEndsWithCrlf != shellEndsWithCrlf || derivedText.endsWith(CRLF + CRLF)) {
         throw new IllegalStateException(
-                "Derived entity must end with exactly one CRLF in ${absolutePath(outputRoot)}.")
+                "Derived entity must preserve the shell template's trailing newline in ${absolutePath(outputRoot)}.")
     }
 
     deleteRecursively(outputRoot)
