@@ -53,7 +53,6 @@ List<String> suites = [
         "src/test/archetype-post-generate/BodyFunctionsTest.groovy",
         "src/test/archetype-post-generate/BodyVariablesTest.groovy",
         // snippets
-        "src/test/archetype-post-generate/SnippetAuthenticationTest.groovy",
         "src/test/archetype-post-generate/SnippetBindingExternalPropertiesTest.groovy",
         "src/test/archetype-post-generate/SnippetBindingExternalPropertiesTestTest.groovy",
         "src/test/archetype-post-generate/SnippetCpanelTest.groovy",

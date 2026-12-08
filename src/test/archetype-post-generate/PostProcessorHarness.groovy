@@ -25,7 +25,6 @@ class PostProcessorHarness {
             "body-06-path-src-main-variables.groovy",
             "body-07-path-src-test-variables.groovy",
             "body-08-path-logback-variables.groovy",
-            "body-09-path-security-variables.groovy",
             "body-10-binding-artifact-registry.groovy"
     ]
 

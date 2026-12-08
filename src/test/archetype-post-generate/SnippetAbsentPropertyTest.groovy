@@ -19,13 +19,10 @@ def check = { String n, boolean c -> if (c) { println "PASS: ${n}" } else { prin
 
 def snippetDir = new File("src/main/resources/META-INF/archetype_post_generate_snippets")
 def snippets = snippetDir.listFiles().findAll { it.isFile() && it.name.endsWith(".groovy") }.sort { it.name }*.name
-check("1.1 the post-processor has 20 snippets", snippets.size() == 20)
+check("1.1 the post-processor has 19 snippets", snippets.size() == 19)
 
 // Every artifact a snippet may touch.
 def artifacts = [
-        "src/main/java/it/pkg/myentity/config/authentication/MyEntitySecurityConfig.java",
-        "src/main/resources/security/appJwt.key",
-        "src/main/resources/security/appJwt.pub",
         "src/main/java/it/pkg/myentity/config/properties/ApplicationProperties.java",
         "src/main/java/it/pkg/myentity/config/properties/ApplicationPropertiesRecord.java",
         "src/main/java/it/pkg/myentity/config/properties/list_properties/ListObjects.java",

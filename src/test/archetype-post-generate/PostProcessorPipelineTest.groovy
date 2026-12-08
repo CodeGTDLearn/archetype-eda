@@ -23,7 +23,6 @@ def composed = new File("target/classes/META-INF/archetype-post-generate.groovy"
 check("1.1 the composed post-processor exists (process-resources ran)", composed.isFile())
 
 def baseFlags = [
-        enable_jwt_authentication: "false",
         enable_binding_external_properties: "false",
         enable_binding_external_properties_tests: "false",
         enable_default_binding_external_properties: "false",
@@ -62,8 +61,6 @@ contractSource.setText('{"entity_name":"Cliente","nome":"Maria Silva"}', "UTF-8"
 // ---------------------------------------------------------------------------
 File rootA = File.createTempDir("pipeline-full-", "")
 rootA.deleteOnExit()
-h.seed(rootA, "src/main/java/it/pkg/myentity/config/authentication/MyEntitySecurityConfig.java", "class X {}")
-h.seed(rootA, "src/main/resources/security/appJwt.key", "PRIVATE")
 
 Map flagsA = new LinkedHashMap<String, String>(baseFlags)
 flagsA.put("enable_folder_src_test_java", "true")
@@ -78,9 +75,6 @@ check("2.2 the GENERATOR persisted the contract",
         new File(rootA, "src/test/resources/contracts/contract.json").isFile())
 check("2.3 the GENERATOR wrote the enum",
         new File(rootA, "src/main/java/it/pkg/myentity/Status.java").isFile())
-check("2.4 the SNIPPET pruned the JWT artifacts",
-        !new File(rootA, "src/main/resources/security/appJwt.key").exists() &&
-                !new File(rootA, "src/main/java/it/pkg/myentity/config/authentication").exists())
 check("2.5 the FOOTER printed the report (the log flag reaches the binding)",
         outA.contains("POS-PROCESSOR") && outA.contains("ENDING"))
 check("2.6 the report mentions the generated enum",
@@ -118,7 +112,7 @@ check("4.2 the composed artifact carries the footer that prints the report",
 // ---------------------------------------------------------------------------
 String composedSource = composed.getText("UTF-8")
 int generatorPos = composedSource.indexOf("// GENERATOR-01-CONTRACT_ENUM_DEFINITIONS.GROOVY")
-int snippetPos = composedSource.indexOf("// SNIPPET-01-ENABLE_JWT_AUTHENTICATION.GROOVY")
+int snippetPos = composedSource.indexOf("// SNIPPET-02-ENABLE_BINDING_EXTERNAL_PROPERTIES.GROOVY")
 int footerPos = composedSource.indexOf("// BODY-11-FOOTER.GROOVY")
 int functionsPos = composedSource.indexOf("// BODY-12-FILE-FUNCTIONS.GROOVY")
 check("5.1 the composed artifact runs the generators before the snippets",

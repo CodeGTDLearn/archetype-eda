@@ -66,7 +66,6 @@ final List<String> SECTIONS = [
     "body-06-path-src-main-variables.groovy",      // 06: Paths de src/main/java e src/main/resources
     "body-07-path-src-test-variables.groovy",      // 07: Paths de src/test/java e src/test/resources
     "body-08-path-logback-variables.groovy",       // 08: Paths de logback-spring-config (appenders)
-    "body-09-path-security-variables.groovy",      // 09: Paths de security (appJwt.key/pub, folderJwtPath)
     "body-10-binding-artifact-registry.groovy",    // 10: inventário dos artefatos de binding (dados)
     "VARIABLES",                                        // (dinâmico) arquivos variables-*.groovy (ordem numérica)
     "GENERATORS",                                       // (dinâmico) arquivos generator-*.groovy (criam fontes Java)

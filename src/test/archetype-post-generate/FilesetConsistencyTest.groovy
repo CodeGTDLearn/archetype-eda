@@ -6,8 +6,8 @@
  *      silently left out of the generated project);
  *   B. every include matches at least one real file (no dead include).
  *
- * The second direction is the regression test for the app.key/app.pub vs
- * appJwt.key/appJwt.pub mismatch.
+ * The second direction is the regression test for a classpath key pointing
+ * at a file name that does not exist.
  */
 import java.util.regex.Pattern
 
@@ -63,16 +63,16 @@ descriptor.fileSets.fileSet.each { fs ->
     fileSets << [dir: dir, includes: incs, excludes: excs]
 }
 
-check("1.2 the catalog declares 18 fileSets", fileSets.size() == 18)
+check("1.2 the catalog declares 17 fileSets", fileSets.size() == 17)
 
 def files = []
 resourcesRoot.eachFileRecurse { File f ->
     if (f.isFile()) files << f.absolutePath.substring(resourcesRoot.absolutePath.length() + 1).replace('\\', '/')
 }
-check("1.3 the template tree has 122 files", files.size() == 122)
-check("1.4 the 18 fileset fragments exist (one per <fileSet>)",
+check("1.3 the template tree has 108 files", files.size() == 108)
+check("1.4 the 17 fileset fragments exist (one per <fileSet>)",
         filesetFragmentsDir.isDirectory() &&
-                filesetFragmentsDir.listFiles().findAll { it.name.endsWith(".xml") }.size() == 18)
+                filesetFragmentsDir.listFiles().findAll { it.name.endsWith(".xml") }.size() == 17)
 
 // ---------------------------------------------------------------------------
 // 1b) The fragments are NUMBERED: fileset-<NN>-<flag>[-<parte>].xml
@@ -104,14 +104,14 @@ def declaredEntities = []
 (aggregatorText =~ /<!ENTITY\s+(fileset-[A-Za-z0-9_.-]+)\s+SYSTEM\s+"([^"]+)">/).each { m ->
     declaredEntities << [name: m[1], path: m[2]]
 }
-check("1.7 the aggregator declares 18 fileset entities", declaredEntities.size() == 18)
+check("1.7 the aggregator declares 17 fileset entities", declaredEntities.size() == 17)
 
 // The <fileSets> references, in document order.
 def referencedEntities = []
 (aggregatorText =~ /&(fileset-[A-Za-z0-9_.-]+);/).each { m ->
     referencedEntities << m[1]
 }
-check("1.8 the <fileSets> block references 18 fileset entities", referencedEntities.size() == 18)
+check("1.8 the <fileSets> block references 17 fileset entities", referencedEntities.size() == 17)
 
 def nnOf = { String name ->
     def m = name =~ /^fileset-(\d{2})-/ 
@@ -175,16 +175,6 @@ fileSets.each { fs ->
     }
 }
 check("3.1 no dead fileSet include: ${deadIncludes}", deadIncludes.isEmpty())
-
-// ---------------------------------------------------------------------------
-// 4) JWT regression: the security fileSet includes the real key names
-// ---------------------------------------------------------------------------
-def securitySets = fileSets.findAll { it.dir == "src/main/resources/security" }
-check("4.1 the security directory is declared", securitySets.size() == 1)
-check("4.2 the security fileSet includes appJwt.key",
-        securitySets.size() == 1 && securitySets[0].includes.contains("appJwt.key"))
-check("4.3 the security fileSet includes appJwt.pub",
-        securitySets.size() == 1 && securitySets[0].includes.contains("appJwt.pub"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

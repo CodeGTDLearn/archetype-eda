@@ -1,8 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 
 <!DOCTYPE archetype-descriptor [
     <!ENTITY property-02-api_port SYSTEM "archetype_metadata_required_properties/property-02-api_port.xml">
-    <!ENTITY property-03-enable_jwt_authentication SYSTEM "archetype_metadata_required_properties/property-03-enable_jwt_authentication.xml">
     <!ENTITY property-04-enable_binding_external_properties_tests SYSTEM "archetype_metadata_required_properties/property-04-enable_binding_external_properties_tests.xml">
     <!ENTITY property-05-enable_binding_external_properties SYSTEM "archetype_metadata_required_properties/property-05-enable_binding_external_properties.xml">
     <!ENTITY property-06-enable_default_binding_external_properties SYSTEM "archetype_metadata_required_properties/property-06-enable_default_binding_external_properties.xml">
@@ -50,10 +49,9 @@
     <!ENTITY fileset-12-base-src-main-resources-properties SYSTEM "archetype_metadata_filesets/fileset-12-base-src-main-resources-properties.xml">
     <!ENTITY fileset-13-base-src-main-resources-protected-properties SYSTEM "archetype_metadata_filesets/fileset-13-base-src-main-resources-protected-properties.xml">
     <!ENTITY fileset-14-base-src-main-resources-db-scripts SYSTEM "archetype_metadata_filesets/fileset-14-base-src-main-resources-db-scripts.xml">
-    <!ENTITY fileset-15-enable_jwt_authentication SYSTEM "archetype_metadata_filesets/fileset-15-enable_jwt_authentication.xml">
-    <!ENTITY fileset-16-enable_folder_src_test_java-src-test-java SYSTEM "archetype_metadata_filesets/fileset-16-enable_folder_src_test_java-src-test-java.xml">
-    <!ENTITY fileset-17-enable_folder_src_test_java-src-test-resources SYSTEM "archetype_metadata_filesets/fileset-17-enable_folder_src_test_java-src-test-resources.xml">
-    <!ENTITY fileset-18-enable_folder_src_test_java-src-test-resources-properties SYSTEM "archetype_metadata_filesets/fileset-18-enable_folder_src_test_java-src-test-resources-properties.xml">
+    <!ENTITY fileset-15-enable_folder_src_test_java-src-test-java SYSTEM "archetype_metadata_filesets/fileset-15-enable_folder_src_test_java-src-test-java.xml">
+    <!ENTITY fileset-16-enable_folder_src_test_java-src-test-resources SYSTEM "archetype_metadata_filesets/fileset-16-enable_folder_src_test_java-src-test-resources.xml">
+    <!ENTITY fileset-17-enable_folder_src_test_java-src-test-resources-properties SYSTEM "archetype_metadata_filesets/fileset-17-enable_folder_src_test_java-src-test-resources-properties.xml">
 ]>
 
 <archetype-descriptor
@@ -65,7 +63,6 @@
 
     <requiredProperties>
         &property-02-api_port;
-        &property-03-enable_jwt_authentication;
         &property-04-enable_binding_external_properties_tests;
         &property-05-enable_binding_external_properties;
         &property-06-enable_default_binding_external_properties;
@@ -116,9 +113,8 @@
         &fileset-12-base-src-main-resources-properties;
         &fileset-13-base-src-main-resources-protected-properties;
         &fileset-14-base-src-main-resources-db-scripts;
-        &fileset-15-enable_jwt_authentication;
-        &fileset-16-enable_folder_src_test_java-src-test-java;
-        &fileset-17-enable_folder_src_test_java-src-test-resources;
-        &fileset-18-enable_folder_src_test_java-src-test-resources-properties;
+        &fileset-15-enable_folder_src_test_java-src-test-java;
+        &fileset-16-enable_folder_src_test_java-src-test-resources;
+        &fileset-17-enable_folder_src_test_java-src-test-resources-properties;
     </fileSets>
 </archetype-descriptor>

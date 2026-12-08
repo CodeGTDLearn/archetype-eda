@@ -7,7 +7,7 @@ import java.nio.file.Path
 def body = new File("src/main/resources/META-INF/archetype_post_generate_body")
 def files = ["body-03-logging-variables.groovy", "body-04-global-variables.groovy", "body-05-path-root-variables.groovy",
              "body-06-path-src-main-variables.groovy", "body-07-path-src-test-variables.groovy",
-             "body-08-path-logback-variables.groovy", "body-09-path-security-variables.groovy"]
+             "body-08-path-logback-variables.groovy"]
 def source = files.collect { new File(body, it).getText("UTF-8") }.join("\n")
 
 int failures = 0
@@ -24,8 +24,7 @@ binding.setVariable("request", [outputDirectory: root.parentFile.absolutePath, a
 binding.setVariable("properties", properties)
 def names = ["projectRootFolder", "srcMainJava", "srcMainJavaEntityFolder", "srcMainResources",
              "srcMainResourcesProperties", "srcTestJava", "srcTestResources",
-             "srcTestJavaEntityConfigPropertiesFolder", "filePathAppKey", "filePathAppPub",
-             "folderJwtPath", "logbackAppenderSmtpPathFile", "logbackAppenderRolFilePathFile",
+             "srcTestJavaEntityConfigPropertiesFolder", "logbackAppenderSmtpPathFile", "logbackAppenderRolFilePathFile",
              "rootGitIgnoreFile", "rootGitFolder", "rootDockerFolder", "rootELKFolder", "log_text"]
 def capture = "captured = [" + names.collect { "${it}: ${it}" }.join(", ") + "]"
 new GroovyShell(binding).evaluate(source + "\n" + capture)
@@ -42,9 +41,6 @@ check("1.6 srcTestJava", eq("srcTestJava", "${root.absolutePath}/src/test/java")
 check("1.7 srcTestResources", eq("srcTestResources", "${root.absolutePath}/src/test/resources"))
 check("1.8 srcTestJavaEntityConfigPropertiesFolder",
         eq("srcTestJavaEntityConfigPropertiesFolder", "${root.absolutePath}/src/test/java/myentity/config/properties"))
-check("1.9 the JWT key path lives under security/", eq("filePathAppKey", "${root.absolutePath}/src/main/resources/security/appJwt.key"))
-check("1.10 the JWT pub path lives under security/", eq("filePathAppPub", "${root.absolutePath}/src/main/resources/security/appJwt.pub"))
-check("1.11 folderJwtPath", eq("folderJwtPath", "${root.absolutePath}/src/main/java/it/pkg/myentity/config/authentication"))
 check("1.12 logback smtp appender path", eq("logbackAppenderSmtpPathFile", "${root.absolutePath}/src/main/resources/logback-spring-config/appender-smtp-email.xml"))
 check("1.13 logback rolling-file appender path", eq("logbackAppenderRolFilePathFile", "${root.absolutePath}/src/main/resources/logback-spring-config/appender-rolfile-file.xml"))
 check("1.14 rootGitIgnoreFile points to the generated 'gitignore'", eq("rootGitIgnoreFile", "${root.absolutePath}/gitignore"))

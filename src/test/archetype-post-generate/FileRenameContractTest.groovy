@@ -8,7 +8,7 @@
  * anti-drift guard for the 13 old names. The README is updated in Phase 5 and
  * is validated by the feature checklist there, not by this suite.
  *
- * The catalog invariants (35 properties / 18 filesets) are also preserved.
+ * The catalog invariants (34 properties / 17 filesets) are also preserved.
  */
 def procedure = new File("src/main/resources/llm-maven-flags-inference")
 def r03 = new File(procedure, "03-regras-de-formacao-do-contrato")
@@ -143,10 +143,10 @@ check("4.1 no old procedure name or folder in the operational corpus: ${hits}", 
 // 5. Catalog invariants
 // ---------------------------------------------------------------------------
 def catalogText = catalog.isFile() ? catalog.getText("UTF-8") : ""
-check("5.1 catalog carries 35 required properties: ${(catalogText =~ /<requiredProperty\s+key=/).count}",
-        (catalogText =~ /<requiredProperty\s+key=/).count == 35)
-check("5.2 catalog carries 18 filesets: ${(catalogText =~ /<fileSet\s/).count}",
-        (catalogText =~ /<fileSet\s/).count == 18)
+check("5.1 catalog carries 34 required properties: ${(catalogText =~ /<requiredProperty\s+key=/).count}",
+        (catalogText =~ /<requiredProperty\s+key=/).count == 34)
+check("5.2 catalog carries 17 filesets: ${(catalogText =~ /<fileSet\s/).count}",
+        (catalogText =~ /<fileSet\s/).count == 17)
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

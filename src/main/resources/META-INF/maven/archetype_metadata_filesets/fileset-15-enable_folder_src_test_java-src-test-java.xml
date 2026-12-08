@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-16-ENABLE_FOLDER_SRC_TEST_JAVA-SRC_TEST_JAVA.XML _______ -->
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- FILESET-15-ENABLE_FOLDER_SRC_TEST_JAVA-SRC_TEST_JAVA.XML -->
 <!-- SRC\TEST -->
 <fileSet filtered="true" encoding="UTF-8">
     <directory>src/test/java</directory>
