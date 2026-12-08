@@ -38,7 +38,7 @@ MODE: PHASED
 | Fase 4 | Abrir a seção do sistema no README | US4 | P4 | Phase 6 | Fase 3 | Sem testes novos; validar pela leitura do README |
 | Fase 5 | Documentar arquitetura, contrato e fonte única | US5 | P5 | Phase 7 | Fase 4 | Sem testes novos; validar pela leitura do README |
 | Fase 6 | Documentar oráculo, limites, testes e CI | US6 | P6 | Phase 8 | Fase 5 | Sem testes novos; validar pela leitura do README |
-| Fase 7 | Guarda anti-drift da nova seção | US7 | P7 | Phase 9 | Fase 6 | Acrescentar o bloco 3.10 em `ReadmeConsistencyTest.groovy` com 11 checagens |
+| Fase 7 | Guarda anti-drift da nova seção | US7 | P7 | Phase 9 | Fase 6 | Acrescentar o bloco 3.10 em `ReadmeConsistencyTest.groovy` com 12 checagens |
 
 FASEAMENTO: DETECTADO (7 fases, via plano (tabela))
 
@@ -180,8 +180,8 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 ### Implementation for User Story 6
 
-- [ ] T021 [US6] Escrever a subseção 8 (oráculo de paridade) em `README.md` com `oráculo de paridade`, `20 arquivos`, `4 classes principais`, `15 arquivos de contrato`, `1 contrato JSON`, a normalização de `pacote base`, `entity_package_name` e `entity_name`, os três rótulos, `-Deda.verify.parity=true`, `opt-in`, `não é produção` e `não compara o app inteiro`; citar `data-model.md` (`ParityOracle`).
-- [ ] T022 [US6] Escrever a subseção 9 (limites e não-objetivos) em `README.md` com `C1`, `migração`, `uma funcionalidade por execução`, `3 peças de autenticação`, `POM mínimo`, `múltiplas funcionalidades` e `byte a byte`; citar `data-model.md` (`Limit`).
+- [ ] T021 [US6] Escrever a subseção 8 (oráculo de paridade) em `README.md` com `oráculo de paridade`, `20 arquivos`, `4 classes principais`, `15 arquivos de contrato`, `1 contrato JSON`, a normalização de `pacote base`, `entity_package_name` e `entity_name`, os três rótulos, `-Deda.verify.parity=true`, `opt-in`, `não é produção` e `não compara o app inteiro`; citar `contracts/readme-system-section.md` (seção 8).
+- [ ] T022 [US6] Escrever a subseção 9 (limites e não-objetivos) em `README.md` com `C1`, `migração`, `uma funcionalidade por execução`, `3 peças de autenticação`, `POM mínimo`, `múltiplas funcionalidades` e `byte a byte`; citar `contracts/readme-system-section.md` (seção 9).
 - [ ] T023 [US6] Escrever a subseção 10 (testes e CI) em `README.md` com os seis comandos do pipeline e o link para `#testabilidade-como-rodar-maven`.
 - [ ] T024 [US6] Escrever a subseção 11 (para se aprofundar) em `README.md` com links para `#modularizacao-da-aplicacao`, `#archetype-parcial`, `#testabilidade`, `#flags-do-mvn-archetype-generate` e `#instalacao`.
 - [ ] T025 [US6] Substituir a subseção `CI (GitHub Actions)` de `README.md:2258-2265` para descrever os seis passos atuais, na ordem do `.github/workflows/ci.yml`, sem publicar contagens de suítes, checks ou fixtures.
@@ -195,16 +195,16 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Os prompts abai
 
 **Goal**: Impedir que a nova seção e o pipeline de CI desapareçam ou divirjam sem falhar o build.
 
-**Independent Test**: Rodar o build e conferir que as 11 checagens novas passam; remover um token obrigatório de uma cópia da seção e conferir que a checagem correspondente falha; restaurar o README.
+**Independent Test**: Rodar o build e conferir que as 12 checagens novas passam; remover um token obrigatório de uma cópia da seção e conferir que a checagem correspondente falha; restaurar o README.
 
 ### Implementation for User Story 7
 
-- [ ] T027 [US7] Inserir em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy`, antes do `println ""` final, os recortes `systemStart`/`systemEnd`/`system` e `ciStart`/`ciEnd`/`ciSection`, e as checagens 3.10.1 a 3.10.5; citar `contracts/readme-consistency-checks.md` (seção 3) e `data-model.md` (`ConsistencyCheck`, `CheckScope`).
-- [ ] T028 [US7] Acrescentar em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` as checagens 3.10.6 a 3.10.11, incluindo o oráculo, os limites, o exemplo, o catálogo, os seis comandos da CI e a distinção teste/produção.
-- [ ] T029 [US7] Validar a Fase 7 com `mvn -B clean test`, conferir 54/54 suítes e `PASS: 3.10.1` até `PASS: 3.10.11` no log.
-- [ ] T030 [US7] Fazer a contraprova da guarda: copiar `README.md` para `target/README.backup`, remover "oráculo de paridade", rodar `mvn -B test` e conferir a falha do check 3.10.6; restaurar o README e rodar `mvn -B clean test`.
+- [ ] T027 [US7] Inserir em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy`, antes do `println ""` final, os recortes `systemStart`/`systemEnd`/`system` e `ciStart`/`ciEnd`/`ciSection`, e as checagens 3.10.1 a 3.10.5; citar `contracts/readme-consistency-checks.md` (seção 3) e `data-model.md` (`ConsistencyCheck`; o campo `scope`).
+- [ ] T028 [US7] Acrescentar em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` as checagens 3.10.6 a 3.10.12, incluindo o oráculo, os limites, o exemplo, o catálogo, os seis comandos da CI em ordem crescente (3.10.10), a distinção teste/produção e a existência das âncoras citadas (3.10.12).
+- [ ] T029 [US7] Validar a Fase 7 com `mvn -B clean test`, conferir 54/54 suítes e `PASS: 3.10.1` até `PASS: 3.10.12` no log.
+- [ ] T030 [US7] Fazer a contraprova da guarda: copiar `README.md` para `target/README.backup`, remover "oráculo de paridade", rodar `mvn -B test` e conferir a falha do check 3.10.6; restaurar o README, remover o link `#instalacao`, rodar de novo e conferir a falha do check 3.10.12; restaurar e rodar `mvn -B clean test`.
 
-**Checkpoint**: As 11 checagens anti-drift passam e falham quando um token obrigatório desaparece.
+**Checkpoint**: As 12 checagens anti-drift passam e falham quando um token obrigatório desaparece.
 
 ---
 

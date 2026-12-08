@@ -208,23 +208,23 @@ Como mantenedor do gerador, quando a nova seção ou a seção de CI for alterad
 
 **Why this priority**: é a fase de fechamento. Sem a guarda, a seção pode desaparecer ou divergir sem que o build perceba.
 
-**Independent Test**: rodar o build e conferir que as 11 checagens novas passam; remover um token obrigatório de uma cópia da seção e conferir que a checagem correspondente falha; restaurar o README.
+**Independent Test**: rodar o build e conferir que as 12 checagens novas passam; remover um token obrigatório de uma cópia da seção e conferir que a checagem correspondente falha; restaurar o README.
 
 **Objetivo**: impedir que a nova seção e o pipeline de CI desapareçam ou divirjam sem falhar o build.
 
 **O que entra**:
 
-- 11 checagens novas para a seção, as duas rotas, o contrato, a fonte única, a guarda, o oráculo, os limites, o exemplo, o catálogo, os seis comandos e a distinção entre teste e produção.
+- 12 checagens novas para a seção, as duas rotas, o contrato, a fonte única, a guarda, o oráculo, os limites, o exemplo, o catálogo, os seis comandos em ordem, a distinção entre teste e produção e a existência das âncoras citadas.
 
 **O que fica para a fase seguinte**: não há fase seguinte; esta é a fase de fechamento.
 
-**Resultado mensurável**: 11 checagens novas; 0 falhas; 0 contagens fixas; build verde.
+**Resultado mensurável**: 12 checagens novas; 0 falhas; 0 contagens fixas; build verde.
 
-**Aceite**: o build passa; as 11 checagens passam; remover um token obrigatório faz a checagem correspondente falhar; nenhuma verificação existente é enfraquecida.
+**Aceite**: o build passa; as 12 checagens passam; remover um token obrigatório faz a checagem correspondente falhar; nenhuma verificação existente é enfraquecida.
 
 **Acceptance Scenarios**:
 
-1. **Given** a seção completa, **When** o build roda, **Then** as 11 checagens passam.
+1. **Given** a seção completa, **When** o build roda, **Then** as 12 checagens passam.
 2. **Given** a seção sem um token obrigatório, **When** a checagem correspondente roda, **Then** ela falha.
 3. **Given** as verificações existentes, **When** a nova guarda é instalada, **Then** nenhuma delas é enfraquecida.
 
@@ -270,11 +270,11 @@ Como mantenedor do gerador, quando a nova seção ou a seção de CI for alterad
 - **FR-017**: A checagem de consistência MUST proibir contagens fixas de pastas, suítes, checks e fixtures.
 - **FR-018**: O README MUST NOT publicar contagens fixas de pastas, suítes, checks ou fixtures.
 - **FR-019**: A seção de CI do README MUST listar os seis passos atuais, na ordem correta.
-- **FR-020**: A checagem de consistência MUST guardar os tópicos obrigatórios da nova seção e os seis passos de CI com 11 checagens.
+- **FR-020**: A checagem de consistência MUST guardar os tópicos obrigatórios da nova seção e os seis passos de CI com 12 checagens.
 - **FR-021**: Nenhum código de produção, catálogo, opção, fileset ou comportamento do gerador MUST mudar.
 - **FR-022**: A documentação histórica MUST permanecer inalterada.
 - **FR-023**: Nenhum projeto já gerado MUST ser migrado ou alterado.
-- **FR-024**: A nova seção MUST ser coerente com as seções existentes de modularização, Archetype Parcial, testabilidade, flags e instalação, sem contradizê-las.
+- **FR-024**: A nova seção MUST citar apenas âncoras que existem no README (`id="..."`) e MUST NOT citar o caminho antigo do contrato; a conferência é feita pelas checagens 3.10.12 e 3.9.9.
 - **FR-025**: A guarda anti-drift MUST falhar quando um token obrigatório da seção ou da CI for removido.
 - **FR-026**: O build MUST permanecer verde em todas as fases.
 
@@ -284,17 +284,17 @@ Como mantenedor do gerador, quando a nova seção ou a seção de CI for alterad
 - **Checagem de consistência**: verificação automática que compara o README com as regras de documentação e falha quando um tópico obrigatório desaparece.
 - **Pipeline de CI**: sequência de seis passos que instala o shell, instala o parcial, roda o cenário combinado, roda o oráculo, roda as fixtures e valida o JAR instalado.
 - **Exemplo Cliente → Produto**: cenário didático em que o shell cria `Cliente` e o parcial acrescenta `Produto` ao mesmo app.
-- **Guarda anti-drift**: 11 checagens que impedem a remoção silenciosa de tópicos obrigatórios da seção e da CI.
+- **Guarda anti-drift**: 12 checagens que impedem a remoção silenciosa de tópicos obrigatórios da seção e da CI.
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
 - **SC-001**: 1 nova seção no README, 1 item no índice, 1 diagrama e 1 exemplo Cliente → Produto.
-- **SC-002**: 0 contradições entre o README e o comportamento atual do sistema.
+- **SC-002**: 0 caminhos antigos de contrato e 0 âncoras citadas inexistentes no README; a conferência é feita pelas checagens 3.9.9 e 3.10.12.
 - **SC-003**: 6 passos de CI publicados na ordem correta; 0 passos antigos ou faltantes.
 - **SC-004**: 0 contagens fixas de pastas, suítes, checks ou fixtures no README.
-- **SC-005**: 11 checagens anti-drift verdes; 0 tópicos obrigatórios sem guarda.
+- **SC-005**: 12 checagens anti-drift verdes; 0 tópicos obrigatórios sem guarda.
 - **SC-006**: 0 mudanças em código de produção, catálogo, opções, filesets ou comportamento.
 - **SC-007**: 0 alterações na documentação histórica.
 - **SC-008**: 0 menções a "Fase 3" no README; "Fase 4" e "oráculo de paridade" permitidos.

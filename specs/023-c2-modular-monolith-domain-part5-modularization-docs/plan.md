@@ -30,7 +30,7 @@ A implementação é dividida em 7 fases: três de compatibilidade do teste e do
 
 **Constraints**: nenhuma opção nova; catálogo com 35 opções e 18 filesets no shell e 9 opções e 2 filesets no parcial; nenhuma migração; documentação histórica inalterada; nenhum código de produção, catálogo, opção, fileset ou comportamento muda; o README não publica contagens fixas de pastas, suítes, checks ou fixtures. Fontes: `spec.md` (FR-012, FR-017 a FR-023), `.specify/memory/constitution.md`.
 
-**Scale/Scope**: 7 fases; 1 seção nova no README; 1 item no índice; 11 checagens anti-drift; 2 mudanças na checagem de consistência; 1 seção de CI atualizada; 0 dependências novas. Fontes: `spec.md` (SC-001 a SC-011).
+**Scale/Scope**: 7 fases; 1 seção nova no README; 1 item no índice; 12 checagens anti-drift; 2 mudanças na checagem de consistência; 1 seção de CI atualizada; 0 dependências novas. Fontes: `spec.md` (SC-001 a SC-011).
 
 **Arquitetura e convenções**: uma única seção por assunto no README, com âncora `name` e `href="#indice"`; âncoras em kebab-case; testes Groovy planos em `src/test/archetype-post-generate/`; nomes `*Test.groovy`; contagens nunca publicadas no README. Paradigma: HÍBRIDO (scripts Groovy procedurais, classes Groovy e templates Java orientados a objeto). Fontes: `README.md:1-160`, `README.md:2258-2265`, `ReadmeConsistencyTest.groovy:1-393`.
 
@@ -88,7 +88,7 @@ src/test/archetype-post-generate/
 
 > **Preenchido apenas se o Constitution Check tiver violações a justificar.**
 
-Nenhuma violação de princípio foi identificada. A feature não introduz dependência, opção, fileset ou módulo novo; a complexidade acrescentada é uma seção de documentação e 11 checagens anti-drift na suíte existente.
+Nenhuma violação de princípio foi identificada. A feature não introduz dependência, opção, fileset ou módulo novo; a complexidade acrescentada é uma seção de documentação e 12 checagens anti-drift na suíte existente.
 
 ## Faseamento
 
@@ -102,7 +102,7 @@ FASEAMENTO: DETECTADO (7 fases, via plano (tabela))
 | Fase 4 | Abrir a seção do sistema no README | US4 | P4 | Fase 3 | Sem testes novos; validar pela leitura do README |
 | Fase 5 | Documentar arquitetura, contrato e fonte única | US5 | P5 | Fase 4 | Sem testes novos; validar pela leitura do README |
 | Fase 6 | Documentar oráculo, limites, testes e CI | US6 | P6 | Fase 5 | Sem testes novos; validar pela leitura do README |
-| Fase 7 | Guarda anti-drift da nova seção | US7 | P7 | Fase 6 | Acrescentar o bloco 3.10 em `ReadmeConsistencyTest.groovy` com 11 checagens |
+| Fase 7 | Guarda anti-drift da nova seção | US7 | P7 | Fase 6 | Acrescentar o bloco 3.10 em `ReadmeConsistencyTest.groovy` com 12 checagens |
 
 Regras do faseamento:
 
@@ -215,7 +215,7 @@ Regras do faseamento:
 **Dados e contratos**:
 
 - [contracts/readme-system-section.md](./contracts/readme-system-section.md): seção 0 (mapa).
-- [data-model.md](./data-model.md): `TimelineFixtureLine`.
+- [contracts/readme-system-section.md](./contracts/readme-system-section.md): seção 0 (mapa).
 - [quickstart.md](./quickstart.md): cenário 2.
 
 **Aceite**:
@@ -414,7 +414,7 @@ Regras do faseamento:
 **Dados e contratos**:
 
 - [contracts/readme-system-section.md](./contracts/readme-system-section.md): seções 4–7.
-- [data-model.md](./data-model.md): `Subsection`, `ContractPath`, `SourceSingle`.
+- [data-model.md](./data-model.md): `Subsection`, `ReadmeSystemSection`.
 - [quickstart.md](./quickstart.md): cenário 5.
 
 **Aceite**:
@@ -486,7 +486,8 @@ Regras do faseamento:
 **Dados e contratos**:
 
 - [contracts/readme-system-section.md](./contracts/readme-system-section.md): seções 8–11 e contrato de CI.
-- [data-model.md](./data-model.md): `ParityOracle`, `CiPipeline`, `Limit`.
+- [data-model.md](./data-model.md): `Subsection`, `CiPipeline`.
+- [contracts/readme-system-section.md](./contracts/readme-system-section.md): seções 8 e 9.
 - [quickstart.md](./quickstart.md): cenário 6.
 
 **Aceite**:
@@ -515,13 +516,13 @@ Regras do faseamento:
 
 **Entra**:
 
-- Bloco 3.10 em `ReadmeConsistencyTest.groovy` com 11 checagens.
+- Bloco 3.10 em `ReadmeConsistencyTest.groovy` com 12 checagens.
 - Recorte da seção por âncoras e recorte da seção de CI.
 - Checagens de tópicos, exemplo, catálogo, seis comandos e distinção teste/produção.
 
 **Fica para a fase seguinte**: não há fase seguinte; esta é a fase de fechamento.
 
-**Resultado mensurável**: 11 checagens novas; 0 falhas; 0 contagens fixas; build verde.
+**Resultado mensurável**: 12 checagens novas; 0 falhas; 0 contagens fixas; build verde.
 
 **Depende de**: Fase 6.
 
@@ -529,12 +530,12 @@ Regras do faseamento:
 
 - O recorte da seção vai da âncora `sistema-de-modularizacao-c2` até a âncora `acrescentando-novas-flags`.
 - O recorte da CI vai da âncora `testabilidade-como-rodar-maven` até a âncora `testabilidade-verify-groovy-o-hook-pos-build`.
-- As checagens 3.10.1–3.10.11 usam `contains` de tokens estáveis, sem números de linha.
+- As checagens 3.10.1–3.10.12 usam `contains` de tokens estáveis, sem números de linha; a 3.10.10 compara as posições e a 3.10.12 compara as âncoras com os `id="..."` do README.
 - Nenhuma checagem existente é removida ou enfraquecida.
 
 **Entregáveis**:
 
-- `ReadmeConsistencyTest.groovy` com o bloco 3.10 e as 11 checagens.
+- `ReadmeConsistencyTest.groovy` com o bloco 3.10 e as 12 checagens.
 
 **Passos técnicos**:
 
@@ -550,19 +551,19 @@ Regras do faseamento:
 10. Acrescentar 3.10.8 para o exemplo Cliente → Produto.
 11. Acrescentar 3.10.9 para o catálogo.
 12. Acrescentar 3.10.10 para os seis comandos da CI.
-13. Acrescentar 3.10.11 para a distinção teste/produção.
-14. Rodar `mvn -B clean test` e conferir 54/54 suítes e as 11 checagens.
+13. Acrescentar 3.10.11 para a distinção teste/produção e 3.10.12 para a existência das âncoras citadas.
+14. Rodar `mvn -B clean test` e conferir 54/54 suítes e as 12 checagens.
 15. Fazer uma contraprova: remover um token de uma cópia do README, rodar o teste e conferir a falha; restaurar o README.
 
 **Dados e contratos**:
 
 - [contracts/readme-consistency-checks.md](./contracts/readme-consistency-checks.md): seção 3.
-- [data-model.md](./data-model.md): `ConsistencyCheck`, `CheckScope`.
+- [data-model.md](./data-model.md): `ConsistencyCheck`; o campo `scope`.
 - [quickstart.md](./quickstart.md): cenário 7.
 
 **Aceite**:
 
-- As 11 checagens aparecem no log e passam.
+- As 12 checagens aparecem no log e passam.
 - Remover um token obrigatório faz a checagem correspondente falhar.
 - Nenhuma verificação existente é enfraquecida.
 - `mvn -B clean test` passa com 54/54 suítes.
@@ -570,13 +571,13 @@ Regras do faseamento:
 **Validação**:
 
 - `mvn -B clean test`.
-- Conferir `PASS: 3.10.1` até `PASS: 3.10.11` no log.
+- Conferir `PASS: 3.10.1` até `PASS: 3.10.12` no log.
 - Contraprova com remoção de token e restauração do README.
 
 **Riscos**:
 
 - Recorte por âncora falha se a âncora mudar: mitigado por usar as âncoras estáveis e a checagem 3.10.1.
-- Checagem ampla demais aceita seção incompleta: mitigada por 11 checagens separadas.
+- Checagem ampla demais aceita seção incompleta: mitigada por 12 checagens separadas.
 - Contraprova deixa o README alterado: mitigada por cópia de segurança e restauração antes do build final.
 
 ## Constitution Check — Reavaliação pós-desenho

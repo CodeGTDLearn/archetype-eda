@@ -91,16 +91,18 @@ def ciSection = (ciStart >= 0 && ciEnd > ciStart)
 | 3.10.7 | `system` | contém `C1`, `migração` e `uma funcionalidade por execução` |
 | 3.10.8 | `system` | contém `Cliente`, `Produto`, `clinica-dr-antonio` e `br.com.drantonio` |
 | 3.10.9 | `system` | contém `35 opções`, `18 filesets`, `9 opções` e `2 filesets` |
-| 3.10.10 | `ciSection` | contém os seis comandos do pipeline |
+| 3.10.10 | `ciSection` | contém os seis comandos do pipeline em ordem crescente de posição |
 | 3.10.11 | `system` | contém `fatia compartilhada`, `não é produção` e `não compara o app inteiro` |
+| 3.10.12 | `system` | cada `href="#..."` citado na seção resolve para um `id="..."` existente no README |
 
 **Contrato**:
 
-- As 11 checagens são independentes e têm mensagens próprias.
+- As 12 checagens são independentes e têm mensagens próprias.
 - Cada checagem falha quando o token correspondente desaparece.
+- A checagem 3.10.10 falha também quando os seis comandos aparecem fora de ordem.
 - Nenhuma checagem existente é removida ou enfraquecida.
 - O bloco é inserido antes do `println ""` final.
-- O build imprime `PASS: 3.10.1` até `PASS: 3.10.11`.
+- O build imprime `PASS: 3.10.1` até `PASS: 3.10.12`.
 
 ## 4. Contraprovas
 
@@ -118,6 +120,6 @@ As contraprovas são feitas em uma cópia controlada do README:
 
 - Check 3.9.11 proíbe apenas “Fase 3”.
 - Check 3.3 inclui `pastas`.
-- Checks 3.10.1–3.10.11 existem e passam.
+- Checks 3.10.1-3.10.12 existem e passam.
 - As contraprovas falham como esperado.
 - `mvn -B clean test` passa com 54/54 suítes.

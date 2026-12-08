@@ -74,7 +74,7 @@ Uma checagem anti-drift da suíte `ReadmeConsistencyTest.groovy`.
 
 | Campo | Tipo | Regra |
 |---|---|---|
-| `id` | texto | `3.3`, `3.9.11`, `3.10.1` … `3.10.11`. |
+| `id` | texto | `3.3`, `3.9.11`, `3.10.1` … `3.10.12`. |
 | `scope` | texto | `README`, `systemSection` ou `ciSection`. |
 | `requiredTokens` | lista | Tokens que precisam existir. |
 | `forbiddenTokens` | lista | Tokens que não podem existir. |
@@ -152,7 +152,7 @@ Um cenário do quickstart.
 4. A seção não publica contagens de pastas, suítes, checks ou fixtures.
 5. A seção publica 35/18, 9/2, 14 modelos, 13 + 1 e 20 arquivos.
 6. A seção de CI publica os seis passos na ordem do workflow.
-7. As 11 checagens anti-drift existem e passam.
+7. As 12 checagens anti-drift existem e passam; a 3.10.10 exige a ordem dos comandos e a 3.10.12 exige que toda âncora citada exista.
 8. Nenhum código de produção, catálogo, opção, fileset ou comportamento muda.
 9. A documentação histórica permanece inalterada.
 10. O build termina verde com 54/54 suítes.
@@ -163,7 +163,7 @@ Um cenário do quickstart.
 - 1 arquivo de teste modificado.
 - 1 seção nova com 11 subseções.
 - 1 item no índice.
-- 11 checagens anti-drift.
+- 12 checagens anti-drift.
 - 6 passos de CI.
 - 7 fases.
 - 0 dependências novas.
@@ -175,7 +175,7 @@ Um cenário do quickstart.
 | Seção ausente | Fases 1–3 | O teste permite os termos, mas a seção ainda não existe. |
 | Seção aberta | Fase 4 | Topologia, rotas e exemplo existem. |
 | Seção completa | Fases 5–6 | Arquitetura, contrato, fonte única, oráculo, limites e CI existem. |
-| Seção guardada | Fase 7 | As 11 checagens impedem a remoção silenciosa. |
+| Seção guardada | Fase 7 | As 12 checagens impedem a remoção silenciosa. |
 
 ## Fora do modelo
 
