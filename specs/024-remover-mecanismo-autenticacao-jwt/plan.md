@@ -31,7 +31,7 @@ Remover o mecanismo opcional de autenticação JWT do archetype, incluindo a fla
 
 **Performance Goals**: nenhuma meta própria; a feature não introduz meta de performance. Fonte: `specs/017-recompose-procedure-files/plan.md`.
 
-**Constraints**: 34 flags, 17 filesets, 61 fragmentos, 108 templates e 45 suítes; manter 26 fixtures, 29 arquivos do procedimento, `AdminCredentials` e `admin_credentials.*`; não emendar a constitution; não adicionar capacidade; fases são fatias de verificação e o build completo fecha na Fase 6; a flag removida é ignorada; manter compatibilidade com Spring Boot 4.0.0; não tocar em SQL de demonstração, secrets de Docker não-JWT, roadmap, seção histórica do README, specs antigas ou grafo gerado. Fontes: `spec.md`, `.specify/memory/constitution.md`.
+**Constraints**: 34 flags, 17 filesets, 61 fragmentos, 108 templates e 45 suítes; manter 26 fixtures, 29 arquivos do procedimento, `AdminCredentials` e `admin_credentials.*`; emendar a constitution para remover JWT da stack (versão 1.1.0); não adicionar capacidade; fases são fatias de verificação e o build completo fecha na Fase 6; a flag removida é ignorada; manter compatibilidade com Spring Boot 4.0.0; não tocar em SQL de demonstração, secrets de Docker não-JWT, roadmap, seção histórica do README, specs antigas ou grafo gerado. Fontes: `spec.md`, `.specify/memory/constitution.md`.
 
 **Scale/Scope**: 6 fases; remoção do JWT do artefato e do módulo gerado; 45 suítes e 26 fixtures no fechamento. Fonte: `spec.md`.
 
@@ -48,9 +48,9 @@ Remover o mecanismo opcional de autenticação JWT do archetype, incluindo a fla
 | V. Credenciais Nunca Entram no Repositório | A remoção elimina a chave privada JWT estática do template; os placeholders administrativos continuam sem segredo real. | ✅ PASS |
 | VI. Validar Antes de Culpar o Código | A verificação final exige `mvn -B clean install` antes da checagem opt-in do JAR. | ✅ PASS |
 
-**Technology Stack & Constraints**: a constitution cita Spring Security com OAuth2 Resource Server para JWT como parte da stack; a spec registrou a remoção como exceção consciente, sem emenda. O conflito está justificado no Complexity Tracking.
+**Technology Stack & Constraints**: a constitution foi emendada na versão 1.1.0; o JWT saiu da stack e a cláusula de autenticação JWT foi removida. Não há mais conflito.
 
-**Reavaliação pós-desenho**: após `research.md`, `data-model.md`, `contracts/` e `quickstart.md`, os seis princípios continuam atendidos; a única exceção é a cláusula de stack, já registrada.
+**Reavaliação pós-desenho**: após `research.md`, `data-model.md`, `contracts/` e `quickstart.md`, os seis princípios continuam atendidos e a cláusula de stack está alinhada com a remoção.
 
 ## Project Structure
 
@@ -107,9 +107,7 @@ src/
 
 ## Complexity Tracking
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|---|---|---|
-| A constitution cita Spring Security com OAuth2 Resource Server para JWT na stack, e a feature remove o JWT sem emenda. | A spec tratou a remoção como capacidade opcional e registrou a exceção consciente. | Emendar a constitution adicionaria um ciclo de governança não solicitado e ampliaria o escopo da feature. |
+Nenhuma violação. A cláusula de stack foi emendada na constitution 1.1.0 para remover o JWT; a exceção sem emenda foi descartada.
 
 ## Faseamento
 
@@ -121,14 +119,14 @@ FASEAMENTO: DETECTADO (6 fases, via título)
 | Fase 2 | Retirar o JWT do catálogo e do empacotamento | US2 | P2 | — | Sem testes novos; contagem do catálogo |
 | Fase 3 | Retirar o JWT do pós-processador | US3 | P3 | — | Sem testes novos; inspeção do script composto |
 | Fase 4 | Retirar o JWT das guardas e fixtures | US4 | P4 | Fase 1, Fase 2, Fase 3 | Atualizar suítes existentes; 45 suítes e 26 fixtures |
-| Fase 5 | Atualizar documentação e procedimento | US5 | P5 | Fase 1, Fase 2, Fase 3, Fase 4 | Sem testes novos; executar as duas suítes de documentação |
+| Fase 5 | Atualizar documentação e procedimento | US5 | P5 | Fase 1, Fase 2, Fase 3, Fase 4 | Sem testes novos; inspeção da documentação; as duas suítes na Fase 6 |
 | Fase 6 | Provar a ausência e a saúde do build | US6 | P6 | Fase 1, Fase 2, Fase 3, Fase 4, Fase 5 | Sem testes novos; executar a bateria de quatro comandos |
 
 **Regras do faseamento**:
 - A Fase 1 é o MVP: a menor fatia que entrega valor de ponta a ponta.
 - As seis fases são fatias de verificação; o build completo fecha na Fase 6 e as fases intermediárias podem não ter o build completo verde.
 - A flag removida é ignorada; a geração continua sem JWT.
-- Não há emenda à constitution; a exceção é registrada no Complexity Tracking.
+- A constitution foi emendada na versão 1.1.0; o JWT saiu da stack e não há exceção.
 - Nenhuma fase cria capacidade nova; a ordem é a da tabela.
 
 ## Plano por fase
@@ -187,8 +185,8 @@ FASEAMENTO: DETECTADO (6 fases, via título)
 
 **Entra**:
 - Remover `SnippetAuthenticationTest.groovy` e sua entrada no runner.
-- Ajustar `BodyVariablesTest`, `ComposerTest`, `PostProcessorPipelineTest`, `SnippetAbsentPropertyTest`, `TemplateFlagConsistencyTest`, `TemplateGuardSemanticsTest`, `TemplateResourceContractTest`, `ConfigImportConsistencyTest`, `FilesetConsistencyTest`, `BuildArtifactsTest`, `MetadataContractTest`, `ReadmeConsistencyTest`, `FixturesMatrixTest`.
-- Ajustar `full/archetype.properties`, `full/verify.groovy`, as 20 fixtures com `enable_jwt_authentication=false` e o índice `projects/README.md`.
+- Ajustar `BodyVariablesTest`, `ComposerTest`, `PostProcessorPipelineTest`, `SnippetAbsentPropertyTest`, `TemplateFlagConsistencyTest`, `TemplateGuardSemanticsTest`, `TemplateResourceContractTest`, `ConfigImportConsistencyTest`, `FilesetConsistencyTest`, `BuildArtifactsTest`, `MetadataContractTest`.
+- Ajustar as 20 fixtures com `enable_jwt_authentication=false` e o índice `projects/README.md`; confirmar que `full` já foi ajustado na Fase 1 e validar `FixturesMatrixTest`.
 
 **Sai**: a documentação e o procedimento.
 
@@ -207,9 +205,9 @@ FASEAMENTO: DETECTADO (6 fases, via título)
 
 **Sai**: a prova final.
 
-**Verificação**: `ReadmeConsistencyTest` e `ProcedureContractTest` passam; a busca por termos de JWT no escopo atual fica vazia; o procedimento mantém 29 arquivos.
+**Verificação**: a inspeção do README e do exemplo do procedimento passa; a busca por termos de JWT no escopo atual fica vazia; o procedimento mantém 29 arquivos; `ReadmeConsistencyTest` e `ProcedureContractTest` são executados na Fase 6.
 
-**Depende de**: Fase 1, Fase 2, Fase 3, Fase 4. **Testes**: sem testes novos; executar as duas suítes de documentação.
+**Depende de**: Fase 1, Fase 2, Fase 3, Fase 4. **Testes**: sem testes novos; inspeção de documentação; as duas suítes são executadas na Fase 6.
 
 ### Fase 6 — Provar a ausência e a saúde do build (US6, P6)
 
@@ -247,7 +245,7 @@ FASEAMENTO: DETECTADO (6 fases, via título)
 - Zero referências operacionais a JWT no escopo atual.
 - Zero include morto, entidade órfã de catálogo ou marcador órfão de teste.
 - Os quatro comandos de aceite passam.
-- Nenhuma emenda à constitution; a exceção de stack está registrada no Complexity Tracking.
+- Emenda da constitution 1.1.0 registrada; JWT fora da stack.
 
 ## Referências
 

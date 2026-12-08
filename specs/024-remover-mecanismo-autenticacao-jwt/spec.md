@@ -12,7 +12,7 @@
 
 ### Session 2026-12-08
 
-- Q: A remoção do JWT deve incluir uma emenda formal à constitution do projeto? → A: B - Tratar como capacidade opcional, sem emenda, registrando o conflito como exceção consciente.
+- Q: A remoção do JWT deve incluir uma emenda formal à constitution do projeto? → A: A - Incluir emenda formal; a constitution 1.1.0 remove o JWT da stack.
 - Q: Cada fase deve terminar com o build verde, ou as fases podem ser fatias de verificação que só fecham na Fase 6? → A: B - Fases de verificação; o build completo fecha na Fase 6.
 - Q: Quando o operador informar a flag JWT removida, a geração deve continuar sem JWT ou falhar com uma mensagem clara? → A: B - Continuar a geração e ignorar a flag; o módulo nasce sem JWT.
 
@@ -133,11 +133,11 @@ Como mantenedor do archetype, quando atualizo a documentação, quero que o READ
 
 **Fica para a fase seguinte**: a prova final de ausência e saúde do build.
 
-**Resultado mensurável**: as guardas de documentação e de procedimento passam; a busca por termos de JWT no escopo atual fica vazia.
+**Resultado mensurável**: a inspeção da documentação e do procedimento passa; a busca por termos de JWT no escopo atual fica vazia; as duas guardas são executadas na Fase 6.
 
-**Independent Test**: executar as guardas de documentação e de procedimento e buscar termos de JWT no escopo atual.
+**Independent Test**: inspecionar o README e o exemplo do procedimento e buscar termos de JWT no escopo atual; as duas guardas rodam na Fase 6.
 
-**Aceite**: as duas guardas passam e a busca fica vazia.
+**Aceite**: a inspeção passa e a busca fica vazia; as duas guardas são executadas na Fase 6.
 
 **Acceptance Scenarios**:
 
@@ -191,8 +191,8 @@ Como mantenedor do archetype, quando fecho a remoção, quero uma prova completa
 - **FR-001**: The archetype MUST NOT declare a JWT activation flag in its catalog.
 - **FR-002**: A generated module MUST NOT contain authentication classes, a JWT key pair, JWT configuration keys, or security dependencies.
 - **FR-003**: Supplying the removed flag MUST NOT create or reactivate JWT artifacts; generation MUST continue and the flag MUST be ignored.
-- **FR-004**: The catalog MUST expose 34 flags and 17 file sets.
-- **FR-005**: The file sets MUST remain contiguous and consistent with the catalog entities.
+- **FR-004**: The catalog MUST expose 34 flags and 17 filesets.
+- **FR-005**: The filesets MUST remain contiguous and consistent with the catalog entities.
 - **FR-006**: The post-processor MUST contain 61 fragments and no JWT body, variable, or snippet fragment.
 - **FR-007**: The composer and the test harness MUST NOT reference removed fragments.
 - **FR-008**: The test mesh MUST contain 45 suites, with no JWT suite.
@@ -200,21 +200,21 @@ Como mantenedor do archetype, quando fecho a remoção, quero uma prova completa
 - **FR-010**: The `full` fixture MUST exercise a module without JWT.
 - **FR-011**: `AdminCredentials` and the administrative credentials example MUST remain available.
 - **FR-012**: The protected properties folder MUST remain present with only the administrative example.
-- **FR-013**: Public documentation MUST publish the counts 34 flags, 17 file sets, and 61 fragments, and MUST NOT describe JWT as a current capability.
+- **FR-013**: Public documentation MUST publish the counts 34 flags, 17 filesets, and 61 fragments, and MUST NOT describe JWT as a current capability.
 - **FR-014**: The packaged procedure MUST keep 29 files and MUST NOT cite the removed flag in its current examples.
 - **FR-015**: The four existing acceptance checks MUST pass: unit, install, integration, and installed-artifact verification.
 - **FR-016**: An operational search in the current scope MUST return zero JWT references.
-- **FR-017**: All non-JWT flags and behaviors MUST remain unchanged.
-- **FR-018**: No dead file-set include, orphan catalog entity, or orphan test marker MAY remain.
+- **FR-017**: All non-JWT flags and behaviors MUST remain unchanged, verified by the 45 suites and 26 fixtures.
+- **FR-018**: No dead fileset include, orphan catalog entity, or orphan test marker MAY remain.
 - **FR-019**: Historical specs, SQL demonstration scripts, non-JWT Docker secrets, roadmap, and the generated graph MUST remain untouched.
 - **FR-020**: The README security section MAY remain empty; no new security flag is introduced.
-- **FR-021**: The feature MUST record the constitution stack conflict as a conscious exception and MUST NOT amend the constitution in this delivery.
+- **FR-021**: The feature MUST amend the constitution stack clause to remove JWT and MUST record the amendment in the constitution sync impact report.
 - **FR-022**: Each phase MUST declare its own verification slice; the complete build MAY remain red until Phase 6.
 
 ### Key Entities *(include if feature involves data)*
 
 - **Catálogo de flags**: lista de capacidades opcionais, com valor padrão e validação; é a fonte da verdade do que o archetype oferece.
-- **Conjunto de arquivos**: agrupamento que mapeia arquivos-modelo para a árvore do módulo gerado.
+- **Fileset (conjunto de arquivos)**: agrupamento que mapeia arquivos-modelo para a árvore do módulo gerado.
 - **Pós-processador**: script composto por fragmentos que ajusta a árvore gerada.
 - **Fixture**: cenário de integração que combina flags e verifica o módulo gerado.
 - **Módulo gerado**: saída entregue ao operador e ao desenvolvedor.
@@ -225,22 +225,22 @@ Como mantenedor do archetype, quando fecho a remoção, quero uma prova completa
 ### Measurable Outcomes
 
 - **SC-001**: 100% of generated modules in the acceptance fixtures contain zero JWT artifacts.
-- **SC-002**: The catalog exposes exactly 34 flags and 17 file sets.
+- **SC-002**: The catalog exposes exactly 34 flags and 17 filesets.
 - **SC-003**: The post-processor exposes exactly 61 fragments.
 - **SC-004**: The template tree exposes exactly 108 files.
 - **SC-005**: The test mesh exposes exactly 45 suites and 26 fixtures, with 100% passing.
 - **SC-006**: The four acceptance checks pass without a single failure.
 - **SC-007**: The packaged procedure keeps exactly 29 files and zero current JWT references.
 - **SC-008**: `AdminCredentials` and the administrative credentials example remain available.
-- **SC-009**: The current scope contains zero operational JWT references, dead file-set includes, orphan catalog entities, and orphan test markers.
+- **SC-009**: The current scope contains zero operational JWT references, dead fileset includes, orphan catalog entities, and orphan test markers.
 
 ## Assumptions
 
 - The administrative credentials example is kept intentionally because another fixture uses it as a type example.
-- File sets are renumbered to keep the catalog sequence contiguous; properties, variables, and fragments keep their existing numbering gaps.
+- Filesets are renumbered to keep the catalog sequence contiguous; properties, variables, and fragments keep their existing numbering gaps.
 - The removal is one atomic block; the six phases are verification slices, and the complete build closes only in Phase 6.
 - The four existing acceptance checks remain the gate: unit tests, install, integration tests, and installed-artifact verification.
 - The README security section may remain empty after the removal; no new security flag is introduced to fill it.
 - Historical specs, SQL demonstration scripts, non-JWT Docker secrets, roadmap text, and the generated graph are out of scope and remain untouched.
-- The removal is treated as an optional-capability removal; the conflict with the constitution stack clause is recorded as a conscious exception and does not generate an amendment in this delivery.
+- The constitution was amended to 1.1.0 to remove JWT from the stack; the exception without amendment was discarded.
 - No new capability is added; the only product change is the removal of JWT and the update of its dependent artifacts.

@@ -18,10 +18,10 @@ MODE: PHASED
 | Fase 2 | Retirar o JWT do catálogo e do empacotamento | US2 | P2 | Phase 4 | — | Sem testes novos; contagem do catálogo |
 | Fase 3 | Retirar o JWT do pós-processador | US3 | P3 | Phase 5 | — | Sem testes novos; inspeção do script composto |
 | Fase 4 | Retirar o JWT das guardas e fixtures | US4 | P4 | Phase 6 | Fase 1, Fase 2, Fase 3 | Atualizar suítes existentes; 45 suítes e 26 fixtures |
-| Fase 5 | Atualizar documentação e procedimento | US5 | P5 | Phase 7 | Fase 1, Fase 2, Fase 3, Fase 4 | Sem testes novos; executar as duas suítes de documentação |
+| Fase 5 | Atualizar documentação e procedimento | US5 | P5 | Phase 7 | Fase 1, Fase 2, Fase 3, Fase 4 | Sem testes novos; inspeção da documentação; as duas suítes na Fase 6 |
 | Fase 6 | Provar a ausência e a saúde do build | US6 | P6 | Phase 8 | Fase 1, Fase 2, Fase 3, Fase 4, Fase 5 | Sem testes novos; executar a bateria de quatro comandos |
 
-Tests: Fase 1–3 sem testes novos; Fase 4 atualiza suítes existentes; Fase 5–6 sem testes novos.
+Tests: Fase 1–3 sem testes novos; Fase 4 atualiza suítes existentes; Fase 5 sem testes novos (inspeção); Fase 6 executa as duas suítes e a bateria.
 
 ## Como executar por fase da feature
 
@@ -42,7 +42,7 @@ Tests: Fase 1–3 sem testes novos; Fase 4 atualiza suítes existentes; Fase 5�
 
 - **[P]**: pode rodar em paralelo (arquivos diferentes, sem dependência pendente).
 - **[Story]**: US1..US6 nas fases de user story.
-- **[ID]**: T001..T054 em ordem de execução.
+- **[ID]**: T001..T055 em ordem de execução.
 - Toda tarefa tem caminho exato de arquivo.
 
 ## Convenções de caminho
@@ -161,7 +161,7 @@ Tests: Fase 1–3 sem testes novos; Fase 4 atualiza suítes existentes; Fase 5�
 - [ ] T038 [P] [US4] Atualizar `src/test/archetype-post-generate/BuildArtifactsTest.groovy`: 35→34 properties e 35→34 defaults
 - [ ] T039 [P] [US4] Atualizar `src/test/archetype-post-generate/MetadataContractTest.groovy`: 35→34 flags e 35→34 fragmentos
 - [ ] T040 [P] [US4] Remover `enable_jwt_authentication=false` dos 20 fixtures em `src/test/resources/projects/` (todos exceto `full`, `defaults-only`, `scenario-a`, `scenario-b`, `scenario-c` e `scenario-d`), confirmar que `full` já foi ajustado na US1 e atualizar `src/test/resources/projects/README.md`
-- [ ] T041 [US4] Verificar em `src/test/groovy/run-archetype-post-generate-tests.groovy` e `src/test/resources/projects/`: 45 suítes, 26 fixtures, `full` sem JWT e contadores 34/17/61
+- [ ] T041 [US4] Verificar em `src/test/groovy/run-archetype-post-generate-tests.groovy` e `src/test/resources/projects/`: 45 suítes, 26 fixtures, `full` sem JWT e contadores 34/17/61; validar `FixturesMatrixTest`
 
 **Checkpoint**: malha e fixtures sem JWT.
 
@@ -177,7 +177,7 @@ Tests: Fase 1–3 sem testes novos; Fase 4 atualiza suítes existentes; Fase 5�
 
 - [ ] T042 [P] [US5] Atualizar `README.md`: 34 flags, 17 filesets, 61 fragmentos, remover as menções ao mecanismo atual e manter roadmap/histórico
 - [ ] T043 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/02-contrato-plano.json`: trocar a flag JWT por uma flag existente na descrição e no exemplo
-- [ ] T044 [US5] Executar `mvn -B clean test` e corrigir apenas `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` e `src/test/archetype-post-generate/ProcedureContractTest.groovy` se falharem
+- [ ] T044 [US5] Inspecionar `README.md` e `src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/02-contrato-plano.json`; as duas suítes de documentação são executadas na Fase 8 (T046)
 - [ ] T045 [US5] Verificar `src/main/resources/llm-maven-flags-inference/` e `src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/02-contrato-plano.json`: 29 arquivos, exemplo sem JWT e busca atual sem referência operacional
 
 **Checkpoint**: documentação e procedimento alinhados.
@@ -208,8 +208,9 @@ Tests: Fase 1–3 sem testes novos; Fase 4 atualiza suítes existentes; Fase 5�
 **Purpose**: revisar o resultado e evitar drift fora do escopo.
 
 - [ ] T052 [P] Conferir os contadores finais contra `specs/024-remover-mecanismo-autenticacao-jwt/contracts/removal-contract.md` e `data-model.md`
-- [ ] T053 [P] Confirmar que `src/main/resources/archetype-resources/src/main/resources/db_scripts/`, `docker/api-compose.yml`, `README.md`, `specs/` e `graphify-out/` não foram alterados fora do escopo
+- [ ] T053 [P] Confirmar que `src/main/resources/archetype-resources/src/main/resources/db_scripts/`, `docker/api-compose.yml`, `graphify-out/` e specs históricas (exceto `specs/024-remover-mecanismo-autenticacao-jwt/`) não foram alterados fora do escopo; `README.md` e `specs/024-remover-mecanismo-autenticacao-jwt/` são alterações intencionais
 - [ ] T054 [P] Revisar `README.md` e `src/main/resources/llm-maven-flags-inference/` para garantir que não restou referência operacional a JWT
+- [ ] T055 [P] Confirmar a constitution 1.1.0 e o registro da emenda em `.specify/memory/constitution.md` e `specs/024-remover-mecanismo-autenticacao-jwt/plan.md`; verificar que JWT não está na stack
 
 ---
 
@@ -246,7 +247,7 @@ Tests: Fase 1–3 sem testes novos; Fase 4 atualiza suítes existentes; Fase 5�
 - T021–T025 podem rodar em paralelo; T026 depende delas.
 - T029–T040 podem rodar em paralelo; T041 depende delas.
 - T042/T043 podem rodar em paralelo; T044/T045 dependem delas.
-- T052/T053/T054 podem rodar em paralelo.
+- T052/T053/T054/T055 podem rodar em paralelo.
 
 ---
 
@@ -286,7 +287,7 @@ Task: "Remover application_keys.* e authentication_credentials.* em protected_pr
 - A Fase 1 é o MVP.
 - As seis fases são fatias de verificação; o build completo fecha na Fase 6 (Phase 8).
 - A flag removida é ignorada; a geração continua sem JWT.
-- Não há emenda à constitution; a exceção está no `plan.md`.
+- A constitution foi emendada na versão 1.1.0; o JWT saiu da stack e não há exceção.
 
 ---
 
