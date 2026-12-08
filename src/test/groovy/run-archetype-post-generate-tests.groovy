@@ -61,6 +61,7 @@ List<String> suites = [
         "src/test/archetype-post-generate/PartialSingleSourceGuardTest.groovy",
         // combined end-to-end (opt-in)
         "src/test/archetype-post-generate/CombinedScenarioTest.groovy",
+        "src/test/archetype-post-generate/ParityOracleTest.groovy",
         // snippets
         "src/test/archetype-post-generate/SnippetAuthenticationTest.groovy",
         "src/test/archetype-post-generate/SnippetBindingExternalPropertiesTest.groovy",

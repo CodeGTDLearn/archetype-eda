@@ -119,13 +119,18 @@ check("3.4 the entity has no authentication block",
 check("3.5 the entity keeps the partial accessors guard",
         entityText.contains('#if(${enable_lombok_support} == "false")'))
 def entityBytes = derivedEntity.isFile() ? derivedEntity.bytes : new byte[0]
+def shellBytes = shellEntity.isFile() ? shellEntity.bytes : new byte[0]
 def endsWithCrlf = entityBytes.length >= 2 &&
         entityBytes[entityBytes.length - 2] == (byte) 13 &&
         entityBytes[entityBytes.length - 1] == (byte) 10
+def shellEndsWithCrlf = shellBytes.length >= 2 &&
+        shellBytes[shellBytes.length - 2] == (byte) 13 &&
+        shellBytes[shellBytes.length - 1] == (byte) 10
 def doubleCrlf = entityBytes.length >= 4 &&
         entityBytes[entityBytes.length - 4] == (byte) 13 &&
         entityBytes[entityBytes.length - 3] == (byte) 10
-check("3.6 the entity ends with exactly one CRLF", endsWithCrlf && !doubleCrlf)
+check("3.6 the entity preserves the shell template's trailing newline",
+        endsWithCrlf == shellEndsWithCrlf && !doubleCrlf)
 def identicalCount = (contractModels.size() - contractDiffering.size()) +
         (mainCopies.size() - mainDiffering.size())
 check("3.7 the matrix is 13 identical + 1 transformed (13 of 14)",

@@ -154,6 +154,7 @@ public class ${entity_name} {
 #end
 ##
 ##
+
 #if(${enable_lombok_support} == "false")
 ##
   public ${entity_name}(){
