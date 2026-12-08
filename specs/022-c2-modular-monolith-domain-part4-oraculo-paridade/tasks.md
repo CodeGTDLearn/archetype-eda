@@ -424,3 +424,10 @@ Com mais de uma pessoa:
 - [X] T042 Registrar a exceção autorizada da derivação do parcial em `spec.md` (Assumptions e FR-019) e em `plan.md`: `DeriveSharedTemplates.groovy` passou a preservar a linha em branco antes do construtor e o término do template do shell, o que altera a saída do parcial para igualá-la à do shell; reescrever FR-017/FR-019 para refletir a correção autorizada, sem remover o MUST de que o restante das saídas permanece inalterado, per FR-017, FR-019 (contradicts)
 - [X] T043 Registrar em `plan.md` e em `contracts/parity-oracle.md` que a trava `3.6` de `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` passou de "exatamente um CRLF" para "término igual ao do template do shell", com `src/test/resources/partial/single-source/entity-expected.java` alinhado ao novo contrato, declarando que a verificação não foi enfraquecida, per FR-021 (contradicts)
 - [X] T044 Atualizar a seção `Project Structure` de `plan.md` para listar `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy`, `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` e `src/test/resources/partial/single-source/entity-expected.java`, removendo a marca "parcial: sem mudança", per plan: Project Structure (unrequested)
+
+---
+
+## Phase 10: Convergence
+
+- [ ] T045 Alinhar `tasks.md` à exceção autorizada de FR-019: trocar no `Contexto` a frase "A entrega é somente de verificação" por uma frase que registre a correção autorizada da derivação do parcial e ajustar a nota de `Notas` que proíbe alterar código de produção para admitir a mesma exceção, per FR-019 (contradicts)
+- [ ] T046 Corrigir a lista de arquivos esperados de T039 em `tasks.md` para incluir `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy`, `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` e `src/test/resources/partial/single-source/entity-expected.java`, removendo a afirmação de que `feature-archetype/src/main/` permaneceu sem alteração, per T039, FR-017 (partial)
