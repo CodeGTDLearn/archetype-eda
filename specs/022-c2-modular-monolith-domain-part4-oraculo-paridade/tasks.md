@@ -88,7 +88,7 @@ Os dois caminhos devem produzir os mesmos 20 arquivos da fatia compartilhada (co
 
 A verificação vive em uma suíte (conjunto de verificações automáticas, normalmente um arquivo por assunto) Groovy (linguagem de script que roda na máquina virtual Java) executada pelo runner (programa que executa as suítes do projeto). O build padrão roda só checagens sintéticas (árvores artificiais); a comparação real é opt-in (modo ligado só quando alguém pede explicitamente) por `-Deda.verify.parity=true`. A contraprova (alteração artificial feita de propósito para provar que a verificação detecta erro) fecha a prova na Fase 4.
 
-Nada de produção muda: nenhuma opção, fileset (grupo de arquivos copiados juntos numa geração) ou template. A entrega é somente de verificação.
+Nada de produção muda: nenhuma opção, fileset (grupo de arquivos copiados juntos numa geração) ou template. A entrega é de verificação, com uma única exceção autorizada: a correção da derivação do parcial (FR-019), que alinha a saída do parcial à do shell.
 
 ## Formato: `[ID] [P?] [US?] Descrição`
 
@@ -266,7 +266,7 @@ Nada de produção muda: nenhuma opção, fileset (grupo de arquivos copiados ju
 
 - [X] T037 Rodar `mvn -B clean test` a partir da raiz (`pom.xml`) e confirmar 54/54 suítes, `0 failed`, a mensagem `SKIP: ParityOracleTest runs only with -Deda.verify.parity=true` e nenhum diretório `app-parity-*` no repositório.
 - [X] T038 Instalar o shell com `mvn -B clean install "-Darchetype.test.skip=true"` e o parcial com `mvn -B -f feature-archetype/pom.xml clean install`; rodar a cadeia de aceite de `specs/022-c2-modular-monolith-domain-part4-oraculo-paridade/quickstart.md`: `mvn -B test "-Deda.verify.parity=true"`, `mvn -B test "-Deda.combined=true"`, `mvn -B clean integration-test` e `mvn -B test "-Deda.verify.installed.jar=true"`; confirmar todas verdes e `26` fixtures em `src/test/resources/projects/`.
-- [X] T039 [P] Auditar a regressão com `git status --porcelain`: a lista de arquivos alterados contém apenas `src/test/archetype-post-generate/ParityOracleTest.groovy`, `src/test/groovy/run-archetype-post-generate-tests.groovy`, `.github/workflows/ci.yml` e os documentos desta feature em `specs/022-c2-modular-monolith-domain-part4-oraculo-paridade/`; `README.md`, `src/test/resources/projects/`, `src/main/`, `feature-archetype/src/main/`, `pom.xml` e `feature-archetype/pom.xml` sem alteração; nenhuma pasta de migração; nenhum arquivo em `specs/` fora de `specs/022-c2-modular-monolith-domain-part4-oraculo-paridade/` alterado (documentação histórica) (FR-017 a FR-024).
+- [X] T039 [P] Auditar a regressão com `git status --porcelain`: a lista de arquivos alterados contém `src/test/archetype-post-generate/ParityOracleTest.groovy`, `src/test/groovy/run-archetype-post-generate-tests.groovy`, `.github/workflows/ci.yml`, `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy`, `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy`, `src/test/resources/partial/single-source/entity-expected.java` e os documentos desta feature em `specs/022-c2-modular-monolith-domain-part4-oraculo-paridade/`; `README.md`, `src/test/resources/projects/`, `src/main/`, `pom.xml` e `feature-archetype/pom.xml` sem alteração; nenhuma pasta de migração; nenhum arquivo em `specs/` fora de `specs/022-c2-modular-monolith-domain-part4-oraculo-paridade/` alterado (documentação histórica) (FR-017 a FR-024).
 - [X] T040 [P] Reavaliar a constitution (`.specify/memory/constitution.md`, Princípios I a VI) contra as mudanças: a feature não cria opção, fileset, dependência nem template; a suíte segue `<Assunto>Test.groovy`; a instalação segue shell → parcial. Registrar que nenhuma violação existe e que nenhuma justificativa de complexidade é necessária.
 - [X] T041 Limpar diretórios temporários `eda-parity-*` que sobrarem em `%TEMP%` com `Get-ChildItem -Path ([System.IO.Path]::GetTempPath()) -Filter 'eda-parity-*' -Directory | Remove-Item -Recurse -Force` e confirmar que `src/test/resources/projects/` e a raiz do repositório continuam sem artefatos gerados.
 
@@ -381,7 +381,7 @@ Com mais de uma pessoa:
 - `[USn]` liga a tarefa à user story; fora das fases de user story, não aparece.
 - Cada user story é completável e testável sozinha; pare em cada checkpoint para validar.
 - Não há commit automático: o versionamento só acontece por pedido explícito do usuário.
-- Não altere `README.md`, `src/test/resources/projects/`, `pom.xml` de dependências, código de produção, catálogo, opções ou filesets.
+- Não altere `README.md`, `src/test/resources/projects/`, `pom.xml` de dependências, catálogo, opções ou filesets; a única alteração de produção autorizada é a correção da derivação do parcial (FR-019).
 - As mensagens de log são parte do aceite: `[parity] compared files: 20`, `[parity] differences: 0`, `ALL CHECKS PASSED`, `SKIP: ParityOracleTest runs only with -Deda.verify.parity=true` e `PASS: the oracle detects a mutated feature file`.
 
 ---
@@ -429,5 +429,5 @@ Com mais de uma pessoa:
 
 ## Phase 10: Convergence
 
-- [ ] T045 Alinhar `tasks.md` à exceção autorizada de FR-019: trocar no `Contexto` a frase "A entrega é somente de verificação" por uma frase que registre a correção autorizada da derivação do parcial e ajustar a nota de `Notas` que proíbe alterar código de produção para admitir a mesma exceção, per FR-019 (contradicts)
-- [ ] T046 Corrigir a lista de arquivos esperados de T039 em `tasks.md` para incluir `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy`, `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` e `src/test/resources/partial/single-source/entity-expected.java`, removendo a afirmação de que `feature-archetype/src/main/` permaneceu sem alteração, per T039, FR-017 (partial)
+- [X] T045 Alinhar `tasks.md` à exceção autorizada de FR-019: trocar no `Contexto` a frase "A entrega é somente de verificação" por uma frase que registre a correção autorizada da derivação do parcial e ajustar a nota de `Notas` que proíbe alterar código de produção para admitir a mesma exceção, per FR-019 (contradicts)
+- [X] T046 Corrigir a lista de arquivos esperados de T039 em `tasks.md` para incluir `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy`, `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` e `src/test/resources/partial/single-source/entity-expected.java`, removendo a afirmação de que `feature-archetype/src/main/` permaneceu sem alteração, per T039, FR-017 (partial)
