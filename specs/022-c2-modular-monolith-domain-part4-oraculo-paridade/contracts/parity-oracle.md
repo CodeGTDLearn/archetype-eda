@@ -47,7 +47,7 @@ Parâmetros das duas gerações:
 | `version` | `0.0.1-SNAPSHOT` | `0.0.1-SNAPSHOT` |
 | `outputDirectory` | `<temp>/full` | `<aplicação auxiliar>` |
 
-A aplicação auxiliar do caminho parcial é gerada pelo caminho completo com `artifactId=app-parity-partial`, `entity_name=Cliente` e `entity_package_name=cliente`; o parcial é acionado sobre ela com `outputDirectory` apontando para essa aplicação.
+A aplicação auxiliar do caminho parcial é gerada pelo caminho completo com `artifactId=app-parity-partial`, `entity_name=Cliente`, `entity_package_name=cliente`, `version=0.0.1-SNAPSHOT` e `outputDirectory=<temp>/partial`; o parcial é acionado sobre ela com `outputDirectory` apontando para essa aplicação.
 
 Contrato de dados usado nas duas gerações:
 
@@ -129,7 +129,7 @@ Runner (`src/test/groovy/run-archetype-post-generate-tests.groovy`):
 
 - A suíte é registrada exatamente 1 vez.
 - A posição é imediatamente após `CombinedScenarioTest.groovy`.
-- O registro entra na fase em que a suíte é criada (Foundational no tasks.md), junto com o arquivo; a Fase 1 confirma o registro e a Fase 2 confere a cobertura, a consistência e as contagens.
+- O registro entra na fase em que a suíte é criada, junto com o arquivo; a Fase 1 confirma o registro e a Fase 2 confere a cobertura, a consistência e as contagens.
 - A suíte roda no build padrão e imprime a dispensa do modo real.
 
 CI (`.github/workflows/ci.yml`):

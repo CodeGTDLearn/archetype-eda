@@ -136,7 +136,7 @@ Este documento resolve as lacunas de planejamento (`NEEDS CLARIFICATION`) e a de
 
 ## R12 — Fronteira entre registro e confirmação
 
-**Decision**: o registro da suíte no runner entra na fase de criação da suíte (Foundational no tasks.md), junto com o arquivo; a Fase 1 confirma o registro e a Fase 2 confirma a cobertura, a consistência e as contagens.
+**Decision**: o registro da suíte no runner entra na fase de criação da suíte, junto com o arquivo; a Fase 1 confirma o registro e a Fase 2 confirma a cobertura, a consistência e as contagens.
 
 **Rationale**: a checagem de cobertura reprova suíte não registrada; sem o registro na fase de criação, o build padrão ficaria vermelho e a fase não seria demonstrável. A Fase 2 mantém valor ao confirmar a amarração e as contagens.
 

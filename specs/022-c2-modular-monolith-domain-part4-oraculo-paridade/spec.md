@@ -12,7 +12,7 @@
 
 ### Session 2026-12-07
 
-- Q: Como a Fase 1 pode terminar com o build padrão verde se a suíte nova, ao ser criada, ainda não está registrada no runner e a checagem de cobertura reprova qualquer suíte não registrada? → A: Registrar a suíte na fase em que ela é criada (Foundational no tasks.md), antes de qualquer user story; a Fase 1 confirma o registro e a Fase 2 confere cobertura, consistência e contagens.
+- Q: Como a Fase 1 pode terminar com o build padrão verde se a suíte nova, ao ser criada, ainda não está registrada no runner e a checagem de cobertura reprova qualquer suíte não registrada? → A: Registrar a suíte na fase em que ela é criada, antes de qualquer user story; a Fase 1 confirma o registro e a Fase 2 confere cobertura, consistência e contagens.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -33,7 +33,7 @@ Como mantenedor do gerador (molde que cria projetos a partir de um comando), qua
 - Lista ordenada de diferenças com três rótulos: faltando na esquerda, faltando na direita e conteúdo difere.
 - Quatro checagens sintéticas: árvores iguais produzem lista vazia, linha extra produz conteúdo diferente, arquivo extra produz falta na esquerda e arquivo apagado produz falta na direita.
 - Checagem de normalização com nomes diferentes de pacote e de entidade nas duas árvores.
-- Registro da suíte na lista oficial do runner (ligado no Foundational do tasks.md e confirmado nesta fase), para que o build padrão a execute e a checagem de cobertura continue verde.
+- Registro da suíte na lista oficial do runner (ligado na fase em que a suíte é criada e confirmado nesta fase), para que o build padrão a execute e a checagem de cobertura continue verde.
 - Resumo de aprovação ao final.
 
 **O que fica para a fase seguinte**: a confirmação da cobertura, da consistência e das contagens.
@@ -54,7 +54,7 @@ Como mantenedor do gerador (molde que cria projetos a partir de um comando), qua
 
 ### User Story 2 - Fase 2 — Registro da Suíte no Runner (Priority: P2)
 
-**Nota**: o registro da suíte é ligado no Foundational do tasks.md e confirmado na Fase 1; esta fase confirma a cobertura, a consistência e as contagens.
+**Nota**: o registro da suíte é ligado na fase em que a suíte é criada e confirmado na Fase 1; esta fase confirma a cobertura, a consistência e as contagens.
 
 Como mantenedor do gerador, quando a suíte nova estiver pronta, quero confirmar que ela é executada pelo runner oficial e contada pelas verificações do projeto, para que ela não exista apenas no papel.
 
@@ -66,7 +66,7 @@ Como mantenedor do gerador, quando a suíte nova estiver pronta, quero confirmar
 
 **O que entra**:
 
-- Confirmação de que a suíte nova executa logo após o cenário combinado e é contada pela cobertura.
+- Confirmação de que a suíte nova é contada pela cobertura.
 - A suíte é executada logo após o cenário combinado (teste que gera o shell e acrescenta uma segunda funcionalidade).
 - As checagens de cobertura continuam verdes.
 - A checagem de consistência do README (arquivo de apresentação e documentação do projeto) continua verde.
@@ -79,7 +79,7 @@ Como mantenedor do gerador, quando a suíte nova estiver pronta, quero confirmar
 
 **Acceptance Scenarios**:
 
-1. **Given** o build padrão, **When** ele roda, **Then** o resumo informa 54/54 suítes e a suíte nova é executada.
+1. **Given** o build padrão, **When** ele roda, **Then** o resumo informa 54/54 suítes.
 2. **Given** a suíte registrada, **When** o build padrão roda, **Then** a suíte nova é executada e o build fica verde.
 3. **Given** a checagem de cobertura, **When** ela roda, **Then** ela encontra a suíte nova nos dois lados da amarração e passa.
 4. **Given** a checagem de consistência, **When** ela roda, **Then** ela passa sem alteração do README.
@@ -208,7 +208,7 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 - **FR-006**: O oráculo MUST falhar e listar cada diferença quando houver arquivo faltante, arquivo extra ou conteúdo diferente.
 - **FR-007**: O build padrão MUST executar quatro checagens sintéticas: árvores iguais, linha extra, arquivo extra e arquivo faltante.
 - **FR-008**: O build padrão MUST NOT acionar geração real de aplicação.
-- **FR-009**: A suíte nova MUST ser registrada exatamente 1 vez na lista oficial do runner, imediatamente após o cenário combinado, na fase em que a suíte é criada (Foundational no tasks.md), antes de qualquer user story, e confirmada na Fase 1, para manter o build padrão verde.
+- **FR-009**: A suíte nova MUST ser registrada exatamente 1 vez na lista oficial do runner, imediatamente após o cenário combinado, na fase em que a suíte é criada, antes de qualquer user story, e confirmada na Fase 1, para manter o build padrão verde.
 - **FR-010**: Na Fase 2, a confirmação da cobertura, da consistência e das contagens MUST manter as checagens de cobertura e a checagem de consistência do README verdes, sem exigir alteração do README e sem enfraquecer contagens.
 - **FR-011**: O modo de comparação real MUST ser opt-in, MUST imprimir aviso de dispensa e MUST retornar sem gerar aplicações quando não for pedido.
 - **FR-012**: O cenário fixo MUST usar o pacote base `it.parity` e a entidade `Produto` no pacote `produto`, atributos customizados (campos adicionais definidos pelo usuário) ligados, suporte a Lombok (biblioteca que gera métodos de acesso automaticamente) desligado, pasta de testes de Java ligada, autenticação JWT (JSON Web Token: formato de credencial assinada para provar identidade) desligada e Java 21; os dois caminhos MUST receber o mesmo contrato de dados.
@@ -262,7 +262,7 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 - O modo real é opt-in e não há meta de desempenho declarada para ele.
 - Nenhum código de produção, opção de catálogo ou comportamento do parcial muda; a entrega é somente de verificação.
 - A documentação do oráculo no README fica para etapa posterior.
-- O registro da suíte no runner entra na fase em que a suíte é criada (Foundational no tasks.md), porque a checagem de cobertura reprova suíte não registrada; a Fase 1 confirma o registro e a Fase 2 confere as contagens.
+- O registro da suíte no runner entra na fase em que a suíte é criada, porque a checagem de cobertura reprova suíte não registrada; a Fase 1 confirma o registro e a Fase 2 confere as contagens.
 - O mantenedor único aprova a mudança.
 
 ## Out of Scope

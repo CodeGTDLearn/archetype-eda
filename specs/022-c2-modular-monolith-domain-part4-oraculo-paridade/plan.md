@@ -161,11 +161,11 @@ Regras do faseamento:
 2. Implementar `normalizeText(String text, String basePackage, String entityPackage, String entityName)` com as quatro substituições, na ordem do mais longo para o mais curto, usando marcadores estáveis `__base_path__`, `__base__`, `__entity_package__` e `__entity__`.
 3. Implementar `snapshot(File root, Map names)` que percorre a raiz, lê cada arquivo em UTF-8, aplica `normalizeText(text, names.basePackage, names.entityPackage, names.entityName)` e devolve um mapa `caminho relativo → texto normalizado`.
 4. Implementar `differences(File left, File right, Map leftNames, Map rightNames)` que chama `snapshot(left, leftNames)` e `snapshot(right, rightNames)`, compara os dois mapas e devolve a lista ordenada com os três rótulos.
-5. Montar duas árvores temporárias idênticas e afirma lista vazia.
-6. Acrescentar uma linha na árvore da direita e afirma `conteúdo difere`.
-7. Acrescentar um arquivo na árvore da direita e afirma `faltando na esquerda`.
-8. Apagar um arquivo da árvore da direita e afirma `faltando na direita`.
-9. Acrescentar uma checagem com nomes de pacote e de entidade diferentes nas duas árvores e afirma lista vazia.
+5. Montar duas árvores temporárias idênticas e afirmar lista vazia.
+6. Acrescentar uma linha na árvore da direita e afirmar `conteúdo difere`.
+7. Acrescentar um arquivo na árvore da direita e afirmar `faltando na esquerda`.
+8. Apagar um arquivo da árvore da direita e afirmar `faltando na direita`.
+9. Acrescentar uma checagem com nomes de pacote e de entidade diferentes nas duas árvores, com um conjunto de nomes por lado, e afirmar lista vazia.
 10. Imprimir `ALL CHECKS PASSED` quando nenhuma checagem falhar; lançar exceção caso contrário.
 11. Acrescentar `"src/test/archetype-post-generate/ParityOracleTest.groovy"` após `CombinedScenarioTest.groovy` na lista `suites` do runner.
 12. Rodar `mvn -B clean test` e conferir 54/54 suítes no resumo.
@@ -281,7 +281,7 @@ Regras do faseamento:
 
 **Fronteiras técnicas**:
 
-- Helpers `mavenCommand` e `runProcess` copiados de `CombinedScenarioTest.groovy`, com tempo limite de 120 s por geração e 600 s para a instalação do parcial.
+- Helpers `mavenCommand`, `runProcess`, `deleteTree` e `deleteTreeWithRetry` copiados de `CombinedScenarioTest.groovy`, com tempo limite de 120 s por geração e 600 s para a instalação do parcial.
 - A instalação do parcial roda no repositório: `mvn -B -f feature-archetype/pom.xml clean install`.
 - O parcial recebe `-DartifactId=__eda_partial_sentinel__` e `-DoutputDirectory` apontando para a aplicação auxiliar.
 - A fatia copiada tem 4 classes principais em `src/main/java/it/parity/produto/`, 15 arquivos em `src/test/java/it/parity/produto/contract/` e 1 `contract.json` em `src/test/resources/it/parity/produto/contract/`.
