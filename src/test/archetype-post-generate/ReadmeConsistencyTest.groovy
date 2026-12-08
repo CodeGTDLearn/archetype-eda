@@ -111,10 +111,10 @@ check("3.2 every suite of the tree is wired in the runner: ${notWired}", notWire
 // fixture tree. A number in the prose is a promise nobody re-verifies.
 // ---------------------------------------------------------------------------
 def hardCoded = []
-(text =~ /(?m)^.*\b\d+\s+(?:suites|suítes|checks|fixtures)\b.*$/).each { m ->
+(text =~ /(?m)^.*\b\d+\s+(?:suites|suítes|checks|fixtures|pastas)\b.*$/).each { m ->
     hardCoded << m[0].trim()
 }
-check("3.3 the README does not hard-code the test counts: ${hardCoded}", hardCoded.isEmpty())
+check("3.3 the README does not hard-code the test or fixture counts: ${hardCoded}", hardCoded.isEmpty())
 
 // ---------------------------------------------------------------------------
 // 3.4 The operator spec template documents the destination entry
@@ -381,12 +381,73 @@ check("3.9.9 the README does not cite the old contract path",
         !text.contains(oldContractPath))
 check("3.9.10 the README does not publish verification counts",
         !(text =~ /(?m)^.*\b\d+\s+(?:verificações|verificacoes|checks)\b.*$/).find())
-// 3.9.11: "fonte única de modelos" is released for documentation (the
-// single-source feature is now the current work). The README still must not
-// promise the roadmap Phase 3/Phase 4 or the parity oracle.
-check("3.9.11 the README does not promise roadmap Phase 3 or Phase 4",
-        !text.contains("Fase 3") && !text.contains("Fase 4") &&
-                !text.toLowerCase().contains("oráculo de paridade"))
+// 3.9.11: the source-single and parity-oracle features are delivered; the
+// README may document "Fase 4" and the oracle. Phase 3 remains out of the
+// published prose to avoid a chronological promise.
+check("3.9.11 the README does not promise roadmap Phase 3",
+        !text.contains("Fase 3"))
+
+// ---------------------------------------------------------------------------
+// 3.10 The README carries the C2 modularization system section, the six-step
+//      CI pipeline in order, and only anchors that exist.
+// ---------------------------------------------------------------------------
+def systemStart = text.indexOf('<a id="sistema-de-modularizacao-c2" name=')
+def systemEnd = text.indexOf('<a id="acrescentando-novas-flags" name=', systemStart)
+def system = (systemStart >= 0 && systemEnd > systemStart)
+        ? text.substring(systemStart, systemEnd) : ""
+def ciStart = text.indexOf('<a id="testabilidade-como-rodar-maven" name=')
+def ciEnd = text.indexOf('<a id="testabilidade-verify-groovy-o-hook-pos-build" name=', ciStart)
+def ciSection = (ciStart >= 0 && ciEnd > ciStart)
+        ? text.substring(ciStart, ciEnd) : ""
+
+check("3.10.1 the README carries the C2 modularization system section", !system.isEmpty())
+check("3.10.2 the system section states C2 is current and C1 is future",
+        system.contains("C2") && system.contains("C1") && system.contains("extração futura"))
+check("3.10.3 the system section documents the shell and partial routes",
+        system.contains("shell") && system.contains("parcial") &&
+                system.contains("cria a aplicação") && system.contains("acrescenta uma funcionalidade"))
+check("3.10.4 the system section documents the per-feature contract",
+        system.contains("src/test/resources/<pacote base>/<entity_package_name>/contract/contract.json") &&
+                system.contains("src/test/java/<pacote base>/<entity_package_name>/contract/"))
+check("3.10.5 the system section documents the single source and the guard",
+        system.contains("fonte única") && system.contains("guarda") &&
+                system.contains("13") && system.contains("1 entidade transformada") &&
+                system.contains("0 cópias locais"))
+check("3.10.6 the system section documents the parity oracle and the opt-in command",
+        system.contains("oráculo de paridade") && system.contains("20 arquivos") &&
+                system.contains("-Deda.verify.parity=true"))
+check("3.10.7 the system section documents the limits",
+        system.contains("C1") && system.contains("migração") &&
+                system.contains("uma funcionalidade por execução"))
+check("3.10.8 the system section carries the Cliente -> Produto example",
+        system.contains("Cliente") && system.contains("Produto") &&
+                system.contains("clinica-dr-antonio") && system.contains("br.com.drantonio"))
+check("3.10.9 the system section publishes the catalog counts",
+        system.contains("35 opções") && system.contains("18 filesets") &&
+                system.contains("9 opções") && system.contains("2 filesets"))
+
+def ciCommands = [
+        'mvn -B clean install "-Darchetype.test.skip=true"',
+        'mvn -B -f feature-archetype/pom.xml clean install',
+        'mvn -B test "-Deda.combined=true"',
+        'mvn -B test "-Deda.verify.parity=true"',
+        'mvn -B clean integration-test',
+        'mvn -B test "-Deda.verify.installed.jar=true"'
+]
+def ciPositions = ciCommands.collect { String cmd -> ciSection.indexOf(cmd) }
+check("3.10.10 the README CI section carries the six-step pipeline in order",
+        ciPositions.every { int p -> p >= 0 } &&
+                (0..4).every { int i -> ciPositions[i] < ciPositions[i + 1] })
+check("3.10.11 the oracle is documented as a shared-slice test, not production",
+        system.contains("fatia compartilhada") && system.contains("não é produção") &&
+                system.contains("não compara o app inteiro"))
+
+def citedAnchors = []
+(system =~ /href="#([a-z0-9-]+)"/).each { citedAnchors << it[1] }
+(system =~ /\]\(#([a-z0-9-]+)\)/).each { citedAnchors << it[1] }
+citedAnchors = citedAnchors.unique()
+def missingAnchors = citedAnchors.findAll { String a -> !text.contains('id="' + a + '"') }
+check("3.10.12 every anchor cited by the system section exists: ${missingAnchors}", missingAnchors.isEmpty())
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

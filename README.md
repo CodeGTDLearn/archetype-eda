@@ -77,6 +77,8 @@
 
 - <a href="#archetype-parcial">Archetype Parcial 🧩</a>
 
+- <a href="#sistema-de-modularizacao-c2">Sistema de Modularização C2 🧭</a>
+
 - <a href="#acrescentando-novas-flags">Acrescentando Novas Flags ao Catálogo ➕️</a>
   - <a href="#acrescentando-novas-flags-areas-alteradas-pela-adicao">1) Areas alteradas pela adição:</a>
 
@@ -677,7 +679,7 @@
 ┌──────────────────────────────────────────────┐
 │ 4. FIXTURES + verify.groovy                  │
 │    src/test/resources/projects/              │
-│    22 pastas                                 │
+│    1 pasta = 1 cenário                       │
 │    cada uma com:                             │
 │    archetype.properties, goal.txt,           │
 │    verify.groovy                             │
@@ -1594,6 +1596,209 @@ mvn -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
 
 * No PowerShell, os `-D` com vírgula ficam entre aspas duplas.
 
+<a id="sistema-de-modularizacao-c2" name="sistema-de-modularizacao-c2"></a>
+## Sistema de Modularização C2 🧭 <a href="#indice">↑ topo</a>
+
+> Visão ponta a ponta: como o shell e o parcial constroem e ampliam um app C2.
+
+Esta seção reúne o sistema inteiro em um só lugar. Ela parte da topologia, mostra as duas rotas de geração, segue por dentro do app, explica o contrato e a fonte única, e termina nos limites e na verificação.
+
+### 1) Topologia e limites
+
+O sistema gera uma aplicação **C2**: **1 app** com **1 POM**, **1 jar** e **N pacotes** de domínio dentro da mesma aplicação. Cada pacote é uma funcionalidade.
+
+- **C2 é a topologia atual.** Um aplicativo, um descritor de build e uma pasta por funcionalidade.
+- **C1 é extração futura.** Nessa topologia, cada parte vira uma biblioteca Maven separada. Não é o que esta geração produz.
+- **Sem migração.** Projetos já gerados não são reescritos nem movidos.
+- **Uma funcionalidade por execução.** Cada rodada do parcial cria exatamente um pacote novo.
+- O shell tem **35 opções** e **18 filesets**; o parcial tem **9 opções** e **2 filesets**. Nenhuma opção nova é criada.
+
+Detalhe da metodologia: [Modularização da Aplicação](#modularizacao-da-aplicacao-metodologia-monolito-modular).
+
+### 2) As duas rotas
+
+O sistema tem dois caminhos, e os dois terminam no mesmo tipo de aplicação.
+
+- **Rota do shell:** **cria a aplicação** e a primeira funcionalidade. A aplicação nasce completa, com entrada, configuração, rotas compartilhadas e a primeira funcionalidade como pacote.
+- **Rota do parcial:** **acrescenta uma funcionalidade** a uma aplicação que já existe. Ele não recria app, POM, entrada, configuração, rotas compartilhadas nem autenticação.
+
+Instalação, nesta ordem:
+
+```bash
+mvn -B clean install "-Darchetype.test.skip=true"   # shell
+mvn -B -f feature-archetype/pom.xml clean install    # parcial
+```
+
+O parcial escreve na raiz da aplicação. O plugin exige um `artifactId`, então usa-se o identificador sentinela `__eda_partial_sentinel__`: se uma pasta com esse nome aparecer, o destino estava errado.
+
+```text
+SHELL   ── cria o app + 1ª feature ──►  APP C2 (1 POM, 1 jar)
+PARCIAL ── acrescenta a feature ─────►  APP C2 (mesma aplicação)
+```
+
+Detalhe da rota parcial: [Archetype Parcial](#archetype-parcial).
+
+### 3) Exemplo: Cliente → Produto
+
+A aplicação `clinica-dr-antonio` usa o package base `br.com.drantonio`. Primeiro o shell cria o cadastro de `Cliente`; depois o parcial acrescenta o cadastro de `Produto`.
+
+| Passo | Rota | Entidade | Pacote |
+|---|---|---|---|
+| 1 | shell | `Cliente` | `br.com.drantonio.cliente` |
+| 2 | parcial | `Produto` | `br.com.drantonio.produto` |
+
+Cada funcionalidade leva o seu próprio contrato:
+
+- `src/test/resources/br/com/drantonio/cliente/contract/contract.json`
+- `src/test/resources/br/com/drantonio/produto/contract/contract.json`
+
+A árvore final tem uma aplicação só:
+
+```text
+br/com/drantonio/
+├── ApiStarter.java
+├── config/
+│   ├── authentication/
+│   ├── properties/
+│   └── routes/
+├── cliente/          # funcionalidade criada pelo shell
+└── produto/          # funcionalidade acrescentada pelo parcial
+src/test/java/br/com/drantonio/  # leitores e testes de contrato
+└── cliente/contract/ produto/contract/
+```
+
+O resultado é o C2 na prática: um app, um POM, dois pacotes de domínio e dois contratos, sem duplicar a base.
+
+Detalhe do contrato por funcionalidade: [Procedimento para Especificação/Spec](#procedimento-para-especificacao-spec).
+
+### 4) Núcleo compartilhado e pacote por funcionalidade
+
+Dentro de `<PACKAGE BASE>/` convivem duas coisas: o núcleo e as funcionalidades.
+
+```text
+<PACKAGE BASE>/
+├── ApiStarter.java              # 1 entrada para a aplicação inteira
+├── config/
+│   ├── authentication/          # 4 peças genéricas
+│   ├── properties/              # binding + credenciais
+│   └── routes/                  # rotas compartilhadas
+└── <PACKAGE BASE>.<entity_package_name>/   # 1 funcionalidade
+```
+
+- O núcleo guarda `ApiStarter.java` e as pastas `config/authentication`, `config/properties` e `config/routes`.
+- A funcionalidade vive em `<PACKAGE BASE>.<entity_package_name>` e leva entidade, CRUD e endpoints.
+- A autenticação tem **4 peças** genéricas no núcleo e **3 vinculadas** à entidade, dentro da funcionalidade.
+- A funcionalidade **não tem pasta config**. Ela usa o núcleo.
+- Com a autenticação desligada, as 7 peças e as 2 chaves não existem.
+
+Referência: [Os nomes que não são a mesma coisa](#modularizacao-da-aplicacao-os-nomes-que-nao-sao-a-mesma-coisa) e [Modularização da Aplicação](#modularizacao-da-aplicacao).
+
+### 5) Contrato por funcionalidade
+
+O contrato é a descrição dos dados e das escolhas de uma funcionalidade. Ele fica dentro do pacote da própria funcionalidade:
+
+- JSON: `src/test/resources/<pacote base>/<entity_package_name>/contract/contract.json`
+- Leitores e testes: `src/test/java/<pacote base>/<entity_package_name>/contract/`
+
+Regras:
+
+- **1 contrato por funcionalidade.** A segunda geração não toca no contrato da primeira.
+- Um contrato existente **não sobrescreve** o anterior.
+- Os testes de schema nascem quando a pasta de testes está ligada e o contrato foi salvo.
+- Sem contrato, o pacote de testes de contrato é removido e o projeto segue compilando.
+
+Detalhe da verificação: [Schema test entidade-contrato](#21-schema-test-entidade-contrato-gerado-na-aplicacao).
+
+### 6) Fonte única dos modelos e guarda
+
+Os **14 modelos** do parcial vêm de uma só origem: `src/main/resources/archetype-resources/` do shell.
+
+- **13** modelos são cópias idênticas ao shell: controlador, repositório, serviço e os 10 de contrato.
+- **1 entidade transformada**: sem os blocos de autenticação e com a condição dos acessórios do parcial.
+- O parcial mantém **0 cópias locais**; só o POM mínimo continua na pasta de recursos do parcial.
+- A derivação roda no build do parcial, na fase `generate-resources`, e escreve em `target/generated-resources/`.
+
+A **guarda** falha em três casos: uma cópia local volta, um modelo diverge da origem, ou uma transformação extra aparece. Assim a fonte única não se desfaz em silêncio.
+
+Detalhe: [Archetype Parcial](#archetype-parcial).
+
+### 7) Catálogo de opções e filesets
+
+Cada artefato tem o seu catálogo, e eles não se misturam.
+
+| Artefato | Opções | Filesets |
+|---|---|---|
+| shell | `35 opções` | `18 filesets` |
+| parcial | `9 opções` | `2 filesets` |
+
+- **Nenhuma opção nova**: o catálogo é o mesmo desde a criação dos artefatos.
+- **Não misturar** os catálogos: uma opção do shell pode não existir no parcial.
+- O parcial reutiliza 9 opções do shell com os mesmos nomes e padrões.
+
+Detalhe: [Bloco do parcial](#flags-do-mvn-archetype-generate-bloco-do-parcial).
+
+### 8) Oráculo de paridade
+
+O **oráculo de paridade** compara as duas saídas e diz se são iguais. Ele é uma verificação de teste, **não é produção**.
+
+- Gera a mesma funcionalidade pelos dois caminhos, em pastas temporárias: uma pelo shell, outra pelo parcial.
+- Compara só a **fatia compartilhada**, com **20 arquivos**: **4 classes principais**, **15 arquivos de contrato** e **1 contrato JSON**.
+- Normaliza apenas três nomes: `pacote base`, `entity_package_name` e `entity_name`. Espaço, quebra de linha e comentário contam como diferença.
+- Produz três rótulos: `faltando na esquerda`, `faltando na direita` e `conteúdo difere`.
+- Falha em qualquer divergência e informa quantos arquivos comparou.
+
+O modo real é **opt-in** e roda com o comando abaixo. O build padrão executa só as checagens sintéticas e não gera aplicação.
+
+```bash
+mvn -B test "-Deda.verify.parity=true"
+```
+
+O oráculo **não compara o app inteiro**: POM, configuração, rotas compartilhadas e autenticação ficam fora. O mecanismo "gerar completo e copiar" existe só no teste.
+
+### 9) Limites e não-objetivos
+
+O que o sistema não faz hoje:
+
+- **C1** fora: nenhuma biblioteca Maven por domínio.
+- Sem **migração**: nada reescreve projeto já gerado.
+- **uma funcionalidade por execução**: a regra vale para toda rodada do parcial.
+- **Sem compartilhar as 3 peças de autenticação** do shell com o parcial.
+- **Sem unificar o POM mínimo** do parcial com o POM do shell.
+- **Sem múltiplas funcionalidades** na mesma rodada.
+- **Sem comparação byte a byte** do app inteiro.
+- **Sem opção nova** no catálogo.
+
+### 10) Testes e CI
+
+Os seis passos, nesta ordem:
+
+```bash
+mvn -B clean install "-Darchetype.test.skip=true"
+mvn -B -f feature-archetype/pom.xml clean install
+mvn -B test "-Deda.combined=true"
+mvn -B test "-Deda.verify.parity=true"
+mvn -B clean integration-test
+mvn -B test "-Deda.verify.installed.jar=true"
+```
+
+Por que a ordem importa:
+
+- o shell instala o artefato e roda as suítes;
+- o parcial é instalado depois, porque depende da origem do shell;
+- o cenário combinado e o oráculo usam os dois artefatos instalados;
+- as fixtures resolvem o shell do repositório local;
+- o contrato do JAR lê o artefato instalado.
+
+Detalhe: [Como rodar (Maven)](#testabilidade-como-rodar-maven).
+
+### 11) Para se aprofundar
+
+- [Modularização da Aplicação](#modularizacao-da-aplicacao)
+- [Archetype Parcial](#archetype-parcial)
+- [Testabilidade](#testabilidade)
+- [Flags do mvn archetype:generate](#flags-do-mvn-archetype-generate)
+- [Instalação do Archetype](#instalacao)
+
 <a id="acrescentando-novas-flags" name="acrescentando-novas-flags"></a>
 ## Acrescentando Novas Flags ao Catálogo ➕️ <a href="#indice">↑ topo</a>
 
@@ -2256,12 +2461,17 @@ if (keep_binding_properties == 'false') {
   * NAO use `mvn archetype:integration-test` — esse goal falha com *"Unable to get the archetypes' artifact which should have just been built: you probably launched 'mvn archetype:integration-test' instead of 'mvn integration-test'"*: fora do lifecycle nao existe `package`, logo `project.getArtifact().getFile()` e nulo e o plugin tenta resolver o archetype do repositorio (`~/.m2`).
   * O mesmo comando roda, **antes** das fixtures, as **suites unitarias** do pos-processador (a fase `test` vem antes de `integration-test` no lifecycle).
   * **CI (GitHub Actions) — `.github/workflows/ci.yml`:**
-    * Roda em **dois comandos**, na ordem obrigatoria:
+    * Roda em **seis passos**, na ordem obrigatoria:
       ```bash
-      mvn -B clean install "-Darchetype.test.skip=true"   # suites unitarias + instala o artefato
-      mvn -B clean integration-test                       # fixtures contra o artefato instalado
+      mvn -B clean install "-Darchetype.test.skip=true"   # shell + suites unitarias
+      mvn -B -f feature-archetype/pom.xml clean install    # parcial
+      mvn -B test "-Deda.combined=true"                    # cenario combinado opt-in
+      mvn -B test "-Deda.verify.parity=true"               # oraculo de paridade opt-in
+      mvn -B clean integration-test                        # fixtures contra o artefato instalado
+      mvn -B test "-Deda.verify.installed.jar=true"        # contrato do JAR instalado opt-in
       ```
     * A ordem importa: o `archetype:integration-test` resolve o archetype **do repositorio local** (`~/.m2`). Se o `install` rodar depois, as fixtures validam um artefato ausente ou obsoleto.
+    * O parcial entra depois do shell, porque a derivacao le a origem do shell. O cenario combinado e o oraculo usam os dois artefatos.
     * O `install` sozinho roda as suites unitarias; o `-Darchetype.test.skip=true` pula as fixtures para nao duplicar o trabalho.
   * **Knobs do `maven-archetype-plugin:3.4.1`** (user properties):
 
