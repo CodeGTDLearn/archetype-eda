@@ -14,7 +14,7 @@ O registro da suíte no runner entra já na Fase 1, junto com o arquivo, porque 
 
 A comparação real é opt-in (modo ligado só quando pedido explicitamente) por `-Deda.verify.parity=true`; o build padrão roda apenas checagens sintéticas sobre árvores temporárias e não gera aplicação. Uma contraprova (alteração artificial feita de propósito para provar a detecção) fecha a prova, e um passo novo na integração contínua (CI, rotina automática que constrói e testa o projeto a cada mudança) transforma o oráculo em portão (checagem que bloqueia o avanço quando uma regra falha).
 
-Nenhuma dependência, opção, fileset (grupo de arquivos copiados juntos numa geração) ou comportamento do gerador muda. A entrega é somente de verificação.
+Nenhuma dependência, opção ou fileset muda. A entrega é de verificação, com uma única exceção autorizada: a correção da derivação do parcial (Fase 3), descrita em FR-019.
 
 ## Technical Context
 
@@ -49,7 +49,7 @@ Nenhuma dependência, opção, fileset (grupo de arquivos copiados juntos numa g
 | V — Credenciais Nunca no Repositório | Nenhum segredo é commitado; valores sensíveis vêm de fora | ✅ Nenhuma credencial é criada, lida ou commitada |
 | VI — Validar Antes de Culpar o Código | Reinstalação limpa e completa antes de diagnosticar o scaffolding | ✅ O quickstart instala shell e parcial antes de diagnosticar; a suíte instala o parcial e a Fase 3 reforça a ordem shell → parcial |
 | Technology Stack & Constraints | Java 17, Maven 3.9.16, Spring Boot 4.0.0 e JUnit 5 nos itens declarados | ✅ Nenhum item da stack é alterado |
-| Governance | Emendas exigem processo formal e registro de impacto | ✅ Nenhuma emenda é necessária; a feature é somente de verificação |
+| Governance | Emendas exigem processo formal e registro de impacto | ✅ Nenhuma emenda é necessária; a feature é de verificação, com a correção autorizada da derivação do parcial (FR-019) |
 
 Nenhuma violação. O Constitution Check é reavaliado após o desenho, na seção final deste documento.
 
@@ -77,21 +77,28 @@ src/
 └── test/
     ├── archetype-post-generate/
     │   ├── CombinedScenarioTest.groovy      # consultado: helpers e cenário do parcial
-    │   └── ParityOracleTest.groovy          # NOVO: comparador + oráculo opt-in
+    │   ├── ParityOracleTest.groovy          # NOVO: comparador + oráculo opt-in
+    │   └── PartialModuleDefinitionTest.groovy  # atualizado: invariante 3.6 alinhada ao término do shell
     ├── groovy/
     │   └── run-archetype-post-generate-tests.groovy  # registro da suíte nova
     └── resources/
-        └── projects/                        # 26 fixtures intactas (0 mudanças)
+        ├── projects/                        # 26 fixtures intactas (0 mudanças)
+        └── partial/single-source/
+            └── entity-expected.java         # golden atualizado (linha em branco + término)
 
 .github/
 └── workflows/
     └── ci.yml                               # passo opt-in de paridade
 
-feature-archetype/                           # parcial: sem mudança
+feature-archetype/
+└── src/main/groovy/
+    └── DeriveSharedTemplates.groovy         # CORRIGIDO (Fase 3): preserva a linha em branco e o término do template
 pom.xml                                      # sem mudança de dependência
 ```
 
-**Structure Decision**: mantém-se um módulo Maven raiz, sem agregador e sem módulo novo. A verificação fica no módulo raiz, no mesmo diretório e no mesmo padrão das 53 suítes atuais, porque o runner já compila e executa scripts Groovy com o classpath de teste. A comparação é feita em diretórios temporários criados pela própria suíte, para não sujar o repositório. Os helpers Maven da suíte são copiados de `CombinedScenarioTest.groovy` em vez de extraídos para um harness compartilhado: a extração é refatoração e está fora do escopo da feature. O parcial e o shell não são alterados.
+**Structure Decision**: mantém-se um módulo Maven raiz, sem agregador e sem módulo novo. A verificação fica no módulo raiz, no mesmo diretório e no mesmo padrão das 53 suítes atuais, porque o runner já compila e executa scripts Groovy com o classpath de teste. A comparação é feita em diretórios temporários criados pela própria suíte, para não sujar o repositório. Os helpers Maven da suíte são copiados de `CombinedScenarioTest.groovy` em vez de extraídos para um harness compartilhado: a extração é refatoração e está fora do escopo da feature. O shell não é alterado.
+
+**Exceção autorizada (Fase 3)**: o oráculo provou que a entidade derivada divergia da do shell em dois pontos — a linha em branco antes do construtor e o término do arquivo. A derivação `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy` foi corrigida para preservar a linha em branco e o término do template do shell, tornando as duas saídas iguais. A trava `3.6` de `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` passou de "exatamente um CRLF" para "término igual ao do template do shell", com o golden `src/test/resources/partial/single-source/entity-expected.java` alinhado; a checagem não foi enfraquecida: continua rejeitando CRLF duplo e agora exige igualdade com o shell.
 
 ## Complexity Tracking
 
@@ -448,7 +455,7 @@ Regras do faseamento:
 - Alterar a spec histórica da feature anterior.
 - Unificar os assets do pós-processador (programa que ajusta o projeto depois da geração) dos dois caminhos.
 - Comparar as aplicações inteiras, o POM (Project Object Model: arquivo que declara como o projeto é compilado e empacotado) ou as peças de autenticação.
-- Alterar código de produção, catálogo, opções, filesets ou comportamento.
+- Alterar código de produção, catálogo, opções, filesets ou comportamento, exceto a correção autorizada da derivação do parcial (FR-019).
 - Migrar projetos já gerados.
 
 ## Riscos e mitigações

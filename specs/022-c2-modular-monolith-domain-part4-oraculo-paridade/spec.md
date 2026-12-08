@@ -216,9 +216,9 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 - **FR-014**: O caminho parcial MUST gerar uma aplicação auxiliar pelo caminho completo e acionar o parcial sobre ela.
 - **FR-015**: A verificação MUST aplicar uma contraprova com alteração artificial sobre uma cópia da fatia gerada pelo caminho completo e MUST falhar se a alteração não for detectada.
 - **FR-016**: A integração contínua MUST executar o passo de paridade depois do cenário combinado e antes das fixtures.
-- **FR-017**: A feature MUST NOT alterar código de produção, catálogo, opções, filesets ou comportamento do shell e do parcial.
+- **FR-017**: A feature MUST NOT alterar catálogo, opções, filesets ou comportamento do shell e do parcial, exceto a correção autorizada da derivação do parcial descrita em FR-019.
 - **FR-018**: O catálogo do shell MUST permanecer com 35 opções e 18 filesets; o do parcial, com 9 opções e 2 filesets; nenhuma opção nova MUST ser criada.
-- **FR-019**: Nenhum projeto já gerado MUST ser migrado ou alterado, e as saídas do shell e do parcial MUST permanecer iguais às da versão anterior.
+- **FR-019**: Nenhum projeto já gerado MUST ser migrado ou alterado, e a saída do shell MUST permanecer igual à da versão anterior. A saída do parcial MUST permanecer igual, exceto pela correção autorizada da derivação: a entidade derivada passou a preservar a linha em branco antes do construtor e o término do template do shell, o que a torna igual à do shell.
 - **FR-020**: A matriz de fixtures MUST permanecer com 26 cenários.
 - **FR-021**: Nenhuma trava existente MUST ser removida ou enfraquecida para acomodar a mudança.
 - **FR-022**: A documentação histórica (registros de ciclos antigos que não devem ser reescritos) MUST permanecer inalterada.
@@ -254,13 +254,13 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 ## Assumptions
 
 - O shell e o parcial já são construídos e instalados antes do passo novo na integração contínua.
-- A fonte única atual já produz a mesma fatia nos dois caminhos; o oráculo apenas prova isso.
+- O oráculo provou que a fonte única divergia na entidade derivada (linha em branco antes do construtor e término do arquivo); a derivação do parcial foi corrigida na Fase 3 e é a única alteração autorizada de produção.
 - O cenário fixo usa um pacote base e uma entidade fixos, com atributos customizados ligados, Lombok desligado, pasta de testes ligada, autenticação JWT desligada e Java 21.
 - Com a autenticação desligada, o caminho completo remove as 3 classes de autenticação da funcionalidade; o caminho parcial nunca as gera.
 - A fatia compartilhada tem 4 classes principais, 15 arquivos de contrato (10 fixos e 5 testes) e 1 contrato de dados.
 - A normalização cobre apenas pacote base, pacote da entidade e nome da entidade.
 - O modo real é opt-in e não há meta de desempenho declarada para ele.
-- Nenhum código de produção, opção de catálogo ou comportamento do parcial muda; a entrega é somente de verificação.
+- Nenhum código de produção, opção de catálogo ou comportamento do shell muda; a entrega é de verificação, exceto a correção autorizada da derivação do parcial (FR-019).
 - A documentação do oráculo no README fica para etapa posterior.
 - O registro da suíte no runner entra na fase em que a suíte é criada, porque a checagem de cobertura reprova suíte não registrada; a Fase 1 confirma o registro e a Fase 2 confere as contagens.
 - O mantenedor único aprova a mudança.
@@ -275,7 +275,7 @@ Como mantenedor do gerador, quando a comparação real estiver provada, quero qu
 - Alterar a spec histórica da feature anterior.
 - Unificar os assets do pós-processador (programa que ajusta o projeto depois da geração) dos dois caminhos.
 - Comparar as aplicações inteiras, o POM (Project Object Model: arquivo que declara como o projeto é compilado e empacotado) ou as peças de autenticação.
-- Alterar código de produção, catálogo, opções, filesets ou comportamento.
+- Alterar código de produção, catálogo, opções, filesets ou comportamento, exceto a correção autorizada da derivação do parcial (FR-019).
 - Migrar projetos já gerados.
 
 ## Glossário

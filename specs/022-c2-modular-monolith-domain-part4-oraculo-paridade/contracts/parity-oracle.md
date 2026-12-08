@@ -174,7 +174,10 @@ Invariantes:
 | Opções do parcial | 9 opções e 2 filesets |
 | Fixtures | 26 cenários em `src/test/resources/projects/` |
 | Projetos já gerados | 0 migrações |
-| Saída do shell e do parcial | inalterada |
+| Saída do shell | inalterada |
+| Saída do parcial | alinhada à do shell pela correção autorizada da derivação (FR-019) |
+| Derivação do parcial (`DeriveSharedTemplates.groovy`) | corrigida na Fase 3: a entidade derivada preserva a linha em branco e o término do template do shell |
+| Trava 3.6 de `PartialModuleDefinitionTest` | passou de "exatamente um CRLF" para "término igual ao do template do shell"; não foi enfraquecida (rejeita CRLF duplo e exige igualdade com o shell) |
 | Travas de cobertura e de README | preservadas, apenas contagens atualizadas |
 | README | sem alteração |
 | Documentação histórica | sem alteração |
