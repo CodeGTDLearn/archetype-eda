@@ -416,3 +416,11 @@ Com mais de uma pessoa:
 | Snapshot | Retrato do conteúdo de uma árvore de arquivos, com os nomes normalizados. | Fase 1; Fase 3 |
 | Workflow | Arquivo que descreve os passos automáticos da integração contínua. | Fase 5 |
 | Job | Conjunto de passos que roda junto na integração contínua. | Fase 5 |
+
+---
+
+## Phase 9: Convergence
+
+- [ ] T042 Registrar a exceção autorizada da derivação do parcial em `spec.md` (Assumptions e FR-019) e em `plan.md`: `DeriveSharedTemplates.groovy` passou a preservar a linha em branco antes do construtor e o término do template do shell, o que altera a saída do parcial para igualá-la à do shell; reescrever FR-017/FR-019 para refletir a correção autorizada, sem remover o MUST de que o restante das saídas permanece inalterado, per FR-017, FR-019 (contradicts)
+- [ ] T043 Registrar em `plan.md` e em `contracts/parity-oracle.md` que a trava `3.6` de `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` passou de "exatamente um CRLF" para "término igual ao do template do shell", com `src/test/resources/partial/single-source/entity-expected.java` alinhado ao novo contrato, declarando que a verificação não foi enfraquecida, per FR-021 (contradicts)
+- [ ] T044 Atualizar a seção `Project Structure` de `plan.md` para listar `feature-archetype/src/main/groovy/DeriveSharedTemplates.groovy`, `src/test/archetype-post-generate/PartialModuleDefinitionTest.groovy` e `src/test/resources/partial/single-source/entity-expected.java`, removendo a marca "parcial: sem mudança", per plan: Project Structure (unrequested)
