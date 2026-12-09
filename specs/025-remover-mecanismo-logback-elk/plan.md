@@ -124,9 +124,10 @@ Ver `research.md`. Não há `[NEEDS CLARIFICATION]`; as decisões são: remover 
 - Apagar as fixtures `logback-console-granular/` e `logback-no-elk/`; ajustar `FixturesMatrixTest` e `EntityContractLombokParityTest` (26 → 24).
 - Remover as asserções de ausência de Logback/ELK de `minimal`, `defaults-only` e `basic`.
 - Atualizar as contagens de filesets/templates em `FilesetConsistencyTest`, `CatalogSyncContractTest`, `DestinationContractTest` e `FileRenameContractTest`; remover as expectativas de `logback-spring.xml` em `TemplateGuardSemanticsTest`.
+- Atualizar `README.md:233` de 17 para 15 arquivos de filesets, para manter `ReadmeConsistencyTest` 2.2 verde já na Fase 1.
 - Remover Log Management/ELK/Kibana/Advanced Logging do `archetype-resources/README.md`.
 
-**Verificação**: `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B clean integration-test`; 96 arquivos em `archetype-resources`, 15 filesets contíguos, 24 fixtures.
+**Verificação**: `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B clean integration-test`; 96 arquivos em `archetype-resources`, 15 filesets contíguos, 24 fixtures; `ReadmeConsistencyTest` 2.2 verde.
 
 ### Fase 2 — Flags e pós-processamento de log removidos
 

@@ -15,8 +15,9 @@
 2. Confirmar 96 arquivos em `src/main/resources/archetype-resources/`.
 3. Confirmar 15 filesets contíguos em `src/main/resources/META-INF/maven/archetype_metadata_filesets/`.
 4. Confirmar 24 diretórios em `src/test/resources/projects/`.
-5. Rodar `mvn -B clean install "-Darchetype.test.skip=true"`.
-6. Rodar `mvn -B clean integration-test`.
+5. Confirmar que `README.md` publica 15 arquivos de filesets.
+6. Rodar `mvn -B clean install "-Darchetype.test.skip=true"`.
+7. Rodar `mvn -B clean integration-test`.
 
 **Esperado**: build e fatia de integração verdes; nenhuma referência Docker a ELK.
 
