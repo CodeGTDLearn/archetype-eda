@@ -40,28 +40,6 @@
         </dependency>
 <!-- _______________________________________________________________________ -->
 #end
-#if(${enable_logback_support} == "true" and ${enable_api_cpanel_elk_log_system} == "true")
-<!-- LOGBACK _______________________________________________________________ -->
-        <dependency>
-            <groupId>net.logstash.logback</groupId>
-            <artifactId>logstash-logback-encoder</artifactId>
-            <version>8.0</version>
-            <!-- Use runtime scope if the project does not have any compile-time usage of logstash-logback-encoder,
-                 such as usage of StructuredArguments/Markers or implementations such as
-                 JsonProvider, AppenderListener, JsonFactoryDecorator, JsonGeneratorDecorator, etc
-            <scope>runtime</scope>
-            -->
-        </dependency>
-
-        <!-- Provide Conditionals for Logback.xml -->
-        <dependency>
-            <groupId>org.codehaus.janino</groupId>
-            <artifactId>janino</artifactId>
-            <version>3.1.12</version>
-        </dependency>
-<!-- _______________________________________________________________________ -->
-#end
-
 #if(${enable_folder_src_test_java} == "true")
 <!-- SRC_TEST ______________________________________________________________ -->
         <dependency>

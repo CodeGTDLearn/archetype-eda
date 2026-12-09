@@ -6,9 +6,8 @@
 def fileFns = new File("src/main/resources/META-INF/archetype_post_generate_body/body-12-file-functions.groovy").getText("UTF-8")
 def folderFns = new File("src/main/resources/META-INF/archetype_post_generate_body/body-13-folder-functions.groovy").getText("UTF-8")
 def javaFns = new File("src/main/resources/META-INF/archetype_post_generate_body/body-14-java-source-functions.groovy").getText("UTF-8")
-def elkFns = new File("src/main/resources/META-INF/archetype_post_generate_body/body-15-elk-functions.groovy").getText("UTF-8")
 def loggingVars = new File("src/main/resources/META-INF/archetype_post_generate_body/body-03-logging-variables.groovy").getText("UTF-8")
-def functions = "import java.nio.file.Path\nimport java.nio.file.Paths\n" + loggingVars + "\n" + fileFns + "\n" + folderFns + "\n" + javaFns + "\n" + elkFns
+def functions = "import java.nio.file.Path\nimport java.nio.file.Paths\n" + loggingVars + "\n" + fileFns + "\n" + folderFns + "\n" + javaFns
 
 int failures = 0
 def check = { String n, boolean c -> if (c) { println "PASS: ${n}" } else { println "FAIL: ${n}"; failures++ } }
@@ -145,17 +144,6 @@ check("7.3 writeJavaSourceIfAbsent writes a new source",
 check("7.4 writeJavaSourceIfAbsent never overwrites an existing source",
         runValue(dir10.toPath(), "writeJavaSourceIfAbsent(target, 'Foo', 'class Foo { }')") == null &&
                 new File(dir10, "Foo.java").getText("UTF-8") == "class Foo {}")
-
-// ---------------------------------------------------------------------------
-// 8) ELK helper (single owner of the ELK artifacts)
-// ---------------------------------------------------------------------------
-def dir11 = File.createTempDir("fn-elk-", ""); dir11.deleteOnExit()
-new File(dir11, "ELK/pipeline").mkdirs(); new File(dir11, "ELK/pipeline/x.conf").setText("x", "UTF-8")
-new File(dir11, "docker").mkdirs(); new File(dir11, "docker/elk-compose.yml").setText("x", "UTF-8")
-def elkLog = runValue(dir11.toPath(), "deleteElkArtifacts(target, target.resolve('docker'))")
-check("8.1 deleteElkArtifacts removes the ELK folder and the compose",
-        !new File(dir11, "ELK").exists() && !new File(dir11, "docker/elk-compose.yml").exists())
-check("8.2 deleteElkArtifacts reports the removal", elkLog.toString().contains("FOLDER_ELK"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

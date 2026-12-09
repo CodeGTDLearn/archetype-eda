@@ -62,7 +62,7 @@ fragments.each { File f ->
 }
 check("1.1 every fragment parses and declares key + defaultValue + validationRegex: ${malformed}",
         malformed.isEmpty())
-check("1.2 the catalog declares 34 fragments", fragments.size() == 34)
+check("1.2 the catalog declares 29 fragments", fragments.size() == 29)
 
 // ---------------------------------------------------------------------------
 // B. the NN is contiguous and matches the key inside the fragment

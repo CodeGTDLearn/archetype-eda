@@ -24,7 +24,6 @@ class PostProcessorHarness {
             "body-05-path-root-variables.groovy",
             "body-06-path-src-main-variables.groovy",
             "body-07-path-src-test-variables.groovy",
-            "body-08-path-logback-variables.groovy",
             "body-10-binding-artifact-registry.groovy"
     ]
 
@@ -32,8 +31,7 @@ class PostProcessorHarness {
     private static final List<String> FUNCTION_FILES = [
             "body-12-file-functions.groovy",
             "body-13-folder-functions.groovy",
-            "body-14-java-source-functions.groovy",
-            "body-15-elk-functions.groovy"
+            "body-14-java-source-functions.groovy"
     ]
 
     static File baseDir() { new File(BASE) }

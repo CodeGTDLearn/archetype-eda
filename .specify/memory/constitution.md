@@ -1,16 +1,12 @@
 <!--
 Sync Impact Report
-Version change: 1.0.0 → 1.1.0 (MINOR)
+Version change: 1.1.0 → 1.2.0 (MINOR)
 Modified principles: N/A
 Added sections: N/A
 Removed sections: N/A
 Modified sections:
-  - Preamble: bash preprocessor replaced by the Groovy build-time composer.
-  - Technology Stack & Constraints: removed JWT/OAuth2 Resource Server;
-    JUnit 5 replaced by JUnit 4.13.2 in test scope plus the Groovy suite runner;
-    Java 17 with JDK 21 in CI made explicit.
-  - Governance: compliance path updated from bash_script/ to src/main/groovy/
-    and the post-generate fragment folders.
+  - Technology Stack & Constraints: removed the Logback/ELK logging stack;
+    the generated modules rely on the Spring Boot default logging (feature 025).
 Follow-up TODOs:
   - TODO(PROCESSO_DE_APROVACAO_DE_EMENDAS): nenhum processo formal de múltiplos aprovadores
     foi encontrado neste repositório (sem CODEOWNERS, sem template de PR, sem branch protection
@@ -61,7 +57,7 @@ Antes de concluir que uma mudança no scaffolding do archetype "não teve efeito
 
 ## Technology Stack & Constraints
 
-O projeto usa Java 17 (JDK 21 no CI), Maven 3.9.16, Spring Boot 4.0.0 nos projetos gerados, Logback com stack ELK opcional, Jakarta Validation, JUnit 4.13.2 em escopo de teste e o runner Groovy das suítes. O JWT não faz parte da stack: a feature 024 remove o mecanismo de autenticação JWT. Alterar qualquer um desses itens exige uma emenda formal a esta constitution, não uma edição pontual e informal.
+O projeto usa Java 17 (JDK 21 no CI), Maven 3.9.16, Spring Boot 4.0.0 nos projetos gerados (com o logging padrão do Spring Boot), Jakarta Validation, JUnit 4.13.2 em escopo de teste e o runner Groovy das suítes. O JWT não faz parte da stack: a feature 024 remove o mecanismo de autenticação JWT. Alterar qualquer um desses itens exige uma emenda formal a esta constitution, não uma edição pontual e informal.
 
 ## Governance
 
@@ -80,4 +76,4 @@ Tratamento de conflito futuro: se uma feature trabalhada através dos comandos d
 
 TODO(PROCESSO_DE_APROVACAO_DE_EMENDAS): não foi encontrado neste repositório nenhum processo formal de aprovação de emendas por múltiplas pessoas, então assume-se, até que isso seja definido, que o mantenedor único do projeto é quem aprova.
 
-**Version**: 1.1.0 | **Ratified**: 2026-09-23 | **Last Amended**: 2026-12-08
+**Version**: 1.2.0 | **Ratified**: 2026-09-23 | **Last Amended**: 2026-12-09

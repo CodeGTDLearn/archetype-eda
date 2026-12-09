@@ -3,7 +3,6 @@ FROM maven:3.8.4-openjdk-17-slim AS maven_builder
 WORKDIR /api
 COPY pom.xml .
 COPY src ./src
-COPY ELK ./ELK/
 RUN mvn -DskipTests clean install
 
 # STAGE 02: Run the API based in 'maven_builder'

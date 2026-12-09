@@ -78,6 +78,21 @@ check("2.5 the README publishes the composition of the post-processor",
                 text.contains("${assetCounts.snippets} `snippets/`"))
 
 // ---------------------------------------------------------------------------
+// 2.6 The published size of the template tree never drifts
+//
+// The bold **N templates** claim is the contract; the prose "4 templates"
+// (Lombok notes) is not a published size and must not be matched.
+// ---------------------------------------------------------------------------
+int templateCount = 0
+new File("src/main/resources/archetype-resources").eachFileRecurse { File f ->
+    if (f.isFile()) templateCount++
+}
+def templateClaim = (text =~ /\*\*(\d+) templates\*\*/)
+int claimedTemplates = templateClaim.find() ? (templateClaim.group(1) as int) : -1
+check("2.6 the published template count matches the tree: ${claimedTemplates} x ${templateCount}",
+        claimedTemplates < 0 || claimedTemplates == templateCount)
+
+// ---------------------------------------------------------------------------
 // Every fixture of the tree is documented
 // ---------------------------------------------------------------------------
 def fixtures = fixturesDir.listFiles().findAll { it.isDirectory() }.sort { it.name }*.name

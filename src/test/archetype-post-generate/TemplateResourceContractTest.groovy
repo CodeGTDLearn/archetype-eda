@@ -5,10 +5,9 @@
  * This suite proves what the TEMPLATE layer does - and that is where the
  * defects live:
  *
- *   A. every <include resource="..."> of a Logback template resolves to a
- *      real file of the generated project (a typo in the file name makes
- *      Logback skip the appender SILENTLY - the application then starts with
- *      no console appender at all);
+ *   A. every <include resource="..."> of an XML template resolves to a
+ *      real file of the generated project (a typo in the file name would
+ *      ship a template pointing at a resource that does not exist);
  *   B. every ${...} of the Docker files and of the root templates is a
  *      declared catalog flag (an undefined placeholder is rendered LITERALLY
  *      by Velocity and reaches the Dockerfile);

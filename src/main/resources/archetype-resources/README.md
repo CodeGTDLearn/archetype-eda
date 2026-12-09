@@ -47,11 +47,6 @@
               <li>Swagger</li>
             </ul>
           </li>
-          <li>Log Management:
-            <ul>
-              <li>ELK</li>
-            </ul>
-          </li>
           <li>Health Check:
             <ul>
               <li>Graphana</li>
@@ -68,7 +63,6 @@
             <ul>
               <li>Health Check - Graphana</li>
               <li>DBA Client (Robo3T, MongoCompass, PhpMyAdmin, Adminer)</li>
-              <li>Log Management Client - Kibana</li>
               <li>Dockerization Client - Portainer</li>
             </ul>
           </li>
@@ -90,9 +84,6 @@
     <li>Git Repo: <a href="${git_repo_url}">${git_repo_url}</a></li>
   #end
   <li><a href="#credentials-protection-top">Credentials Protection</a></li>
-  #if(${enable_logback_support} == "true")
-    <li><a href="#advanced-logging-system-top">Advanced Logging System</a></li>
-  #end
   #if(${enable_binding_external_properties} == "true")
     <li><a href="#type-safe-binding-configuration-top">Type-Safe Binding Configuration</a></li>
   #end
@@ -145,55 +136,6 @@
   </div>
 </details>
 <hr>
-
-#if(${enable_logback_support} == "true")
-<!-- ====================================================
-     3. Seção: Advanced Logging System (Collapse Simples)
-======================================================= -->
-<details>
-  <summary id="advanced-logging-system-top">
-    <b>
-      📄 Advanced Logging System <a href="#technical-specifications">[top]</a>
-    </b>
-  </summary>
-  <div>
-    <h4> ✅ Strategy based on: </h4>
-    <ul>
-      <li> Multi-layer Logging Architecture </li>
-    </ul>
-    <h4> 📜Logback Integration </h4>
-    <ul>
-      <li> Customized logback-spring and logback-test implementations </li>
-      <li> Development and test environment console banners </li>
-    </ul>
-    <h4> 🎯 Console Appenders Types </h4>
-    <ul>
-      <li> Default Spring </li>
-      <li> Tabular </li>
-      <li> Granular </li>
-    </ul>
-    <h4> 📊 Extended Logging Capabilities </h4>
-    <ul>
-      <li> Email notification system </li>
-      <li> RollingFile storage </li>
-      <ul>
-        <li> Classic mode </li>
-        <li> Rolling mode </li>
-      </ul>
-      <li> Logstash format </li>
-      <ul>
-        <li> TCP-SOCKETS for logstash </li>
-      </ul>
-      <li> CPanel integration </li>
-    </ul>
-    <h4> 📈 Logging Hierarchy </h4>
-    <pre>
-      ERROR > WARN > INFO > DEBUG > TRACE
-    </pre>
-  </div>
-</details>
-<hr>
-#end
 
 #if(${enable_binding_external_properties} == "true")
 <!-- ====================================================

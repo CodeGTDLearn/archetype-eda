@@ -3,7 +3,7 @@
  *
  * Covers the 3-column parsing, the 9 defaults, the 3 literal regexes
  * (with placeholder normalization for custom_entity_attributes_list), the
- * 6 descriptive examples, the 34 properties / 17 filesets and the pinned
+ * 6 descriptive examples, the 29 properties / 15 filesets and the pinned
  * catalog values that T038 must not change.
  */
 def rules = new File("target/classes/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md")
@@ -139,8 +139,8 @@ def catalogDefaultMismatch = flags.findAll { catalogDefault(it) != pinnedDefault
 def catalogRegexMismatch = flags.findAll { catalogRegex(it) != pinnedRegexes[it] }
         .collect { "${it}: ${catalogRegex(it)}" }
 
-check("3.1 the catalog carries 34 properties", (catalogText =~ /<requiredProperty /).count == 34)
-check("3.2 the catalog carries 17 filesets", (catalogText =~ /<fileSet /).count == 17)
+check("3.1 the catalog carries 29 properties", (catalogText =~ /<requiredProperty /).count == 29)
+check("3.2 the catalog carries 15 filesets", (catalogText =~ /<fileSet /).count == 15)
 check("3.3 no catalog default changed: ${catalogDefaultMismatch}", catalogDefaultMismatch.isEmpty())
 check("3.4 no catalog validation regex changed: ${catalogRegexMismatch}", catalogRegexMismatch.isEmpty())
 

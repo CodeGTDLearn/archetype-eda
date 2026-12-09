@@ -72,14 +72,12 @@ def markers = [
         "// BODY-05-PATH-ROOT-VARIABLES.GROOVY",
         "// BODY-06-PATH-SRC-MAIN-VARIABLES.GROOVY",
         "// BODY-07-PATH-SRC-TEST-VARIABLES.GROOVY",
-        "// BODY-08-PATH-LOGBACK-VARIABLES.GROOVY",
         "// BODY-10-BINDING-ARTIFACT-REGISTRY.GROOVY",
         "// GENERATOR-01-CONTRACT_ENUM_DEFINITIONS.GROOVY",
         "// BODY-11-FOOTER.GROOVY",
         "// BODY-12-FILE-FUNCTIONS.GROOVY",
         "// BODY-13-FOLDER-FUNCTIONS.GROOVY",
-        "// BODY-14-JAVA-SOURCE-FUNCTIONS.GROOVY",
-        "// BODY-15-ELK-FUNCTIONS.GROOVY"
+        "// BODY-14-JAVA-SOURCE-FUNCTIONS.GROOVY"
 ]
 def positions = markers.collect { after.indexOf(it) }
 check("4.1 every canonical section marker is present", positions.every { it >= 0 })
@@ -128,9 +126,7 @@ check("6.3 it declares the folder helpers",
 check("6.4 it declares the java-source helpers",
         after.contains("def String resolveEntityPackage(") && after.contains("def Path writeJavaSourceIfAbsent(") &&
                 after.contains("def File resolveExistingFileWalkingUp("))
-check("6.5 it declares the single ELK owner",
-        after.contains("def String deleteElkArtifacts("))
-check("6.6 no Velocity directive leaked into the Groovy output",
+check("6.5 no Velocity directive leaked into the Groovy output",
         !(after =~ /(?m)^\s*#(?:if|set|end)\b/))
 
 // ---------------------------------------------------------------------------

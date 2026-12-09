@@ -17,7 +17,6 @@ services:
     depends_on:
       - mongodb
     networks:
-      - api-elk-net
       - api-db-net
     environment:
       DEBUG_OPTIONS: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005 -Xmx1G -Xms128m -XX:MaxMetaspaceSize=128m
