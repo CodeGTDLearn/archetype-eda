@@ -44,6 +44,7 @@
 1. Buscar `34 flags|34 arquivos|17 filesets|17 arquivos|51 entidades|61 fragmentos|14 arquivos canonicos|4 path-vars|4 helpers|01 a 17` no `README.md`.
 2. Buscar `enable_logback|logback_console|Logback|logstash|Kibana|Elasticsearch` na faixa técnica (`README.md` linhas 177–2937).
 3. Rodar `mvn -B clean install "-Darchetype.test.skip=true"`.
+4. Confirmar que `README.md` publica 96 templates.
 
 **Esperado**: buscas vazias; `ReadmeConsistencyTest` verde; contagens 29/15/52/96.
 
@@ -55,6 +56,24 @@
 4. Rodar `mvn -B clean install`.
 
 **Esperado**: log apenas como futuro; constitution 1.2.0; build completo verde.
+
+### Cenário extra — flag removida
+
+```bash
+mvn archetype:generate -B \
+  -DarchetypeGroupId=com.eda-archetype \
+  -DarchetypeArtifactId=eda-archetype \
+  -DarchetypeVersion=0.0.1-SNAPSHOT \
+  -DgroupId=it.pkg \
+  -DartifactId=removed-flag-check \
+  -Dpackage=it.pkg \
+  -Dversion=0.1-SNAPSHOT \
+  -Denable_logback_support=true \
+  -Denable_api_cpanel_elk_log_system=true \
+  -DoutputDirectory=<temp>
+```
+
+**Esperado**: exit 0; nenhum arquivo, pasta ou dependência Logback/ELK em `removed-flag-check`.
 
 ## Bateria completa
 

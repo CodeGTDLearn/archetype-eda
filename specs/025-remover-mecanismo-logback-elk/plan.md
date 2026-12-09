@@ -40,7 +40,7 @@ Remover por completo o suporte a Logback/ELK do archetype: 12 artefatos da árvo
 | IV. Binding Duplo de Configuração | Não altera o sistema de binding. | ✅ N/A |
 | V. Credenciais Nunca no Repositório | Não cria nem move credenciais; apenas remove referências de ELK. | ✅ PASS |
 | VI. Validar Antes de Culpar o Código | A validação usa instalação limpa e build completo antes de diagnosticar. | ✅ PASS |
-| Technology Stack & Constraints | Logback/ELK saem da stack atual; a emenda 1.1.0 → 1.2.0 está prevista na Fase 5. | ✅ PASS com emenda planejada |
+| Technology Stack & Constraints | Logback/ELK saem da stack atual; a emenda 1.1.0 → 1.2.0 antecede as fases de remoção (Foundational). | ✅ PASS com emenda planejada |
 | Governance | A emenda será registrada no relatório de impacto; o mantenedor único aprova. | ✅ PASS |
 
 Sem violações a justificar. Complexity Tracking fica vazio.
@@ -99,7 +99,7 @@ src/
 | Fase 2 | Flags e pós-processamento de log removidos | US2 | P2 | Fase 1 | Suítes de catálogo/pós-processador e fixtures |
 | Fase 3 | Matriz de fixtures sem resíduos | US3 | P3 | Fase 2 | `FixturesMatrixTest` |
 | Fase 4 | README técnico reconciliado | US4 | P4 | Fase 2 | `ReadmeConsistencyTest` |
-| Fase 5 | Roadmap e constitution com o log no futuro | US5 | P5 | Fase 2 | Build completo e conferência da constitution |
+| Fase 5 | Roadmap e log futuro | US5 | P5 | Fase 2 | Build completo e verificação da constitution |
 
 ## Phase 0 — Research
 
@@ -112,6 +112,14 @@ Ver `research.md`. Não há `[NEEDS CLARIFICATION]`; as decisões são: remover 
 - `quickstart.md`: cenários de validação por fase e bateria completa.
 
 ## Plano Técnico por Fase
+
+### Foundational — Emenda da constitution
+
+**Objetivo**: emendar `.specify/memory/constitution.md` antes de qualquer remoção de Logback/ELK.
+
+**Mudança**: retirar Logback/ELK da stack atual, registrar o Sync Impact Report e avançar 1.1.0 → 1.2.0.
+
+**Verificação**: `**Version**: 1.2.0` e a stack sem Logback/ELK.
 
 ### Fase 1 — Artefatos Logback/ELK fora da árvore gerada
 
@@ -167,15 +175,15 @@ Ver `research.md`. Não há `[NEEDS CLARIFICATION]`; as decisões são: remover 
 
 **Verificação**: `Select-String` da faixa técnica sem termos Logback/ELK; `ReadmeConsistencyTest` passa.
 
-### Fase 5 — Roadmap e constitution com o log no futuro
+### Fase 5 — Roadmap e log futuro
 
-**Objetivo**: registrar o log apenas como futuro e emendar a constitution.
+**Objetivo**: registrar o log apenas como futuro e confirmar a constitution já emendada.
 
 **Mudanças**:
 - Remover o bloco `- [x] Log` das tarefas concluídas.
 - Substituir o bloco `11. Log` por `11. Log (futuro - não implementado)`, sem o fluxo ELK.
 - Apagar `assets/log-scale.png`.
-- Emendar `.specify/memory/constitution.md`: retirar Logback/ELK da stack atual, registrar o Sync Impact Report e avançar 1.1.0 → 1.2.0.
+- Confirmar a constitution já emendada em 1.2.0.
 
 **Verificação**: busca vazia por `[x] Log`, `Fluxo do ELK` e `log-scale`; constitution em 1.2.0; `mvn -B clean install` passa.
 

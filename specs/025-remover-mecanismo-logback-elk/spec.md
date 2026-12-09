@@ -10,6 +10,8 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
+**Pré-requisito de governança**: a emenda 1.1.0 → 1.2.0 antecede a US1 e é verificada na US5.
+
 ### User Story 1 - Fase 1 — Artefatos Logback/ELK fora da árvore gerada (Priority: P1)
 
 Como mantenedor do archetype, quando removo os artefatos físicos de Logback/ELK, quero que um módulo novo nasça sem arquivos de configuração, pastas ou referências Docker dessas ferramentas, para que o operador não receba uma capacidade que não será suportada.
@@ -146,35 +148,35 @@ Como mantenedor do archetype, quando atualizo as contagens e os exemplos técnic
 
 ---
 
-### User Story 5 - Fase 5 — Roadmap e constitution com o log no futuro (Priority: P5)
+### User Story 5 - Fase 5 — Roadmap e log futuro (Priority: P5)
 
-Como mantenedor do archetype, quando movo o log para o trabalho futuro e emendo a constitution, quero que o projeto registre a remoção e não trate a capacidade como concluída, para que a próxima implementação de log parta de uma base limpa.
+Como mantenedor do archetype, quando movo o log para o trabalho futuro com a constitution já emendada, quero que o projeto registre a remoção e não trate a capacidade como concluída, para que a próxima implementação de log parta de uma base limpa.
 
 **Why this priority**: o roadmap e a constitution são a memória do projeto; manter Logback/ELK como concluído contradiz a entrega e confunde a próxima fase.
 
 **Depende de**: Fase 2.
 
-**Objetivo**: registrar o log apenas como trabalho futuro e retirar a promessa atual da constitution.
+**Objetivo**: registrar o log apenas como trabalho futuro e confirmar a constitution já emendada.
 
 **O que entra**:
 - Remover o bloco `- [x] Log` das tarefas concluídas.
 - Substituir o bloco `11. Log` da programação futura por `11. Log (futuro - não implementado)`, sem o fluxo ELK.
 - Apagar `assets/log-scale.png`.
-- Emendar a constitution para retirar Logback/ELK da stack atual, registrar a emenda e elevar a versão de 1.1.0 para 1.2.0.
+- Confirmar a constitution já emendada em 1.2.0 (emenda feita no pré-requisito de governança).
 
 **O que fica para a fase seguinte**: não há; a entrega é final.
 
 **Independent Test**: ler o roadmap e a constitution; o log deve aparecer apenas como futuro, e a constitution deve registrar a remoção.
 
-**Resultado mensurável**: o roadmap só cita log como futuro; a constitution está em 1.2.0; a imagem não existe; o build completo passa.
+**Resultado mensurável**: o roadmap só cita log como futuro; a constitution já está em 1.2.0; a imagem não existe; o build completo passa.
 
-**Aceite**: não há `[x] Log`, `Fluxo do ELK` ou `log-scale`; a constitution registra a remoção; o build completo passa.
+**Aceite**: não há `[x] Log`, `Fluxo do ELK` ou `log-scale`; a constitution já está em 1.2.0; o build completo passa.
 
 **Acceptance Scenarios**:
 
 1. **Given** o roadmap, **When** as tarefas concluídas são lidas, **Then** não há `[x] Log`.
 2. **Given** a programação futura, **When** o bloco de log é lido, **Then** ele diz `11. Log (futuro - não implementado)` e não descreve o fluxo ELK.
-3. **Given** a constitution, **When** a stack é lida, **Then** Logback/ELK não aparecem como capacidade atual e a versão é 1.2.0.
+3. **Given** a constitution, **When** a stack é lida, **Then** Logback/ELK não aparecem como capacidade atual e a versão já é 1.2.0.
 
 ### Edge Cases
 

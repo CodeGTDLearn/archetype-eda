@@ -19,7 +19,7 @@ MODE: PHASED
 | Fase 2 | Flags e pós-processamento de log removidos | US2 | P2 | Phase 4 | Phase 3 | Suítes de catálogo/pós-processador e fixtures |
 | Fase 3 | Matriz de fixtures sem resíduos | US3 | P3 | Phase 5 | Phase 4 | `FixturesMatrixTest` |
 | Fase 4 | README técnico reconciliado | US4 | P4 | Phase 6 | Phase 4 | `ReadmeConsistencyTest` |
-| Fase 5 | Roadmap e constitution com o log no futuro | US5 | P5 | Phase 7 | Phase 4 | Build completo e conferência da constitution |
+| Fase 5 | Roadmap e log futuro | US5 | P5 | Phase 7 | Phase 4 | Build completo e verificação da constitution |
 
 **Pré-requisitos**: Phase 1: Setup; Phase 2: Foundational; Phase 8: Polish.
 
@@ -33,7 +33,7 @@ Caminho canônico: `/speckit-gen-implement` (pergunta por fase). Fallback manual
 - Fase 2: `/speckit.implement` Implemente somente a Phase 4: User Story 2 - Fase 2 — Flags e pós-processamento de log removidos. Requer Fase 1. Não execute as demais.
 - Fase 3: `/speckit.implement` Implemente somente a Phase 5: User Story 3 - Fase 3 — Matriz de fixtures sem resíduos. Requer Fase 2. Não execute as demais.
 - Fase 4: `/speckit.implement` Implemente somente a Phase 6: User Story 4 - Fase 4 — README técnico reconciliado. Requer Fase 2. Não execute as demais.
-- Fase 5: `/speckit.implement` Implemente somente a Phase 7: User Story 5 - Fase 5 — Roadmap e constitution com o log no futuro. Requer Fase 2. Não execute as demais.
+- Fase 5: `/speckit.implement` Implemente somente a Phase 7: User Story 5 - Fase 5 — Roadmap e log futuro. Requer Fase 2. Não execute as demais.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -62,12 +62,13 @@ Projeto único: `src/` e `test resources` na raiz do repositório. O artefato us
 
 ## Phase 2: Foundational
 
-**Purpose**: fixar o mapa de remoção que bloqueia todas as user stories.
+**Purpose**: fixar o mapa de remoção e emendar a constitution antes de qualquer user story.
 
 - [ ] T004 Confirmar em `specs/025-remover-mecanismo-logback-elk/plan.md` as cinco flags, os 12 artefatos, os cinco variables, os dois snippets e os dois bodies a remover.
 - [ ] T005 [P] Confirmar em `specs/025-remover-mecanismo-logback-elk/contracts/catalog-contract.md` as contagens finais 29/15/52/96/24 e o contrato do módulo sem Logback/ELK.
+- [ ] T006 [P] Emendar `.specify/memory/constitution.md`: retirar Logback/ELK da stack, registrar o Sync Impact Report e avançar 1.1.0 → 1.2.0; confirmar `**Version**: 1.2.0`.
 
-**Checkpoint**: mapa fechado; as user stories podem começar.
+**Checkpoint**: mapa fechado e constitution em 1.2.0; as user stories podem começar.
 
 ---
 
@@ -79,25 +80,25 @@ Projeto único: `src/` e `test resources` na raiz do repositório. O artefato us
 
 ### Tests for User Story 1
 
-- [ ] T006 [P] [US1] Atualizar `src/test/archetype-post-generate/FilesetConsistencyTest.groovy`: 17→15 filesets e 108→96 templates.
-- [ ] T007 [P] [US1] Atualizar 17→15 em `src/test/archetype-post-generate/CatalogSyncContractTest.groovy`, `src/test/archetype-post-generate/DestinationContractTest.groovy` e `src/test/archetype-post-generate/FileRenameContractTest.groovy`.
-- [ ] T008 [P] [US1] Remover as cinco expectativas de `logback-spring.xml` em `src/test/archetype-post-generate/TemplateGuardSemanticsTest.groovy`.
-- [ ] T009 [P] [US1] Atualizar 26→24 em `src/test/archetype-post-generate/EntityContractLombokParityTest.groovy`.
-- [ ] T010 [P] [US1] Remover as asserções de `ELK`, `logback-spring-config` e `logback-spring.xml` de `src/test/resources/projects/minimal/verify.groovy`, `src/test/resources/projects/defaults-only/verify.groovy` e `src/test/resources/projects/basic/verify.groovy`.
-- [ ] T011 [P] [US1] Remover `"logback"` de `CLUSTERS` em `src/test/archetype-post-generate/FixturesMatrixTest.groovy` e a seção `### logback` de `src/test/resources/projects/README.md`.
-- [ ] T012 [P] [US1] Apagar `src/test/resources/projects/logback-console-granular/` e `src/test/resources/projects/logback-no-elk/`.
+- [ ] T007 [P] [US1] Atualizar `src/test/archetype-post-generate/FilesetConsistencyTest.groovy`: 17→15 filesets e 108→96 templates.
+- [ ] T008 [P] [US1] Atualizar 17→15 em `src/test/archetype-post-generate/CatalogSyncContractTest.groovy`, `src/test/archetype-post-generate/DestinationContractTest.groovy` e `src/test/archetype-post-generate/FileRenameContractTest.groovy`.
+- [ ] T009 [P] [US1] Remover as cinco expectativas de `logback-spring.xml` em `src/test/archetype-post-generate/TemplateGuardSemanticsTest.groovy`.
+- [ ] T010 [P] [US1] Atualizar 26→24 em `src/test/archetype-post-generate/EntityContractLombokParityTest.groovy`.
+- [ ] T011 [P] [US1] Remover as asserções de `ELK`, `logback-spring-config` e `logback-spring.xml` de `src/test/resources/projects/minimal/verify.groovy`, `src/test/resources/projects/defaults-only/verify.groovy` e `src/test/resources/projects/basic/verify.groovy`.
+- [ ] T012 [P] [US1] Remover `"logback"` de `CLUSTERS` em `src/test/archetype-post-generate/FixturesMatrixTest.groovy` e a seção `### logback` de `src/test/resources/projects/README.md`.
+- [ ] T013 [P] [US1] Apagar `src/test/resources/projects/logback-console-granular/` e `src/test/resources/projects/logback-no-elk/`.
 
 ### Implementation for User Story 1
 
-- [ ] T013 [P] [US1] Apagar `src/main/resources/archetype-resources/src/main/resources/logback-spring.xml` e `src/main/resources/archetype-resources/src/test/resources/logback-test.xml`.
-- [ ] T014 [P] [US1] Apagar os sete XML de `src/main/resources/archetype-resources/src/main/resources/logback-spring-config/` (`appender-console-granular.xml`, `appender-console-layouts-granular.xml`, `appender-console-tabular.xml`, `appender-rolfile-file.xml`, `appender-smtp-email.xml`, `appender-tcp-elk-logstash.xml`, `logback-imports.xml`).
-- [ ] T015 [P] [US1] Apagar `src/main/resources/archetype-resources/ELK/logstash_config/logstash.yml`, `src/main/resources/archetype-resources/ELK/logstash_config/pipeline/logstash.conf` e `src/main/resources/archetype-resources/docker/elk-compose.yml`.
-- [ ] T016 [P] [US1] Remover `COPY ELK ./ELK/` de `src/main/resources/archetype-resources/docker/api_Dockerfile`.
-- [ ] T017 [P] [US1] Remover `api-elk-net` e o include `elk-compose.yml` de `src/main/resources/archetype-resources/docker/docker-compose.yml`, `src/main/resources/archetype-resources/docker/api-compose.yml` e `src/main/resources/archetype-resources/docker/nginx-compose.yml`.
-- [ ] T018 [US1] Apagar `src/main/resources/META-INF/maven/archetype_metadata_filesets/fileset-01-enable_api_cpanel_elk_log_system.xml` e `fileset-07-enable_logback_support.xml`; remover os includes de Logback de `fileset-11-base-src-main-resources-application.xml` e `fileset-16-enable_folder_src_test_java-src-test-resources.xml`; renumerar os 15 filesets (`02→01` até `17→15`) e atualizar `src/main/resources/META-INF/maven/archetype-metadata.xml`.
-- [ ] T019 [P] [US1] Atualizar `README.md:233` de 17 para 15 arquivos de filesets e confirmar `ReadmeConsistencyTest` 2.2 em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy`.
-- [ ] T020 [P] [US1] Remover `Log Management: ELK`, `Kibana` e a seção Advanced Logging de `src/main/resources/archetype-resources/README.md`.
-- [ ] T021 [US1] Rodar `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B clean integration-test`; confirmar 96 templates, 15 filesets, 24 fixtures e `ReadmeConsistencyTest` 2.2.
+- [ ] T014 [P] [US1] Apagar `src/main/resources/archetype-resources/src/main/resources/logback-spring.xml` e `src/main/resources/archetype-resources/src/test/resources/logback-test.xml`.
+- [ ] T015 [P] [US1] Apagar os sete XML de `src/main/resources/archetype-resources/src/main/resources/logback-spring-config/` (`appender-console-granular.xml`, `appender-console-layouts-granular.xml`, `appender-console-tabular.xml`, `appender-rolfile-file.xml`, `appender-smtp-email.xml`, `appender-tcp-elk-logstash.xml`, `logback-imports.xml`).
+- [ ] T016 [P] [US1] Apagar `src/main/resources/archetype-resources/ELK/logstash_config/logstash.yml`, `src/main/resources/archetype-resources/ELK/logstash_config/pipeline/logstash.conf` e `src/main/resources/archetype-resources/docker/elk-compose.yml`.
+- [ ] T017 [P] [US1] Remover `COPY ELK ./ELK/` de `src/main/resources/archetype-resources/docker/api_Dockerfile`.
+- [ ] T018 [P] [US1] Remover `api-elk-net` e o include `elk-compose.yml` de `src/main/resources/archetype-resources/docker/docker-compose.yml`, `src/main/resources/archetype-resources/docker/api-compose.yml` e `src/main/resources/archetype-resources/docker/nginx-compose.yml`.
+- [ ] T019 [US1] Apagar `src/main/resources/META-INF/maven/archetype_metadata_filesets/fileset-01-enable_api_cpanel_elk_log_system.xml` e `fileset-07-enable_logback_support.xml`; remover os includes de Logback de `fileset-11-base-src-main-resources-application.xml` e `fileset-16-enable_folder_src_test_java-src-test-resources.xml`; renumerar os 15 filesets (`02→01` até `17→15`) e atualizar `src/main/resources/META-INF/maven/archetype-metadata.xml`.
+- [ ] T020 [P] [US1] Atualizar `README.md:233` de 17 para 15 arquivos de filesets e confirmar `ReadmeConsistencyTest` 2.2 em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy`.
+- [ ] T021 [P] [US1] Remover `Log Management: ELK`, `Kibana` e a seção Advanced Logging de `src/main/resources/archetype-resources/README.md`.
+- [ ] T022 [US1] Rodar `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B clean integration-test`; confirmar 96 templates, 15 filesets, 24 fixtures e `ReadmeConsistencyTest` 2.2.
 
 **Checkpoint**: a árvore gerada não contém Logback/ELK; a Fase 1 está pronta.
 
@@ -111,28 +112,28 @@ Projeto único: `src/` e `test resources` na raiz do repositório. O artefato us
 
 ### Tests for User Story 2
 
-- [ ] T022 [P] [US2] Atualizar mensagem e comparação 34→29 em `src/test/archetype-post-generate/MetadataContractTest.groovy`.
-- [ ] T023 [P] [US2] Atualizar 34→29 em `src/test/archetype-post-generate/BuildArtifactsTest.groovy`.
-- [ ] T024 [P] [US2] Atualizar 34→29 em `src/test/archetype-post-generate/CatalogFragmentContractTest.groovy`.
-- [ ] T025 [P] [US2] Atualizar 34→29 em `src/test/archetype-post-generate/CatalogSyncContractTest.groovy`.
-- [ ] T026 [P] [US2] Atualizar 34→29 em `src/test/archetype-post-generate/DestinationContractTest.groovy`.
-- [ ] T027 [P] [US2] Atualizar 34→29 em `src/test/archetype-post-generate/FileRenameContractTest.groovy`.
-- [ ] T028 [P] [US2] Atualizar 19→17 e remover os artefatos Logback/ELK de `src/test/archetype-post-generate/SnippetAbsentPropertyTest.groovy`.
-- [ ] T029 [P] [US2] Remover as cinco flags de `baseFlags` em `src/test/archetype-post-generate/PostProcessorPipelineTest.groovy`.
-- [ ] T030 [P] [US2] Remover as cinco flags da allowlist em `src/test/archetype-post-generate/ProcedureContractTest.groovy`.
-- [ ] T031 [P] [US2] Remover a expectativa de `logstash-logback-encoder` em `src/test/archetype-post-generate/TemplateGuardSemanticsTest.groovy`.
+- [ ] T023 [P] [US2] Atualizar mensagem e comparação 34→29 em `src/test/archetype-post-generate/MetadataContractTest.groovy`.
+- [ ] T024 [P] [US2] Atualizar 34→29 em `src/test/archetype-post-generate/BuildArtifactsTest.groovy`.
+- [ ] T025 [P] [US2] Atualizar 34→29 em `src/test/archetype-post-generate/CatalogFragmentContractTest.groovy`.
+- [ ] T026 [P] [US2] Atualizar 34→29 em `src/test/archetype-post-generate/CatalogSyncContractTest.groovy`.
+- [ ] T027 [P] [US2] Atualizar 34→29 em `src/test/archetype-post-generate/DestinationContractTest.groovy`.
+- [ ] T028 [P] [US2] Atualizar 34→29 em `src/test/archetype-post-generate/FileRenameContractTest.groovy`.
+- [ ] T029 [P] [US2] Atualizar 19→17 e remover os artefatos Logback/ELK de `src/test/archetype-post-generate/SnippetAbsentPropertyTest.groovy`.
+- [ ] T030 [P] [US2] Remover as cinco flags de `baseFlags` em `src/test/archetype-post-generate/PostProcessorPipelineTest.groovy`.
+- [ ] T031 [P] [US2] Remover as cinco flags da allowlist em `src/test/archetype-post-generate/ProcedureContractTest.groovy`.
+- [ ] T032 [P] [US2] Remover a expectativa de `logstash-logback-encoder` em `src/test/archetype-post-generate/TemplateGuardSemanticsTest.groovy`.
 
 ### Implementation for User Story 2
 
-- [ ] T032 [P] [US2] Apagar `src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-11-enable_api_cpanel_elk_log_system.xml`, `property-28-enable_logback_support.xml`, `property-29-logback_console_type.xml`, `property-30-enable_logback_appender_smtp.xml` e `property-31-enable_logback_appender_file.xml`; remover ENTITYs e refs de `src/main/resources/META-INF/maven/archetype-metadata.xml`.
-- [ ] T033 [P] [US2] Apagar `src/main/resources/META-INF/archetype_post_generate_variables/variables-11-enable_api_cpanel_elk_log_system.groovy`, `variables-28-enable_logback_support.groovy`, `variables-29-logback_console_type.groovy`, `variables-30-enable_logback_appender_smtp.groovy` e `variables-31-enable_logback_appender_file.groovy`.
-- [ ] T034 [P] [US2] Apagar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-13-enable_api_cpanel_elk_log_system.groovy`, `snippet-17-enable_logback_support.groovy`, `src/test/archetype-post-generate/SnippetCpanelTest.groovy` e `src/test/archetype-post-generate/SnippetLogbackTest.groovy`; remover as linhas do runner em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
-- [ ] T035 [P] [US2] Apagar `src/main/resources/META-INF/archetype_post_generate_body/body-08-path-logback-variables.groovy` e `body-15-elk-functions.groovy`; remover `rootELKFolder` de `body-05-path-root-variables.groovy`.
-- [ ] T036 [US2] Remover body-08/body-15 de `SECTIONS` em `src/main/groovy/ArchetypePostGenerateComposer.groovy`; ajustar `src/test/archetype-post-generate/PostProcessorHarness.groovy`, `ComposerTest.groovy`, `BodyVariablesTest.groovy` e `BodyFunctionsTest.groovy`.
-- [ ] T037 [P] [US2] Remover o bloco `logstash-logback-encoder`/`janino` de `src/main/resources/archetype-resources/pom.xml`.
-- [ ] T038 [US2] Remover as cinco flags do cabeçalho de `src/test/resources/projects/full/archetype.properties`.
-- [ ] T039 [P] [US2] Atualizar as contagens 34→29, 61→52, 14→12, 24→19 e 19→17 em `README.md` (linhas 1125, 1364, 1369 e 1376).
-- [ ] T040 [US2] Rodar `mvn -B clean install "-Darchetype.test.skip=true"`; confirmar 29 flags, 29 propriedades, 52 fragmentos e 17 snippets.
+- [ ] T033 [P] [US2] Apagar `src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-11-enable_api_cpanel_elk_log_system.xml`, `property-28-enable_logback_support.xml`, `property-29-logback_console_type.xml`, `property-30-enable_logback_appender_smtp.xml` e `property-31-enable_logback_appender_file.xml`; remover ENTITYs e refs de `src/main/resources/META-INF/maven/archetype-metadata.xml`.
+- [ ] T034 [P] [US2] Apagar `src/main/resources/META-INF/archetype_post_generate_variables/variables-11-enable_api_cpanel_elk_log_system.groovy`, `variables-28-enable_logback_support.groovy`, `variables-29-logback_console_type.groovy`, `variables-30-enable_logback_appender_smtp.groovy` e `variables-31-enable_logback_appender_file.groovy`.
+- [ ] T035 [P] [US2] Apagar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-13-enable_api_cpanel_elk_log_system.groovy`, `snippet-17-enable_logback_support.groovy`, `src/test/archetype-post-generate/SnippetCpanelTest.groovy` e `src/test/archetype-post-generate/SnippetLogbackTest.groovy`; remover as linhas do runner em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
+- [ ] T036 [P] [US2] Apagar `src/main/resources/META-INF/archetype_post_generate_body/body-08-path-logback-variables.groovy` e `body-15-elk-functions.groovy`; remover `rootELKFolder` de `body-05-path-root-variables.groovy`.
+- [ ] T037 [US2] Remover body-08/body-15 de `SECTIONS` em `src/main/groovy/ArchetypePostGenerateComposer.groovy`; ajustar `src/test/archetype-post-generate/PostProcessorHarness.groovy`, `ComposerTest.groovy`, `BodyVariablesTest.groovy` e `BodyFunctionsTest.groovy`.
+- [ ] T038 [P] [US2] Remover o bloco `logstash-logback-encoder`/`janino` de `src/main/resources/archetype-resources/pom.xml`.
+- [ ] T039 [US2] Remover as cinco flags do cabeçalho de `src/test/resources/projects/full/archetype.properties`.
+- [ ] T040 [P] [US2] Atualizar as contagens 34→29, 61→52, 14→12, 24→19 e 19→17 em `README.md` (linhas 1125, 1364, 1369 e 1376).
+- [ ] T041 [US2] Rodar `mvn -B clean install "-Darchetype.test.skip=true"`; confirmar 29 flags, 29 propriedades, 52 fragmentos e 17 snippets.
 
 **Checkpoint**: catálogo e pós-processador sem Logback/ELK; a Fase 2 está pronta.
 
@@ -144,11 +145,11 @@ Projeto único: `src/` e `test resources` na raiz do repositório. O artefato us
 
 **Independent Test**: busca vazia por `logback|elk|ELK` nos `archetype.properties` e no índice; `FixturesMatrixTest` verde.
 
-- [ ] T041 [P] [US3] Remover as cinco linhas de flags de `src/test/resources/projects/basic/archetype.properties`, `binding-tests-default-only/archetype.properties`, `binding-tests-list-only/archetype.properties`, `binding-tests-map-only/archetype.properties`, `config-yml/archetype.properties` e `custom-attributes/archetype.properties`.
-- [ ] T042 [P] [US3] Remover as cinco linhas de flags de `src/test/resources/projects/custom-enums-from-payload/archetype.properties`, `custom-nested-edge-cases/archetype.properties`, `custom-nested-objects/archetype.properties`, `entity-contract/archetype.properties`, `external-binding-default-only/archetype.properties` e `external-binding-list-only/archetype.properties`.
-- [ ] T043 [P] [US3] Remover as cinco linhas de flags de `src/test/resources/projects/external-binding-map-only/archetype.properties`, `external-binding-mutable-only/archetype.properties`, `external-binding-validated-only/archetype.properties`, `full/archetype.properties`, `id-normalization/archetype.properties`, `java21/archetype.properties` e `minimal/archetype.properties`.
-- [ ] T044 [P] [US3] Remover as cinco flags da linha de `full/` em `src/test/resources/projects/README.md`.
-- [ ] T045 [US3] Rodar `mvn -B clean install "-Darchetype.test.skip=true"` e buscar `logback|elk|ELK` em `src/test/resources/projects`; confirmar `FixturesMatrixTest` verde e 24 fixtures.
+- [ ] T042 [P] [US3] Remover as cinco linhas de flags de `src/test/resources/projects/basic/archetype.properties`, `binding-tests-default-only/archetype.properties`, `binding-tests-list-only/archetype.properties`, `binding-tests-map-only/archetype.properties`, `config-yml/archetype.properties` e `custom-attributes/archetype.properties`.
+- [ ] T043 [P] [US3] Remover as cinco linhas de flags de `src/test/resources/projects/custom-enums-from-payload/archetype.properties`, `custom-nested-edge-cases/archetype.properties`, `custom-nested-objects/archetype.properties`, `entity-contract/archetype.properties`, `external-binding-default-only/archetype.properties` e `external-binding-list-only/archetype.properties`.
+- [ ] T044 [P] [US3] Remover as cinco linhas de flags de `src/test/resources/projects/external-binding-map-only/archetype.properties`, `external-binding-mutable-only/archetype.properties`, `external-binding-validated-only/archetype.properties`, `full/archetype.properties`, `id-normalization/archetype.properties`, `java21/archetype.properties` e `minimal/archetype.properties`.
+- [ ] T045 [P] [US3] Remover as cinco flags da linha de `full/` em `src/test/resources/projects/README.md`.
+- [ ] T046 [US3] Rodar `mvn -B clean install "-Darchetype.test.skip=true"` e buscar `logback|elk|ELK` em `src/test/resources/projects`; confirmar `FixturesMatrixTest` verde e 24 fixtures.
 
 **Checkpoint**: matriz de fixtures limpa.
 
@@ -160,23 +161,22 @@ Projeto único: `src/` e `test resources` na raiz do repositório. O artefato us
 
 **Independent Test**: faixa técnica sem Logback/ELK; `ReadmeConsistencyTest` verde.
 
-- [ ] T046 [US4] Atualizar `README.md` com 29 flags, 15 filesets, 44 entidades, 12 bodies, 19 variables, 17 snippets e 52 fragmentos; corrigir as lacunas do catálogo e trocar os exemplos Logback/ELK por Docker/binding.
-- [ ] T047 [US4] Remover as flags Logback/ELK de `README.md` na tabela de camadas, na seção 8 de observabilidade e no grafo de dependências; remover o bullet de Logback da testabilidade.
-- [ ] T048 [US4] Rodar `ReadmeConsistencyTest` e a busca de `enable_logback|logback_console|Logback|logstash|Kibana|Elasticsearch` na faixa técnica de `README.md`; confirmar zero ocorrências.
+- [ ] T047 [US4] Atualizar `README.md` com 29 flags, 15 filesets, 44 entidades, 12 bodies, 19 variables, 17 snippets, 52 fragmentos e 96 templates; corrigir as lacunas do catálogo e trocar os exemplos Logback/ELK por Docker/binding.
+- [ ] T048 [US4] Remover as flags Logback/ELK de `README.md` na tabela de camadas, na seção 8 de observabilidade e no grafo de dependências; remover o bullet de Logback da testabilidade.
+- [ ] T049 [US4] Rodar `ReadmeConsistencyTest` e a busca de `enable_logback|logback_console|Logback|logstash|Kibana|Elasticsearch` na faixa técnica de `README.md`; confirmar zero ocorrências e 96 templates publicados.
 
 **Checkpoint**: README técnico coerente com o catálogo.
 
 ---
 
-## Phase 7: User Story 5 - Fase 5 — Roadmap e constitution com o log no futuro (Priority: P5)
+## Phase 7: User Story 5 - Fase 5 — Roadmap e log futuro (Priority: P5)
 
-**Goal**: registrar o log apenas como futuro e emendar a constitution.
+**Goal**: registrar o log apenas como futuro e confirmar a constitution já emendada.
 
 **Independent Test**: sem `[x] Log`, `Fluxo do ELK` ou `log-scale`; constitution em 1.2.0.
 
-- [ ] T049 [P] [US5] Remover o bloco `- [x] Log` de `README.md`; substituir o bloco `11. Log` por `11. Log (futuro - não implementado)`; apagar `assets/log-scale.png`.
-- [ ] T050 [P] [US5] Emendar `.specify/memory/constitution.md`: retirar Logback/ELK da stack, registrar o Sync Impact Report e avançar 1.1.0 → 1.2.0.
-- [ ] T051 [US5] Rodar a busca por `\[x\] Log|log-scale|Fluxo do ELK` em `README.md`; confirmar a constitution em 1.2.0 e rodar `mvn -B clean install`.
+- [ ] T050 [P] [US5] Remover o bloco `- [x] Log` de `README.md`; substituir o bloco `11. Log` por `11. Log (futuro - não implementado)`; apagar `assets/log-scale.png`.
+- [ ] T051 [US5] Rodar a busca por `\[x\] Log|log-scale|Fluxo do ELK` em `README.md`; confirmar a constitution em 1.2.0 (emenda do Foundational) e rodar `mvn -B clean install`.
 
 **Checkpoint**: log apenas como futuro; constitution em 1.2.0.
 
@@ -191,6 +191,7 @@ Projeto único: `src/` e `test resources` na raiz do repositório. O artefato us
 - [ ] T054 Rodar `mvn -B test "-Deda.verify.installed.jar=true"`; confirmar o artefato instalado sem Logback/ELK.
 - [ ] T055 Executar a validação de `specs/025-remover-mecanismo-logback-elk/quickstart.md`; confirmar os cenários das cinco fases.
 - [ ] T056 Confirmar as contagens finais 29/15/52/96/24 em `specs/025-remover-mecanismo-logback-elk/contracts/catalog-contract.md` e a ausência de Logback/ELK na árvore gerada.
+- [ ] T057 [P] Executar o cenário “flag removida” de `quickstart.md`: gerar `removed-flag-check` com `-Denable_logback_support=true` e `-Denable_api_cpanel_elk_log_system=true`; confirmar exit 0 e ausência de Logback/ELK.
 
 ---
 
@@ -199,7 +200,7 @@ Projeto único: `src/` e `test resources` na raiz do repositório. O artefato us
 ### Phase Dependencies
 
 - **Setup (Phase 1)**: sem dependência.
-- **Foundational (Phase 2)**: depende de Setup; bloqueia as user stories.
+- **Foundational (Phase 2)**: depende de Setup; emenda a constitution (T006) e bloqueia as user stories.
 - **US1 (Phase 3)**: depende de Foundational.
 - **US2 (Phase 4)**: depende de US1.
 - **US3, US4, US5 (Phases 5–7)**: dependem de US2; podem rodar em paralelo.
@@ -222,30 +223,31 @@ Projeto único: `src/` e `test resources` na raiz do repositório. O artefato us
 
 ### Parallel Opportunities
 
-- US1: T006–T012 (testes/fixtures) em paralelo; T013–T017 (artefatos/Docker) em paralelo; T019–T020 (docs) em paralelo; T018 depois das deleções; T021 ao final.
-- US2: T022–T031 (testes) em paralelo; T032–T035, T037–T039 em paralelo; T036 depois de T035; T040 ao final.
-- US3: T041–T044 em paralelo; T045 ao final.
-- US4: T046 e T047 no mesmo arquivo; sequenciais; T048 ao final.
-- US5: T049 e T050 em arquivos diferentes; paralelos; T051 ao final.
+- Foundational: T006 (constitution) em paralelo com T004–T005; a emenda precede as user stories.
+- US1: T007–T013 (testes/fixtures) em paralelo; T014–T018 (artefatos/Docker) em paralelo; T020–T021 (docs) em paralelo; T019 depois das deleções; T022 ao final.
+- US2: T023–T032 (testes) em paralelo; T033–T036, T038–T040 em paralelo; T037 depois de T036; T041 ao final.
+- US3: T042–T045 em paralelo; T046 ao final.
+- US4: T047 e T048 no mesmo arquivo; sequenciais; T049 ao final.
+- US5: T050; T051 ao final.
 
 ## Parallel Example: User Story 1
 
 ```bash
 # Testes/fixtures
-Task: "T006 FilesetConsistencyTest 17→15 e 108→96"
-Task: "T007 CatalogSync/Destination/FileRename 17→15"
-Task: "T008 TemplateGuardSemanticsTest sem logback-spring"
-Task: "T009 EntityContractLombokParityTest 26→24"
-Task: "T010 verify de minimal/defaults-only/basic"
-Task: "T011 FixturesMatrixTest e índice sem logback"
-Task: "T012 apagar as duas fixtures"
+Task: "T007 FilesetConsistencyTest 17→15 e 108→96"
+Task: "T008 CatalogSync/Destination/FileRename 17→15"
+Task: "T009 TemplateGuardSemanticsTest sem logback-spring"
+Task: "T010 EntityContractLombokParityTest 26→24"
+Task: "T011 verify de minimal/defaults-only/basic"
+Task: "T012 FixturesMatrixTest e índice sem logback"
+Task: "T013 apagar as duas fixtures"
 
 # Artefatos e Docker
-Task: "T013 apagar logback-spring.xml e logback-test.xml"
-Task: "T014 apagar os sete XML de logback-spring-config"
-Task: "T015 apagar ELK e elk-compose"
-Task: "T016 remover COPY ELK do Dockerfile"
-Task: "T017 remover api-elk-net dos composes"
+Task: "T014 apagar logback-spring.xml e logback-test.xml"
+Task: "T015 apagar os sete XML de logback-spring-config"
+Task: "T016 apagar ELK e elk-compose"
+Task: "T017 remover COPY ELK do Dockerfile"
+Task: "T018 remover api-elk-net dos composes"
 ```
 
 ## Implementation Strategy
