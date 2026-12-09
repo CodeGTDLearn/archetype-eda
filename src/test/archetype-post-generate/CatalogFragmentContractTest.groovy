@@ -62,7 +62,7 @@ fragments.each { File f ->
 }
 check("1.1 every fragment parses and declares key + defaultValue + validationRegex: ${malformed}",
         malformed.isEmpty())
-check("1.2 the catalog declares 35 fragments", fragments.size() == 35)
+check("1.2 the catalog declares 34 fragments", fragments.size() == 34)
 
 // ---------------------------------------------------------------------------
 // B. the NN is contiguous and matches the key inside the fragment
@@ -76,10 +76,10 @@ check("1.3 every fragment is named property-<NN>-<key>.xml and the key matches: 
         keyMismatch.isEmpty())
 def namedFragments = fragments.findAll { NAMING.matcher(it.name).matches() }
 def numbers = namedFragments.collect { (it.name =~ NAMING)[0][1] as int }.sort()
-check("1.4 the NN sequence is contiguous and duplicate-free: ${numbers}",
-        !numbers.isEmpty()
-                && numbers == numbers.toSet().sort()
-                && numbers == (numbers.first()..numbers.last()).toList())
+// Properties may keep numbering gaps (property-03 was removed);
+// the sequence only needs to be sorted, duplicate-free and non-empty.
+check("1.4 the NN sequence is sorted and duplicate-free (gaps allowed): ${numbers}",
+        !numbers.isEmpty() && numbers == numbers.toSet().sort())
 
 // ---------------------------------------------------------------------------
 // C. every fragment has an entity in the aggregator (1:1, both directions)

@@ -238,19 +238,12 @@ check("1.4 the application.* .properties <-> .yml parity holds: ${parityDrift}",
 def generationBuiltins = [package: "it.pkg", groupId: "archetype.it", artifactId: "full", version: "0.1-SNAPSHOT"]
 def template = new File(mainRoot, "application.properties")
 def renderedOn = renderer.render(template, generationBuiltins,
-        renderer.flags([enable_jwt_authentication: "true", api_port: "9090"]))
-def renderedOff = renderer.render(template, generationBuiltins,
-        renderer.flags([enable_jwt_authentication: "false"]))
+        renderer.flags([api_port: "9090"]))
 
 check("1.5 the renderer applies the catalog values and the generation builtins",
         renderedOn.contains("server.port=9090") &&
                 renderedOn.contains("spring.application.name=full") &&
                 renderedOn.contains("spring.application.version=0.1-SNAPSHOT"))
-check("1.6 the renderer emits the JWT block when the flag is true",
-        renderedOn.contains("jwt.private.key=classpath:security/appJwt.key") &&
-                renderedOn.contains("jwt.public.key=classpath:security/appJwt.pub"))
-check("1.7 the renderer omits the JWT block when the flag is false",
-        !renderedOff.contains("jwt.private.key") && !renderedOff.contains("jwt.public.key"))
 def credentials = new File(mainRoot, "protected_properties/admin_credentials.properties")
 def renderedCredentials = renderer.render(credentials, generationBuiltins, renderer.flags([:]))
 check("1.8 the renderer keeps an undefined placeholder literal (the SECRET contract)",

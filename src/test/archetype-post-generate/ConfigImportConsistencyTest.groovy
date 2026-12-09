@@ -3,12 +3,10 @@
  *
  * Catches the class of bug where a template imports a config file that does
  * not exist in the generated tree:
- *   - application.yml / application.yml(test) importing
- *     admin_credentials.yml / authentication_credentials.yml that were never
- *     created (the JWT + YAML startup failure);
- *   - application_keys.* pointing at app.key/app.pub instead of the real
- *     appJwt.key/appJwt.pub (and at backslash paths, which YAML eats as
- *     escapes);
+ *   - application.yml / application.yml(test) importing a credentials file
+ *     that was never created (a YAML startup failure);
+ *   - a classpath: key pointing at a file name that does not exist (and at
+ *     backslash paths, which YAML eats as escapes);
  *   - a .yml/.properties pair drifting apart (different keys).
  *
  * Direction A: every spring.config.import entry of the four config templates
@@ -213,17 +211,11 @@ check("1.3 every .yml mirror has the SAME keys as its .properties twin: ${drifte
         drifted.isEmpty())
 
 // ---------------------------------------------------------------------------
-// 2) The YAML JWT credentials files EXIST (the regression of the missing
-//    admin_credentials.yml / authentication_credentials.yml imports)
+// 2) The administrative credentials YAML file exists (the generic example)
 // ---------------------------------------------------------------------------
 def protectedDir = new File(mainRoot, "protected_properties")
 check("2.1 admin_credentials.yml exists",
         new File(protectedDir, "admin_credentials.yml").isFile())
-check("2.2 authentication_credentials.yml exists",
-        new File(protectedDir, "authentication_credentials.yml").isFile())
-check("2.3 application_keys.yml points at the REAL key files (appJwt.pub/appJwt.key, forward slashes)",
-        new File(protectedDir, "application_keys.yml").getText("UTF-8").contains("classpath:security/appJwt.pub") &&
-                new File(protectedDir, "application_keys.yml").getText("UTF-8").contains("classpath:security/appJwt.key"))
 
 println ""
 if (failures == 0) { println "ALL CHECKS PASSED" } else { println "${failures} CHECK(S) FAILED" }

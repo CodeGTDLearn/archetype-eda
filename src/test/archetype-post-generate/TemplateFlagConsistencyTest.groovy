@@ -4,9 +4,6 @@
  * Catches the class of bug where a template gates a feature on a flag that is
  * not declared in the catalog (e.g. the old
  * `enable_security_authentication_support` in application.yml).
- *
- * Also asserts the JWT feature is gated by the SAME flag in the four config
- * templates (main/test .properties and .yml).
  */
 def metadata = new File("target/classes/META-INF/maven/archetype-metadata.xml")
 def root = new File("src/main/resources/archetype-resources")
@@ -79,35 +76,6 @@ check("4.2 the nested flag is declared in the catalog",
 check("4.3 the entity template uses the nested flag",
         entityTemplate.isFile() &&
                 entityTemplate.getText("UTF-8").contains("contract_nested_type_definitions"))
-
-// ---------------------------------------------------------------------------
-// 5) JWT is gated by enable_jwt_authentication in all four config templates
-// ---------------------------------------------------------------------------
-def configTemplates = [
-        "src/main/resources/application.properties",
-        "src/main/resources/application.yml",
-        "src/test/resources/application.properties",
-        "src/test/resources/application.yml"
-]
-configTemplates.eachWithIndex { String relative, int index ->
-    def file = new File(root, relative)
-    check("5.${index + 1} ${relative} exists and gates JWT on enable_jwt_authentication",
-            file.isFile() && file.getText("UTF-8").contains("enable_jwt_authentication"))
-}
-
-// ---------------------------------------------------------------------------
-// 6) The YAML block is not orphaned: it declares the same JWT guard as the
-//    properties template (parity of the feature gate).
-// ---------------------------------------------------------------------------
-def mainProps = new File(root, "src/main/resources/application.properties").getText("UTF-8")
-def mainYml = new File(root, "src/main/resources/application.yml").getText("UTF-8")
-def jwtGuard = "enable_jwt_authentication"
-check("6.1 properties and yml use the same JWT guard flag",
-        mainProps.contains(jwtGuard) && mainYml.contains(jwtGuard))
-check("6.2 the yml emits the jwt.* keys when the guard is true",
-        mainYml.contains("jwt.private.key") && mainYml.contains("jwt.public.key"))
-check("6.3 the test yml emits the jwt.* keys when the guard is true",
-        new File(root, "src/test/resources/application.yml").getText("UTF-8").contains("jwt.public.key"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

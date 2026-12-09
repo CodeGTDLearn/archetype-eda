@@ -1,15 +1,12 @@
 /**
- * verify.groovy - FR: the JWT block is emitted and the key pair is copied.
+ * verify.groovy - FR: o modulo `full` nao tem JWT e o exemplo administrativo permanece.
  *
- * The `full` profile is the only IT with enable_jwt_authentication=true, so it
- * is the only generated project that KEEPS the SecurityConfig and needs
- * `jwt.public.key` / `jwt.private.key` to load the ApplicationContext.
- *
- * This hook asserts the GENERATION side (not only the generated project build):
- *   1. src/main/resources/security/appJwt.key exists;
- *   2. src/main/resources/security/appJwt.pub exists;
- *   3. application.properties carries both jwt.* keys pointing at them;
- *   4. the SecurityConfig was kept (the post-processor must not delete it).
+ * O `full` deixou de ser o cenario com JWT ligado. Este hook verifica o lado da
+ * GERACAO:
+ *   1. a pasta de autenticacao nao existe;
+ *   2. o par de chaves appJwt.key/appJwt.pub nao foi copiado;
+ *   3. a configuracao jwt.* nao existe;
+ *   4. AdminCredentials e admin_credentials.* continuam presentes.
  */
 def _basedir = null
 try { _basedir = basedir } catch (Throwable t) { _basedir = null }
@@ -22,55 +19,54 @@ def projectRoot = new File(basedirFile, "project/${expectedArtifactId}")
 if (!projectRoot.exists()) projectRoot = basedirFile
 
 def resourcesDir = new File(projectRoot, 'src/main/resources')
+def authDir = new File(projectRoot, 'src/main/java/it/pkg/myentity/config/authentication')
 def keyFile = new File(resourcesDir, 'security/appJwt.key')
 def pubFile = new File(resourcesDir, 'security/appJwt.pub')
 
-if (!keyFile.isFile()) {
+if (authDir.exists()) {
     throw new IllegalStateException(
-        "verify.groovy: the JWT private key was NOT copied. Expected: ${keyFile.path}. " +
-        "Check the 'src/main/resources/security' fileset includes."
-    )
+        "verify.groovy: the authentication package was NOT removed: ${authDir.path}")
 }
-if (!pubFile.isFile()) {
+if (keyFile.isFile()) {
     throw new IllegalStateException(
-        "verify.groovy: the JWT public key was NOT copied. Expected: ${pubFile.path}. " +
-        "Check the 'src/main/resources/security' fileset includes."
-    )
+        "verify.groovy: the JWT private key was copied: ${keyFile.path}")
+}
+if (pubFile.isFile()) {
+    throw new IllegalStateException(
+        "verify.groovy: the JWT public key was copied: ${pubFile.path}")
 }
 
 def appProperties = new File(resourcesDir, 'application.properties')
 if (!appProperties.isFile()) {
     throw new IllegalStateException(
-        "verify.groovy: application.properties not found: ${appProperties.path}"
-    )
+        "verify.groovy: application.properties not found: ${appProperties.path}")
 }
-
 def appPropertiesSource = appProperties.getText("UTF-8")
-if (!appPropertiesSource.contains('jwt.private.key=classpath:security/appJwt.key')) {
+if (appPropertiesSource.contains('jwt.private.key') ||
+        appPropertiesSource.contains('jwt.public.key')) {
     throw new IllegalStateException(
-        "verify.groovy: application.properties does not declare " +
-        "'jwt.private.key=classpath:security/appJwt.key'. " +
-        "The JWT block is gated by enable_jwt_authentication; check the Velocity conditional."
-    )
+        "verify.groovy: application.properties still declares jwt.* keys")
 }
-if (!appPropertiesSource.contains('jwt.public.key=classpath:security/appJwt.pub')) {
+def appYml = new File(resourcesDir, 'application.yml')
+if (appYml.isFile() && (appYml.getText("UTF-8").contains('jwt.private.key') ||
+        appYml.getText("UTF-8").contains('jwt.public.key'))) {
     throw new IllegalStateException(
-        "verify.groovy: application.properties does not declare " +
-        "'jwt.public.key=classpath:security/appJwt.pub'."
-    )
+        "verify.groovy: application.yml still declares jwt.* keys")
 }
 
-def securityConfig = new File(projectRoot,
-        'src/main/java/it/pkg/myentity/config/authentication/MyEntitySecurityConfig.java')
-if (!securityConfig.isFile()) {
+def adminClass = new File(projectRoot,
+        'src/main/java/it/pkg/myentity/config/properties/credentials/AdminCredentials.java')
+if (!adminClass.isFile()) {
     throw new IllegalStateException(
-        "verify.groovy: the SecurityConfig was NOT kept for enable_jwt_authentication=true. " +
-        "Expected: ${securityConfig.path}"
-    )
+        "verify.groovy: AdminCredentials was removed: ${adminClass.path}")
+}
+def adminProperties = new File(resourcesDir, 'protected_properties/admin_credentials.properties')
+def adminYml = new File(resourcesDir, 'protected_properties/admin_credentials.yml')
+if (!adminProperties.isFile() && !adminYml.isFile()) {
+    throw new IllegalStateException(
+        "verify.groovy: admin_credentials.properties/.yml is missing")
 }
 
-
-// ---------------------------------------------------------------------------
 // ---------------------------------------------------------------------------
 // Contract schema test: this profile does not persist a contract, so the
 // generated application must NOT carry the orphan test package.

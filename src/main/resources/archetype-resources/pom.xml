@@ -61,25 +61,7 @@
         </dependency>
 <!-- _______________________________________________________________________ -->
 #end
-#if(${enable_jwt_authentication} == "true")
-<!-- JWT AUTH ______________________________________________________________ -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security</artifactId>
-        </dependency>
 
-        <dependency>
-            <groupId>org.springframework.security</groupId>
-            <artifactId>spring-security-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
-        </dependency>
-<!-- _______________________________________________________________________ -->
-#end
 #if(${enable_folder_src_test_java} == "true")
 <!-- SRC_TEST ______________________________________________________________ -->
         <dependency>

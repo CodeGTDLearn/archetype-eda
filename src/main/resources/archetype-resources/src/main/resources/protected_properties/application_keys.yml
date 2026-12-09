@@ -1,4 +1,0 @@
-my:
-  key:
-    public_key: "classpath:security/appJwt.pub"
-    private_key: "classpath:security/appJwt.key"

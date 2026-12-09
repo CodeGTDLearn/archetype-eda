@@ -1,13 +1,16 @@
 <!--
 Sync Impact Report
-Version change: (none) → 1.0.0 (initial ratification — MAJOR)
-Modified principles: N/A (initial version)
-Added sections:
-  - Preamble
-  - Core Principles (I–VI)
-  - Technology Stack & Constraints
-  - Governance
+Version change: 1.0.0 → 1.1.0 (MINOR)
+Modified principles: N/A
+Added sections: N/A
 Removed sections: N/A
+Modified sections:
+  - Preamble: bash preprocessor replaced by the Groovy build-time composer.
+  - Technology Stack & Constraints: removed JWT/OAuth2 Resource Server;
+    JUnit 5 replaced by JUnit 4.13.2 in test scope plus the Groovy suite runner;
+    Java 17 with JDK 21 in CI made explicit.
+  - Governance: compliance path updated from bash_script/ to src/main/groovy/
+    and the post-generate fragment folders.
 Follow-up TODOs:
   - TODO(PROCESSO_DE_APROVACAO_DE_EMENDAS): nenhum processo formal de múltiplos aprovadores
     foi encontrado neste repositório (sem CODEOWNERS, sem template de PR, sem branch protection
@@ -16,7 +19,7 @@ Follow-up TODOs:
 
 ## Constitution do EDA Archetype
 
-Este projeto é um Maven Archetype que gera projetos Spring Boot através de uma camada de pré-processamento em bash, uma camada de processamento via metadata XML e Velocity, e uma camada de pós-processamento em Groovy. Os princípios abaixo são derivados dos padrões que o código já impõe na prática. Eles são vinculantes para qualquer mudança no scaffolding do archetype, no seu pré-processador bash, no seu pós-processador Groovy e nos templates Java/config que ele gera.
+Este projeto é um Maven Archetype que gera projetos Spring Boot através de uma camada de composição em Groovy no build-time, uma camada de processamento via metadata XML e Velocity, e uma camada de pós-processamento em Groovy. Os princípios abaixo são derivados dos padrões que o código já impõe na prática. Eles são vinculantes para qualquer mudança no scaffolding do archetype, no seu compositor Groovy, no seu pós-processador Groovy e nos templates Java/config que ele gera.
 
 ## Core Principles
 
@@ -58,7 +61,7 @@ Antes de concluir que uma mudança no scaffolding do archetype "não teve efeito
 
 ## Technology Stack & Constraints
 
-O projeto usa Java 17, Maven 3.9.16, Spring Boot 4.0.0 nos projetos gerados, Logback com stack ELK opcional, Spring Security com OAuth2 Resource Server para autenticação JWT, Jakarta Validation, e JUnit 5 como framework de testes. Alterar qualquer um desses itens exige uma emenda formal a esta constitution, não uma edição pontual e informal.
+O projeto usa Java 17 (JDK 21 no CI), Maven 3.9.16, Spring Boot 4.0.0 nos projetos gerados, Logback com stack ELK opcional, Jakarta Validation, JUnit 4.13.2 em escopo de teste e o runner Groovy das suítes. O JWT não faz parte da stack: a feature 024 remove o mecanismo de autenticação JWT. Alterar qualquer um desses itens exige uma emenda formal a esta constitution, não uma edição pontual e informal.
 
 ## Governance
 
@@ -71,10 +74,10 @@ Emendas exigem incremento de versão seguindo versionamento semântico:
 
 Toda emenda deve ser registrada em um relatório de impacto de sincronização no topo do próprio arquivo.
 
-Compliance review: qualquer mudança em bash_script/, em META-INF/maven/archetype-metadata.xml, em META-INF/archetype-post-generate.groovy, ou em archetype-resources/ deve ser verificada contra os Princípios I a VI antes de ser aceita.
+Compliance review: qualquer mudança em src/main/groovy/, em META-INF/maven/archetype-metadata.xml, nos fragmentos de META-INF/archetype_post_generate_*/, no arquivo composto META-INF/archetype-post-generate.groovy ou em archetype-resources/ deve ser verificada contra os Princípios I a VI antes de ser aceita.
 
 Tratamento de conflito futuro: se uma feature trabalhada através dos comandos de especificação, planejamento ou análise revelar um conflito com um princípio existente, ou revelar uma lacuna que esta constitution não cobre, o agente não deve alterar este documento automaticamente. Ele deve sinalizar o conflito encontrado e propor duas alternativas: ajustar o escopo da feature para respeitar a constitution como ela está escrita hoje, ou rodar o comando de constitution novamente para emendá-la de forma deliberada, aguardando aprovação explícita antes de prosseguir com qualquer implementação.
 
 TODO(PROCESSO_DE_APROVACAO_DE_EMENDAS): não foi encontrado neste repositório nenhum processo formal de aprovação de emendas por múltiplas pessoas, então assume-se, até que isso seja definido, que o mantenedor único do projeto é quem aprova.
 
-**Version**: 1.0.0 | **Ratified**: 2026-09-23 | **Last Amended**: 2026-09-23
+**Version**: 1.1.0 | **Ratified**: 2026-09-23 | **Last Amended**: 2026-12-08
