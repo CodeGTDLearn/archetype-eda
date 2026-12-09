@@ -80,7 +80,7 @@ Projeto único: `src/` e `test resources` na raiz do repositório. O artefato us
 
 ### Tests for User Story 1
 
-- [ ] T007 [P] [US1] Atualizar `src/test/archetype-post-generate/FilesetConsistencyTest.groovy`: 17→15 filesets e 108→96 templates.
+- [ ] T007 [P] [US1] Atualizar `src/test/archetype-post-generate/FilesetConsistencyTest.groovy`: 17→15 filesets, 108→96 templates e o check `1.3.1` de que a árvore não contém `logback*`, `logstash*` ou `ELK/`.
 - [ ] T008 [P] [US1] Atualizar 17→15 em `src/test/archetype-post-generate/CatalogSyncContractTest.groovy`, `src/test/archetype-post-generate/DestinationContractTest.groovy` e `src/test/archetype-post-generate/FileRenameContractTest.groovy`.
 - [ ] T009 [P] [US1] Remover as cinco expectativas de `logback-spring.xml` em `src/test/archetype-post-generate/TemplateGuardSemanticsTest.groovy`.
 - [ ] T010 [P] [US1] Atualizar 26→24 em `src/test/archetype-post-generate/EntityContractLombokParityTest.groovy`.
@@ -98,7 +98,7 @@ Projeto único: `src/` e `test resources` na raiz do repositório. O artefato us
 - [ ] T019 [US1] Apagar `src/main/resources/META-INF/maven/archetype_metadata_filesets/fileset-01-enable_api_cpanel_elk_log_system.xml` e `fileset-07-enable_logback_support.xml`; remover os includes de Logback de `fileset-11-base-src-main-resources-application.xml` e `fileset-16-enable_folder_src_test_java-src-test-resources.xml`; renumerar os 15 filesets (`02→01` até `17→15`) e atualizar `src/main/resources/META-INF/maven/archetype-metadata.xml`.
 - [ ] T020 [P] [US1] Atualizar `README.md:233` de 17 para 15 arquivos de filesets e confirmar `ReadmeConsistencyTest` 2.2 em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy`.
 - [ ] T021 [P] [US1] Remover `Log Management: ELK`, `Kibana` e a seção Advanced Logging de `src/main/resources/archetype-resources/README.md`.
-- [ ] T022 [US1] Rodar `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B clean integration-test`; confirmar 96 templates, 15 filesets, 24 fixtures e `ReadmeConsistencyTest` 2.2.
+- [ ] T022 [US1] Rodar `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B clean integration-test`; confirmar 96 templates, 15 filesets, 24 fixtures, `ReadmeConsistencyTest` 2.2 e o logging padrão do Spring Boot no módulo gerado.
 
 **Checkpoint**: a árvore gerada não contém Logback/ELK; a Fase 1 está pronta.
 
@@ -161,9 +161,9 @@ Projeto único: `src/` e `test resources` na raiz do repositório. O artefato us
 
 **Independent Test**: faixa técnica sem Logback/ELK; `ReadmeConsistencyTest` verde.
 
-- [ ] T047 [US4] Atualizar `README.md` com 29 flags, 15 filesets, 44 entidades, 12 bodies, 19 variables, 17 snippets, 52 fragmentos e 96 templates; corrigir as lacunas do catálogo e trocar os exemplos Logback/ELK por Docker/binding.
+- [ ] T047 [US4] Atualizar `README.md` com 29 flags, 15 filesets, 44 entidades, 12 bodies, 19 variables, 17 snippets, 52 fragmentos e `**96 templates**`; corrigir as lacunas do catálogo e trocar os exemplos Logback/ELK por Docker/binding.
 - [ ] T048 [US4] Remover as flags Logback/ELK de `README.md` na tabela de camadas, na seção 8 de observabilidade e no grafo de dependências; remover o bullet de Logback da testabilidade.
-- [ ] T049 [US4] Rodar `ReadmeConsistencyTest` e a busca de `enable_logback|logback_console|Logback|logstash|Kibana|Elasticsearch` na faixa técnica de `README.md`; confirmar zero ocorrências e 96 templates publicados.
+- [ ] T049 [US4] Rodar `ReadmeConsistencyTest` e a busca de `enable_logback|logback_console|Logback|logstash|Kibana|Elasticsearch` na faixa técnica de `README.md`; confirmar zero ocorrências e o check 2.6 (`**96 templates**`).
 
 **Checkpoint**: README técnico coerente com o catálogo.
 
@@ -189,9 +189,10 @@ Projeto único: `src/` e `test resources` na raiz do repositório. O artefato us
 - [ ] T052 Rodar `mvn -B clean install` a partir de `pom.xml`; confirmar build, suítes unitárias e instalação verdes.
 - [ ] T053 Rodar `mvn -B clean integration-test`; confirmar as 24 fixtures verdes.
 - [ ] T054 Rodar `mvn -B test "-Deda.verify.installed.jar=true"`; confirmar o artefato instalado sem Logback/ELK.
-- [ ] T055 Executar a validação de `specs/025-remover-mecanismo-logback-elk/quickstart.md`; confirmar os cenários das cinco fases.
+- [ ] T055 Executar a validação de `specs/025-remover-mecanismo-logback-elk/quickstart.md`; confirmar o Foundational e os cenários das cinco fases.
 - [ ] T056 Confirmar as contagens finais 29/15/52/96/24 em `specs/025-remover-mecanismo-logback-elk/contracts/catalog-contract.md` e a ausência de Logback/ELK na árvore gerada.
 - [ ] T057 [P] Executar o cenário “flag removida” de `quickstart.md`: gerar `removed-flag-check` com `-Denable_logback_support=true` e `-Denable_api_cpanel_elk_log_system=true`; confirmar exit 0 e ausência de Logback/ELK.
+- [ ] T058 Confirmar que a entrega não tocou `graphify-out/`, specs/assessments/bugs históricos, scripts SQL de demonstração e segredos Docker não-ELK: revisar `git diff --name-only` e buscar `logback|elk|ELK` fora dos caminhos da feature.
 
 ---
 

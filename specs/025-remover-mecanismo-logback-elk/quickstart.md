@@ -9,6 +9,15 @@
 
 ## Validação por fase
 
+### Foundational — Emenda da constitution
+
+1. Confirmar `**Version**: 1.2.0` em `.specify/memory/constitution.md`.
+2. Confirmar o Sync Impact Report no topo do arquivo.
+3. Confirmar que a stack não cita mais Logback/ELK.
+4. Confirmar que nenhum artefato de log foi removido ainda (as remoções começam na Fase 1).
+
+**Esperado**: constitution em 1.2.0 com a emenda registrada; árvore de templates ainda intacta.
+
 ### Fase 1 — Artefatos fora da árvore
 
 1. Confirmar a ausência dos 12 artefatos Logback/ELK em `src/main/resources/archetype-resources/`.
@@ -19,7 +28,7 @@
 6. Rodar `mvn -B clean install "-Darchetype.test.skip=true"`.
 7. Rodar `mvn -B clean integration-test`.
 
-**Esperado**: build e fatia de integração verdes; nenhuma referência Docker a ELK.
+**Esperado**: build e fatia de integração verdes; nenhuma referência Docker a ELK; o módulo gerado herda o logging padrão do Spring Boot (nenhum `logback*` ou `ELK/`).
 
 ### Fase 2 — Flags e pós-processamento
 
@@ -88,6 +97,7 @@ mvn -B test "-Deda.verify.installed.jar=true"
 - Fixtures de integração verdes.
 - Checagem do artefato instalado verde.
 - Nenhuma referência operacional a Logback/ELK no módulo gerado ou na documentação técnica.
+- `graphify-out/`, specs/assessments/bugs históricos, scripts SQL e segredos não-ELK intactos.
 
 ## Sinais de alerta
 

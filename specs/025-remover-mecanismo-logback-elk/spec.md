@@ -202,7 +202,7 @@ Como mantenedor do archetype, quando movo o log para o trabalho futuro com a con
 - **FR-008**: The test mesh MUST remove the two Logback/ELK snippet suites and update affected counts.
 - **FR-009**: The fixture matrix MUST contain 24 fixtures, and all MUST pass without Logback/ELK.
 - **FR-010**: The `full` fixture MUST exercise a module without Logback/ELK.
-- **FR-011**: Generated modules MUST use the Spring Boot default logging behavior.
+- **FR-011**: Generated modules MUST NOT carry logging configuration of their own (`logback-spring.xml`, `logback-test.xml`, `logback-spring-config/`); logging MUST come from the Spring Boot default behavior.
 - **FR-012**: The README MUST publish 29 flags, 15 filesets, 52 fragments and 96 templates, and MUST NOT describe Logback/ELK as a current capability in its technical sections.
 - **FR-013**: The roadmap MUST describe log only as future work, not as a completed capability.
 - **FR-014**: The constitution MUST remove Logback/ELK from the current stack, record the amendment and advance to version 1.2.0.

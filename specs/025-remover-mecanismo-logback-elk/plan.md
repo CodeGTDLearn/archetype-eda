@@ -173,7 +173,7 @@ Ver `research.md`. Não há `[NEEDS CLARIFICATION]`; as decisões são: remover 
 - Atualizar a lista de lacunas do catálogo e os exemplos de filesets/variables/snippets.
 - Remover as flags Logback/ELK da tabela de camadas, da seção 8 de observabilidade e do grafo de dependências; remover o bullet de Logback da testabilidade.
 
-**Verificação**: `Select-String` da faixa técnica sem termos Logback/ELK; `ReadmeConsistencyTest` passa.
+**Verificação**: `Select-String` da faixa técnica sem termos Logback/ELK; `ReadmeConsistencyTest` passa, incluindo o check 2.6 da contagem de templates.
 
 ### Fase 5 — Roadmap e log futuro
 
