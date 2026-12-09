@@ -68,8 +68,8 @@ check("2.2 the IT fixture keeps the test tree and the persisted contract",
 
 def fixtureDirectories = new File("src/test/resources/projects").listFiles()
         .findAll { File entry -> entry.isDirectory() }
-check("2.3 the fixture matrix stays at 26 (no Lombok fixture was added)",
-        fixtureDirectories.size() == 26)
+check("2.3 the fixture matrix stays at 24 (no Lombok fixture was added)",
+        fixtureDirectories.size() == 24)
 
 // ---------------------------------------------------------------------------
 // B. Render the entity with Lombok OFF and ON

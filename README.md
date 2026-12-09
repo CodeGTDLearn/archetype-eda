@@ -174,8 +174,10 @@
 | Tecnologia | Versão | Por quê |
 |---|---|---|
 | **Apache Velocity** | (via plugin) | Motor de templates do `filtered="true"`: renderiza os placeholders `${...}` nos `archetype-resources/` durante a geração. |
-| **XML + XML Entities + XSLT** | — | O catálogo de flags é fragmentado (34 `property-*.xml` + 17 `fileset-*.xml` + DOCTYPE com 51 entities) e materializado por um XSLT identidade — evita um XML monolítico e mantém cada flag revisável isoladamente. |
+| **XML + XML Entities + XSLT** | - | O catálogo de flags é fragmentado (29 `property-*.xml` + 15 `fileset-*.xml` + DOCTYPE com 44 entities) e materializado por um XSLT identidade — evita um XML monolítico e mantém cada flag revisável isoladamente. |
 | **XML Maven Plugin** | 1.2.1 | Executa a transformação XSLT na fase `generate-resources`, gerando o `archetype-metadata.xml` final em `target/classes`. |
+
+**Árvore de templates:** **96 templates** em `src/main/resources/archetype-resources/` (contagem guardada por teste).
 
 <a id="tecnologias-utilizadas-scripts-e-automacao" name="tecnologias-utilizadas-scripts-e-automacao"></a>
 ### 3) Scripts e Automação <a href="#indice">↑ topo</a>
@@ -230,7 +232,7 @@
     * [src \ "MAIN" \ resources \ _META-INF_ \ _**"MAVEN"**_ \ ](src/main/resources/META-INF/maven)
     * 02 - Setores (**_FileSet_** + **_RequiredProperties_**):
       * **_Setor 01:_** [_FileSets_](src/main/resources/META-INF/maven/archetype_metadata_filesets)
-        * **Distribuicao atual:** **17 arquivos** `fileset-<NN>-<flag>[-parte].xml`, com **um `<fileSet>` por arquivo** (numerados `01` a `17`).
+        * **Distribuicao atual:** **15 arquivos** `fileset-<NN>-<flag>[-parte].xml`, com **um `<fileSet>` por arquivo** (numerados `01` a `15`).
         * **Packaged** Tag:
           * **Conceito:**
             - A tag `packaged` controla como os arquivos serao estruturados
@@ -322,7 +324,7 @@
         ```
 
       * **_Setor 02:_** [_RequiredProperty_](src/main/resources/META-INF/maven/archetype_metadata_required_properties)
-         * **Distribuicao atual:** **34 arquivos** `property-<NN>-<flag>.xml` (numerados `02` a `36`, com lacunas em `01` e `03`), **um por flag**.
+         * **Distribuicao atual:** **29 arquivos** `property-<NN>-<flag>.xml` (numerados `02` a `36`, com lacunas), **um por flag**.
          * Conceito:
            - Define propriedades que serao capturadas pelo **_SWITCHES -D_** do Maven CLI
          * Utilidade Pratica:
@@ -565,7 +567,7 @@
 │ 1. CATÁLOGO DE FLAGS                         │
 │    descrições das propriedades e filesets    │
 │    no archetype-metadata.xml                 │
-│    34 properties + 17 filesets + 51 entities │
+│    29 properties + 15 filesets + 44 entities │
 └──────────────────────┬───────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────┐
@@ -1122,7 +1124,7 @@ Reúne as quatro referências normativas consultadas pelos prompts: A1 fixa o vo
 
 * **A pergunta:** 
   * o operador entrega um **use case** (texto) + um **contrato JSON**; 
-    * o `mvn archetype:generate` resolve **34 flags `-D`** a partir do catálogo. 
+    * o `mvn archetype:generate` resolve **29 flags `-D`** a partir do catálogo. 
       * Quem faz a ponte?
 * **A resposta:** 
   * o **agente**, seguindo os elementos (prompts + JSONs) empacotados dentro do JAR na pasta `llm-maven-flags-inference/`. 
@@ -1308,12 +1310,12 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 * **OBJETIVO**
   * Manter 1 arquivo final [ARCHETYPE-METADATA.XML](src/main/resources/META-INF/maven/archetype-metadata.xml) consumido pelo (`maven-archetype-plugin`),
-    mas organizado no source em modulos menores (**34 arquivos de propriedades + 17 de filesets**).
+    mas organizado no source em modulos menores (**29 arquivos de propriedades + 15 de filesets**).
 
 * **MECANISMO**
   * O XML "core" declara DOCTYPE com (`ENTITY property-<NN>-<flag> SYSTEM ".../property-<NN>-<flag>.xml"`) para cada snippet de propriedade
     e (`ENTITY fileset-<NN>-<flag> SYSTEM ".../fileset-<NN>-<flag>.xml"`) para cada snippet de fileset.
-  * O total e **51 entidades** (34 + 17).
+  * O total e **44 entidades** (29 + 15).
   * O corpo referencia as entities como (`&property-<NN>-<flag>;`) (em (`requiredProperties`)) e (`&fileset-<NN>-<flag>;`) (em (`fileSets`)).
   * Resultado: o arquivo-fonte continua sendo um unico XML valido, legivel, com (`&`) no lugar dos blocos.
 
@@ -1321,9 +1323,9 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 | # | Artefato | Local | Papel |
 |---|----------|-------|-------|
-| A1 | Catálogo de flags - `archetype_metadata_required_properties` | `src/main/resources/META-INF/maven/archetype_metadata_required_properties/` | 34 flags: `key`, `defaultValue`, `validationRegex`; descrição e `DEPENDS_ON` em comentário XML |
-| A2 | Filesets — `archetype_metadata_filesets` | `src/main/resources/META-INF/maven/archetype_metadata_filesets/` | 17 arquivos, um `<fileSet>` cada; mapeia `archetype-resources/` → árvore do projeto gerado |
-| A3 | Core do metadata (Catalogo Montado) | `src/main/resources/META-INF/maven/archetype-metadata.xml` | DOCTYPE com 51 entities (34 `property-<NN>-<flag>` + 17 `fileset-<NN>-<flag>`) |
+| A1 | Catálogo de flags - `archetype_metadata_required_properties` | `src/main/resources/META-INF/maven/archetype_metadata_required_properties/` | 29 flags: `key`, `defaultValue`, `validationRegex`; descrição e `DEPENDS_ON` em comentário XML |
+| A2 | Filesets — `archetype_metadata_filesets` | `src/main/resources/META-INF/maven/archetype_metadata_filesets/` | 15 arquivos, um `<fileSet>` cada; mapeia `archetype-resources/` → árvore do projeto gerado |
+| A3 | Core do metadata (Catalogo Montado) | `src/main/resources/META-INF/maven/archetype-metadata.xml` | DOCTYPE com 44 entities (29 `property-<NN>-<flag>` + 15 `fileset-<NN>-<flag>`) |
 | A4 | XSLT identidade | `src/main/resources/META-INF/maven/archetype-metadata-identity.xsl` | resolve as entities `SYSTEM` e materializa os blocos inline |
 
 * **PLUGIN** — [`xml-maven-plugin`](https://www.mojohaus.org/xml-maven-plugin/) 1.2.1
@@ -1342,11 +1344,11 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 * **LAYOUT FISICO**
   * [`archetype_metadata_required_properties/`](src/main/resources/META-INF/maven/archetype_metadata_required_properties)
-    => **34** (`property-<NN>-<flag>.xml`) (**1 por flag**, numerados `02` a `36`, com lacunas).
+    => **29** (`property-<NN>-<flag>.xml`) (**1 por flag**, numerados `02` a `36`, com lacunas).
   * [`archetype_metadata_filesets/`](src/main/resources/META-INF/maven/archetype_metadata_filesets)
-    => **17** (`fileset-<NN>-<flag>[-parte].xml`) (**1 `<fileSet>` por arquivo**, numerados `01` a `17`).
+    => **15** (`fileset-<NN>-<flag>[-parte].xml`) (**1 `<fileSet>` por arquivo**, numerados `01` a `15`).
   * [`archetype-metadata-identity.xsl`](src/main/resources/META-INF/maven/archetype-metadata-identity.xsl) => folha de estilo XSLT.
-  * [`archetype-metadata.xml`](src/main/resources/META-INF/maven/archetype-metadata.xml) => core (DOCTYPE com 51 entidades + (`&property-<NN>-<flag>;`)/(`&fileset-<NN>-<flag>;`)).
+  * [`archetype-metadata.xml`](src/main/resources/META-INF/maven/archetype-metadata.xml) => core (DOCTYPE com 44 entidades + (`&property-<NN>-<flag>;`)/(`&fileset-<NN>-<flag>;`)).
 
 * **FLUXO BUILD**
   * source (`archetype-metadata.xml`) (com (`&entity;`))
@@ -1361,19 +1363,19 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 * **OBJETIVO**
   * Manter 1 arquivo final gerado em (`target/classes/META-INF/archetype-post-generate.groovy`) e consumido pelo (`maven-archetype-plugin`)
     durante o pos-processamento do projeto gerado,
-    mas organizado no source em modulos menores (14 arquivos de (`body/`) + 24 de (`variables/`) + 4 de (`generators/`) + 19 de (`snippets/`)).
+    mas organizado no source em modulos menores (12 arquivos de (`body/`) + 19 de (`variables/`) + 4 de (`generators/`) + 17 de (`snippets/`)).
 
 * **MECANISMO**
   * O arquivo final **nao existe como fonte unica** — ele e remontado a cada build a partir de 4 diretorios.
   * A [`List<String> SECTIONS`](src/main/groovy/ArchetypePostGenerateComposer.groovy) no topo do compositor e a **fonte unica da verdade da ordem**.
-  * Resultado: o source continua sendo uma colecao de 61 arquivos `.groovy` granulares, e o arquivo final e remontado sob demanda.
+  * Resultado: o source continua sendo uma colecao de 52 arquivos `.groovy` granulares, e o arquivo final e remontado sob demanda.
   * Visibilidade: (`target/`) esta no (`.gitignore`) e o IDE normalmente o exclui — o arquivo **nao aparece** na arvore do projeto. Use `mvn clean process-resources` e abra (`target/classes/META-INF/archetype-post-generate.groovy`), ou `Ctrl+Shift+N` no IntelliJ.
 
 * **ARTEFATOS A5–A6:**
 
 | # | Artefato | Local | Papel |
 |---|----------|-------|-------|
-| A5 | Pós-processador — `body/` + `variables/` + `generators/` + `snippets/` | `src/main/resources/META-INF/archetype_post_generate_{body,variables,generators,snippets}/` | 61 fragmentos Groovy (14 `body/` + 24 `variables/` + 4 `generators/` + 19 `snippets/`) |
+| A5 | Pós-processador - `body/` + `variables/` + `generators/` + `snippets/` | `src/main/resources/META-INF/archetype_post_generate_{body,variables,generators,snippets}/` | 52 fragmentos Groovy (12 `body/` + 19 `variables/` + 4 `generators/` + 17 `snippets/`) |
 | A6 | pós-processador montado | `src/main/groovy/ArchetypePostGenerateComposer.groovy` | remonta A5 em 1 arquivo: ordem canônica + consolidação de imports |
 
 * **PLUGIN** — [`groovy-maven-plugin`](https://groovy.github.io/gmaven/) 2.1.1
@@ -1385,7 +1387,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
   * O (`archetype-post-generate.groovy`) **nao existe** em (`src/main/resources/META-INF/`). O (`BuildArtifactsTest`) 1.4 falha se alguem recriar o monolito; assim o unico arquivo no classpath e o remontado.
 
 * **COMPOSITOR** — [`ArchetypePostGenerateComposer.groovy`](src/main/groovy/ArchetypePostGenerateComposer.groovy)
-  * Le os 14 arquivos de (`body/`) na ordem canonica da (`List<String> SECTIONS`); le os diretorios (`variables/`), (`generators/`) e (`snippets/`) em ordem do `NN` via (`listFiles().sort { it.name }`).
+  * Le os 12 arquivos de (`body/`) na ordem canonica da (`List<String> SECTIONS`); le os diretorios (`variables/`), (`generators/`) e (`snippets/`) em ordem do `NN` via (`listFiles().sort { it.name }`).
   * Aplica **consolidacao de imports** em 3 passos:
     1. Para cada arquivo concatenado, remove (`^import …`) e (`^//[[:space:]]*import`).
     2. Prepende o conteudo de (`archetype_post_generate_body/body-01-imports.groovy`) no topo, aplicando (`replaceAll('/', '')`) em cada linha.
@@ -1394,13 +1396,13 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 * **LAYOUT FISICO**
   * [`archetype_post_generate_body/`](src/main/resources/META-INF/archetype_post_generate_body)
-    => 14 arquivos canonicos (1 imports, 1 header, 1 logging, 1 global-vars, 4 path-vars, 1 binding-artifact-registry, 1 footer, 4 helpers).
+    => 12 arquivos canonicos (1 imports, 1 header, 1 logging, 1 global-vars, 3 path-vars, 1 binding-artifact-registry, 1 footer, 3 helpers).
   * [`archetype_post_generate_variables/`](src/main/resources/META-INF/archetype_post_generate_variables)
-    => 24 (`variables-NN-*.groovy`) (1 por categoria de flag).
+    => 19 (`variables-NN-*.groovy`) (1 por categoria de flag).
   * [`archetype_post_generate_generators/`](src/main/resources/META-INF/archetype_post_generate_generators)
     => 4 (`generator-NN-*.groovy`) (geram fontes Java: enums, tipos aninhados e contrato).
   * [`archetype_post_generate_snippets/`](src/main/resources/META-INF/archetype_post_generate_snippets)
-    => 19 (`snippet-NN-*.groovy`) (1 por comportamento condicional).
+    => 17 (`snippet-NN-*.groovy`) (1 por comportamento condicional).
   * [`ArchetypePostGenerateComposer.groovy`](src/main/groovy/ArchetypePostGenerateComposer.groovy) => o compositor Groovy de build-time.
 
 * **FLUXO BUILD**
@@ -1603,7 +1605,7 @@ services:
   * Local: [_archetype_metadata_required_properties_](src/main/resources/META-INF/maven/archetype_metadata_required_properties/)
   * Nome do arquivo: `property-37-enable_s3_storage.xml`
   * Convencao: `property-<NN>-<flag>.xml`, com **um arquivo por flag**.
-    * `NN` = proximo numero livre na ordem canonica. O catalogo atual tem **34 arquivos** (`02` a `36`), entao esta flag seria a **`37`**.
+    * `NN` = proximo numero livre na ordem canonica. O catalogo atual tem **29 arquivos** (`02` a `36`), entao esta flag seria a **`37`**.
   * Conteudo completo (FORMATO OBRIGATORIO):
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1652,7 +1654,7 @@ services:
 
   * Local: [_archetype_metadata_filesets_](src/main/resources/META-INF/maven/archetype_metadata_filesets)
   * Convencao: `fileset-<NN>-<flag>[-parte].xml`.
-    * `NN` = posicao na ordem canonica dos `<fileSet>` (hoje `01` a `18`); o proximo numero livre seria **`19`**.
+    * `NN` = posicao na ordem canonica dos `<fileSet>` (hoje `01` a `15`); o proximo numero livre seria **`16`**.
       - O `NN` e a **ordem** do `<fileSet>` no bloco `<fileSets>` — e o que torna a ordem visivel no nome do arquivo.
       - Escala **propria** dos filesets: nao reaproveita o `NN` das properties (8 filesets `base-*` nao tem flag, e uma flag pode ter varios filesets).
     * **Um arquivo = um `<fileSet>`**.
@@ -1662,7 +1664,7 @@ services:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-19-ENABLE_S3_STORAGE-CONFIG.XML ___________________ -->
+<!-- FILESET-16-ENABLE_S3_STORAGE-CONFIG.XML ___________________ -->
 <!-- S3 / MINIO SUPPORT - CONFIG -->
 <fileSet filtered="true" encoding="UTF-8">
     <directory>src/main/resources/config</directory>
@@ -1674,7 +1676,7 @@ services:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-20-ENABLE_S3_STORAGE-SRC-MAIN-JAVA-CONFIG.XML _____ -->
+<!-- FILESET-17-ENABLE_S3_STORAGE-SRC-MAIN-JAVA-CONFIG.XML _____ -->
 <!-- S3 / MINIO SUPPORT - JAVA CONFIG -->
 <fileSet filtered="true" encoding="UTF-8">
     <directory>src/main/java/config</directory>
@@ -1686,7 +1688,7 @@ services:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-21-ENABLE_S3_STORAGE-DOCKER-MINIO.XML ____________ -->
+<!-- FILESET-18-ENABLE_S3_STORAGE-DOCKER-MINIO.XML ____________ -->
 <!-- S3 / MINIO SUPPORT - DOCKER -->
 <fileSet filtered="true" encoding="UTF-8">
     <directory>docker/minio</directory>
@@ -1706,12 +1708,12 @@ services:
   * No mesmo arquivo do Passo 3, faca **tres** edicoes no `<fileSets>`
     (uma referencia para cada arquivo criado no Passo 4):
 ```xml
-        &fileset-19-enable_s3_storage-config;
-        &fileset-20-enable_s3_storage-src-main-java-config;
-        &fileset-21-enable_s3_storage-docker-minio;
+        &fileset-16-enable_s3_storage-config;
+        &fileset-17-enable_s3_storage-src-main-java-config;
+        &fileset-18-enable_s3_storage-docker-minio;
 ```
     - A ordem das referencias deve ser a mesma das entidades no `<!DOCTYPE>`.
-    - A ordem e a **ordem numerica** (`19`, `20`, `21`) — o `NN` do nome do arquivo e a posicao no bloco.
+    - A ordem e a **ordem numerica** (`16`, `17`, `18`) — o `NN` do nome do arquivo e a posicao no bloco.
 
 ---
 
@@ -1720,7 +1722,7 @@ services:
 
   * Local: [_archetype_post_generate_variables_](src/main/resources/META-INF/archetype_post_generate_variables)
   * Nome do arquivo: `variables-NN-s3-storage.groovy` (`NN` = proximo numero livre)
-    * Os `variables/` usam hoje `04`–`36` **com lacunas**: livres = `01`, `02`, `03`, `15`, `16`, `21`, `24`–`27`, `32`, `35`.
+    * Os `variables/` usam hoje `04`–`36` **com lacunas**: livres = `01`, `02`, `03`, `11`, `15`, `16`, `21`, `24`–`32`, `35`.
   * Objetivo: "ler" a flag e storing em uma variavel Groovy:
 ```groovy
 // -----------------------------------------------------------------------------// VARIABLES-NN-S3-STORAGE.GROOVY -----------------------------------------------
@@ -1805,10 +1807,10 @@ enable_s3_storage=false
   * O arquivo final fica em `target/classes/META-INF/` (fora do git e normalmente fora da arvore do IDE); `mvn clean` apaga e o proximo build recria.
   * O build monta ele a partir das pastas:
 ```bash
-archetype_post_generate_body/          (14 arquivos, ordem fixa)
-archetype_post_generate_variables/     (24 arquivos, ordem do NN)
+archetype_post_generate_body/          (12 arquivos, ordem fixa)
+archetype_post_generate_variables/     (19 arquivos, ordem do NN)
 archetype_post_generate_generators/    (4 arquivos, ordem do NN)
-archetype_post_generate_snippets/      (19 arquivos, ordem do NN)
+archetype_post_generate_snippets/      (17 arquivos, ordem do NN)
 ```
     - `variables-NN-s3-storage.groovy` entra na ordem do NN.
     - `snippet-NN-s3-storage.groovy` idem.
@@ -1850,9 +1852,9 @@ mvn archetype:generate \
 | 03 | `archetype-resources/docker/minio/docker-compose.yml` | CRIAR |
 | 04 | `archetype_metadata_required_properties/property-37-enable_s3_storage.xml` | CRIAR |
 | 05 | `archetype-metadata.xml` | **EDITAR** (2 pontos: DOCTYPE + requiredProperties) |
-| 06 | `archetype_metadata_filesets/fileset-19-enable_s3_storage-config.xml` | CRIAR |
-| 07 | `archetype_metadata_filesets/fileset-20-enable_s3_storage-src-main-java-config.xml` | CRIAR |
-| 08 | `archetype_metadata_filesets/fileset-21-enable_s3_storage-docker-minio.xml` | CRIAR |
+| 06 | `archetype_metadata_filesets/fileset-16-enable_s3_storage-config.xml` | CRIAR |
+| 07 | `archetype_metadata_filesets/fileset-17-enable_s3_storage-src-main-java-config.xml` | CRIAR |
+| 08 | `archetype_metadata_filesets/fileset-18-enable_s3_storage-docker-minio.xml` | CRIAR |
 | 09 | `archetype-metadata.xml` | **EDITAR** (1 ponto: fileSets, com 3 referencias) |
 | 10 | `archetype_post_generate_variables/variables-NN-s3-storage.groovy` | CRIAR |
 | 11 | `archetype_post_generate_snippets/snippet-NN-s3-storage.groovy` | CRIAR |
@@ -1875,7 +1877,7 @@ mvn archetype:generate \
 <a id="acrescentando-novas-flags-padronizacao" name="acrescentando-novas-flags-padronizacao"></a>
 ### 3) Padronização: <a href="#indice">↑ topo</a>
 
-  * **FORMATO OBRIGATORIO** _(o mesmo dos 34 arquivos existentes)_:
+  * **FORMATO OBRIGATORIO** _(o mesmo dos 29 arquivos existentes)_:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- PROPERTY-12-ENABLE_DOCKER_SUPPORT.XML _____________________________ -->
@@ -1896,7 +1898,7 @@ mvn archetype:generate \
       + `NN` = posicao na ordem canonica (`02` a `36`); o proximo numero livre seria `37`.
       + O trecho `<flag>` deve ser **identico** ao `<requiredProperty key="...">`.
     - **REGRA CRITICA**: o `<defaultValue>` **NUNCA** pode ser vazio.
-    - **REGRA DE INDENTACAO**: **4 ESPACOS** _(nao 8)_. Veja os 34 arquivos
+    - **REGRA DE INDENTACAO**: **4 ESPACOS** _(nao 8)_. Veja os 29 arquivos
       existentes em [_archetype_metadata_required_properties_](src/main/resources/META-INF/maven/archetype_metadata_required_properties/)
       como referencia canonica.
 
@@ -1913,12 +1915,12 @@ mvn archetype:generate \
     * apos o `NN`, o nome exato da _'SWITCH -D'_ criada
     * um sufixo descritivo quando a flag tiver **mais de um** `<fileSet>`
     * Exemplos:
-      * fileset-01-enable_api_cpanel_elk_log_system.xml
-      * fileset-07-enable_logback_support.xml
+      * fileset-01-enable_docker_support.xml
+      * fileset-09-base-src-main-resources-application.xml
       * 
-      * fileset-16-enable_folder_src_test_java-src-test-resources.xml
+      * fileset-14-enable_folder_src_test_java-src-test-resources.xml
 
-  * **FORMATO DO ARQUIVO** _(o mesmo dos 17 arquivos de filesets existentes)_:
+  * **FORMATO DO ARQUIVO** _(o mesmo dos 15 arquivos de filesets existentes)_:
     * **linha 1**: `<?xml version="1.0" encoding="UTF-8"?>`
     * **linha 2**: o comentario de identificacao — `<!-- FILESET-<NN>-<FLAG>.XML ______ -->`
       (1 espaco apos `<!--` e 1 antes do run de `_`, como nas properties)
@@ -1931,39 +1933,42 @@ mvn archetype:generate \
       diferenciando pelo sufixo (ex.: `-src-test-resources`, `-src-test-java`).
 
   * **REGRA DE INDENTACAO**: **4 ESPACOS** para os filhos do `<fileSet>`; `<fileSet>` na coluna 1
-    * Veja os 17 arquivos existentes em [_archetype_metadata_filesets_](src/main/resources/META-INF/maven/archetype_metadata_filesets)
+    * Veja os 15 arquivos existentes em [_archetype_metadata_filesets_](src/main/resources/META-INF/maven/archetype_metadata_filesets)
     * como referencia canonica.
 
-  * EXEMPLO 01 - **_'fileSet' de "PASTA"_** criado no arquivo 'fileset-01-enable_api_cpanel_elk_log_system.xml':
+  * EXEMPLO 01 - **_'fileSet' de "PASTA"_** criado no arquivo 'fileset-01-enable_docker_support.xml':
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-01-ENABLE_API_CPANEL_ELK_LOG_SYSTEM.XML __________ -->
-<!-- CPANEL / ELK SUPPORT -->
+<!-- FILESET-01-ENABLE_DOCKER_SUPPORT.XML __________________________________ -->
+<!-- DOCKER SUPPORT -->
 <fileSet filtered="true" encoding="UTF-8">
-    <directory>ELK</directory>
+    <directory>docker</directory>
     <includes>
-        <include>**/*.*</include>
+        <include>**/*compose*.yml</include>
+        <include>**/*Dockerfile*</include>
     </includes>
 </fileSet>
 ```
 
-* EXEMPLO 02 - _**'fileSet' de "PASTA"**_ criado no arquivo 'fileset-07-enable_logback_support.xml':
+* EXEMPLO 02 - **_'fileSet' de "ARQUIVOS"_** criado no arquivo 'fileset-09-base-src-main-resources-application.xml':
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-07-ENABLE_LOGBACK_SUPPORT.XML __________________ -->
-<!-- LOGBACK SUPPORT -->
+<!-- FILESET-09-BASE-SRC-MAIN-RESOURCES-APPLICATION.XML _____________ -->
+<!-- SRC\MAIN\RESOURCES FILES -->
 <fileSet filtered="true" encoding="UTF-8">
-    <directory>src/main/resources/logback-spring-config</directory>
+    <directory>src/main/resources</directory>
     <includes>
-        <include>**/*.xml</include>
+        <include>application.yml</include>
+        <include>application.properties</include>
+        <include>banner.txt</include>
     </includes>
 </fileSet>
 ```
 
-* EXEMPLO 03 - **_'fileSet' de "ARQUIVOS/PROPERTIES"_** criado no arquivo 'fileset-17-enable_folder_src_test_java-src-test-resources-properties.xml':
+* EXEMPLO 03 - **_'fileSet' de "ARQUIVOS/PROPERTIES"_** criado no arquivo 'fileset-15-enable_folder_src_test_java-src-test-resources-properties.xml':
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-17-ENABLE_FOLDER_SRC_TEST_JAVA-SRC_TEST_RESOURCES_PROPERTIES.XML  -->
+<!-- FILESET-15-ENABLE_FOLDER_SRC_TEST_JAVA-SRC_TEST_RESOURCES_PROPERTIES.XML  -->
 <!-- SRC\TEST\RESOURCES\PROPERTIES -->
 <fileSet filtered="true" encoding="UTF-8">
     <directory>src/test/resources/properties</directory>
@@ -1989,20 +1994,20 @@ mvn archetype:generate \
     * **'variables-NN-'**(PLURAL) como prefixo (`NN` = proximo numero livre)
     * apos o prefixo, um texto semelhante ao _'SWITCH -D'_ criado
     * Exemplo:
-      * variables-NN-cpanel.groovy
+      * variables-NN-docker.groovy
 
   * _Dentro deste 'arquivo.GROOVY'_, a 'property' tera **nome semelhante** ao da _'SWITCH -D'_
 
   * EXEMPLO:
 
 ```groovy
-// -----------------------------------------------------------------------------// VARIABLES-NN-LOGBACK.GROOVY --------------------------------------------------
-def keep_logback_support = "${properties?.enable_logback_support}"
+// -----------------------------------------------------------------------------// VARIABLES-NN-DOCKER.GROOVY ---------------------------------------------------
+def keep_docker_support = "${properties?.enable_docker_support}"
 ```
   * **CONVENCAO** _(nao obrigatoria)_: o nome da variavel costuma ser
     `keep_` + nome da flag, em `snake_case`.
-    + `enable_logback_support` -> `keep_logback_support`
-    + `enable_api_cpanel_elk_log_system` -> `keep_cpanel_elk_log_system`
+    + `enable_docker_support` -> `keep_docker_support`
+    + `enable_git_support` -> `keep_git_support`
 
   7. Crie uma **pos generate _'SNIPPET 'GROOVY' P/ MANIPULACAO'_** do 'arquivo/pasta' (se necessario)
   * Criar um 'arquivo.GROOVY'
@@ -2012,7 +2017,7 @@ def keep_logback_support = "${properties?.enable_logback_support}"
     * **'snippet-NN-'** como prefixo (`NN` = proximo numero livre)
     * apos o prefixo, um texto semelhante ao _'SWITCH -D'_ criado
     * Exemplo:
-      * snippet-NN-cpanel.groovy
+      * snippet-NN-docker.groovy
 
   * _Os imports_ não são declarados no fragmento: o compositor remove `import`/`//import` de todos os fragmentos e usa o prelúdio `archetype_post_generate_body/body-01-imports.groovy`. Se precisar de um import novo, adicione-o lá como `//import ...`.
   * Se o fragmento **GERA fontes Java**, use `generator-NN-<flag>.groovy` em `archetype_post_generate_generators/` (mesmas regras de marcador e `NN`).
@@ -2027,19 +2032,17 @@ def keep_logback_support = "${properties?.enable_logback_support}"
 
 
 
-// SNIPPET-NN-LOGBACK.GROOVY --------------------------------------------------------
-if (keep_logback_support == 'true' && keep_cpanel_elk_log_system == 'false') {
+// SNIPPET-NN-DOCKER.GROOVY --------------------------------------------------------
+if (keep_docker_support == 'false') {
 
-    Path logstachPath =
+    Path dockerPath =
             Paths.get(request.outputDirectory,
                     request.artifactId,
-                    'src', 'main', 'resources', 'logback-spring-config', 'appender-tcp-elk-logstash.xml')
+                    'docker')
 
-    log_text += "\nAppenders-tcp-logstash.xml -> resources -> logback-spring-config:\n $logstachPath\n"
+    log_text += "\nFOLDER_DOCKER:\n $dockerPath\n"
 
-    deleteFile(logstachPath.toFile())
-
-    deleteElkLogSystemStructure(log_text)
+    deleteFolder(dockerPath.toFile())
 }
 ```
 
@@ -2106,7 +2109,7 @@ if (keep_binding_properties == 'false') {
 ### 2) O QUE CADA PASTA COBRE <a href="#indice">↑ topo</a>
 
   * **`src/test/archetype-post-generate/`** — é plana, sem subpastas; agrupada por assunto:
-    * **Pós-processador** — helpers de arquivo/pasta, variáveis, geradores (enums, POJOs aninhados) e todos os snippets (binding, logback, docker, git, contrato, filetype).
+    * **Pós-processador** — helpers de arquivo/pasta, variáveis, geradores (enums, POJOs aninhados) e todos os snippets (binding, docker, git, contrato, filetype).
     * **Lado Maven** — fragmentos do catálogo, catálogo montado, filesets × templates, wiring do build (3 slots, `llm-maven-flags-inference/` no JAR).
     * **Templates Velocity** — flags declaradas, guards `#if` vivos, `<include>`/imports resolvidos, paridade `.properties` × `.yml`.
     * **Procedimento e cobertura** — o `llm-maven-flags-inference/` empacotado e o gate que amarra suítes ↔ arquivos ↔ runner.
@@ -2121,7 +2124,6 @@ if (keep_binding_properties == 'false') {
     * **Base e defaults** — mínimo, básico, só defaults.
     * **Contrato e tipos do projeto** — imports FQN, enums, persistência do contrato.
     * **Tipos aninhados** — objetos aninhados e casos-limite.
-    * **Logback** — console granular, sem ELK.
     * **Outros** — formato de config (yml), Java 21, tudo ligado, normalização do `id`.
   * **`archetype-resources/src/test/java/`** — **não cobre o archetype**: 
     * são as **14 classes JUnit fixas que viajam para dentro do projeto gerado**: 10 de binding (`ApplicationProperties*Test`, `ListProperties*Test`, `MapProperties*Test`) e 4 transversais de contrato (`ContractKeyDiscardTest`, `ContractKeyNormalizationTest`, `MalformedContractTest`, `TechnicalIdMappingTest`), além de 6 classes de apoio do contrato.
@@ -2578,9 +2580,9 @@ C:\Temp\eda-005-destino-d
 
 | Camada | Onde age | Flags com efeito nesta camada |
 |---|---|---|
-| **Velocity** (`filtered="true"`) | conteúdo dos arquivos de `archetype-resources/` | `api_port`, `java_version`, `project_description`, `entity_name`, `entity_package_name`, `custom_entity_attributes_list`, `custom_entity_attribute_imports`, `contract_nested_type_definitions`, `enable_lombok_support`, `enable_folder_src_test_java`, `enable_logback_support` + `enable_api_cpanel_elk_log_system`, `enable_binding_external_properties` + `enable_binding_external_properties_validation`, `git_repo_url`, `git_repo_branch` |
-| **Pós-processador** (`archetype-post-generate.groovy`) | mantém / exclui / renomeia na árvore gerada | `enable_docker_support`, `enable_git_support`, `enable_logback_support`, `enable_api_cpanel_elk_log_system`, `enable_binding_external_properties*`, `config_file_format`, `enable_folder_src_test_java`, `extra_pom_dependencies`, `entity_contract_file_path`, `contract_enum_definitions`, `contract_nested_type_definitions`, `show_archetype_post_generate_log` |
-| **Catálogo** (`archetype-metadata.xml`) | resolve as flags `-D` (CLI > `defaultValue` > prompt) | todas as 34 |
+| **Velocity** (`filtered="true"`) | conteúdo dos arquivos de `archetype-resources/` | `api_port`, `java_version`, `project_description`, `entity_name`, `entity_package_name`, `custom_entity_attributes_list`, `custom_entity_attribute_imports`, `contract_nested_type_definitions`, `enable_lombok_support`, `enable_folder_src_test_java`, `enable_binding_external_properties` + `enable_binding_external_properties_validation`, `git_repo_url`, `git_repo_branch` |
+| **Pós-processador** (`archetype-post-generate.groovy`) | mantém / exclui / renomeia na árvore gerada | `enable_docker_support`, `enable_git_support`, `enable_binding_external_properties*`, `config_file_format`, `enable_folder_src_test_java`, `extra_pom_dependencies`, `entity_contract_file_path`, `contract_enum_definitions`, `contract_nested_type_definitions`, `show_archetype_post_generate_log` |
+| **Catálogo** (`archetype-metadata.xml`) | resolve as flags `-D` (CLI > `defaultValue` > prompt) | todas as 29 |
 
 > `enable_lombok_support` é consumida apenas pelo Velocity — não tem fragmento em `archetype_post_generate_variables/` nem snippet. O mesmo vale para `api_port`, `java_version`, `project_description`, `git_repo_url` e `git_repo_branch`; a flag Lombok é a que troca anotações em 4 templates.
 
@@ -2773,7 +2775,7 @@ C:\Temp\eda-005-destino-d
 
 * **`enable_docker_support`**
   * Padrão: `false`
-  * Efeito: quando `false`, deleta a pasta `docker/` inteira — `docker-compose.yml`, `api_Dockerfile`, `api-compose.yml`, `db-mongo-compose.yml`, `nginx-compose.yml` e `elk-compose.yml`. Quando `true`, a pasta é mantida inteira.
+  * Efeito: quando `false`, deleta a pasta `docker/` inteira — `docker-compose.yml`, `api_Dockerfile`, `api-compose.yml`, `db-mongo-compose.yml` e `nginx-compose.yml`. Quando `true`, a pasta é mantida inteira.
   * Sem dependência.
 
 <a id="flags-do-mvn-archetype-generate-repositorio-git" name="flags-do-mvn-archetype-generate-repositorio-git"></a>
@@ -2806,32 +2808,7 @@ C:\Temp\eda-005-destino-d
 <a id="flags-do-mvn-archetype-generate-observabilidade" name="flags-do-mvn-archetype-generate-observabilidade"></a>
 ### 8. Observabilidade <a href="#indice">↑ topo</a>
 
-* **`enable_logback_support`**
-  * Padrão: `false`
-  * Efeito: quando `false`, deleta `logback-spring.xml`, `logback-test.xml`, a pasta `logback-spring-config/`, a pasta `ELK/` e `docker/elk-compose.yml`.
-  * Efeito (segundo ramo, mesmo `snippet-17`): o conjunto acima **também** é removido quando `logback_console_type=1` **E** `enable_logback_appender_smtp=false` **E** `enable_logback_appender_file=false` **E** `enable_api_cpanel_elk_log_system=false` — Logback ligado, porém sem console custom e sem appender ⇒ a configuração inteira é apagada.
-  * Sem dependência.
-
-* **`logback_console_type`**
-  * Padrão: `1`
-  * Efeito: `1` = deleta os 3 consoles custom (`appender-console-tabular.xml`, `appender-console-granular.xml`, `appender-console-layouts-granular.xml`) **e** o `logback-test.xml` (fica o console default do Spring); `2` = mantém o console **tabular** (deleta o granular e o layout granular) **e** mantém o `logback-test.xml`; `3` = mantém o console **granular** (colorido, deleta o tabular) **e** mantém o `logback-test.xml`.
-  * **Depende de:** `enable_logback_support = true`
-
-* **`enable_logback_appender_smtp`**
-  * Padrão: `false`
-  * Efeito: quando `false`, deleta `appender-smtp-email.xml` de `logback-spring-config/`.
-  * **Depende de:** `enable_logback_support = true`
-
-* **`enable_logback_appender_file`**
-  * Padrão: `false`
-  * Efeito: quando `false`, deleta `appender-rolfile-file.xml` de `logback-spring-config/`.
-  * **Depende de:** `enable_logback_support = true`
-
-* **`enable_api_cpanel_elk_log_system`**
-  * Padrão: `false`
-  * Efeito: quando `true`, mantém `appender-tcp-elk-logstash.xml`, a pasta `ELK/` e `docker/elk-compose.yml`. Quando `false`, os três são removidos — a remoção por esta flag só ocorre com `enable_logback_support=true`; com Logback off quem remove é o `snippet-17`.
-  * Efeito no `pom.xml`: quando `true` (e `enable_logback_support=true`), o template **injeta** `logstash-logback-encoder:8.0` e `janino:3.1.12`.
-  * **Depende de:** `enable_logback_support = true`
+* Nenhuma flag de observabilidade nesta versão: o módulo gerado usa o logging padrão do Spring Boot.
 
 <a id="flags-do-mvn-archetype-generate-externalizacao-de-propriedades" name="flags-do-mvn-archetype-generate-externalizacao-de-propriedades"></a>
 ### 9. Externalização de Propriedades <a href="#indice">↑ topo</a>
@@ -2912,12 +2889,6 @@ enable_binding_external_properties = true
   ├─→ enable_list_binding_external_properties = true
   ├─→ enable_map_binding_external_properties = true
   └─→ binding_external_properties_mutability (none | immutable | mutable)
-
-enable_logback_support = true
-  ├─→ logback_console_type
-  ├─→ enable_logback_appender_smtp
-  ├─→ enable_logback_appender_file
-  └─→ enable_api_cpanel_elk_log_system
 
 enable_git_support = true
   ├─→ git_repo_url
@@ -3233,18 +3204,7 @@ enable_folder_src_test_java = true
     - pré despatcherServlet
     - Header Request
 
-11. Log
-  - Logback:
-    - logback-spring
-    - logback-test
-  - ELK:
-    - Elasticsearch
-    - Logstach
-    - Kibana
-    - Fluxo do ELK:
-> 1) O WebApp envia os logs p/ (logstash.conf: "INPUT") APPENDER-TCP-LOGSTASH "<destination>" do Logback-spring.xml
-> 2) O Logstasch (logstash.conf: "OUTPUT") envia os 'Logs Processados' p/ 'elasticsearch:9200'
-> 3) O kibana exibe os Logs recebidos no 'elasticsearch:9200'
+11. Log (futuro - não implementado)
 
 12. Health Check
   - Actuator
@@ -3316,25 +3276,6 @@ enable_folder_src_test_java = true
       - These 'sensitive-properties' will data from receive "Environment_Variables"
       - These "Environment_Variables" will be extracted from the **'Credentials-Files'**
       - All **'Credentials-Files'** will be stored in a **'Windows Encrypted Folder'**
-
-- [x] Log
-  - [x] Logback:
-    - Logback-spring + logback-test
-    - Console banner (dev + test)
-  - [x] Logback - Console Appender:
-    - 03 types:
-      - Default (Spring)
-      - Tabular
-      - Granular
-  - [x] Logback - Extra Appenders:
-    - Email
-    - RollingFile storage
-      - classic
-      - rolling
-      - logstash
-    - TCP-SOCKETS for logstash (CPanel)
-  - [x] Log Hierarchy:
-    - <img alt="Log Hierarchy" height="56" src="assets/log-scale.png" width="179"/>
 
 - [x] Type Safe 'Externalized Properties/Configuration' Binding
   - Types:

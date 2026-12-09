@@ -20,9 +20,6 @@ if (!projectRoot.exists()) projectRoot = basedirFile
 [
         'src/test/java',
         'docker',
-        'ELK',
-        'src/main/resources/logback-spring-config',
-        'src/main/resources/logback-spring.xml',
         'src/main/java/it/pkg/myentity/config/authentication',
         'src/main/java/it/pkg/myentity/config/properties/ApplicationProperties.java',
         'src/main/java/it/pkg/myentity/config/properties/ApplicationPropertiesRecord.java',

@@ -55,7 +55,6 @@ List<String> suites = [
         // snippets
         "src/test/archetype-post-generate/SnippetBindingExternalPropertiesTest.groovy",
         "src/test/archetype-post-generate/SnippetBindingExternalPropertiesTestTest.groovy",
-        "src/test/archetype-post-generate/SnippetCpanelTest.groovy",
         "src/test/archetype-post-generate/SnippetContractEnumsTest.groovy",
         "src/test/archetype-post-generate/SnippetContractNestedTypesTest.groovy",
         "src/test/archetype-post-generate/SnippetDockerTest.groovy",
@@ -63,7 +62,6 @@ List<String> suites = [
         "src/test/archetype-post-generate/SnippetContractSchemaTestTest.groovy",
         "src/test/archetype-post-generate/SnippetExtraPomDependenciesTest.groovy",
         "src/test/archetype-post-generate/SnippetGithubTest.groovy",
-        "src/test/archetype-post-generate/SnippetLogbackTest.groovy",
         "src/test/archetype-post-generate/SnippetPropertiesFiletypeTest.groovy",
         "src/test/archetype-post-generate/SnippetSrcTestJavaTest.groovy",
         // coverage

@@ -40,7 +40,6 @@ if (!testJava.isDirectory()) {
 // the optional modules are OFF
 [
         'docker',
-        'src/main/resources/logback-spring-config',
         'src/main/java/it/pkg/myentity/config/authentication',
         'src/main/resources/properties'
 ].each { String rel ->

@@ -221,23 +221,10 @@ check("2.4 the guard sweep covered the guards of the templates (${liveGuards} li
 // C. the guards of the critical templates carry the expected content
 // ---------------------------------------------------------------------------
 def contentExpectations = [
-        [file: new File(resources, "src/main/resources/logback-spring.xml"),
-         on: [logback_console_type: "2"], marker: "appender-console-tabular.xml"],
-        [file: new File(resources, "src/main/resources/logback-spring.xml"),
-         on: [logback_console_type: "3"], marker: "appender-console-granular.xml"],
-        [file: new File(resources, "src/main/resources/logback-spring.xml"),
-         on: [enable_api_cpanel_elk_log_system: "true"], marker: "appender-tcp-elk-logstash.xml"],
-        [file: new File(resources, "src/main/resources/logback-spring.xml"),
-         on: [enable_logback_appender_file: "true"], marker: "appender-rolfile-file.xml"],
-        [file: new File(resources, "src/main/resources/logback-spring.xml"),
-         on: [enable_logback_appender_smtp: "true"], marker: "appender-smtp-email.xml"],
         [file: new File(resources, "src/main/resources/application.properties"),
          on: [enable_folder_src_test_java: "true"], marker: "spring.datasource.url"],
         [file: new File(resources, "pom.xml"),
          on: [enable_lombok_support: "true"], marker: "lombok"],
-        [file: new File(resources, "pom.xml"),
-         on: [enable_api_cpanel_elk_log_system: "true", enable_logback_support: "true"],
-         marker: "logstash-logback-encoder"],
         [file: new File(resources, "README.md"),
          on: [enable_docker_support: "true"], marker: "Docker Support"]
 ]

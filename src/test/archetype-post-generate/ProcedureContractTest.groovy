@@ -233,14 +233,13 @@ check("1.9 the procedure cites every contract-derivation flag: ${uncitedContract
 
 def allowedUncited = [
         "api_port", "binding_external_properties_mutability", "config_file_format",
-        "enable_api_cpanel_elk_log_system", "enable_binding_external_properties",
+        "enable_binding_external_properties",
         "enable_binding_external_properties_tests", "enable_binding_external_properties_validation",
         "enable_default_binding_external_properties", "enable_docker_support",
         "enable_git_support", "enable_list_binding_external_properties",
-        "enable_logback_appender_file", "enable_logback_appender_smtp", "enable_logback_support",
         "enable_lombok_support", "enable_map_binding_external_properties", "extra_pom_dependencies",
         "git_repo_branch", "git_repo_url", "java_version", "llm_prompt_language",
-        "logback_console_type", "project_description", "project_i18n_language",
+        "project_description", "project_i18n_language",
         "show_archetype_post_generate_log"
 ]
 def uncited = catalogFlags.findAll { !corpus.contains(it) } as List

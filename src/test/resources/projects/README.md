@@ -39,13 +39,6 @@ Ficam fora da assinatura (identidade/metadados): `project_description`, `entity_
 | `external-binding-mutable-only/` | `binding_external_properties_mutability`, `custom_entity_attributes_list`, `enable_binding_external_properties`, `enable_default_binding_external_properties` | bean mutavel sobrevive; record imutavel podado |
 | `external-binding-validated-only/` | `custom_entity_attributes_list`, `enable_binding_external_properties`, `enable_binding_external_properties_validation`, `enable_default_binding_external_properties` | anotacoes Jakarta Validation na classe gerada |
 
-### `logback`
-
-| Fixture | Flags sob teste | O que o `verify.groovy` assere |
-|---|---|---|
-| `logback-console-granular/` | `custom_entity_attributes_list`, `enable_folder_src_test_java`, `enable_logback_support`, `logback_console_type` | console granular sobrevive; o tabular e podado |
-| `logback-no-elk/` | `custom_entity_attributes_list`, `enable_folder_src_test_java`, `enable_logback_support` | artefatos ELK removidos |
-
 ### `contract`
 
 | Fixture | Flags sob teste | O que o `verify.groovy` assere |
@@ -70,7 +63,7 @@ Ficam fora da assinatura (identidade/metadados): `project_description`, `entity_
 
 | Fixture | Flags sob teste | O que o `verify.groovy` assere |
 |---|---|---|
-| `full/` | `binding_external_properties_mutability`, `custom_entity_attributes_list`, `enable_api_cpanel_elk_log_system`, `enable_binding_external_properties`, `enable_binding_external_properties_tests`, `enable_binding_external_properties_validation`, `enable_custom_entity_attributes`, `enable_default_binding_external_properties`, `enable_docker_support`, `enable_folder_src_test_java`, `enable_git_support`, `enable_list_binding_external_properties`, `enable_logback_appender_file`, `enable_logback_appender_smtp`, `enable_logback_support`, `enable_lombok_support`, `enable_map_binding_external_properties`, `git_repo_branch`, `logback_console_type` | Todos os modulos sobrevivem; o modulo nao tem JWT |
+| `full/` | `binding_external_properties_mutability`, `custom_entity_attributes_list`, `enable_binding_external_properties`, `enable_binding_external_properties_tests`, `enable_binding_external_properties_validation`, `enable_custom_entity_attributes`, `enable_default_binding_external_properties`, `enable_docker_support`, `enable_folder_src_test_java`, `enable_git_support`, `enable_list_binding_external_properties`, `enable_lombok_support`, `enable_map_binding_external_properties`, `git_repo_branch` | Todos os modulos sobrevivem; o modulo nao tem JWT |
 
 ## Como rodar
 

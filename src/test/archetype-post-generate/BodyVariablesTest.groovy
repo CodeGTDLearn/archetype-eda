@@ -6,8 +6,7 @@ import java.nio.file.Path
 
 def body = new File("src/main/resources/META-INF/archetype_post_generate_body")
 def files = ["body-03-logging-variables.groovy", "body-04-global-variables.groovy", "body-05-path-root-variables.groovy",
-             "body-06-path-src-main-variables.groovy", "body-07-path-src-test-variables.groovy",
-             "body-08-path-logback-variables.groovy"]
+             "body-06-path-src-main-variables.groovy", "body-07-path-src-test-variables.groovy"]
 def source = files.collect { new File(body, it).getText("UTF-8") }.join("\n")
 
 int failures = 0
@@ -24,8 +23,8 @@ binding.setVariable("request", [outputDirectory: root.parentFile.absolutePath, a
 binding.setVariable("properties", properties)
 def names = ["projectRootFolder", "srcMainJava", "srcMainJavaEntityFolder", "srcMainResources",
              "srcMainResourcesProperties", "srcTestJava", "srcTestResources",
-             "srcTestJavaEntityConfigPropertiesFolder", "logbackAppenderSmtpPathFile", "logbackAppenderRolFilePathFile",
-             "rootGitIgnoreFile", "rootGitFolder", "rootDockerFolder", "rootELKFolder", "log_text"]
+             "srcTestJavaEntityConfigPropertiesFolder",
+             "rootGitIgnoreFile", "rootGitFolder", "rootDockerFolder", "log_text"]
 def capture = "captured = [" + names.collect { "${it}: ${it}" }.join(", ") + "]"
 new GroovyShell(binding).evaluate(source + "\n" + capture)
 def p = (Map) binding.getVariable("captured")
@@ -41,13 +40,10 @@ check("1.6 srcTestJava", eq("srcTestJava", "${root.absolutePath}/src/test/java")
 check("1.7 srcTestResources", eq("srcTestResources", "${root.absolutePath}/src/test/resources"))
 check("1.8 srcTestJavaEntityConfigPropertiesFolder",
         eq("srcTestJavaEntityConfigPropertiesFolder", "${root.absolutePath}/src/test/java/myentity/config/properties"))
-check("1.12 logback smtp appender path", eq("logbackAppenderSmtpPathFile", "${root.absolutePath}/src/main/resources/logback-spring-config/appender-smtp-email.xml"))
-check("1.13 logback rolling-file appender path", eq("logbackAppenderRolFilePathFile", "${root.absolutePath}/src/main/resources/logback-spring-config/appender-rolfile-file.xml"))
-check("1.14 rootGitIgnoreFile points to the generated 'gitignore'", eq("rootGitIgnoreFile", "${root.absolutePath}/gitignore"))
-check("1.15 rootGitFolder", eq("rootGitFolder", "${root.absolutePath}/git_temp"))
-check("1.16 rootDockerFolder", eq("rootDockerFolder", "${root.absolutePath}/docker"))
-check("1.17 rootELKFolder", eq("rootELKFolder", "${root.absolutePath}/ELK"))
-check("1.18 the log buffer starts with the post-processor header",
+check("1.9 rootGitIgnoreFile points to the generated 'gitignore'", eq("rootGitIgnoreFile", "${root.absolutePath}/gitignore"))
+check("1.10 rootGitFolder", eq("rootGitFolder", "${root.absolutePath}/git_temp"))
+check("1.11 rootDockerFolder", eq("rootDockerFolder", "${root.absolutePath}/docker"))
+check("1.12 the log buffer starts with the post-processor header",
         p["log_text"]?.toString()?.contains("ARCHETYPE-POST-GENERATE LOG:  STARTING"))
 
 println ""

@@ -62,10 +62,9 @@ final List<String> SECTIONS = [
     "body-02-header.groovy",                       // 02: cabeçalho inicial (Properties properties = request.properties)
     "body-03-logging-variables.groovy",            // 03: infraestrutura do log (log_text/header/footer)
     "body-04-global-variables.groovy",             // 04: constantes de domínio (project_package, folders)
-    "body-05-path-root-variables.groovy",          // 05: Path do projeto (projectRootFolder + ELK/git/docker)
+    "body-05-path-root-variables.groovy",          // 05: Path do projeto (projectRootFolder + git/docker)
     "body-06-path-src-main-variables.groovy",      // 06: Paths de src/main/java e src/main/resources
     "body-07-path-src-test-variables.groovy",      // 07: Paths de src/test/java e src/test/resources
-    "body-08-path-logback-variables.groovy",       // 08: Paths de logback-spring-config (appenders)
     "body-10-binding-artifact-registry.groovy",    // 10: inventário dos artefatos de binding (dados)
     "VARIABLES",                                        // (dinâmico) arquivos variables-*.groovy (ordem numérica)
     "GENERATORS",                                       // (dinâmico) arquivos generator-*.groovy (criam fontes Java)
@@ -73,8 +72,7 @@ final List<String> SECTIONS = [
     "body-11-footer.groovy",                       // 11: log de fim do pos-processor
     "body-12-file-functions.groovy",               // 12: helpers (deleteFile, renameFile, copyFile)
     "body-13-folder-functions.groovy",             // 13: helpers (deleteFolder, renameFolder, etc.)
-    "body-14-java-source-functions.groovy",        // 14: helpers de geração de fontes Java
-    "body-15-elk-functions.groovy"                 // 15: helper único dos artefatos ELK
+    "body-14-java-source-functions.groovy"         // 14: helpers de geração de fontes Java
 ]
 
 // ---------------------------------------------------------------------------

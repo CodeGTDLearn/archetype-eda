@@ -31,7 +31,7 @@ def EXCLUDED = [
         "api_port"
 ] as Set
 
-def CLUSTERS = ["core", "binding", "logback", "contract", "nested", "multi"] as Set
+def CLUSTERS = ["core", "binding", "contract", "nested", "multi"] as Set
 
 // Catalog flags that NO fixture exercises, each with the explicit reason.
 // Adding a catalog flag without a fixture (and without an entry here) fails
@@ -62,7 +62,7 @@ def defaults = [:]
 (catalogFile.getText("UTF-8") =~ /(?s)<requiredProperty\s+key="([^"]+)">\s*<defaultValue>(.*?)<\/defaultValue>/).each { m ->
     defaults[m[1]] = m[2].trim()
 }
-check("1.2 the catalog declares flags", defaults.size() >= 30)
+check("1.2 the catalog declares flags", defaults.size() >= 29)
 
 // ---------------------------------------------------------------------------
 // 2) Parse each fixture: properties, signature, cluster

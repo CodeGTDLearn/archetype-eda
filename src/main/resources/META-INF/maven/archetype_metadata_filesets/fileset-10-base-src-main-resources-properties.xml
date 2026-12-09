@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-12-BASE-SRC-MAIN-RESOURCES-PROPERTIES.XML ______________ -->
+<!-- FILESET-10-BASE-SRC-MAIN-RESOURCES-PROPERTIES.XML ______________ -->
 <!-- SRC\MAIN\RESOURCES\PROPERTIES -->
 <fileSet filtered="true" encoding="UTF-8">
     <directory>src/main/resources/properties</directory>

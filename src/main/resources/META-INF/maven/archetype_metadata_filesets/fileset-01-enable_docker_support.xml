@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-02-ENABLE_DOCKER_SUPPORT.XML __________________________________ -->
+<!-- FILESET-01-ENABLE_DOCKER_SUPPORT.XML __________________________________ -->
 <!-- DOCKER SUPPORT -->
 <fileSet filtered="true" encoding="UTF-8">
     <directory>docker</directory>
