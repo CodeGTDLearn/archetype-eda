@@ -278,6 +278,6 @@ Task: "T018 remover api-elk-net dos composes"
 
 ## Phase 9: Convergence
 
-- [ ] T059 Revisar `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/safe_routes/AdminRoutes.java` e remover a constante `ADMIN_KIBANA` (rota `/admin_kibana`), sem referências no código, ou registrar a justificativa da permanência, para o módulo gerado não carregar resíduo de ELK per SC-001 (partial)
-- [ ] T060 Atualizar o comentário de `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-14-enable_docker_support.groovy:11`, que cita o já removido `elk-compose.yml`, per FR-006 (partial)
-- [ ] T061 Atualizar os comentários de `src/test/archetype-post-generate/TemplateResourceContractTest.groovy:8-10`, que descrevem templates Logback inexistentes, per FR-008 (partial)
+- [X] T059 Revisar `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/config/safe_routes/AdminRoutes.java` e remover a constante `ADMIN_KIBANA` (rota `/admin_kibana`), sem referências no código, ou registrar a justificativa da permanência, para o módulo gerado não carregar resíduo de ELK per SC-001 (partial)
+- [X] T060 Atualizar o comentário de `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-14-enable_docker_support.groovy:11`, que cita o já removido `elk-compose.yml`, per FR-006 (partial)
+- [X] T061 Atualizar os comentários de `src/test/archetype-post-generate/TemplateResourceContractTest.groovy:8-10`, que descrevem templates Logback inexistentes, per FR-008 (partial)
