@@ -8,6 +8,16 @@
 
 **Input**: User description: "Adicionar ao archetype o tipo de modulação `moduleType`, com default `domain-root` e os valores `domain-root`, `domain-child`, `maven-root`, `maven-child`, `microservice-root` e `microservice-child`; implementar `domain-root` e `domain-child`; recusar os quatro tipos reservados; gerar o domínio filho em sandbox e copiar para o pai com lock, journal, rollback e limpeza segura; ajustar pacote e contrato; atualizar o procedimento empacotado, a documentação pública e os cenários de aceite."
 
+## Clarifications
+
+### Session 2026-12-10
+
+- Q: Quais critérios devem definir que um sandbox pode ser apagado com segurança? → A: Caminho canônico, prefixo `archetype-sandbox-`, pai do sandbox dentro de `java.io.tmpdir`, e recusa de raiz de disco, home e raiz do projeto pai.
+- Q: O `domain-child` deve exigir que a flag `enable_folder_src_test_java` esteja ativa antes de copiar? → A: Sim; abortar com `MOD-12` quando a flag não estiver ativa, indicando o requisito.
+- Q: De onde vem o valor `<domínio>` usado na pasta do filho e no caminho do contrato? → A: Do `entity_package_name`, a mesma regra usada pela pasta do domínio criada pelo módulo pai.
+- Q: Qual campo deve alimentar pasta, contrato e pacote do filho? → A: O `entity_package_name` nos três, mantendo a mesma regra do módulo pai.
+- Q: Quando houver mais de um `pom.xml` acima do destino, qual deles deve ser tratado como projeto pai? → A: O primeiro `pom.xml` encontrado; se não for `domain-root`, abortar com `MOD-02`, sem continuar subindo.
+
 ## User Scenarios & Testing *(mandatory)*
 
 Esta especificação trata do archetype (modelo que gera um projeto completo a partir de um molde). Uma flag (opção de configuração passada na linha de comando) escolhe o tipo de módulo (`moduleType`). O tipo `domain-root` (módulo raiz de um domínio) gera um projeto completo; o tipo `domain-child` (módulo de domínio que nasce dentro de um root) acrescenta um domínio ao projeto pai. O projeto gerado declara o tipo no pom (arquivo de configuração do Maven) e usa o pacote base (prefixo comum dos pacotes Java do projeto) como raiz da varredura de classes.
@@ -186,8 +196,9 @@ Como operador, quando leio o README e executo os cenários de aceite, quero ente
 ### Edge Cases
 
 - O que acontece quando o destino do filho está fora de um projeto `domain-root`? A geração aborta com `MOD-01` e não altera nada.
-- O que acontece quando o pai não tem o marcador `edaModuleType`? A geração aborta com `MOD-02` e informa o caminho, o esperado e o encontrado.
+- O que acontece quando o pai não tem o marcador `edaModuleType` (inclusive quando há um `domain-root` mais acima)? A geração usa o primeiro `pom.xml` encontrado e aborta com `MOD-02`, sem continuar subindo.
 - O que acontece quando o pai não tem `spring-boot-starter-test` ou H2? A geração aborta com `MOD-12` e diz qual dependência falta.
+- O que acontece quando a flag de pasta de testes está desligada? A geração aborta com `MOD-12` e indica que `enable_folder_src_test_java` precisa estar ativa.
 - O que acontece quando o diretório do domínio não existe no pai? A geração aborta com `MOD-03`.
 - O que acontece quando o alvo do domínio já existe? A geração aborta com `MOD-04` e preserva o conteúdo existente.
 - O que acontece quando um arquivo alvo já existe? A geração aborta com `MOD-06` e lista os arquivos.
@@ -211,10 +222,10 @@ Como operador, quando leio o README e executo os cenários de aceite, quero ente
 - **FR-006**: A cópia MUST preservar o conteúdo e conferir um hash entre origem e destino.
 - **FR-007**: A execução MUST usar lock e journal para impedir duas execuções simultâneas e detectar interrupção; o lock MUST ser removido apenas pela execução que o criou.
 - **FR-008**: Em falha de cópia ou de ajuste, o sistema MUST executar rollback do que foi criado e MUST deixar o pai inalterado.
-- **FR-009**: O sandbox MUST ser removido somente quando o caminho for seguro; um caminho inválido MUST abortar com `MOD-05`, e uma falha de limpeza MUST abortar com `MOD-09`.
-- **FR-010**: O sistema MUST validar o pai antes de copiar: marcador `edaModuleType`, `groupId`, `artifactId`, `version` e as dependências `spring-boot-starter-test` e H2; ausências MUST abortar com `MOD-01`, `MOD-02`, `MOD-03` ou `MOD-12`, conforme o caso.
+- **FR-009**: O sandbox MUST ser removido somente quando o caminho for seguro, assim definido: caminho canônico, nome com prefixo `archetype-sandbox-`, pai do sandbox dentro de `java.io.tmpdir`, e caminho diferente da raiz de disco, da home e da raiz do projeto pai. Um caminho inválido MUST abortar com `MOD-05`, e uma falha de limpeza MUST abortar com `MOD-09`.
+- **FR-010**: O `domain-child` MUST exigir `enable_folder_src_test_java` ativa e MUST validar o pai antes de copiar: marcador `edaModuleType`, `groupId`, `artifactId`, `version` e as dependências `spring-boot-starter-test` e H2. A busca do pai MUST subir a partir do destino e usar o primeiro `pom.xml` encontrado; se ele não for `domain-root`, MUST abortar com `MOD-02`, sem continuar subindo. A ausência da flag ou das dependências MUST abortar com `MOD-12`; diretório do domínio ausente MUST abortar com `MOD-03`; destino sem nenhum `pom.xml` acima MUST abortar com `MOD-01`.
 - **FR-011**: O sistema MUST abortar com `MOD-04` quando os diretórios de topo do domínio já existirem e com `MOD-06` quando arquivos alvo já existirem.
-- **FR-012**: O código copiado MUST assumir o pacote do pai; o contrato MUST ficar em `src/test/resources/contracts/<domínio>/contract.json` e o `ContractJson.CONTRACT_RESOURCE` MUST apontar para esse caminho.
+- **FR-012**: O código copiado MUST assumir o pacote do pai; `<domínio>` MUST ser o `entity_package_name`, a mesma regra usada pela pasta do domínio criada pelo módulo pai; o pacote do filho MUST ser `<groupId do pai>.<domínio>`; o contrato MUST ficar em `src/test/resources/contracts/<domínio>/contract.json` e o `ContractJson.CONTRACT_RESOURCE` MUST apontar para esse caminho.
 - **FR-013**: O campo `package` do contrato copiado MUST ser reescrito para o pacote do pai, sem alterar os demais valores de negócio.
 - **FR-014**: O handler do `domain-child` MUST emitir um relatório final com alvos, número de arquivos, contrato, sandbox, lock e journal removidos, e MUST listar os passos manuais (classe de inicialização do root, pom do pai, rotas e beans, schema do banco, `mvn test` no pai e regeneração de raízes antigas).
 - **FR-015**: O procedimento empacotado MUST inferir `moduleType` pelo contexto do destino, MUST dar precedência ao valor explícito do use-case ou do contrato e MUST validar o valor antes de executar o Maven.
@@ -227,9 +238,9 @@ Como operador, quando leio o README e executo os cenários de aceite, quero ente
 ### Key Entities *(include if feature involves data)*
 
 - **Módulo gerado**: projeto ou domínio criado pelo archetype. Tem tipo (`domain-root` ou `domain-child`), pacote, coordenadas e, no caso do filho, um projeto pai e um conjunto de alvos.
-- **Projeto pai**: projeto `domain-root` que recebe o domínio filho. Tem `groupId`, `artifactId`, `version`, marcador `edaModuleType` e dependências de teste.
+- **Projeto pai**: projeto `domain-root` que recebe o domínio filho. É o primeiro `pom.xml` encontrado acima do destino; tem `groupId`, `artifactId`, `version`, marcador `edaModuleType` e dependências de teste.
 - **Sandbox**: pasta temporária onde o filho nasce. Tem prefixo, localização sob o diretório temporário e uma árvore obrigatória.
-- **Contrato**: arquivo JSON que descreve a entidade e os campos. Tem um `package` e um caminho namespaced no projeto pai.
+- **Contrato**: arquivo JSON que descreve a entidade e os campos. Tem um `package` e um caminho namespaced no projeto pai; o segmento `<domínio>` vem do `entity_package_name`, a mesma regra da pasta do domínio criada pelo módulo pai.
 - **Execução protegida**: conjunto formado por lock e journal. Registra o que foi criado e permite desfazer ou detectar interrupção.
 - **Relatório final**: resumo da execução do filho. Lista alvos, arquivos, contrato, limpeza e passos manuais.
 - **Procedimento empacotado**: conjunto de 29 arquivos que o agente de IA segue. Contém a inferência, a validação, o comando, a verificação e o relatório.
