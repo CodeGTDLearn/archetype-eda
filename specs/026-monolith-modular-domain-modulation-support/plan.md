@@ -483,10 +483,6 @@ Ver `research.md`. Não há `[NEEDS CLARIFICATION]`: o contexto técnico, as cla
 
 > Sem violações constitucionais que exijam justificativa.
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| — | — | — |
-
 ## Glossário
 
 | Termo | Explicação simples | Onde aparece |
