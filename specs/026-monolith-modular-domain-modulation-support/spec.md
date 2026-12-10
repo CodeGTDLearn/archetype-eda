@@ -268,6 +268,7 @@ Como operador, quando leio o README e executo os cenários de aceite, quero ente
 - O lock só é removido pela execução que o criou; journal e lock detectam interrupção e abortam na próxima execução.
 - Os quatro tipos reservados (`maven-root`, `maven-child`, `microservice-root` e `microservice-child`) não serão implementados neste ciclo.
 - Não há conexão automática de rotas ou beans, criação de schema de banco, migração de raízes antigas, modo `dryRun` nem rollback automático quando o `mvn -q test-compile` falha.
+- Ficam fora do escopo deste ciclo: atualizar o grafo gerado, emendar a constitution, limpar o roadmap do README, remover arquivos vazios do workspace e trocar o default do remoto git.
 - O regex do catálogo para `moduleType` é sintático; a validação semântica é do procedimento e do handler.
 - As contagens finais são 30 flags, 45 entidades, 74 fragmentos (19/23/8/24), 96 templates e 29 arquivos de procedimento.
 
@@ -293,5 +294,5 @@ Como operador, quando leio o README e executo os cenários de aceite, quero ente
 | Agente de IA | Programa que lê o procedimento e executa a geração. | User Scenarios & Testing |
 | Pós-processador | Script que roda depois da geração e ajusta os arquivos criados. | User Scenarios & Testing |
 | Fixture | Cenário de geração usado nos testes de integração. | User Scenarios & Testing |
-| Monolito modular | Aplicação única dividida em módulos internos. | User Scenarios & Testing |
+| entity_package_name | Campo que nomeia a pasta do domínio, seguindo a mesma regra do módulo pai. | Clarifications; FR-012; Contrato |
 | H2 | Banco de dados em memória usado nos testes. | User Scenarios & Testing |
