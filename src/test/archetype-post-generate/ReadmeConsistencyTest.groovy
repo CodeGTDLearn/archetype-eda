@@ -376,7 +376,11 @@ check("3.9.3 the reserved Maven and microservice types abort with MOD-10",
             appModulation.contains(it)
         })
 check("3.9.4 the domain type is the implemented one",
-        appModulation.contains("Implementados: `domain-root` e `domain-child`"))
+        appModulation.contains("Implementados até o momento:") &&
+                appModulation.contains("`domain-child` (modulação por domínio)"))
+
+check("3.9.5 the umbrella links to the manual scenarios",
+        (appModulation =~ /\[7\) PROMPTS P\/ TESTE .*?\]\(#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios\)/).find())
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

@@ -753,46 +753,116 @@
 
 > Como o archetype organiza a aplicação em módulos.
 
-- A flag `moduleType` escolhe o tipo; são seis valores: `domain-root`, `domain-child`, `maven-root`, `maven-child`, `microservice-root` e `microservice-child`.
-- Implementados: `domain-root` e `domain-child` (modulação por domínio).
-- Reservados: `maven-root`, `maven-child`, `microservice-root` e `microservice-child`; qualquer um aborta com `ERRO [<valor>] MOD-10`.
-- Três tipos: domínio (1), Maven (2) e microserviços (3); nomes e identidade no anexo (4).
+- A flag `moduleType` escolhe o tipo, usando seis valores em três tipos/categorias:
+  - domínio (1):
+    - `domain-root`
+    - `domain-child`
+  - Maven (2):
+    - `maven-root`
+    - `maven-child`
+  - Microserviços (3):
+    - `microservice-root`
+    - `microservice-child`
+
+- Implementados até o momento:
+  - `domain-root`
+  - `domain-child` (modulação por domínio)
+- Reservados para futura implementação (qualquer um aborta com `ERRO [<valor>] MOD-10`):
+  - `maven-root`
+  - `maven-child`
+  - `microservice-root`
+  - `microservice-child`
 
 <a id="modulacao-da-aplicacao-modulacao-de-dominio" name="modulacao-da-aplicacao-modulacao-de-dominio"></a>
 <a id="modulacao-de-dominio" name="modulacao-de-dominio"></a>
 ### 1) Modulação de Domínio <a href="#indice">↑ topo</a>
 
-> Como o archetype escolhe o tipo de módulo e entrega um domínio filho ao projeto pai.
+> Módulos filho/feature/secundário:
 
-- **Flag** `moduleType` (default `domain-root`) com seis valores:
-  - implementados: `domain-root` e `domain-child`;
-  - reservados: `maven-root`, `maven-child`, `microservice-root` e `microservice-child` — recusados com `ERRO [<valor>] MOD-10`;
+- **Ideia**:
+  - Como o archetype escolhe o tipo de módulo
+  - Entrega um 'módulo filho/feature/secundário'
+  - p/ integração ao 'módulo pai/root/primário'?
+
+- **Flag**: `moduleType` (default `domain-root`) com seis valores:
+  - Modulação por domínio:
+    - `domain-root` e `domain-child`;
+  - Modulação por Maven:
+    - `maven-root` e `maven-child` — reservados, recusados com `ERRO [<valor>] MOD-10`;
+  - Modulação em microsserviços:
+    - `microservice-root` e `microservice-child` — reservados, recusados com `ERRO [<valor>] MOD-10`;
   - valor desconhecido: `ERRO [<valor>] MOD-11`, com a lista dos seis valores permitidos.
-- **Marcador do pai**: `<edaModuleType>domain-root</edaModuleType>` no pom; a classe de inicialização varre o pacote base.
-- **Filho**: gerado em sandbox `archetype-sandbox-*` (dentro de `java.io.tmpdir`) e copiado para o pai.
-  - inclusões: domínio em `src/main/java/<groupId do pai>/<domínio>`, `src/test/java`, `src/test/resources` e `src/test/resources/contracts/<domínio>/contract.json`;
-  - exclusões: `pom.xml`, `ApiStarter.java` e `config/**`.
-  - recursos de identidade do filho (`application*.properties`, `application*.yml`, `banner.txt`, `logback*.xml`) ficam fora do pai.
-- **Contrato namespaced**: `src/test/resources/contracts/<domínio>/contract.json`, com o campo `package` reescrito para `<groupId do pai>.<domínio>`.
-- **Proteção**: lock `.archetype-domain-child.lock` e journal `.archetype-domain-child.journal` no pai; só o dono remove; journal órfão aborta com `MOD-08`.
-- **Rollback**: qualquer falha de cópia ou ajuste desfaz o que foi criado e deixa o pai inalterado.
-- **Passos manuais**: classe de inicialização do root, pom do pai, rotas e beans, schema do banco, `mvn test` no pai e regeneração de raízes antigas sem o marcador.
+
+- **Marcador do pai/root/primário**:
+  - `<edaModuleType>domain-root</edaModuleType>` no pom;
+  - a classe de inicialização varre o pacote base.
+
+- **Filho/feature/secundário**: gerado em sandbox `archetype-sandbox-*` (dentro de `java.io.tmpdir`) e copiado para o pai.
+  - inclusões do domínio em:
+    - `src/main/java/<groupId do pai>/<domínio>`
+    - `src/test/java`
+    - `src/test/resources`
+    - `src/test/resources/contracts/<domínio>/contract.json`;
+  - exclusões do domínio:
+    - `pom.xml`
+    - `ApiStarter.java`
+    - `config/**`;
+  - recursos de identidade do filho (ficam fora do pai):
+    - `application*.properties`
+    - `application*.yml`
+    - `banner.txt`
+    - `logback*.xml`.
+
+- **Contrato namespaced**:
+  - `src/test/resources/contracts/<domínio>/contract.json`;
+  - com o campo `package` reescrito para `<groupId do pai>.<domínio>`.
+
+- **Proteção**:
+  - lock `.archetype-domain-child.lock`;
+  - journal `.archetype-domain-child.journal` no pai; só o dono remove; journal órfão aborta com `MOD-08`.
+
+- **Rollback**:
+  - qualquer falha de cópia ou ajuste desfaz o que foi criado e deixa o pai inalterado.
+
+- **Passos manuais**:
+  - classe de inicialização do root, pom do pai, rotas e beans, schema do banco, `mvn test` no pai e regeneração de raízes antigas sem o marcador.
+
 - **Cenários**: E (raiz + filho + `mvn -q test` no pai) e F (cinco abortos) na seção de testabilidade.
-- **Contagens públicas**: 30 flags, 45 entidades, 74 fragmentos (19 `body/` + 23 `variables/` + 8 `generators/` + 24 `snippets/`), 15 filesets, 96 templates e 29 arquivos de procedimento.
+
+- **Contagens públicas**:
+  - 30 flags
+  - 45 entidades
+  - 74 fragmentos:
+    - 19 `body/`
+    - 23 `variables/`
+    - 8 `generators/`
+    - 24 `snippets/`
+  - 15 filesets
+  - 96 templates
+  - 29 arquivos de procedimento.
+
+- **Exemplo de 'Menção/Invocação no Agente'**:
+  - [7) PROMPTS P/ TESTE DE HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪](#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios)
 
 <a id="modulacao-da-aplicacao-modulacao-com-maven" name="modulacao-da-aplicacao-modulacao-com-maven"></a>
 ### 2) Modulação com Maven <a href="#indice">↑ topo</a>
 
-- Valores reservados: `maven-root` (raiz de um multi-módulo Maven) e `maven-child` (módulo filho).
-- Status: **não implementado** nesta versão; o pós-processador recusa com `ERRO [maven-root] MOD-10` ou `ERRO [maven-child] MOD-10`.
-- Desenho futuro: o pai agregaria os módulos no `pom.xml` (`<modules>`) e o filho entraria como `<module>`; a cópia seletiva e o contrato seguiriam o mesmo desenho do domínio.
-- Por enquanto: use `domain-root`/`domain-child`.
+- Valores reservados:
+  - `maven-root` (raiz de um multi-módulo Maven)
+  - `maven-child` (módulo filho).
+
+- Desenho futuro:
+  - o pai agregaria os módulos no `pom.xml` (`<modules>`);
+  - o filho entraria como `<module>`;
+  - a cópia seletiva e o contrato seguiriam o mesmo desenho do domínio.
+
+- Por enquanto:
+  - use `domain-root`/`domain-child`.
 
 <a id="modulacao-da-aplicacao-modulacao-com-microservicos" name="modulacao-da-aplicacao-modulacao-com-microservicos"></a>
 ### 3) Modulação com Microserviços <a href="#indice">↑ topo</a>
 
 - Valores reservados: `microservice-root` (serviço raiz) e `microservice-child` (serviço derivado).
-- Status: **não implementado** nesta versão; o pós-processador recusa com `ERRO [microservice-root] MOD-10` ou `ERRO [microservice-child] MOD-10`.
 - Desenho futuro: cada serviço teria deploy e configuração próprios, com contrato e testes isolados; a topologia pai/filho seria opcional.
 - Por enquanto: use `domain-root`/`domain-child`.
 
