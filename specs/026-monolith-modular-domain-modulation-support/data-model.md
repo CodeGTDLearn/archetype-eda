@@ -62,7 +62,7 @@ Regras:
 | Campo | Tipo | Regra | Origem |
 |---|---|---|---|
 | `parentRoot` | caminho | raiz do projeto que recebe o filho | FR-010 |
-| `pomPath` | caminho | primeiro `pom.xml` acima do destino | Clarification 5 |
+| `pomPath` | caminho | primeiro `pom.xml` acima do diretório de destino do domínio | Clarification 5 |
 | `groupId` | texto | coordenada do pai | FR-010 |
 | `artifactId` | texto | coordenada do pai | FR-010 |
 | `version` | texto | coordenada do pai | FR-010 |
@@ -74,7 +74,7 @@ Regras:
 
 Regras:
 
-- A busca sobe a partir do destino e para no primeiro `pom.xml`.
+- A busca sobe a partir do diretório de destino do domínio e para no primeiro `pom.xml`.
 - Se o primeiro pom não tiver o marcador `edaModuleType=domain-root`, aborta com `MOD-02`; não continua subindo.
 - Sem `spring-boot-starter-test`, H2 ou `enable_folder_src_test_java=true`, aborta com `MOD-12`.
 - Sem `pom.xml` acima, aborta com `MOD-01`.

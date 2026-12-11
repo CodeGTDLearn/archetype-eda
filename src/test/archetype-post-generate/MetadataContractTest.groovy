@@ -27,7 +27,7 @@ def blocks = [:]
 def matcher = (text =~ /(?s)<requiredProperty\s+key="([^"]+)">\s*<defaultValue>(.*?)<\/defaultValue>\s*<validationRegex>(.*?)<\/validationRegex>/)
 matcher.each { m -> blocks[m[1]] = [defaultValue: m[2].trim(), regex: m[3].trim()] }
 
-check("1.2 the catalog has 29 flags", blocks.size() == 29)
+check("1.2 the catalog has 30 flags", blocks.size() == 30)
 check("1.3 every flag has a default value", blocks.every { it.value.defaultValue != null })
 check("1.4 every flag has a validation regex", blocks.every { it.value.regex != null })
 
@@ -41,8 +41,8 @@ blocks.each { key, value ->
 }
 check("1.5 every default value satisfies its own regex: ${regexFailures}", regexFailures.isEmpty())
 
-check("1.6 the 29 metadata fragments exist (one per flag)",
-        fragmentsDir.listFiles().findAll { it.name.endsWith(".xml") }.size() == 29)
+check("1.6 the 30 metadata fragments exist (one per flag)",
+        fragmentsDir.listFiles().findAll { it.name.endsWith(".xml") }.size() == 30)
 
 // ---------------------------------------------------------------------------
 // 1b) The AGGREGATOR resolves: every DOCTYPE entity points to a real fragment

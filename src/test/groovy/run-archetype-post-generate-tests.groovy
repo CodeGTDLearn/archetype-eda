@@ -17,6 +17,7 @@ List<String> suites = [
         "src/test/archetype-post-generate/ComposerTest.groovy",
         "src/test/archetype-post-generate/BuildArtifactsTest.groovy",
         "src/test/archetype-post-generate/MetadataContractTest.groovy",
+        "src/test/archetype-post-generate/ModuleTypeCatalogTest.groovy",
         "src/test/archetype-post-generate/FilesetConsistencyTest.groovy",
         "src/test/archetype-post-generate/TemplateFlagConsistencyTest.groovy",
         "src/test/archetype-post-generate/ConfigImportConsistencyTest.groovy",

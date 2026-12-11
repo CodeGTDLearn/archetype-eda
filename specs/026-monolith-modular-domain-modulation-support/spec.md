@@ -223,12 +223,12 @@ Como operador, quando leio o README e executo os cenários de aceite, quero ente
 - **FR-007**: A execução MUST usar lock e journal para impedir duas execuções simultâneas e detectar interrupção; o lock MUST ser removido apenas pela execução que o criou.
 - **FR-008**: Em falha de cópia ou de ajuste, o sistema MUST executar rollback do que foi criado e MUST deixar o pai inalterado.
 - **FR-009**: O sandbox MUST ser removido somente quando o caminho for seguro, assim definido: caminho canônico, nome com prefixo `archetype-sandbox-`, pai do sandbox dentro de `java.io.tmpdir`, e caminho diferente da raiz de disco, da home e da raiz do projeto pai. Um caminho inválido MUST abortar com `MOD-05`, e uma falha de limpeza MUST abortar com `MOD-09`.
-- **FR-010**: O `domain-child` MUST exigir `enable_folder_src_test_java` ativa e MUST validar o pai antes de copiar: marcador `edaModuleType`, `groupId`, `artifactId`, `version` e as dependências `spring-boot-starter-test` e H2. A busca do pai MUST subir a partir do destino e usar o primeiro `pom.xml` encontrado; se ele não for `domain-root`, MUST abortar com `MOD-02`, sem continuar subindo. A ausência da flag ou das dependências MUST abortar com `MOD-12`; diretório do domínio ausente MUST abortar com `MOD-03`; destino sem nenhum `pom.xml` acima MUST abortar com `MOD-01`.
+- **FR-010**: O `domain-child` MUST exigir `enable_folder_src_test_java` ativa e MUST validar o pai antes de copiar: marcador `edaModuleType`, `groupId`, `artifactId`, `version` e as dependências `spring-boot-starter-test` e H2. A busca do pai MUST subir a partir do diretório de destino do domínio no projeto pai (a pasta que receberá o domínio, não o sandbox/`outputDirectory`) e usar o primeiro `pom.xml` encontrado; se ele não for `domain-root`, MUST abortar com `MOD-02`, sem continuar subindo. A ausência da flag ou das dependências MUST abortar com `MOD-12`; diretório do domínio ausente MUST abortar com `MOD-03`; destino sem nenhum `pom.xml` acima MUST abortar com `MOD-01`.
 - **FR-011**: O sistema MUST abortar com `MOD-04` quando os diretórios de topo do domínio já existirem e com `MOD-06` quando arquivos alvo já existirem.
 - **FR-012**: O código copiado MUST assumir o pacote do pai; `<domínio>` MUST ser o `entity_package_name`, a mesma regra usada pela pasta do domínio criada pelo módulo pai; o pacote do filho MUST ser `<groupId do pai>.<domínio>`; o contrato MUST ficar em `src/test/resources/contracts/<domínio>/contract.json` e o `ContractJson.CONTRACT_RESOURCE` MUST apontar para esse caminho.
 - **FR-013**: O campo `package` do contrato copiado MUST ser reescrito para o pacote do pai, sem alterar os demais valores de negócio.
 - **FR-014**: O handler do `domain-child` MUST emitir um relatório final com alvos, número de arquivos, contrato, sandbox, lock e journal removidos, e MUST listar os passos manuais (classe de inicialização do root, pom do pai, rotas e beans, schema do banco, `mvn test` no pai e regeneração de raízes antigas).
-- **FR-015**: O procedimento empacotado MUST inferir `moduleType` pelo contexto do destino, MUST dar precedência ao valor explícito do use-case ou do contrato e MUST validar o valor antes de executar o Maven.
+- **FR-015**: O procedimento empacotado MUST inferir `moduleType` pelo contexto do destino — `domain-child` quando o diretório de destino do domínio estiver dentro de um projeto `domain-root`; caso contrário, `domain-root` —, MUST dar precedência ao valor explícito do use-case ou do contrato e MUST validar o valor antes de executar o Maven.
 - **FR-016**: O procedimento MUST incluir `-DmoduleType` no comando, MUST usar as coordenadas do pai e MUST executar o filho a partir da raiz do pai; se o diretório não for o pai, MUST abortar com `MOD-01`.
 - **FR-017**: O procedimento MUST verificar o filho com `mvn -q test-compile` no pai e MUST reportar o resultado sem rollback; para o root, MUST manter `mvn clean compile`.
 - **FR-018**: O procedimento MUST preservar os 29 arquivos existentes (23 Markdown e 6 JSON na distribuição 2/7/10/6/4) e os 18 códigos de parada dura.
@@ -251,7 +251,7 @@ Como operador, quando leio o README e executo os cenários de aceite, quero ente
 
 - **SC-001**: Um projeto-raiz gerado em uma execução contém o marcador de tipo e a varredura do pacote base; as 24 fixtures continuam verdes.
 - **SC-002**: Um domínio filho gerado em uma execução entrega as duas árvores de teste e o contrato namespaced; nenhum arquivo de configuração do filho aparece no pai.
-- **SC-003**: 100% dos abortos previstos (`MOD-01`, `MOD-02`, `MOD-04`, `MOD-05`, `MOD-07`, `MOD-08`, `MOD-09`, `MOD-10`, `MOD-11` e `MOD-12`) deixam o pai inalterado e não deixam cópia parcial.
+- **SC-003**: 100% dos abortos previstos (`MOD-01`, `MOD-02`, `MOD-03`, `MOD-04`, `MOD-05`, `MOD-06`, `MOD-07`, `MOD-08`, `MOD-09`, `MOD-10`, `MOD-11` e `MOD-12`) deixam o pai inalterado e não deixam cópia parcial.
 - **SC-004**: 100% das tentativas com os quatro tipos reservados são recusadas com a mensagem `ERRO [<valor>] MOD-10`.
 - **SC-005**: As contagens públicas e internas coincidem em 30 flags, 45 entidades e 74 fragmentos (19/23/8/24).
 - **SC-006**: O procedimento continua com 29 arquivos e 18 códigos de parada dura; nenhum arquivo é acrescentado ou removido.
@@ -263,6 +263,7 @@ Como operador, quando leio o README e executo os cenários de aceite, quero ente
 - O mantenedor do archetype é o único aprovador de mudanças e emendas, conforme a constitution vigente.
 - O `domain-root` mantém o fluxo atual e o caminho atual do contrato; a compatibilidade com raízes antigas é manual.
 - O sandbox é o `outputDirectory` do Maven; o pai do sandbox é o `agent_temp_root`, e `java.io.tmpdir` é a segunda trava. Não há fallback silencioso para o diretório temporário do sistema.
+- “Destino do domínio” é a pasta que receberá o domínio no projeto pai; o sandbox é o `outputDirectory` do Maven; os dois não são o mesmo caminho.
 - O pai precisa de `spring-boot-starter-test` e H2 para receber o filho; sem eles, a geração aborta com `MOD-12`.
 - A lista de inclusão tem quatro itens e exclui `ApiStarter.java` e `config/**`.
 - O lock só é removido pela execução que o criou; journal e lock detectam interrupção e abortam na próxima execução.

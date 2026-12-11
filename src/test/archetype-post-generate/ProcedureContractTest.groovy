@@ -239,6 +239,7 @@ def allowedUncited = [
         "enable_git_support", "enable_list_binding_external_properties",
         "enable_lombok_support", "enable_map_binding_external_properties", "extra_pom_dependencies",
         "git_repo_branch", "git_repo_url", "java_version", "llm_prompt_language",
+        "moduleType",
         "project_description", "project_i18n_language",
         "show_archetype_post_generate_log"
 ]

@@ -139,7 +139,7 @@ def catalogDefaultMismatch = flags.findAll { catalogDefault(it) != pinnedDefault
 def catalogRegexMismatch = flags.findAll { catalogRegex(it) != pinnedRegexes[it] }
         .collect { "${it}: ${catalogRegex(it)}" }
 
-check("3.1 the catalog carries 29 properties", (catalogText =~ /<requiredProperty /).count == 29)
+check("3.1 the catalog carries 30 properties", (catalogText =~ /<requiredProperty /).count == 30)
 check("3.2 the catalog carries 15 filesets", (catalogText =~ /<fileSet /).count == 15)
 check("3.3 no catalog default changed: ${catalogDefaultMismatch}", catalogDefaultMismatch.isEmpty())
 check("3.4 no catalog validation regex changed: ${catalogRegexMismatch}", catalogRegexMismatch.isEmpty())

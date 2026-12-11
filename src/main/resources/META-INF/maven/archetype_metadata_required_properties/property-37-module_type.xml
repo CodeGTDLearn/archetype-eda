@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PROPERTY-37-MODULE_TYPE.XML ________________________________ -->
+<!-- FLAG: moduleType -->
+<!--   DESCRIPTION : Tipo de modulo gerado: domain-root ou domain-child. -->
+<!--   PROMPT      : Enter 'Module Type' -->
+<!--   TYPE        : string -->
+<!--   DEFAULT     : domain-root -->
+<!--   DOMAIN      : domain-root | domain-child | maven-root | maven-child | microservice-root | microservice-child -->
+<!--   DEPENDS_ON  : nao aplicavel -->
+<!--   VALIDATION  : ^(domain-root|domain-child|maven-root|maven-child|microservice-root|microservice-child)$ -->
+<requiredProperty key="moduleType">
+    <defaultValue>domain-root</defaultValue>
+    <validationRegex>^(domain-root|domain-child|maven-root|maven-child|microservice-root|microservice-child)$</validationRegex>
+</requiredProperty>

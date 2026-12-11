@@ -30,6 +30,24 @@ if (!pomSource.contains("<scope>runtime</scope>")) {
             "verify.groovy: the scope of the extra dependency was not kept. Pom: ${pom.path}")
 }
 
+// moduleType=domain-root (default): the root marker is in the pom
+if (!pomSource.contains("<edaModuleType>domain-root</edaModuleType>")) {
+    throw new IllegalStateException(
+            "verify.groovy: the root module marker was not published. Pom: ${pom.path}")
+}
+
+// the root starter scans the base package
+File apiStarterFile = new File(projectRoot, 'src/main/java/it/pkg/entitynamepackage/ApiStarter.java')
+if (!apiStarterFile.isFile()) {
+    throw new IllegalStateException(
+            "verify.groovy: ApiStarter.java was not generated: ${apiStarterFile.path}")
+}
+String apiStarterSource = apiStarterFile.getText("UTF-8")
+if (!apiStarterSource.contains('@SpringBootApplication(scanBasePackages = "it.pkg")')) {
+    throw new IllegalStateException(
+            "verify.groovy: ApiStarter does not scan the base package: ${apiStarterFile.path}")
+}
+
 // enable_folder_src_test_java=true: the test tree exists
 File testJava = new File(projectRoot, 'src/test/java')
 if (!testJava.isDirectory()) {

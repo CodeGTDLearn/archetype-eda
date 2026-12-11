@@ -39,7 +39,8 @@ def CLUSTERS = ["core", "binding", "contract", "nested", "multi"] as Set
 def NOT_EXERCISED = [
         "git_repo_url"         : "remote URL is inert when enable_git_support=false; no verify.groovy reads it",
         "llm_prompt_language"  : "reserved flag: declared and intentionally not consumed (see MetadataContractTest)",
-        "project_i18n_language": "reserved flag: declared and intentionally not consumed (see MetadataContractTest)"
+        "project_i18n_language": "reserved flag: declared and intentionally not consumed (see MetadataContractTest)",
+        "moduleType"           : "root/child topology has its own suite; fixtures use the domain-root default"
 ]
 
 int failures = 0

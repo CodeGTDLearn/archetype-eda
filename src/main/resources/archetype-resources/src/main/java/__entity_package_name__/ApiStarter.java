@@ -23,7 +23,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 #end
 ##
 ## GENERAL SPRING-BOOT ANNOTATIONS _____________________________________________
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = "${package}")
 public class ApiStarter {
 
   public static void main(String[] args) {

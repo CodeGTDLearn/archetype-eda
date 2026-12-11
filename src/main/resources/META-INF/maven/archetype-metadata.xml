@@ -30,6 +30,7 @@
     <!ENTITY property-34-config_file_format SYSTEM "archetype_metadata_required_properties/property-34-config_file_format.xml">
     <!ENTITY property-35-project_i18n_language SYSTEM "archetype_metadata_required_properties/property-35-project_i18n_language.xml">
     <!ENTITY property-36-enable_folder_src_test_java SYSTEM "archetype_metadata_required_properties/property-36-enable_folder_src_test_java.xml">
+    <!ENTITY property-37-module_type SYSTEM "archetype_metadata_required_properties/property-37-module_type.xml">
     <!ENTITY fileset-01-enable_docker_support SYSTEM "archetype_metadata_filesets/fileset-01-enable_docker_support.xml">
     <!ENTITY fileset-02-enable_git_support-git-temp SYSTEM "archetype_metadata_filesets/fileset-02-enable_git_support-git-temp.xml">
     <!ENTITY fileset-03-enable_git_support-git-temp-config SYSTEM "archetype_metadata_filesets/fileset-03-enable_git_support-git-temp-config.xml">
@@ -84,6 +85,7 @@
         &property-34-config_file_format;
         &property-35-project_i18n_language;
         &property-36-enable_folder_src_test_java;
+        &property-37-module_type;
     </requiredProperties>
 
     <fileSets>

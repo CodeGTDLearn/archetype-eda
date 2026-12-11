@@ -116,27 +116,27 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Tests for User Story 1 (write first; expect failure) ⚠️
 
-- [ ] T006 [P] [US1] Criar `src/test/archetype-post-generate/ModuleTypeCatalogTest.groovy` cobrindo os seis valores, o default `domain-root`, o regex, o marcador `<edaModuleType>` e o `scanBasePackages` de `data-model.md` `moduleType`.
-- [ ] T007 [US1] Ligar `src/test/archetype-post-generate/ModuleTypeCatalogTest.groovy` em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
-- [ ] T008 [P] [US1] Atualizar `src/test/archetype-post-generate/MetadataContractTest.groovy` de 29 para 30 flags e de 29 para 30 fragmentos de metadata.
-- [ ] T009 [P] [US1] Atualizar `src/test/archetype-post-generate/BuildArtifactsTest.groovy` de 29 para 30 required properties e de 29 para 30 defaults.
-- [ ] T010 [P] [US1] Atualizar `src/test/archetype-post-generate/CatalogFragmentContractTest.groovy` de 29 para 30 e aceitar o alias de arquivo `module_type` para a chave `moduleType`.
-- [ ] T011 [P] [US1] Atualizar `src/test/archetype-post-generate/CatalogSyncContractTest.groovy` de 29 para 30 properties.
-- [ ] T012 [P] [US1] Atualizar `src/test/archetype-post-generate/DestinationContractTest.groovy` de 29 para 30 required properties.
-- [ ] T013 [P] [US1] Atualizar `src/test/archetype-post-generate/FileRenameContractTest.groovy` de 29 para 30 required properties.
-- [ ] T014 [US1] Adicionar `moduleType` à lista `NOT_EXERCISED` de `src/test/archetype-post-generate/FixturesMatrixTest.groovy`, com a justificativa de que o default é exercitado pelas fixtures e o filho tem suíte dedicada.
-- [ ] T015 [P] [US1] Atualizar `src/test/resources/projects/basic/verify.groovy` para exigir `<edaModuleType>domain-root</edaModuleType>` e `scanBasePackages = "it.pkg"`.
-- [ ] T016 [P] [US1] Atualizar `src/test/resources/projects/README.md` com a nota de que `moduleType` usa o default `domain-root` nas 24 fixtures.
+- [x] T006 [P] [US1] Criar `src/test/archetype-post-generate/ModuleTypeCatalogTest.groovy` cobrindo os seis valores, o default `domain-root`, o regex, o marcador `<edaModuleType>` e o `scanBasePackages` de `data-model.md` `moduleType`.
+- [x] T007 [US1] Ligar `src/test/archetype-post-generate/ModuleTypeCatalogTest.groovy` em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
+- [x] T008 [P] [US1] Atualizar `src/test/archetype-post-generate/MetadataContractTest.groovy` de 29 para 30 flags e de 29 para 30 fragmentos de metadata.
+- [x] T009 [P] [US1] Atualizar `src/test/archetype-post-generate/BuildArtifactsTest.groovy` de 29 para 30 required properties e de 29 para 30 defaults.
+- [x] T010 [P] [US1] Atualizar `src/test/archetype-post-generate/CatalogFragmentContractTest.groovy` de 29 para 30 e aceitar o alias de arquivo `module_type` para a chave `moduleType`.
+- [x] T011 [P] [US1] Atualizar `src/test/archetype-post-generate/CatalogSyncContractTest.groovy` de 29 para 30 properties.
+- [x] T012 [P] [US1] Atualizar `src/test/archetype-post-generate/DestinationContractTest.groovy` de 29 para 30 required properties.
+- [x] T013 [P] [US1] Atualizar `src/test/archetype-post-generate/FileRenameContractTest.groovy` de 29 para 30 required properties.
+- [x] T014 [US1] Adicionar `moduleType` à lista `NOT_EXERCISED` de `src/test/archetype-post-generate/FixturesMatrixTest.groovy`, com a justificativa de que o default é exercitado pelas fixtures e o filho tem suíte dedicada.
+- [x] T015 [P] [US1] Atualizar `src/test/resources/projects/basic/verify.groovy` para exigir `<edaModuleType>domain-root</edaModuleType>` e `scanBasePackages = "it.pkg"`.
+- [x] T016 [P] [US1] Atualizar `src/test/resources/projects/README.md` com a nota de que `moduleType` usa o default `domain-root` nas 24 fixtures.
 
 ### Implementation for User Story 1
 
-- [ ] T017 [US1] Criar `src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-37-module_type.xml` com `key="moduleType"`, alias interno `module_type`, `defaultValue=domain-root`, os seis valores `domain-root`, `domain-child`, `maven-root`, `maven-child`, `microservice-root`, `microservice-child` e o regex `^(domain-root|domain-child|maven-root|maven-child|microservice-root|microservice-child)$` de `data-model.md` `moduleType`.
-- [ ] T018 [US1] Registrar a ENTITY `property-37-module_type` e a referência `&property-37-module_type;` em `src/main/resources/META-INF/maven/archetype-metadata.xml`.
-- [ ] T019 [P] [US1] Publicar `<edaModuleType>${moduleType}</edaModuleType>` em `src/main/resources/archetype-resources/pom.xml`.
-- [ ] T020 [P] [US1] Trocar a anotação de `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/ApiStarter.java` para `@SpringBootApplication(scanBasePackages = "${package}")`.
-- [ ] T021 [US1] Atualizar `README.md` para 30 flags e 45 entidades e incluir a linha `moduleType` na tabela de flags.
-- [ ] T022 [US1] Rodar `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B clean integration-test`; corrigir as falhas em `src/` e `src/test/`.
-- [ ] T023 [US1] Checkpoint: gerar a fixture `basic` em `src/test/resources/projects/basic/`, conferir marcador/varredura, `ReadmeConsistencyTest`/`TemplateFlagConsistencyTest` e 24 fixtures.
+- [x] T017 [US1] Criar `src/main/resources/META-INF/maven/archetype_metadata_required_properties/property-37-module_type.xml` com `key="moduleType"`, alias interno `module_type`, `defaultValue=domain-root`, os seis valores `domain-root`, `domain-child`, `maven-root`, `maven-child`, `microservice-root`, `microservice-child` e o regex `^(domain-root|domain-child|maven-root|maven-child|microservice-root|microservice-child)$` de `data-model.md` `moduleType`.
+- [x] T018 [US1] Registrar a ENTITY `property-37-module_type` e a referência `&property-37-module_type;` em `src/main/resources/META-INF/maven/archetype-metadata.xml`.
+- [x] T019 [P] [US1] Publicar `<edaModuleType>${moduleType}</edaModuleType>` em `src/main/resources/archetype-resources/pom.xml`.
+- [x] T020 [P] [US1] Trocar a anotação de `src/main/resources/archetype-resources/src/main/java/__entity_package_name__/ApiStarter.java` para `@SpringBootApplication(scanBasePackages = "${package}")`.
+- [x] T021 [US1] Atualizar `README.md` para 30 flags e 45 entidades e incluir a linha `moduleType` na tabela de flags.
+- [x] T022 [US1] Rodar `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B clean integration-test`; corrigir as falhas em `src/` e `src/test/`.
+- [x] T023 [US1] Checkpoint: gerar a fixture `basic` em `src/test/resources/projects/basic/`, conferir marcador/varredura, `ReadmeConsistencyTest`/`TemplateFlagConsistencyTest` e 24 fixtures.
 
 **Checkpoint**: User Story 1 está funcional e testável isoladamente; é o MVP.
 
@@ -200,7 +200,7 @@ Os prompts abaixo são o fallback manual de uma fase.
 - [ ] T052 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-23-module-child-sandbox.groovy` com as regras de `data-model.md` `Sandbox` e as paradas `MOD-05`/`MOD-12`.
 - [ ] T053 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-24-module-child-lock.groovy` com aquisição, dono e liberação do `lockFile`; paradas `MOD-07`/`MOD-08`.
 - [ ] T054 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-25-module-child-journal.groovy` com abertura, leitura e estado do `journalFile`; journal órfão para `MOD-08`.
-- [ ] T055 [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-26-module-child-copy.groovy` copiando a árvore do domínio e chamando os dois generators; conferir hash e disparar rollback em `MOD-04`/`MOD-06`.
+- [ ] T055 [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-26-module-child-copy.groovy` copiando a árvore do domínio e chamando os dois generators; conferir hash e disparar rollback em `MOD-04`/`MOD-06` (depende de T057 e T058).
 - [ ] T056 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-27-module-child-cleanup.groovy` com a remoção segura do sandbox e a parada `MOD-09`.
 - [ ] T057 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_generators/generator-05-module-child-test-trees.groovy` com a função que copia `src/test/java` e `src/test/resources` para o pai.
 - [ ] T058 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_generators/generator-06-module-child-contract.groovy` com a função que copia o contrato para o pai.
@@ -230,7 +230,7 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 - [ ] T067 [P] [US4] Criar `src/main/resources/META-INF/archetype_post_generate_generators/generator-07-module-child-package-rewrite.groovy` para reescrever `package` e `import` de todos os `.java` copiados para `<groupId do pai>.<domínio>`; falha dispara rollback.
 - [ ] T068 [P] [US4] Criar `src/main/resources/META-INF/archetype_post_generate_generators/generator-08-module-child-contract-package.groovy` para gravar `contractFile` em `src/test/resources/contracts/<domínio>/contract.json`, reescrever o `package` do contrato e remover o contrato antigo.
-- [ ] T069 [US4] Atualizar `body-18-module-root-handler.groovy` e `body-19-module-reserved-handlers.groovy` para o relatório com `targets`, `fileCount`, `contractPath`, `sandboxPath`, `lockRemoved`, `journalRemoved` e `manualSteps` de `data-model.md` `Relatório final`.
+- [ ] T069 [US4] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-18-module-root-handler.groovy` e `src/main/resources/META-INF/archetype_post_generate_body/body-19-module-reserved-handlers.groovy` para o relatório com `targets`, `fileCount`, `contractPath`, `sandboxPath`, `lockRemoved`, `journalRemoved` e `manualSteps` de `data-model.md` `Relatório final`.
 - [ ] T070 [US4] Atualizar `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/ContractJson.java` para `CONTRACT_RESOURCE = "/contracts/<domínio>/contract.json"`.
 - [ ] T071 [US4] Atualizar `README.md` para 74 fragmentos (19/23/8/24).
 - [ ] T072 [US4] Rodar `mvn -B clean install "-Darchetype.test.skip=true"`; corrigir as falhas em `src/` e `src/test/`.
@@ -254,7 +254,7 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Implementation for User Story 5
 
-- [ ] T077 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` para a ramificação `domain-root`/`domain-child`, `moduleType` e a exigência do diretório do pai.
+- [ ] T077 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` para a ramificação `domain-root`/`domain-child`, `moduleType` e a exigência do diretório do pai, seguindo a heurística de FR-015.
 - [ ] T078 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md` com `-DmoduleType` e as coordenadas do pai.
 - [ ] T079 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md` para executar o filho a partir da raiz do pai, usar `projectRoot` e abortar com `MOD-01`.
 - [ ] T080 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` para `mvn -q test-compile` no filho e `mvn clean compile` no root.
@@ -337,6 +337,7 @@ Os prompts abaixo são o fallback manual de uma fase.
 - Testes antes da implementação; confirme que o teste falha.
 - Dados e variáveis antes dos handlers.
 - Funções de validação antes da cópia.
+- Na US3, T055 depende de T057 e T058; crie os generators antes da cópia.
 - Cópia antes do ajuste de pacote/contrato.
 - Relatório depois do handler.
 - Checkpoint antes da próxima user story.

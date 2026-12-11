@@ -40,7 +40,7 @@ O archetype (modelo que gera um projeto completo a partir de um molde) ganha a f
 |---|---|---|
 | I. Modularidade por Chave de Ativação | O `moduleType` é uma flag; o fluxo do filho só existe quando o tipo é `domain-child`. Nenhuma capacidade nova entra de forma incondicional. | ✅ PASS |
 | II. Convenção Fixa de Nomenclatura | Os artefatos novos seguem os prefixos e sufixos existentes: `property-NN-*`, `variables-NN-*`, `snippet-NN-*`, `generator-NN-*`. Nenhum arquivo é selecionado por engano. | ✅ PASS |
-| III. Pacote por Funcionalidade | O filho copia a árvore do domínio e reescreve o pacote para o `groupId` do pai; a organização por funcionalidade é preservada. | ✅ PASS |
+| III. Pacote por Funcionalidade | O filho copia a árvore do domínio e reescreve o pacote para o `<groupId do pai>.<domínio>`; a organização por funcionalidade é preservada. | ✅ PASS |
 | IV. Binding Duplo de Configuração | A feature não altera o sistema de binding de propriedades externalizadas. | ✅ N/A |
 | V. Credenciais Nunca no Repositório | A feature não cria nem move credenciais; lock, journal e relatório não guardam segredo. | ✅ PASS |
 | VI. Validar Antes de Culpar o Código | A validação usa instalação limpa e build completo antes de diagnosticar cache do archetype. | ✅ PASS |
@@ -315,7 +315,7 @@ Ver `research.md`. Não há `[NEEDS CLARIFICATION]`: o contexto técnico, as cla
 
 **Regras do fluxo**:
 
-- O pai é o primeiro `pom.xml` encontrado acima do destino; se não for `domain-root`, aborta com `MOD-02` sem continuar subindo.
+- O pai é o primeiro `pom.xml` encontrado acima do diretório de destino do domínio; se não for `domain-root`, aborta com `MOD-02` sem continuar subindo.
 - O sandbox é o `outputDirectory` do Maven; o pai do sandbox é o `agent_temp_root` e `java.io.tmpdir` é a segunda trava.
 - A cópia só inclui domínio, `src/test/java`, `src/test/resources` e contrato; `pom.xml`, `ApiStarter.java` e `config/**` ficam fora.
 - O lock e o journal ficam no pai; o lock só é removido pela execução que o criou.
@@ -354,8 +354,8 @@ Ver `research.md`. Não há `[NEEDS CLARIFICATION]`: o contexto técnico, as cla
 
 **Mudanças**:
 
-- Criar `generator-07-module-child-package-rewrite.groovy`: define a função que reescreve `package` e `import` de todos os `.java` copiados quando o pacote do sandbox difere do `<groupId>` do pai; falha dispara rollback.
-- Criar `generator-08-module-child-contract-package.groovy`: define a função que grava o contrato em `src/test/resources/contracts/<domínio>/contract.json` e reescreve o campo `package` para o pacote do pai; `<domínio>` é o `entity_package_name`. O contrato antigo de `src/test/resources/contracts/contract.json` é removido depois da reescrita.
+- Criar `generator-07-module-child-package-rewrite.groovy`: define a função que reescreve `package` e `import` de todos os `.java` copiados quando o pacote do sandbox difere de `<groupId do pai>.<domínio>`; falha dispara rollback.
+- Criar `generator-08-module-child-contract-package.groovy`: define a função que grava o contrato em `src/test/resources/contracts/<domínio>/contract.json` e reescreve o campo `package` para o pacote `<groupId do pai>.<domínio>`; `<domínio>` é o `entity_package_name`. O contrato antigo de `src/test/resources/contracts/contract.json` é removido depois da reescrita.
 - Os dois generators novos definem funções chamadas pelo handler do filho, depois da cópia.
 - Atualizar `body-18`/`body-19` para o relatório final com alvos, número de arquivos, contrato, sandbox, lock e journal removidos.
 - Incluir no relatório os passos manuais: classe de inicialização do root, pom do pai, conexão manual de rotas e beans, schema do banco, `mvn test` no pai e regeneração de raízes antigas.

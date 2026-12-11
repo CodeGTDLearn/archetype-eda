@@ -80,7 +80,7 @@
 
   - <a href="#acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo">2) EXEMPLO PRATICO (na mao) - Flag c/ MANIPULACAO de Pasta e Arquivo:</a>
     - <a href="#acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-passo-1-criar-a-pasta-e-os-arquivos-dentro-do-archetype-resources">PASSO 1 - Criar a pasta e os arquivos dentro do ARCHETYPE-RESOURCES:</a>
-    - <a href="#acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-passo-2-criar-a-property-property-37-enable-s3-storage-xml">PASSO 2 - Criar a property 'PROPERTY-37-ENABLE_S3_STORAGE.XML':</a>
+    - <a href="#acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-passo-2-criar-a-property-property-38-enable-s3-storage-xml">PASSO 2 - Criar a property 'PROPERTY-38-ENABLE_S3_STORAGE.XML':</a>
     - <a href="#acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-passo-3-registrar-a-entity-da-nova-property-no-archetype-metadata-xml">PASSO 3 - Registrar a ENTITY da nova property no 'ARCHETYPE-METADATA.XML':</a>
     - <a href="#acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-passo-4-criar-os-fileset-xml-um-arquivo-por-fileset">PASSO 4 - Criar os 'FILESET-*.XML' (um arquivo por <code>&lt;fileSet&gt;</code>):</a>
     - <a href="#acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-passo-5-registrar-os-filesets-no-archetype-metadata-xml">PASSO 5 - Registrar os filesets no 'ARCHETYPE-METADATA.XML':</a>
@@ -174,7 +174,7 @@
 | Tecnologia | Versão | Por quê |
 |---|---|---|
 | **Apache Velocity** | (via plugin) | Motor de templates do `filtered="true"`: renderiza os placeholders `${...}` nos `archetype-resources/` durante a geração. |
-| **XML + XML Entities + XSLT** | - | O catálogo de flags é fragmentado (29 `property-*.xml` + 15 `fileset-*.xml` + DOCTYPE com 44 entities) e materializado por um XSLT identidade — evita um XML monolítico e mantém cada flag revisável isoladamente. |
+| **XML + XML Entities + XSLT** | - | O catálogo de flags é fragmentado (30 `property-*.xml` + 15 `fileset-*.xml` + DOCTYPE com 45 entities) e materializado por um XSLT identidade — evita um XML monolítico e mantém cada flag revisável isoladamente. |
 | **XML Maven Plugin** | 1.2.1 | Executa a transformação XSLT na fase `generate-resources`, gerando o `archetype-metadata.xml` final em `target/classes`. |
 
 **Árvore de templates:** **96 templates** em `src/main/resources/archetype-resources/` (contagem guardada por teste).
@@ -324,7 +324,7 @@
         ```
 
       * **_Setor 02:_** [_RequiredProperty_](src/main/resources/META-INF/maven/archetype_metadata_required_properties)
-         * **Distribuicao atual:** **29 arquivos** `property-<NN>-<flag>.xml` (numerados `02` a `36`, com lacunas), **um por flag**.
+         * **Distribuicao atual:** **30 arquivos** `property-<NN>-<flag>.xml` (numerados `02` a `37`, com lacunas), **um por flag**.
          * Conceito:
            - Define propriedades que serao capturadas pelo **_SWITCHES -D_** do Maven CLI
          * Utilidade Pratica:
@@ -567,7 +567,7 @@
 │ 1. CATÁLOGO DE FLAGS                         │
 │    descrições das propriedades e filesets    │
 │    no archetype-metadata.xml                 │
-│    29 properties + 15 filesets + 44 entities │
+│    30 properties + 15 filesets + 45 entities │
 └──────────────────────┬───────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────┐
@@ -1124,7 +1124,7 @@ Reúne as quatro referências normativas consultadas pelos prompts: A1 fixa o vo
 
 * **A pergunta:** 
   * o operador entrega um **use case** (texto) + um **contrato JSON**; 
-    * o `mvn archetype:generate` resolve **29 flags `-D`** a partir do catálogo. 
+    * o `mvn archetype:generate` resolve **30 flags `-D`** a partir do catálogo.
       * Quem faz a ponte?
 * **A resposta:** 
   * o **agente**, seguindo os elementos (prompts + JSONs) empacotados dentro do JAR na pasta `llm-maven-flags-inference/`. 
@@ -1310,12 +1310,12 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 * **OBJETIVO**
   * Manter 1 arquivo final [ARCHETYPE-METADATA.XML](src/main/resources/META-INF/maven/archetype-metadata.xml) consumido pelo (`maven-archetype-plugin`),
-    mas organizado no source em modulos menores (**29 arquivos de propriedades + 15 de filesets**).
+    mas organizado no source em modulos menores (**30 arquivos de propriedades + 15 de filesets**).
 
 * **MECANISMO**
   * O XML "core" declara DOCTYPE com (`ENTITY property-<NN>-<flag> SYSTEM ".../property-<NN>-<flag>.xml"`) para cada snippet de propriedade
     e (`ENTITY fileset-<NN>-<flag> SYSTEM ".../fileset-<NN>-<flag>.xml"`) para cada snippet de fileset.
-  * O total e **44 entidades** (29 + 15).
+  * O total e **45 entidades** (30 + 15).
   * O corpo referencia as entities como (`&property-<NN>-<flag>;`) (em (`requiredProperties`)) e (`&fileset-<NN>-<flag>;`) (em (`fileSets`)).
   * Resultado: o arquivo-fonte continua sendo um unico XML valido, legivel, com (`&`) no lugar dos blocos.
 
@@ -1323,9 +1323,9 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 | # | Artefato | Local | Papel |
 |---|----------|-------|-------|
-| A1 | Catálogo de flags - `archetype_metadata_required_properties` | `src/main/resources/META-INF/maven/archetype_metadata_required_properties/` | 29 flags: `key`, `defaultValue`, `validationRegex`; descrição e `DEPENDS_ON` em comentário XML |
+| A1 | Catálogo de flags - `archetype_metadata_required_properties` | `src/main/resources/META-INF/maven/archetype_metadata_required_properties/` | 30 flags: `key`, `defaultValue`, `validationRegex`; descrição e `DEPENDS_ON` em comentário XML |
 | A2 | Filesets — `archetype_metadata_filesets` | `src/main/resources/META-INF/maven/archetype_metadata_filesets/` | 15 arquivos, um `<fileSet>` cada; mapeia `archetype-resources/` → árvore do projeto gerado |
-| A3 | Core do metadata (Catalogo Montado) | `src/main/resources/META-INF/maven/archetype-metadata.xml` | DOCTYPE com 44 entities (29 `property-<NN>-<flag>` + 15 `fileset-<NN>-<flag>`) |
+| A3 | Core do metadata (Catalogo Montado) | `src/main/resources/META-INF/maven/archetype-metadata.xml` | DOCTYPE com 45 entities (30 `property-<NN>-<flag>` + 15 `fileset-<NN>-<flag>`) |
 | A4 | XSLT identidade | `src/main/resources/META-INF/maven/archetype-metadata-identity.xsl` | resolve as entities `SYSTEM` e materializa os blocos inline |
 
 * **PLUGIN** — [`xml-maven-plugin`](https://www.mojohaus.org/xml-maven-plugin/) 1.2.1
@@ -1344,11 +1344,11 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 * **LAYOUT FISICO**
   * [`archetype_metadata_required_properties/`](src/main/resources/META-INF/maven/archetype_metadata_required_properties)
-    => **29** (`property-<NN>-<flag>.xml`) (**1 por flag**, numerados `02` a `36`, com lacunas).
+    => **30** (`property-<NN>-<flag>.xml`) (**1 por flag**, numerados `02` a `37`, com lacunas).
   * [`archetype_metadata_filesets/`](src/main/resources/META-INF/maven/archetype_metadata_filesets)
     => **15** (`fileset-<NN>-<flag>[-parte].xml`) (**1 `<fileSet>` por arquivo**, numerados `01` a `15`).
   * [`archetype-metadata-identity.xsl`](src/main/resources/META-INF/maven/archetype-metadata-identity.xsl) => folha de estilo XSLT.
-  * [`archetype-metadata.xml`](src/main/resources/META-INF/maven/archetype-metadata.xml) => core (DOCTYPE com 44 entidades + (`&property-<NN>-<flag>;`)/(`&fileset-<NN>-<flag>;`)).
+  * [`archetype-metadata.xml`](src/main/resources/META-INF/maven/archetype-metadata.xml) => core (DOCTYPE com 45 entidades + (`&property-<NN>-<flag>;`)/(`&fileset-<NN>-<flag>;`)).
 
 * **FLUXO BUILD**
   * source (`archetype-metadata.xml`) (com (`&entity;`))
@@ -1599,17 +1599,17 @@ services:
 
 ---
 
-<a id="acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-passo-2-criar-a-property-property-37-enable-s3-storage-xml" name="acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-passo-2-criar-a-property-property-37-enable-s3-storage-xml"></a>
-#### PASSO 2 - Criar a property 'PROPERTY-37-ENABLE_S3_STORAGE.XML': <a href="#indice">↑ topo</a>
+<a id="acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-passo-2-criar-a-property-property-38-enable-s3-storage-xml" name="acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-passo-2-criar-a-property-property-38-enable-s3-storage-xml"></a>
+#### PASSO 2 - Criar a property 'PROPERTY-38-ENABLE_S3_STORAGE.XML': <a href="#indice">↑ topo</a>
 
   * Local: [_archetype_metadata_required_properties_](src/main/resources/META-INF/maven/archetype_metadata_required_properties/)
-  * Nome do arquivo: `property-37-enable_s3_storage.xml`
+  * Nome do arquivo: `property-38-enable_s3_storage.xml`
   * Convencao: `property-<NN>-<flag>.xml`, com **um arquivo por flag**.
-    * `NN` = proximo numero livre na ordem canonica. O catalogo atual tem **29 arquivos** (`02` a `36`), entao esta flag seria a **`37`**.
+    * `NN` = proximo numero livre na ordem canonica. O catalogo atual tem **30 arquivos** (`02` a `37`), entao esta flag seria a **`38`**.
   * Conteudo completo (FORMATO OBRIGATORIO):
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- PROPERTY-37-ENABLE_S3_STORAGE.XML ___________________________ -->
+<!-- PROPERTY-38-ENABLE_S3_STORAGE.XML ___________________________ -->
 <!-- FLAG: enable_s3_storage -->
 <!--   DESCRIPTION : Habilita o armazenamento de arquivos em S3 -->
 <!--                  (MinIO local em desenvolvimento). -->
@@ -1634,16 +1634,16 @@ services:
   * Local: [archetype-metadata.xml](src/main/resources/META-INF/maven/archetype-metadata.xml)
   * Sao **DUAS** edicoes neste arquivo:
 
-  * Edicao A - Dentro do `<!DOCTYPE>` (ordem numerica, `02` -> `37` — o `01` e lacuna):
+  * Edicao A - Dentro do `<!DOCTYPE>` (ordem numerica, `02` -> `38` - o `01` e lacuna):
 ```xml
     <!ENTITY property-36-enable_folder_src_test_java SYSTEM "archetype_metadata_required_properties/property-36-enable_folder_src_test_java.xml">
-    <!ENTITY property-37-enable_s3_storage SYSTEM "archetype_metadata_required_properties/property-37-enable_s3_storage.xml">
+    <!ENTITY property-38-enable_s3_storage SYSTEM "archetype_metadata_required_properties/property-38-enable_s3_storage.xml">
 ```
 
   * Edicao B - Dentro do `<requiredProperties>` (mesma ordem numerica):
 ```xml
         &property-36-enable_folder_src_test_java;
-        &property-37-enable_s3_storage;
+        &property-38-enable_s3_storage;
 ```
     - **ATENCAO:** se este passo for esquecido, o arquivo criado no Passo 2 **nunca sera lido**.
 
@@ -1850,7 +1850,7 @@ mvn archetype:generate \
 | 01 | `archetype-resources/src/main/resources/config/s3-storage.properties` | CRIAR |
 | 02 | `archetype-resources/src/main/java/config/StorageProperties.java` | CRIAR |
 | 03 | `archetype-resources/docker/minio/docker-compose.yml` | CRIAR |
-| 04 | `archetype_metadata_required_properties/property-37-enable_s3_storage.xml` | CRIAR |
+| 04 | `archetype_metadata_required_properties/property-38-enable_s3_storage.xml` | CRIAR |
 | 05 | `archetype-metadata.xml` | **EDITAR** (2 pontos: DOCTYPE + requiredProperties) |
 | 06 | `archetype_metadata_filesets/fileset-16-enable_s3_storage-config.xml` | CRIAR |
 | 07 | `archetype_metadata_filesets/fileset-17-enable_s3_storage-src-main-java-config.xml` | CRIAR |
@@ -1877,7 +1877,7 @@ mvn archetype:generate \
 <a id="acrescentando-novas-flags-padronizacao" name="acrescentando-novas-flags-padronizacao"></a>
 ### 3) Padronização: <a href="#indice">↑ topo</a>
 
-  * **FORMATO OBRIGATORIO** _(o mesmo dos 29 arquivos existentes)_:
+  * **FORMATO OBRIGATORIO** _(o mesmo dos 30 arquivos existentes)_:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- PROPERTY-12-ENABLE_DOCKER_SUPPORT.XML _____________________________ -->
@@ -1895,10 +1895,10 @@ mvn archetype:generate \
 </requiredProperty>
 ```
     - **NOMENCLATURA:** `property-<NN>-<flag>.xml` — **um arquivo por flag**.
-      + `NN` = posicao na ordem canonica (`02` a `36`); o proximo numero livre seria `37`.
+      + `NN` = posicao na ordem canonica (`02` a `37`); o proximo numero livre seria `38`.
       + O trecho `<flag>` deve ser **identico** ao `<requiredProperty key="...">`.
     - **REGRA CRITICA**: o `<defaultValue>` **NUNCA** pode ser vazio.
-    - **REGRA DE INDENTACAO**: **4 ESPACOS** _(nao 8)_. Veja os 29 arquivos
+    - **REGRA DE INDENTACAO**: **4 ESPACOS** _(nao 8)_. Veja os 30 arquivos
       existentes em [_archetype_metadata_required_properties_](src/main/resources/META-INF/maven/archetype_metadata_required_properties/)
       como referencia canonica.
 
@@ -2580,9 +2580,9 @@ C:\Temp\eda-005-destino-d
 
 | Camada | Onde age | Flags com efeito nesta camada |
 |---|---|---|
-| **Velocity** (`filtered="true"`) | conteúdo dos arquivos de `archetype-resources/` | `api_port`, `java_version`, `project_description`, `entity_name`, `entity_package_name`, `custom_entity_attributes_list`, `custom_entity_attribute_imports`, `contract_nested_type_definitions`, `enable_lombok_support`, `enable_folder_src_test_java`, `enable_binding_external_properties` + `enable_binding_external_properties_validation`, `git_repo_url`, `git_repo_branch` |
+| **Velocity** (`filtered="true"`) | conteúdo dos arquivos de `archetype-resources/` | `api_port`, `java_version`, `project_description`, `entity_name`, `entity_package_name`, `custom_entity_attributes_list`, `custom_entity_attribute_imports`, `contract_nested_type_definitions`, `enable_lombok_support`, `enable_folder_src_test_java`, `moduleType`, `enable_binding_external_properties` + `enable_binding_external_properties_validation`, `git_repo_url`, `git_repo_branch` |
 | **Pós-processador** (`archetype-post-generate.groovy`) | mantém / exclui / renomeia na árvore gerada | `enable_docker_support`, `enable_git_support`, `enable_binding_external_properties*`, `config_file_format`, `enable_folder_src_test_java`, `extra_pom_dependencies`, `entity_contract_file_path`, `contract_enum_definitions`, `contract_nested_type_definitions`, `show_archetype_post_generate_log` |
-| **Catálogo** (`archetype-metadata.xml`) | resolve as flags `-D` (CLI > `defaultValue` > prompt) | todas as 29 |
+| **Catálogo** (`archetype-metadata.xml`) | resolve as flags `-D` (CLI > `defaultValue` > prompt) | todas as 30 |
 
 > `enable_lombok_support` é consumida apenas pelo Velocity — não tem fragmento em `archetype_post_generate_variables/` nem snippet. O mesmo vale para `api_port`, `java_version`, `project_description`, `git_repo_url` e `git_repo_branch`; a flag Lombok é a que troca anotações em 4 templates.
 
@@ -2620,6 +2620,11 @@ C:\Temp\eda-005-destino-d
 * **`project_description`**
   * Padrão: `This is my Archetype`
   * Efeito: escreve a `<description>` do `pom.xml` e o texto do `README.md`.
+  * Sem dependência.
+
+* **`moduleType`**
+  * Padrão: `domain-root`
+  * Efeito: escolhe o tipo de módulo; `domain-root` publica `<edaModuleType>domain-root</edaModuleType>` no pom e varre o pacote base; `domain-child` segue o fluxo do filho; os quatro tipos reservados abortam com `MOD-10`; valor fora da lista aborta com `MOD-11`.
   * Sem dependência.
 
 * **`show_archetype_post_generate_log`**
