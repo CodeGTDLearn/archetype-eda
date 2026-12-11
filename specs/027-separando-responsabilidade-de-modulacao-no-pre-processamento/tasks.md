@@ -87,9 +87,9 @@ MODE: PHASED
 
 **Independent Test**: o README declara 30 arquivos, 24 Markdown, 6 JSON, 20 documentos e 2/8/10/6/4, e lista a nova entrada 7
 
-- [ ] T016 [US2] Atualizar o diagrama da cadeia de prompts em `README.md`: 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4
-- [ ] T017 [US2] Atualizar a lista da ordem global em `README.md` para 20 documentos, com o novo prompt na posição 7
-- [ ] T018 [US2] Atualizar a tabela-resumo e o glossário em `README.md` com a entrada do prompt de modulação
+- [X] T016 [US2] Atualizar o diagrama da cadeia de prompts em `README.md`: 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4
+- [X] T017 [US2] Atualizar a lista da ordem global em `README.md` para 20 documentos, com o novo prompt na posição 7
+- [X] T018 [US2] Atualizar a tabela-resumo e o glossário em `README.md` com a entrada do prompt de modulação
 
 **Checkpoint**: as contagens do README batem com o mapa e com a árvore
 
@@ -101,9 +101,9 @@ MODE: PHASED
 
 **Independent Test**: as seções citam `modulo_resolvido` e `targetDomainDir`, e não duplicam a regra
 
-- [ ] T019 [US3] Descrever a pasta `02-procedimento-do-agente` com 8 arquivos em `README.md`
-- [ ] T020 [US3] Atualizar a seção de modulação em `README.md` com o prompt dedicado, `modulo_resolvido`, `targetDomainDir` e a fronteira com a formação do contrato
-- [ ] T021 [US3] Rodar `mvn -B test "-Dtest=ReadmeConsistencyTest"` e a verificação de consistência da seção de modulação; atualizar a suíte se a seção publicar contagem e remover regra duplicada em `README.md`
+- [X] T019 [US3] Descrever a pasta `02-procedimento-do-agente` com 8 arquivos em `README.md`
+- [X] T020 [US3] Atualizar a seção de modulação em `README.md` com o prompt dedicado, `modulo_resolvido`, `targetDomainDir` e a fronteira com a formação do contrato
+- [X] T021 [US3] Rodar `mvn -B test "-Dtest=ReadmeConsistencyTest"` e a verificação de consistência da seção de modulação; atualizar a suíte se a seção publicar contagem e remover regra duplicada em `README.md`
 
 **Checkpoint**: a seção de modulação não promete comportamento novo
 
@@ -115,9 +115,9 @@ MODE: PHASED
 
 **Independent Test**: a flag declara a resolução, a nota aponta a allowlist correta e o grafo usa `targetDomainDir`
 
-- [ ] T022 [US4] Atualizar a seção da flag `moduleType` em `README.md` para declarar a resolução e a dependência do contexto
-- [ ] T023 [US4] Corrigir a nota de derivação de `entity_name` em `README.md` para apontar a seção correta da allowlist
-- [ ] T024 [US4] Atualizar o grafo de dependências em `README.md` para usar `targetDomainDir` e o prompt dedicado
+- [X] T022 [US4] Atualizar a seção da flag `moduleType` em `README.md` para declarar a resolução e a dependência do contexto
+- [X] T023 [US4] Corrigir a nota de derivação de `entity_name` em `README.md` para apontar a seção correta da allowlist
+- [X] T024 [US4] Atualizar o grafo de dependências em `README.md` para usar `targetDomainDir` e o prompt dedicado
 
 **Checkpoint**: flag, allowlist e grafo ficam coerentes entre si
 
@@ -129,9 +129,9 @@ MODE: PHASED
 
 **Independent Test**: o README cita 30 arquivos nos dois pontos e nenhum 29
 
-- [ ] T025 [US5] Atualizar as regras de build em `README.md`: 30 arquivos, 24 Markdown e 6 JSON
-- [ ] T026 [US5] Atualizar o sanity check do JAR instalado em `README.md` para 30 arquivos
-- [ ] T027 [US5] Remover referências antigas a 29 nos 10 pontos afetados de `README.md`
+- [X] T025 [US5] Atualizar as regras de build em `README.md`: 30 arquivos, 24 Markdown e 6 JSON
+- [X] T026 [US5] Atualizar o sanity check do JAR instalado em `README.md` para 30 arquivos
+- [X] T027 [US5] Remover referências antigas a 29 nos 10 pontos afetados de `README.md`
 
 **Checkpoint**: nenhum ponto afetado promete 29 arquivos
 

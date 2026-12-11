@@ -463,7 +463,7 @@
 ┌──────────────────────────────────────────────┐
 │ PRÉ-PROCESSAMENTO (INFERÊNCIA)               │
 │ pasta llm-maven-flags-inference/             │
-│ spec → Gates A–D → 19 documentos → contrato    │
+│ spec → Gates A–D → 20 documentos → contrato    │
 │ → flags → comando                            │
 └──────────────────────┬───────────────────────┘
                        ▼
@@ -515,33 +515,34 @@
 │    pasta llm-maven-flags-inference/              │
 │                                                  │
 │    01-inicializacao/ (2)                         │
-│    02-procedimento-do-agente/ (7)                │
+│    02-procedimento-do-agente/ (8)                │
 │    03-regras-de-formacao-do-contrato/ (10)       │
 │    04-templates-de-contrato/ (6)                 │
 │    05-referencias-normativas-do-procedimento/ (4)│
-│    29 arquivos: 23 Markdown + 6 JSON             │
-│    distribuição: 2 / 7 / 10 / 6 / 4              │
+│    30 arquivos: 24 Markdown + 6 JSON             │
+│    distribuição: 2 / 8 / 10 / 6 / 4              │
 │                                                  │
-│    19 documentos, nesta ordem:                   │
+│    20 documentos, nesta ordem:                   │
 │    1  01/00 validar a entrada                    │
 │    2  01/01 mapear os arquivos                   │
 │    3  02/01 definir o papel do agente            │
 │    4  02/02 localizar o archetype                │
 │    5  03/01 classificar as chaves                │
 │    6  03/02 resolver nome e pacote               │
-│    7  02/03 preparar coordenadas e destino       │
-│    8  03/03 extrair os atributos                 │
-│    9  03/04 resolver tipos e enums               │
-│    10 03/05 derivar o modelo aninhado            │
-│    11 03/06 serializar os tipos                  │
-│    12 03/07 selecionar os valores                │
-│    13 03/08 validar contra o catálogo            │
-│    14 03/09 materializar o contrato              │
-│    15 02/04 montar a linha de comando            │
-│    16 03/10 relatar a proveniência               │
-│    17 02/05 executar a geração                   │
-│    18 02/06 verificar o diretório e o build      │
-│    19 02/07 classificar e relatar                │
+│    7  02/03 resolver módulo, pai e sandbox       │
+│    8  02/04 preparar coordenadas e destino       │
+│    9  03/03 extrair os atributos                 │
+│    10 03/04 resolver tipos e enums               │
+│    11 03/05 derivar o modelo aninhado            │
+│    12 03/06 serializar os tipos                  │
+│    13 03/07 selecionar os valores                │
+│    14 03/08 validar contra o catálogo            │
+│    15 03/09 materializar o contrato              │
+│    16 02/05 montar a linha de comando            │
+│    17 03/10 relatar a proveniência               │
+│    18 02/06 executar a geração                   │
+│    19 02/07 verificar o diretório e o build      │
+│    20 02/08 classificar e relatar                │
 └──────────────────────┬───────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────┐
@@ -731,7 +732,7 @@
 | Processamento | Maven Archetype Generate: metadata + resources. |
 | Pós-processamento | Groovy: modularização e manejo de pastas/arquivos. |
 | Verificação | Execução de testes para confirmação do módulo gerado. |
-| Cadeia de prompts | 5 subpastas e 19 documentos ordenados dentro de `llm-maven-flags-inference/`. |
+| Cadeia de prompts | 5 subpastas e 20 documentos ordenados dentro de `llm-maven-flags-inference/`. |
 | Inferência | Derivação do contrato, flags e proveniência. |
 | Comando | Montagem e execução do `mvn archetype:generate`. |
 | Geração | Metadata + resources + post-generate. |
@@ -763,6 +764,10 @@
   - Microserviços (3):
     - `microservice-root`
     - `microservice-child`
+
+- **Quem resolve a modulação:** o prompt `02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md`. Ele lê o tipo, descobre e valida o projeto pai, distingue o `targetDomainDir` (a pasta do domínio no pai) do `outputDirectory` e registra o sandbox. A saída é o estado `modulo_resolvido`, consumido pelos prompts seguintes: nenhum outro prompt repete a regra.
+- `targetDomainDir` e `outputDirectory` nunca são o mesmo caminho; o sandbox é temporário e nunca vira destino final.
+- A modulação não forma contrato: as regras de contrato ficam em `03-regras-de-formacao-do-contrato/`; aqui só se resolve o módulo.
 
 - Implementados até o momento:
   - `domain-root`
@@ -839,7 +844,7 @@
     - 24 `snippets/`
   - 15 filesets
   - 96 templates
-  - 29 arquivos de procedimento.
+  - 30 arquivos de procedimento.
 
 - **Exemplo de 'Menção/Invocação no Agente'**:
   - [7) PROMPTS P/ TESTE DE HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪](#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios)
@@ -903,7 +908,7 @@
 
 - `artifactId` nunca é `entity_name`.
 - `package base` nunca é o pacote da entidade.
-- `entity_package_name` pode ser explícito no contrato; senão deriva de `entity_name`.
+- `entity_package_name` pode ser explícito no contrato; senão deriva de `entity_name` pela regra mecânica. Inferência a partir do use case só vale para a allowlist (`entity_name` e `moduleType`).
 
 <a id="modularizacao-da-aplicacao-regras-de-inferencia-do-pacote" name="modularizacao-da-aplicacao-regras-de-inferencia-do-pacote"></a>
 #### 4.3) Regras de inferência do pacote <a href="#indice">↑ topo</a>
@@ -1223,7 +1228,7 @@ fica a cargo do procedimento empacotado no JAR —
 <a id="llm-maven-flags-inference-02-procedimento-do-agente" name="llm-maven-flags-inference-02-procedimento-do-agente"></a>
 ### 02-procedimento-do-agente <a href="#indice">↑ topo</a>
 
-Concentra o papel do agente, a leitura do JAR, as regras obrigatórias, a execução e os entregáveis. É o momento em que o procedimento vira ação: produz a linha de geração e, depois dela, executa, verifica e reporta.
+Concentra o papel do agente, a leitura do JAR, as regras obrigatórias, a execução e os entregáveis. São 8 arquivos: o primeiro define o papel; o segundo localiza o archetype; o terceiro resolve o sistema de módulo, o projeto pai, o `targetDomainDir` e o sandbox; os demais preparam as coordenadas, montam a linha, executam, verificam e reportam. É o momento em que o procedimento vira ação: produz a linha de geração e, depois dela, executa, verifica e reporta.
 
 <a id="llm-maven-flags-inference-03-regras-de-formacao-do-contrato" name="llm-maven-flags-inference-03-regras-de-formacao-do-contrato"></a>
 ### 03-regras-de-formacao-do-contrato <a href="#indice">↑ topo</a>
@@ -1541,7 +1546,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 * **Regras estruturais:**
   * **Fonte da verdade = fragmentos** (A1, A2, A5); `target/classes/` é gerado a cada build.
-  * **Procedimento empacotado:** `llm-maven-flags-inference/` (29 arquivos — 23 Markdown e 6 JSON — em 5 categorias) vive no JAR; o agente lê dali.
+  * **Procedimento empacotado:** `llm-maven-flags-inference/` (30 arquivos - 24 Markdown e 6 JSON - em 5 categorias) vive no JAR; o agente lê dali.
   * **Catálogo lido do JAR:** `archetype-metadata.xml` + `archetype_metadata_required_properties/*.xml`; flag nova = 1 property + 1..N filesets + DOCTYPE; `defaultValue` nunca vazio; `validationRegex` na command line.
 
 <a id="instalacao" name="instalacao"></a>
@@ -2351,7 +2356,7 @@ if (keep_binding_properties == 'false') {
     Faca um sanity check completo do projeto archetype-v2-eda, na ordem:
     (1) Confirme os pre-requisitos: JDK 21 e Maven 3.9.x instalados. A fixture `java21` gera um projeto com `<java.version>21</java.version>`; com JDK 17 o `mvn clean verify` dela falha.
     (2) Rode `mvn -B clean install` — um unico comando que executa, nesta ordem, as suites unitarias Groovy (fase `test`), as fixtures de `src/test/resources/projects/` (incluindo os cenarios `scenario-a`..`scenario-d`) e o `verify.groovy` das que o possuem, e instala o JAR no repositorio local. O `clean` ja recria `target/classes/META-INF/maven/archetype-metadata.xml`.
-    (3) Rode `mvn -B test "-Deda.verify.installed.jar=true"` — valida o JAR INSTALADO: os 29 arquivos do procedimento, os Gates, os 18 codigos de parada e a regra de destino. O modo opt-in vive na fase `test`, entao as suites unitarias rodam de novo.
+    (3) Rode `mvn -B test "-Deda.verify.installed.jar=true"` - valida o JAR INSTALADO: os 30 arquivos do procedimento, os Gates, os 18 codigos de parada e a regra de destino. O modo opt-in vive na fase `test`, entao as suites unitarias rodam de novo.
     (4) Me entregue um sumario final tabelado, com TRES blocos:
     (4.1) UNITARIOS — todas as suites, todos os checks, quantas passaram e a lista de checks por suite;
     (4.2) INTEGRACAO — todas as fixtures, incluindo `scenario-a`..`scenario-d`, quantas passaram e qualquer `verify.groovy` que tenha falhado;
@@ -3058,8 +3063,10 @@ enable_folder_src_test_java = true
   └─→ entity_contract_file_path (contrato copiado para src/test/resources/contracts/)
 
 moduleType = domain-child
+  ├─→ dono: prompt 02/03 (resolve tipo, pai, targetDomainDir e sandbox)
   ├─→ pai: primeiro pom.xml com <edaModuleType>domain-root</edaModuleType>
-  └─→ targetDir: src/main/java/<groupId do pai>/<dominio>
+  ├─→ targetDomainDir: src/main/java/<groupId do pai>/<dominio>
+  ├─→ sandbox: pasta temporária archetype-sandbox-* (nunca o destino final)
 ```
 
 
