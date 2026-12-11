@@ -6,7 +6,7 @@
 
 ## Regra de integridade
 
-Antes de derivar, confirme que o JAR contém todos os arquivos listados no mapa do procedimento. O mapa é a única fonte do inventário e da ordem; este documento não repete os 29 caminhos.
+Antes de derivar, confirme que o JAR contém todos os arquivos listados no mapa do procedimento. O mapa é a única fonte do inventário e da ordem; este documento não repete os 30 caminhos.
 
 O JAR também precisa conter, obrigatoriamente:
 

@@ -1,5 +1,5 @@
-**Sequência**: `02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` → `02-procedimento-do-agente/07-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md` → `fim`
-**Entradas**: `modulo_verificado`; `proveniencia`; `comando_maven`; `destino_validado`
+**Sequência**: `02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` → `02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md` → `fim`
+**Entradas**: `modulo_verificado`; `proveniencia`; `comando_maven`; `destino_validado`; `modulo_resolvido`
 **Entrega**: `relatorio_final`
 **Paradas**: Nenhuma
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`

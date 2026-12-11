@@ -165,7 +165,7 @@ def nonFlagTerms = ["CONTRACT_DERIVED", "DEPENDS_ON", "XDG_CACHE_HOME",
                     "contrato_materializado", "contrato_validado", "coordenadas_modulo",
                     "destino_validado", "entidade_resolvida", "flags_selecionadas",
                     "flags_serializadas", "flags_validadas", "modelo_aninhado",
-                    "modulo_gerado", "modulo_verificado", "relatorio_final",
+                    "modulo_gerado", "modulo_resolvido", "modulo_verificado", "relatorio_final",
                     "spec_validada", "tipos_resolvidos", "versao_do_archetype"]
 def unknownTerms = []
 mdFiles.each { File f ->
@@ -286,15 +286,15 @@ def badHeaders = prompts.findAll { File f ->
     def lines = f.readLines()
     !(0..4).every { int i -> lines[i] != null && lines[i].startsWith(headerFields[i]) }
 }
-check("1.14 the procedure carries exactly 17 prompts: ${prompts.size()}", prompts.size() == 17)
-check("1.15 the 17 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
+check("1.14 the procedure carries exactly 18 prompts: ${prompts.size()}", prompts.size() == 18)
+check("1.15 the 18 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
 
 def templateHits = containing("maven-archetype-plugin:3.4.1:generate")
-check("1.16 the complete command line lives only in 02/04: ${templateHits}",
-        templateHits == ["02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md"])
-check("1.17 02/05 consumes comando_maven and does not reproduce the template",
-        texts["02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md"].contains("comando_maven") &&
-                !texts["02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md"].contains("maven-archetype-plugin:3.4.1:generate"))
+check("1.16 the complete command line lives only in 02/05: ${templateHits}",
+        templateHits == ["02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md"])
+check("1.17 02/06 consumes comando_maven and does not reproduce the template",
+        texts["02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md"].contains("comando_maven") &&
+                !texts["02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md"].contains("maven-archetype-plugin:3.4.1:generate"))
 
 def classificationHits = containing("`entityName`, `entity`, `package`, `description`, `attributes`, `fields`")
 check("1.18 the classification lives only in 03/01: ${classificationHits}",
@@ -328,7 +328,7 @@ check("1.24 the provenance lives only in 03/10: ${provenanceHits}",
         provenanceHits == ["03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md"])
 
 // ---------------------------------------------------------------------------
-// I. the procedure keeps the 2 / 7 / 10 / 6 / 4 distribution
+// I. the procedure keeps the 2 / 8 / 10 / 6 / 4 distribution
 // ---------------------------------------------------------------------------
 def categories = [
         "01-inicializacao",
@@ -341,8 +341,8 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("1.25 the procedure distribution is 2 / 7 / 10 / 6 / 4: ${distribution}",
-        distribution == [2, 7, 10, 6, 4])
+check("1.25 the procedure distribution is 2 / 8 / 10 / 6 / 4: ${distribution}",
+        distribution == [2, 8, 10, 6, 4])
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"
