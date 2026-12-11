@@ -7,7 +7,8 @@
 // only: the handler calls it after the parent, sandbox, lock and journal
 // validation.
 
-def Map moduleChildCopyContract(Path sandbox, Path parentRoot, String domainFolder, Path journalFile) {
+def Map moduleChildCopyContract(Path sandbox, Path parentRoot, String domainFolder,
+                                Path journalFile, List<Map> pairs) {
 
     Path contractsFolder = sandbox
             .resolve('src')
@@ -32,7 +33,7 @@ def Map moduleChildCopyContract(Path sandbox, Path parentRoot, String domainFold
             .resolve(domainFolder)
             .resolve('contract.json')
 
-    moduleChildCopyFile(source, target, journalFile)
+    moduleChildCopyFile(source, target, journalFile, pairs)
 
     return [source: source, target: target]
 }

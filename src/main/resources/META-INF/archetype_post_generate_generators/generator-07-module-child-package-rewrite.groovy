@@ -23,7 +23,9 @@ def String moduleChildDetectPackage(Path dir) {
 
 /** Rewrites the package declaration and the imports of the old package. */
 def String moduleChildRewritePackageText(String text, String oldPackage, String newPackage) {
-    String rewritten = text.replaceAll(/(?m)^(\s*)package\s+[^;\s]+\s*;/, '$1package ' + newPackage + ';')
+    def packagePattern = java.util.regex.Pattern.compile(
+            '(?m)^(\\s*)package\\s+' + java.util.regex.Pattern.quote(oldPackage) + '((?:\\.[^;\\s]+)?)\\s*;')
+    String rewritten = packagePattern.matcher(text).replaceAll('$1package ' + newPackage + '$2;')
 
     def importPattern = java.util.regex.Pattern.compile(
             '(?m)^(\\s*)import\\s+' + java.util.regex.Pattern.quote(oldPackage) + '\\.([^;\\s]+)\\s*;')

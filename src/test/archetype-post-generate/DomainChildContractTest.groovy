@@ -41,6 +41,11 @@ def baseFlags = [
 
 def parentPom = """<project>
     <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.0</version>
+    </parent>
     <groupId>archetype.it</groupId>
     <artifactId>parent-project</artifactId>
     <version>1.0.0</version>

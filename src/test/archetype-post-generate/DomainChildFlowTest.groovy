@@ -87,20 +87,33 @@ def fixture = { Map options = [:] ->
     if (withParent) {
         parent.mkdirs()
         new File(parent, "pom.xml").setText(parentPom(withMarker), "UTF-8")
+        File parentTestResources = new File(parent, "src/test/resources")
+        parentTestResources.mkdirs()
+        new File(parentTestResources, "application.properties").setText("spring.application.name=parent-app\n", "UTF-8")
     }
 
     File domain = new File(sandbox, "src/main/java/it/pkg/myentity")
     domain.mkdirs()
     new File(domain, "MyEntity.java").setText("package it.pkg.myentity;\npublic class MyEntity {}\n", "UTF-8")
+    File domainConfig = new File(domain, "config/properties")
+    domainConfig.mkdirs()
+    new File(domainConfig, "ApplicationProperties.java").setText(
+            "package it.pkg.myentity.config.properties;\nclass ApplicationProperties {}\n", "UTF-8")
 
     File testJava = new File(sandbox, "src/test/java/it/pkg/myentity")
     testJava.mkdirs()
     new File(testJava, "EntityATest.java").setText("package it.pkg.myentity;\nclass EntityATest {}\n", "UTF-8")
     new File(testJava, "EntityBTest.java").setText("package it.pkg.myentity;\nclass EntityBTest {}\n", "UTF-8")
+    File testJavaConfig = new File(testJava, "config")
+    testJavaConfig.mkdirs()
+    new File(testJavaConfig, "ApplicationPropertiesTest.java").setText(
+            "package it.pkg.myentity.config;\nclass ApplicationPropertiesTest {}\n", "UTF-8")
 
     File testResources = new File(sandbox, "src/test/resources")
     testResources.mkdirs()
     new File(testResources, "application-test.properties").setText("a=1\n", "UTF-8")
+    new File(testResources, "application.properties").setText("spring.application.name=child-app\n", "UTF-8")
+    new File(testResources, "application.properties").setText("spring.application.name=child-app\n", "UTF-8")
 
     File contracts = new File(testResources, "contracts")
     contracts.mkdirs()
@@ -150,6 +163,16 @@ check("1.4.2 the contract package is rewritten",
                 .getText("UTF-8").contains('"package":"archetype.it.myentity"'.toString()))
 check("1.5 the old contract path is not used by the copy",
         !new File(happyParent, "src/test/resources/contracts/contract.json").exists())
+check("1.6 the child config classes are not copied",
+        !new File(happyParent, "src/main/java/archetype/it/myentity/config").exists())
+check("1.7 the child config tests are not copied",
+        !new File(happyParent, "src/test/java/archetype/it/myentity/config").exists())
+check("1.8 the parent test-resource identity is preserved",
+        new File(happyParent, "src/test/resources/application.properties")
+                .getText("UTF-8").contains("parent-app"))
+check("1.8 the parent test-resource identity is preserved",
+        new File(happyParent, "src/test/resources/application.properties")
+                .getText("UTF-8").contains("parent-app"))
 check("1.6 the sandbox was removed", !happySandbox.exists())
 check("1.7 the lock was removed", !new File(happyParent, ".archetype-domain-child.lock").exists())
 check("1.8 the journal was removed", !new File(happyParent, ".archetype-domain-child.journal").exists())

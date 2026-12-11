@@ -44,13 +44,9 @@ def Map moduleChildValidateParent(Path parentRoot, Path pomPath, Path sandbox,
         abortModule('MOD-02', pomPath.toString())
     }
 
-    def groupMatcher = (pomText =~ /<groupId>\s*([^<\s]+)\s*<\/groupId>/)
-    def artifactMatcher = (pomText =~ /<artifactId>\s*([^<\s]+)\s*<\/artifactId>/)
-    def versionMatcher = (pomText =~ /<version>\s*([^<\s]+)\s*<\/version>/)
-
-    String groupId = groupMatcher.find() ? groupMatcher.group(1).trim() : null
-    String artifactId = artifactMatcher.find() ? artifactMatcher.group(1).trim() : null
-    String version = versionMatcher.find() ? versionMatcher.group(1).trim() : null
+    String groupId = moduleChildPomValue(pomText, 'groupId')
+    String artifactId = moduleChildPomValue(pomText, 'artifactId')
+    String version = moduleChildPomValue(pomText, 'version')
     if (groupId == null || artifactId == null || version == null) {
         abortModule('MOD-02', 'coordenadas ausentes em ' + pomPath)
     }

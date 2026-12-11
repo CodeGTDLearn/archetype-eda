@@ -40,12 +40,9 @@ if (module_child_is_enabled) {
 
     if (module_child_pom_path != null) {
         String pomText = module_child_pom_path.toFile().getText('UTF-8')
-        def groupMatcher = (pomText =~ /<groupId>\s*([^<\s]+)\s*<\/groupId>/)
-        def artifactMatcher = (pomText =~ /<artifactId>\s*([^<\s]+)\s*<\/artifactId>/)
-        def versionMatcher = (pomText =~ /<version>\s*([^<\s]+)\s*<\/version>/)
-        module_child_parent_group_id = groupMatcher.find() ? groupMatcher.group(1).trim() : null
-        module_child_parent_artifact_id = artifactMatcher.find() ? artifactMatcher.group(1).trim() : null
-        module_child_parent_version = versionMatcher.find() ? versionMatcher.group(1).trim() : null
+        module_child_parent_group_id = moduleChildPomValue(pomText, 'groupId')
+        module_child_parent_artifact_id = moduleChildPomValue(pomText, 'artifactId')
+        module_child_parent_version = moduleChildPomValue(pomText, 'version')
 
         Path parentJavaRoot = module_child_parent_root.resolve('src').resolve('main').resolve('java')
         Path parentTestJavaRoot = module_child_parent_root.resolve('src').resolve('test').resolve('java')
@@ -64,4 +61,22 @@ if (module_child_is_enabled) {
                 .resolve(module_child_domain_folder)
                 .resolve('contract.json')
     }
+}
+
+/**
+ * Reads a coordinate from the PROJECT pom section, never from <parent>.
+ * groupId/version may be inherited: when absent from the project section the
+ * value of the <parent> block is used (standard Maven semantics).
+ */
+def String moduleChildPomValue(String pomText, String tag) {
+    String withoutParent = pomText.replaceAll(/(?s)<parent>.*?<\/parent>/, '')
+    def direct = (withoutParent =~ ('<' + tag + '>\\s*([^<\\s]+)\\s*</' + tag + '>'))
+    if (direct.find()) return direct.group(1).trim()
+
+    def parentBlock = (pomText =~ /(?s)<parent>(.*?)<\/parent>/)
+    if (parentBlock.find()) {
+        def inherited = (parentBlock.group(1) =~ ('<' + tag + '>\\s*([^<\\s]+)\\s*</' + tag + '>'))
+        if (inherited.find()) return inherited.group(1).trim()
+    }
+    return null
 }
