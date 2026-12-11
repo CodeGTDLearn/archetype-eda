@@ -36,7 +36,7 @@ Inclusões:
 
 1. árvore do domínio em `src/main/java/<entity_package_name>/**`;
 2. árvore `src/test/java/**`;
-3. árvore `src/test/resources/**`;
+3. árvore `src/test/resources/**` (exceto os recursos de identidade do filho e `contracts/**`);
 4. contrato em `src/test/resources/contracts/<domínio>/contract.json`.
 
 Exclusões:
@@ -44,6 +44,7 @@ Exclusões:
 - `pom.xml`;
 - `ApiStarter.java`;
 - `config/**`.
+- Recursos de identidade do filho no root de `src/test/resources` (`application*.properties`, `application*.yml`, `banner.txt`, `logback*.xml`): eles carregam o `artifactId` do filho e sobrescreveriam a identidade do pai.
 
 Regras:
 

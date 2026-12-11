@@ -282,6 +282,25 @@ check("8.2 the sandbox remains for manual removal", fx09.sandbox.exists())
 String e12 = errorOf([:], [enable_folder_src_test_java: "false"])
 check("9.1 enable_folder_src_test_java=false aborts with MOD-12", e12 != null && e12.contains("MOD-12"))
 
+// ---------------------------------------------------------------------------
+// Journal entry format: target, action, hash and result (FR-007)
+// ---------------------------------------------------------------------------
+File journalProbe = File.createTempFile("journal-probe-", ".txt")
+journalProbe.deleteOnExit()
+File journalSnippet = new File("src/main/resources/META-INF/archetype_post_generate_snippets/snippet-25-module-child-journal.groovy")
+def probeBinding = new Binding()
+new GroovyShell(this.class.classLoader, probeBinding).evaluate(
+        "import java.nio.file.Path\n" + journalSnippet.getText("UTF-8") + "\n" +
+                "moduleChildJournalAppend(new File('" + journalProbe.absolutePath.replace('\\', '/') +
+                "').toPath(), 'file', 'target.txt', 'abc123', 'created')\n")
+String journalLine = journalProbe.getText("UTF-8").trim()
+check("10.1 the journal entry records target, action, hash and result",
+        journalLine.startsWith("file=target.txt") &&
+                journalLine.contains("hash=abc123") &&
+                journalLine.contains("result=created"))
+
+
+
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"
 if (failures > 0) throw new RuntimeException("${failures} CHECK(S) FAILED")

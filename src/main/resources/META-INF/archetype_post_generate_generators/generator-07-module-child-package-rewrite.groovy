@@ -83,8 +83,10 @@ def int moduleChildRewritePackages(Map parent, Map copyResult, Path journalFile)
             target.toFile().setText(rewritten, 'UTF-8')
 
             if (target != file) {
-                moduleChildJournalAppend(journalFile, 'file', target.toString())
+                moduleChildJournalAppend(journalFile, 'file', target.toString(), moduleChildFileHash(target), 'relocated')
                 file.toFile().delete()
+            } else {
+                moduleChildJournalUpdate(journalFile, target.toString(), moduleChildFileHash(target), 'rewritten')
             }
             changed++
         }

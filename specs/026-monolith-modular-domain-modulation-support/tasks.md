@@ -432,5 +432,5 @@ As user stories têm dependência declarada no PHASE-MAP. A ordem é US1 → US2
 
 ## Phase 11: Convergence
 
-- [ ] T104 Registrar o hash e o resultado de cada entrada do journal per FR-007 (partial)
-- [ ] T105 Reconciliar o contrato e o README com a exclusao dos recursos de identidade do filho per FR-004 (contradicts)
+- [x] T104 Registrar o hash e o resultado de cada entrada do journal per FR-007 (partial)
+- [x] T105 Reconciliar o contrato e o README com a exclusao dos recursos de identidade do filho per FR-004 (contradicts)

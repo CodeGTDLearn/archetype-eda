@@ -757,6 +757,7 @@
 - **Filho**: gerado em sandbox `archetype-sandbox-*` (dentro de `java.io.tmpdir`) e copiado para o pai.
   - inclusões: domínio em `src/main/java/<groupId do pai>/<domínio>`, `src/test/java`, `src/test/resources` e `src/test/resources/contracts/<domínio>/contract.json`;
   - exclusões: `pom.xml`, `ApiStarter.java` e `config/**`.
+  - recursos de identidade do filho (`application*.properties`, `application*.yml`, `banner.txt`, `logback*.xml`) ficam fora do pai.
 - **Contrato namespaced**: `src/test/resources/contracts/<domínio>/contract.json`, com o campo `package` reescrito para `<groupId do pai>.<domínio>`.
 - **Proteção**: lock `.archetype-domain-child.lock` e journal `.archetype-domain-child.journal` no pai; só o dono remove; journal órfão aborta com `MOD-08`.
 - **Rollback**: qualquer falha de cópia ou ajuste desfaz o que foi criado e deixa o pai inalterado.

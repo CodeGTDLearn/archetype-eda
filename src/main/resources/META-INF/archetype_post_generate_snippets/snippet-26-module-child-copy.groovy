@@ -16,7 +16,7 @@ def void moduleChildEnsureDir(Path dir, Path journalFile) {
     if (dir == null || dir.toFile().exists()) return
     moduleChildEnsureDir(dir.parent, journalFile)
     dir.toFile().mkdirs()
-    moduleChildJournalAppend(journalFile, 'dir', dir.toString())
+    moduleChildJournalAppend(journalFile, 'dir', dir.toString(), '-', 'created')
 }
 
 /** True when the relative path has a directory segment named `config`. */
@@ -33,8 +33,9 @@ def void moduleChildCopyFile(Path source, Path target, Path journalFile, List<Ma
         abortModule('MOD-06', target.toString())
     }
     moduleChildEnsureDir(target.parent, journalFile)
+    String contentHash = moduleChildFileHash(source)
     target.toFile().bytes = source.toFile().bytes
-    moduleChildJournalAppend(journalFile, 'file', target.toString())
+    moduleChildJournalAppend(journalFile, 'file', target.toString(), contentHash, 'created')
     if (pairs != null) {
         pairs << [source: source, target: target]
     }
