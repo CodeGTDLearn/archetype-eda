@@ -72,7 +72,7 @@ MODE: PHASED
 - [ ] T009 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md` para `06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md`
 - [ ] T010 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md` para `05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md`
 - [ ] T011 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` para `04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`
-- [ ] T012 [US1] Corrigir o campo `**Sequência**` e as referências a `02-procedimento-do-agente/03-` a `07-` nos 10 arquivos que citam esses caminhos
+- [ ] T012 [US1] Reescrever cada campo `**Sequência**` a partir da ordem do mapa (T003), sem substituir número por número; corrigir as referências nos 10 arquivos (caminhos relativos a `src/main/resources/llm-maven-flags-inference/`): `01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`, `02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`, `02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md`, `02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md`, `02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`, `02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md`, `03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md`, `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`, `03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` e `03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md`
 - [ ] T013 [US1] Ajustar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`: consumir `modulo_resolvido` e manter apenas a mecânica de `outputDirectory`
 - [ ] T014 [US1] Atualizar `02/05`, `02/06`, `02/07` e `02/08` para referenciar `modulo_resolvido` sem repetir a regra de pai, destino e sandbox
 - [ ] T015 [US1] Atualizar `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md`: 29 → 30 caminhos
@@ -87,8 +87,8 @@ MODE: PHASED
 
 **Independent Test**: o README declara 30 arquivos, 24 Markdown, 6 JSON, 20 documentos e 2/8/10/6/4, e lista a nova entrada 7
 
-- [ ] T016 [P] [US2] Atualizar o diagrama da cadeia de prompts em `README.md`: 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4
-- [ ] T017 [P] [US2] Atualizar a lista da ordem global em `README.md` para 20 documentos, com o novo prompt na posição 7
+- [ ] T016 [US2] Atualizar o diagrama da cadeia de prompts em `README.md`: 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4
+- [ ] T017 [US2] Atualizar a lista da ordem global em `README.md` para 20 documentos, com o novo prompt na posição 7
 - [ ] T018 [US2] Atualizar a tabela-resumo e o glossário em `README.md` com a entrada do prompt de modulação
 
 **Checkpoint**: as contagens do README batem com o mapa e com a árvore
@@ -103,7 +103,7 @@ MODE: PHASED
 
 - [ ] T019 [US3] Descrever a pasta `02-procedimento-do-agente` com 8 arquivos em `README.md`
 - [ ] T020 [US3] Atualizar a seção de modulação em `README.md` com o prompt dedicado, `modulo_resolvido`, `targetDomainDir` e a fronteira com a formação do contrato
-- [ ] T021 [US3] Rodar a verificação de consistência da seção de modulação e remover regra duplicada em `README.md`
+- [ ] T021 [US3] Rodar `mvn -B test "-Dtest=ReadmeConsistencyTest"` e a verificação de consistência da seção de modulação; atualizar a suíte se a seção publicar contagem e remover regra duplicada em `README.md`
 
 **Checkpoint**: a seção de modulação não promete comportamento novo
 
@@ -115,8 +115,8 @@ MODE: PHASED
 
 **Independent Test**: a flag declara a resolução, a nota aponta a allowlist correta e o grafo usa `targetDomainDir`
 
-- [ ] T022 [P] [US4] Atualizar a seção da flag `moduleType` em `README.md` para declarar a resolução e a dependência do contexto
-- [ ] T023 [P] [US4] Corrigir a nota de derivação de `entity_name` em `README.md` para apontar a seção correta da allowlist
+- [ ] T022 [US4] Atualizar a seção da flag `moduleType` em `README.md` para declarar a resolução e a dependência do contexto
+- [ ] T023 [US4] Corrigir a nota de derivação de `entity_name` em `README.md` para apontar a seção correta da allowlist
 - [ ] T024 [US4] Atualizar o grafo de dependências em `README.md` para usar `targetDomainDir` e o prompt dedicado
 
 **Checkpoint**: flag, allowlist e grafo ficam coerentes entre si
@@ -129,8 +129,8 @@ MODE: PHASED
 
 **Independent Test**: o README cita 30 arquivos nos dois pontos e nenhum 29
 
-- [ ] T025 [P] [US5] Atualizar as regras de build em `README.md`: 30 arquivos, 24 Markdown e 6 JSON
-- [ ] T026 [P] [US5] Atualizar o sanity check do JAR instalado em `README.md` para 30 arquivos
+- [ ] T025 [US5] Atualizar as regras de build em `README.md`: 30 arquivos, 24 Markdown e 6 JSON
+- [ ] T026 [US5] Atualizar o sanity check do JAR instalado em `README.md` para 30 arquivos
 - [ ] T027 [US5] Remover referências antigas a 29 nos 10 pontos afetados de `README.md`
 
 **Checkpoint**: nenhum ponto afetado promete 29 arquivos
@@ -143,7 +143,7 @@ MODE: PHASED
 
 - [ ] T028 Comparar a lista de suítes vermelhas com a linha de base de T001 e confirmar que nenhuma suíte nova falha
 - [ ] T029 Executar os cenários de `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/quickstart.md`
-- [ ] T030 Buscar `29 arquivos`, `23 Markdown`, `19 documentos` e `2 / 7 / 10 / 6 / 4` em `README.md` e em `src/main/resources/llm-maven-flags-inference/` e confirmar que não sobrou referência antiga
+- [ ] T030 Buscar `29 arquivos`, `23 Markdown`, `19 documentos` e `2 / 7 / 10 / 6 / 4` em `README.md` e em `src/main/resources/llm-maven-flags-inference/`; conferir com `git diff --name-only` que `moduleType`, pós-processador, catálogo, templates de contrato e as seções do README fora dos 10 pontos não mudaram
 
 ---
 
@@ -175,9 +175,6 @@ MODE: PHASED
 
 - T001 e T002 podem rodar juntos.
 - T004 e T005 podem rodar juntos.
-- T016 e T017 podem rodar juntos.
-- T022 e T023 podem rodar juntos.
-- T025 e T026 podem rodar juntos.
 
 ---
 
