@@ -269,9 +269,9 @@ check("3.5.11 scenario A publishes the four attributes and the top-level enum",
 def pluginVersionMatcher = pomText =~ /(?s)<artifactId>maven-archetype-plugin<\/artifactId>\s*<version>([^<]+)<\/version>/
 def pluginVersion = pluginVersionMatcher.find() ? pluginVersionMatcher.group(1).trim() : ""
 def pluginCoordinate = "maven-archetype-plugin:${pluginVersion}"
-def prompt04 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md")
+def prompt04 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md")
 def prompt04Text = prompt04.isFile() ? prompt04.getText("UTF-8") : ""
-def prompt05 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md")
+def prompt05 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md")
 def prompt05Text = prompt05.isFile() ? prompt05.getText("UTF-8") : ""
 check("3.6.1 the pom pins the archetype plugin: ${pluginVersion}",
         pluginVersion.length() > 0)
@@ -310,7 +310,7 @@ check("3.7.7 the section states artifactId = application name",
 
 def prompt00 = new File("src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md")
 def prompt00Text = prompt00.isFile() ? prompt00.getText("UTF-8") : ""
-def prompt03 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md")
+def prompt03 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md")
 def prompt03Text = prompt03.isFile() ? prompt03.getText("UTF-8") : ""
 check("3.7.8 01/00 requires APPLICATION NAME and declares ORG_DOMAIN",
         prompt00Text.contains("APPLICATION NAME") && prompt00Text.contains("ORG_DOMAIN"))
@@ -339,7 +339,7 @@ check("3.8.3 the section names the marker, the sandbox, the contract, the lock, 
          "Rollback"].every { modulation.contains(it) })
 check("3.8.4 the section publishes the public counts",
         ["30 flags", "45 entidades", "74 fragmentos", "15 filesets", "96 templates",
-         "29 arquivos"].every { modulation.contains(it) })
+         "30 arquivos"].every { modulation.contains(it) })
 def scenarioEStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name=')
 def scenarioFStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-f-cinco-abortos" name=')
 check("3.8.5 scenario E exists and mentions the parent test command",

@@ -30,10 +30,10 @@ def read = { String relative ->
 }
 
 def p00 = read("01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md")
-def p03 = read("02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md")
-def p04 = read("02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md")
-def p05 = read("02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md")
-def p07 = read("02-procedimento-do-agente/07-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md")
+def p03 = read("02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md")
+def p04 = read("02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md")
+def p05 = read("02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md")
+def p07 = read("02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md")
 def r01 = read("03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md")
 def r10 = read("03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md")
 
@@ -42,11 +42,11 @@ def r10 = read("03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-
 // ---------------------------------------------------------------------------
 def sourceFiles = []
 if (procedure.isDirectory()) procedure.eachFileRecurse { if (it.isFile()) sourceFiles << it }
-check("1.1 the procedure carries exactly 29 procedure files: ${sourceFiles.size()}", sourceFiles.size() == 29)
+check("1.1 the procedure carries exactly 30 procedure files: ${sourceFiles.size()}", sourceFiles.size() == 30)
 
 def packagedFiles = []
 if (packaged.isDirectory()) packaged.eachFileRecurse { if (it.isFile()) packagedFiles << it }
-check("1.2 target/classes/llm-maven-flags-inference carries the same 29 files: ${packagedFiles.size()}", packagedFiles.size() == 29)
+check("1.2 target/classes/llm-maven-flags-inference carries the same 30 files: ${packagedFiles.size()}", packagedFiles.size() == 30)
 
 def categories = [
         "01-inicializacao",
@@ -59,8 +59,8 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("1.3 the distribution is 2 / 7 / 10 / 6 / 4: ${distribution}",
-        distribution == [2, 7, 10, 6, 4])
+check("1.3 the distribution is 2 / 8 / 10 / 6 / 4: ${distribution}",
+        distribution == [2, 8, 10, 6, 4])
 
 // ---------------------------------------------------------------------------
 // B. the marker is declared where the rule lives
@@ -106,7 +106,7 @@ check("4.4 03/10 keeps the destination out of the provenance table",
 // E. the procedure carries no user path and no post-generation move
 // ---------------------------------------------------------------------------
 def corpus = packagedFiles.collect { it.getText("UTF-8") }.join("\n")
-check("5.0 the packaged procedure is readable: ${packagedFiles.size()} files", packagedFiles.size() == 29)
+check("5.0 the packaged procedure is readable: ${packagedFiles.size()} files", packagedFiles.size() == 30)
 check("5.1 the procedure carries no absolute user path",
         !corpus.contains("C:\\Users\\") && !corpus.contains("/Users/") && !corpus.contains("/home/"))
 check("5.2 the procedure carries no robocopy", !corpus.toLowerCase().contains("robocopy"))

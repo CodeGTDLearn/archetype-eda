@@ -44,11 +44,12 @@ def procedureFiles = [
         "01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md",
         "02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md",
         "02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md",
-        "02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md",
-        "02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md",
-        "02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md",
-        "02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md",
-        "02-procedimento-do-agente/07-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md",
+        "02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md",
+        "02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md",
+        "02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md",
+        "02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md",
+        "02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md",
+        "02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md",
         "03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md",
         "03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md",
         "03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md",
@@ -88,13 +89,13 @@ def distribution = categories.collect { String category ->
 
 check("1.1 the procedure root exists", procedure.isDirectory())
 check("1.2 the five subfolders keep their names: ${sourceDirs}", sourceDirs == categories.sort())
-check("1.3 the procedure root carries exactly 29 files: ${sourceFiles.size()}", sourceFiles.size() == 29)
-check("1.4 the 29 relative paths are the locked ones", sourceFiles == procedureFiles.sort())
+check("1.3 the procedure root carries exactly 30 files: ${sourceFiles.size()}", sourceFiles.size() == 30)
+check("1.4 the 30 relative paths are the locked ones", sourceFiles == procedureFiles.sort())
 check("1.5 the new entry exists in the source tree", new File(procedure, entryRelative).isFile())
-check("1.6 the distribution is 2 / 7 / 10 / 6 / 4: ${distribution}", distribution == [2, 7, 10, 6, 4])
+check("1.6 the distribution is 2 / 8 / 10 / 6 / 4: ${distribution}", distribution == [2, 8, 10, 6, 4])
 
 def packagedFiles = filesOf(packaged)
-check("1.7 target/classes carries the same 29 files: ${packagedFiles.size()}",
+check("1.7 target/classes carries the same 30 files: ${packagedFiles.size()}",
         packagedFiles == procedureFiles.sort())
 check("1.8 the new entry exists in target/classes", new File(packaged, entryRelative).isFile())
 check("1.9 the archetype-resources tree carries no procedure folder",
@@ -110,10 +111,10 @@ def mapText = map.isFile() ? map.getText("UTF-8") : ""
 check("2.1 the map exists at the new path", map.isFile())
 check("2.2 the map has one subsection per category",
         categories.every { mapText.contains("### ${it} ") })
-check("2.3 the map declares 29 files, 23 Markdown and 6 JSON",
-        mapText.contains("29 arquivos") && mapText.contains("23 Markdown") && mapText.contains("6 JSON"))
-check("2.4 the map declares the 2 / 7 / 10 / 6 / 4 distribution",
-        mapText.contains("2 / 7 / 10 / 6 / 4"))
+check("2.3 the map declares 30 files, 24 Markdown and 6 JSON",
+        mapText.contains("30 arquivos") && mapText.contains("24 Markdown") && mapText.contains("6 JSON"))
+check("2.4 the map declares the 2 / 8 / 10 / 6 / 4 distribution",
+        mapText.contains("2 / 8 / 10 / 6 / 4"))
 check("2.5 the map lists every procedure file",
         procedureFiles.every { mapText.contains(it) })
 check("2.6 the first prompt starts at the beginning",
@@ -133,8 +134,8 @@ if (System.getProperty("eda.verify.installed.jar") == "true") {
         def entry = zip.getEntry(canonical)
         def installedEntry = entry == null ? "" : zip.getInputStream(entry).getText("UTF-8")
         zip.close()
-        check("3.2 the installed artifact carries the 29 procedure files: ${installedFiles.size()}",
-                installedFiles.size() == 29)
+        check("3.2 the installed artifact carries the 30 procedure files: ${installedFiles.size()}",
+                installedFiles.size() == 30)
         check("3.3 the installed entry is the new procedure",
                 installedEntry.contains("Validar o spec de entrada"))
         check("3.4 the installed artifact carries the five categories",

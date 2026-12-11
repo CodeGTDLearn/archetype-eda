@@ -91,11 +91,12 @@ def procedureFiles = [
         "01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md",
         "02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md",
         "02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md",
-        "02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md",
-        "02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md",
-        "02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md",
-        "02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md",
-        "02-procedimento-do-agente/07-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md",
+        "02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md",
+        "02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md",
+        "02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md",
+        "02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md",
+        "02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md",
+        "02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md",
         "03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md",
         "03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md",
         "03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md",
@@ -134,20 +135,20 @@ def distribution = procedureCategories.collect { String category ->
 
 check("5.1 the five procedure categories exist in the source tree",
         procedureCategories.every { new File(procedureSource, it).isDirectory() })
-check("5.2 the procedure tree carries the 29 procedure files",
-        procedureFiles.size() == 29 && procedureFiles.every { new File(procedureSource, it).isFile() })
-check("5.3 the procedure tree carries 23 Markdown and 6 JSON",
-        sourceProcedure.size() == 29 &&
-                sourceProcedure.count { it.name.endsWith(".md") } == 23 &&
+check("5.2 the procedure tree carries the 30 procedure files",
+        procedureFiles.size() == 30 && procedureFiles.every { new File(procedureSource, it).isFile() })
+check("5.3 the procedure tree carries 24 Markdown and 6 JSON",
+        sourceProcedure.size() == 30 &&
+                sourceProcedure.count { it.name.endsWith(".md") } == 24 &&
                 sourceProcedure.count { it.name.endsWith(".json") } == 6)
 check("5.4 the index lists every procedure file",
         procedureIndexText.length() > 0 && procedureFiles.every { procedureIndexText.contains(it) })
-check("5.5 target/classes carries the 29 procedure files",
-        packagedProcedure.size() == 29 &&
-                packagedProcedure.count { it.name.endsWith(".md") } == 23 &&
+check("5.5 target/classes carries the 30 procedure files",
+        packagedProcedure.size() == 30 &&
+                packagedProcedure.count { it.name.endsWith(".md") } == 24 &&
                 packagedProcedure.count { it.name.endsWith(".json") } == 6)
-check("5.6 the five categories follow the 2 / 7 / 10 / 6 / 4 distribution: ${distribution}",
-        distribution == [2, 7, 10, 6, 4])
+check("5.6 the five categories follow the 2 / 8 / 10 / 6 / 4 distribution: ${distribution}",
+        distribution == [2, 8, 10, 6, 4])
 check("5.7 the archetype-resources tree carries no procedure folder",
         !new File("src/main/resources/archetype-resources/utils").exists() &&
                 !new File("target/classes/archetype-resources/utils").exists() &&

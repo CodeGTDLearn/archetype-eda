@@ -141,9 +141,9 @@ MODE: PHASED
 
 **Purpose**: fechar a validação da feature
 
-- [ ] T028 Comparar a lista de suítes vermelhas com a linha de base de T001 e confirmar que nenhuma suíte nova falha
-- [ ] T029 Executar os cenários de `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/quickstart.md`
-- [ ] T030 Buscar `29 arquivos`, `23 Markdown`, `19 documentos` e `2 / 7 / 10 / 6 / 4` em `README.md` e em `src/main/resources/llm-maven-flags-inference/`; conferir com `git diff --name-only` que `moduleType`, pós-processador, catálogo, templates de contrato e as seções do README fora dos 10 pontos não mudaram
+- [X] T028 Comparar a lista de suítes vermelhas com a linha de base de T001 e confirmar que nenhuma suíte nova falha
+- [X] T029 Executar os cenários de `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/quickstart.md`
+- [X] T030 Buscar `29 arquivos`, `23 Markdown`, `19 documentos` e `2 / 7 / 10 / 6 / 4` em `README.md` e em `src/main/resources/llm-maven-flags-inference/`; conferir com `git diff --name-only` que `moduleType`, pós-processador, catálogo, templates de contrato e as seções do README fora dos 10 pontos não mudaram
 
 ---
 
@@ -219,14 +219,14 @@ Task: "Atualizar ReadmeConsistencyTest para 30/24/6 e 2/8/10/6/4"
 - Comparar as suítes por nome, não por quantidade.
 ## Phase 9: Convergence
 
-- [ ] T031 Atualizar `src/test/archetype-post-generate/BuildArtifactsTest.groovy` para 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4 per FR-005 (partial)
-- [ ] T032 Atualizar `src/test/archetype-post-generate/DestinationContractTest.groovy` para 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4 per FR-005 (partial)
-- [ ] T033 Atualizar `src/test/archetype-post-generate/PathRenameContractTest.groovy` para a lista de 30 caminhos, a distribuição 2/8/10/6/4 e as linhas do mapa per FR-005 (partial)
-- [ ] T034 Atualizar `src/test/archetype-post-generate/HardStopContractTest.groovy` para 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4 per FR-005 (partial)
-- [ ] T035 Atualizar `src/test/archetype-post-generate/CatalogSyncContractTest.groovy` para a distribuição empacotada 2/8/10/6/4 per FR-005 (partial)
-- [ ] T036 Atualizar `src/test/archetype-post-generate/FileRenameContractTest.groovy` para 30 arquivos, 24 Markdown, 6 JSON, 2/8/10/6/4 e o índice com 30 linhas per FR-005 (partial)
-- [ ] T037 Atualizar `src/test/archetype-post-generate/ProcedureEntryRenameContractTest.groovy` para 8 arquivos na pasta `02`, 30 linhas no índice, 20 documentos e os novos nomes `04`–`08` per FR-005 (partial)
-- [ ] T038 Atualizar `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy` para as linhas 11–20, 30 arquivos e distribuição 2/8/10/6/4 per FR-005 (partial)
-- [ ] T039 Atualizar `src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy` para as linhas 21–26, 30 arquivos e distribuição 2/8/10/6/4 per FR-005 (partial)
-- [ ] T040 Ajustar `src/test/archetype-post-generate/ProcedureContractTest.groovy`: reconhecer `modulo_resolvido` como estado e mover a linha de comando exclusiva para `02/05` per FR-001 (partial)
-- [ ] T041 Ajustar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` (3.6.3–3.7.11) para os caminhos `02/04`–`02/06` per FR-006 (partial)
+- [X] T031 Atualizar `src/test/archetype-post-generate/BuildArtifactsTest.groovy` para 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4 per FR-005 (partial)
+- [X] T032 Atualizar `src/test/archetype-post-generate/DestinationContractTest.groovy` para 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4 per FR-005 (partial)
+- [X] T033 Atualizar `src/test/archetype-post-generate/PathRenameContractTest.groovy` para a lista de 30 caminhos, a distribuição 2/8/10/6/4 e as linhas do mapa per FR-005 (partial)
+- [X] T034 Atualizar `src/test/archetype-post-generate/HardStopContractTest.groovy` para 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4 per FR-005 (partial)
+- [X] T035 Atualizar `src/test/archetype-post-generate/CatalogSyncContractTest.groovy` para a distribuição empacotada 2/8/10/6/4 per FR-005 (partial)
+- [X] T036 Atualizar `src/test/archetype-post-generate/FileRenameContractTest.groovy` para 30 arquivos, 24 Markdown, 6 JSON, 2/8/10/6/4 e o índice com 30 linhas per FR-005 (partial)
+- [X] T037 Atualizar `src/test/archetype-post-generate/ProcedureEntryRenameContractTest.groovy` para 8 arquivos na pasta `02`, 30 linhas no índice, 20 documentos e os novos nomes `04`–`08` per FR-005 (partial)
+- [X] T038 Atualizar `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy` para as linhas 11–20, 30 arquivos e distribuição 2/8/10/6/4 per FR-005 (partial)
+- [X] T039 Atualizar `src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy` para as linhas 21–26, 30 arquivos e distribuição 2/8/10/6/4 per FR-005 (partial)
+- [X] T040 Ajustar `src/test/archetype-post-generate/ProcedureContractTest.groovy`: reconhecer `modulo_resolvido` como estado e mover a linha de comando exclusiva para `02/05` per FR-001 (partial)
+- [X] T041 Ajustar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` (3.6.3–3.7.11) para os caminhos `02/04`–`02/06` per FR-006 (partial)

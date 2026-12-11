@@ -160,9 +160,9 @@ check("4.4 the procedure carries no secret pattern: ${secretHits}", secretHits.i
 
 def files = []
 if (procedure.isDirectory()) procedure.eachFileRecurse { if (it.isFile()) files << it }
-check("4.5 the procedure carries 29 files: ${files.size()}", files.size() == 29)
-check("4.6 the procedure carries 23 Markdown and 6 JSON",
-        files.count { it.name.endsWith(".md") } == 23 && files.count { it.name.endsWith(".json") } == 6)
+check("4.5 the procedure carries 30 files: ${files.size()}", files.size() == 30)
+check("4.6 the procedure carries 24 Markdown and 6 JSON",
+        files.count { it.name.endsWith(".md") } == 24 && files.count { it.name.endsWith(".json") } == 6)
 
 def categories = [
         "01-inicializacao",
@@ -175,8 +175,8 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("4.7 the distribution is 2 / 7 / 10 / 6 / 4: ${distribution}",
-        distribution == [2, 7, 10, 6, 4])
+check("4.7 the distribution is 2 / 8 / 10 / 6 / 4: ${distribution}",
+        distribution == [2, 8, 10, 6, 4])
 
 // ---------------------------------------------------------------------------
 // 5. Opt-in: the installed artifact carries the contract

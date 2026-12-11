@@ -165,7 +165,7 @@ def nonFlagTerms = ["CONTRACT_DERIVED", "DEPENDS_ON", "XDG_CACHE_HOME",
                     "contrato_materializado", "contrato_validado", "coordenadas_modulo",
                     "destino_validado", "entidade_resolvida", "flags_selecionadas",
                     "flags_serializadas", "flags_validadas", "modelo_aninhado",
-                    "modulo_gerado", "modulo_verificado", "relatorio_final",
+                    "modulo_gerado", "modulo_resolvido", "modulo_verificado", "relatorio_final",
                     "spec_validada", "tipos_resolvidos", "versao_do_archetype"]
 def unknownTerms = []
 mdFiles.each { File f ->
@@ -290,11 +290,11 @@ check("1.14 the procedure carries exactly 18 prompts: ${prompts.size()}", prompt
 check("1.15 the 18 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
 
 def templateHits = containing("maven-archetype-plugin:3.4.1:generate")
-check("1.16 the complete command line lives only in 02/04: ${templateHits}",
-        templateHits == ["02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md"])
-check("1.17 02/05 consumes comando_maven and does not reproduce the template",
-        texts["02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md"].contains("comando_maven") &&
-                !texts["02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md"].contains("maven-archetype-plugin:3.4.1:generate"))
+check("1.16 the complete command line lives only in 02/05: ${templateHits}",
+        templateHits == ["02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md"])
+check("1.17 02/06 consumes comando_maven and does not reproduce the template",
+        texts["02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md"].contains("comando_maven") &&
+                !texts["02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md"].contains("maven-archetype-plugin:3.4.1:generate"))
 
 def classificationHits = containing("`entityName`, `entity`, `package`, `description`, `attributes`, `fields`")
 check("1.18 the classification lives only in 03/01: ${classificationHits}",
