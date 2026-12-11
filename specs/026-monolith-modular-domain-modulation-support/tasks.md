@@ -427,3 +427,10 @@ As user stories têm dependência declarada no PHASE-MAP. A ordem é US1 → US2
 - [x] T101 Excluir `config/**` da copia do dominio para o pai per FR-005 (contradicts)
 - [x] T102 Executar os cenarios E e F ponta a ponta com o arquetipo instalado e registrar o resultado per SC-007, SC-008 (partial)
 - [x] T103 Estender a conferencia de hash as arvores de teste e ao contrato per FR-006 (partial)
+
+---
+
+## Phase 11: Convergence
+
+- [ ] T104 Registrar o hash e o resultado de cada entrada do journal per FR-007 (partial)
+- [ ] T105 Reconciliar o contrato e o README com a exclusao dos recursos de identidade do filho per FR-004 (contradicts)
