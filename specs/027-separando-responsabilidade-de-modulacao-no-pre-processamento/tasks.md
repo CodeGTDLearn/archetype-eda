@@ -36,8 +36,8 @@ MODE: PHASED
 
 **Purpose**: registrar a linha de base antes de qualquer edição
 
-- [ ] T001 [P] Registrar a linha de base das suítes com `mvn -B test` e anotar os nomes das 9 suítes que já falham
-- [ ] T002 [P] Confirmar a árvore atual do procedimento em `src/main/resources/llm-maven-flags-inference/`: 29 arquivos, 23 Markdown, 6 JSON e distribuição 2/7/10/6/4
+- [X] T001 [P] Registrar a linha de base das suítes com `mvn -B test` e anotar os nomes das 9 suítes que já falham
+- [X] T002 [P] Confirmar a árvore atual do procedimento em `src/main/resources/llm-maven-flags-inference/`: 29 arquivos, 23 Markdown, 6 JSON e distribuição 2/7/10/6/4
 
 ---
 
@@ -47,7 +47,7 @@ MODE: PHASED
 
 **⚠️ CRITICAL**: nenhuma fase de user story começa antes desta tarefa
 
-- [ ] T003 Atualizar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`: 30 arquivos, 24 Markdown, 6 JSON, 20 documentos, distribuição 2/8/10/6/4, incluindo o novo prompt como entrada 7 e deslocando as seguintes
+- [X] T003 Atualizar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`: 30 arquivos, 24 Markdown, 6 JSON, 20 documentos, distribuição 2/8/10/6/4, incluindo o novo prompt como entrada 7 e deslocando as seguintes
 
 **Checkpoint**: o mapa aponta para um estado que ainda não existe; as fases seguintes o materializam
 
@@ -61,21 +61,21 @@ MODE: PHASED
 
 ### Tests for User Story 1
 
-- [ ] T004 [US1] Atualizar `src/test/archetype-post-generate/ProcedureContractTest.groovy`: 17 → 18 prompts no check 1.14 e distribuição 2/8/10/6/4 no check 1.25
-- [ ] T005 [US1] Atualizar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy`: 29/23/6 → 30/24/6 no check 2.3 e 2/7/10/6/4 → 2/8/10/6/4 no check 2.3.1
+- [X] T004 [US1] Atualizar `src/test/archetype-post-generate/ProcedureContractTest.groovy`: 17 → 18 prompts no check 1.14 e distribuição 2/8/10/6/4 no check 1.25
+- [X] T005 [US1] Atualizar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy`: 29/23/6 → 30/24/6 no check 2.3 e 2/7/10/6/4 → 2/8/10/6/4 no check 2.3.1
 
 ### Implementation for User Story 1
 
-- [ ] T006 [US1] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md` com as cinco primeiras linhas `**Sequência**`, `**Entradas**`, `**Entrega**`, `**Paradas**`, `**Referências normativas**`; entradas `spec_validada` e `destino_validado`; entrega `modulo_resolvido` com `tipo`, `projeto_pai`, `target_domain_dir`, `sandbox`, `output_directory` e `verificacao`
-- [ ] T007 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md` para `08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md`
-- [ ] T008 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` para `07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`
-- [ ] T009 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md` para `06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md`
-- [ ] T010 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md` para `05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md`
-- [ ] T011 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` para `04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`
-- [ ] T012 [US1] Reescrever cada campo `**Sequência**` a partir da ordem do mapa (T003), sem substituir número por número; corrigir as referências nos 10 arquivos (caminhos relativos a `src/main/resources/llm-maven-flags-inference/`): `01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`, `02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`, `02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md`, `02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md`, `02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`, `02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md`, `03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md`, `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`, `03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` e `03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md`
-- [ ] T013 [US1] Ajustar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`: consumir `modulo_resolvido` e manter apenas a mecânica de `outputDirectory`
-- [ ] T014 [US1] Atualizar `02/05`, `02/06`, `02/07` e `02/08` para referenciar `modulo_resolvido` sem repetir a regra de pai, destino e sandbox
-- [ ] T015 [US1] Atualizar `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md`: 29 → 30 caminhos
+- [X] T006 [US1] Criar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md` com as cinco primeiras linhas `**Sequência**`, `**Entradas**`, `**Entrega**`, `**Paradas**`, `**Referências normativas**`; entradas `spec_validada` e `destino_validado`; entrega `modulo_resolvido` com `tipo`, `projeto_pai`, `target_domain_dir`, `sandbox`, `output_directory` e `verificacao`
+- [X] T007 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md` para `08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md`
+- [X] T008 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` para `07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`
+- [X] T009 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md` para `06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md`
+- [X] T010 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md` para `05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md`
+- [X] T011 [US1] Renomear `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` para `04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`
+- [X] T012 [US1] Reescrever cada campo `**Sequência**` a partir da ordem do mapa (T003), sem substituir número por número; corrigir as referências nos 10 arquivos (caminhos relativos a `src/main/resources/llm-maven-flags-inference/`): `01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`, `02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`, `02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md`, `02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md`, `02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`, `02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md`, `03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md`, `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`, `03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` e `03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md`
+- [X] T013 [US1] Ajustar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`: consumir `modulo_resolvido` e manter apenas a mecânica de `outputDirectory`
+- [X] T014 [US1] Atualizar `02/05`, `02/06`, `02/07` e `02/08` para referenciar `modulo_resolvido` sem repetir a regra de pai, destino e sandbox
+- [X] T015 [US1] Atualizar `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md`: 29 → 30 caminhos
 
 **Checkpoint**: o procedimento tem 30 arquivos, a ordem tem 20 entradas e o prompt de modulação entrega `modulo_resolvido`
 
@@ -217,3 +217,16 @@ Task: "Atualizar ReadmeConsistencyTest para 30/24/6 e 2/8/10/6/4"
 - [USn] mapeia a tarefa à user story.
 - Não alterar `moduleType`, pós-processador, catálogo ou templates de contrato.
 - Comparar as suítes por nome, não por quantidade.
+## Phase 9: Convergence
+
+- [ ] T031 Atualizar `src/test/archetype-post-generate/BuildArtifactsTest.groovy` para 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4 per FR-005 (partial)
+- [ ] T032 Atualizar `src/test/archetype-post-generate/DestinationContractTest.groovy` para 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4 per FR-005 (partial)
+- [ ] T033 Atualizar `src/test/archetype-post-generate/PathRenameContractTest.groovy` para a lista de 30 caminhos, a distribuição 2/8/10/6/4 e as linhas do mapa per FR-005 (partial)
+- [ ] T034 Atualizar `src/test/archetype-post-generate/HardStopContractTest.groovy` para 30 arquivos, 24 Markdown, 6 JSON e distribuição 2/8/10/6/4 per FR-005 (partial)
+- [ ] T035 Atualizar `src/test/archetype-post-generate/CatalogSyncContractTest.groovy` para a distribuição empacotada 2/8/10/6/4 per FR-005 (partial)
+- [ ] T036 Atualizar `src/test/archetype-post-generate/FileRenameContractTest.groovy` para 30 arquivos, 24 Markdown, 6 JSON, 2/8/10/6/4 e o índice com 30 linhas per FR-005 (partial)
+- [ ] T037 Atualizar `src/test/archetype-post-generate/ProcedureEntryRenameContractTest.groovy` para 8 arquivos na pasta `02`, 30 linhas no índice, 20 documentos e os novos nomes `04`–`08` per FR-005 (partial)
+- [ ] T038 Atualizar `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy` para as linhas 11–20, 30 arquivos e distribuição 2/8/10/6/4 per FR-005 (partial)
+- [ ] T039 Atualizar `src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy` para as linhas 21–26, 30 arquivos e distribuição 2/8/10/6/4 per FR-005 (partial)
+- [ ] T040 Ajustar `src/test/archetype-post-generate/ProcedureContractTest.groovy`: reconhecer `modulo_resolvido` como estado e mover a linha de comando exclusiva para `02/05` per FR-001 (partial)
+- [ ] T041 Ajustar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` (3.6.3–3.7.11) para os caminhos `02/04`–`02/06` per FR-006 (partial)

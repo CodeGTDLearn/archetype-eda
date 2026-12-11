@@ -65,10 +65,10 @@ def procedureDistribution = ["01-inicializacao", "02-procedimento-do-agente",
     new File(procedureDir, dir).eachFileRecurse { File f -> if (f.isFile()) n++ }
     n
 }
-check("2.3 the procedure tree publishes 29 files, 23 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
-        procedureCount == 29 && procedureMd == 23 && procedureJson == 6)
-check("2.3.1 the procedure tree publishes the 2 / 7 / 10 / 6 / 4 distribution: ${procedureDistribution}",
-        procedureDistribution == [2, 7, 10, 6, 4])
+check("2.3 the procedure tree publishes 30 files, 24 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
+        procedureCount == 30 && procedureMd == 24 && procedureJson == 6)
+check("2.3.1 the procedure tree publishes the 2 / 8 / 10 / 6 / 4 distribution: ${procedureDistribution}",
+        procedureDistribution == [2, 8, 10, 6, 4])
 check("2.4 the README publishes the size of the post-processor: ${fragmentCount} fragmentos",
         text.contains("${fragmentCount} fragmentos"))
 check("2.5 the README publishes the composition of the post-processor",

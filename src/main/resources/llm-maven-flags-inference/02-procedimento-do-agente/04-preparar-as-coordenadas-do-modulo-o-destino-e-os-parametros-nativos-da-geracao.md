@@ -1,5 +1,5 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md` → `02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` → `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`
-**Entradas**: `spec_validada`; `destino_validado`; `entidade_resolvida`; `catalogo`
+**Sequência**: `02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md` → `02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` → `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`
+**Entradas**: `spec_validada`; `destino_validado`; `modulo_resolvido`; `entidade_resolvida`; `catalogo`
 **Entrega**: `coordenadas_modulo`
 **Paradas**: `STOP-IN-04`, `STOP-IN-05`, `STOP-CONF-01`, `STOP-CONF-02`
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
@@ -81,6 +81,8 @@ Application name `clinica-dr-antonio`:
 ## 3. Destino da geração
 
 O destino vai **sempre** na propriedade `outputDirectory` da linha de comando, com o caminho absoluto confirmado no spec. A propriedade é nativa do plugin de geração de archetype e **não** é uma flag do catálogo.
+
+Este prompt não decide o tipo de módulo, o projeto pai, o destino do domínio nem o sandbox: ele consome `modulo_resolvido.output_directory` e mantém apenas a mecânica de montagem de `outputDirectory`.
 
 - O valor precisa ser um caminho absoluto. Caminho relativo, caminho com `~` ou com sinalização de fim de arquivo é recusado com aviso. Pare com STOP-IN-04.
 - Use barras normais (`/`) no valor emitido, mesmo no Windows. O caminho do destino é normalizado para barras normais antes de comparar e de emitir.
