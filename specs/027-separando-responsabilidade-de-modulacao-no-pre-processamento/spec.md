@@ -10,13 +10,14 @@
 
 ## Contexto do produto e compatibilidade
 
-- **Produto/domínio**: o archetype (molde que gera projetos de aplicação a partir de um modelo) distribui um procedimento empacotado (conjunto de instruções que o agente lê do JAR, o arquivo empacotado do archetype) que orienta o agente antes da geração.
+- **Produto/domínio**: o archetype (molde que gera projetos de aplicação a partir de um modelo) distribui um procedimento empacotado — um conjunto de prompts (instruções que o agente segue), lidos do JAR (o arquivo empacotado do archetype) — que orienta o agente antes da geração. A modulação (forma de dividir a aplicação em módulos) é o que esse procedimento passa a resolver em um prompt próprio.
 - **Usuários e papéis**: mantenedor do archetype; agente de código (programa que lê o procedimento e executa a geração); operador (pessoa que fornece a spec, ou seja, a especificação da feature); times que usam o módulo gerado.
-- **Funcionalidades existentes relevantes**: gates (verificações obrigatórias antes de seguir); formação do contrato (JSON que descreve a entidade e os campos); inferência de flags; `moduleType` (opção que escolhe o tipo de módulo) com `domain-root` e `domain-child`; sandbox (pasta temporária isolada onde o módulo filho é gerado); README (documentação pública do projeto).
+- **Funcionalidades existentes relevantes**: gates (verificações obrigatórias antes de seguir); formação do contrato (JSON que descreve a entidade e os campos); inferência de flags; `moduleType` (opção que escolhe o tipo de módulo: raiz ou filho) com `domain-root` (módulo raiz) e `domain-child` (módulo filho); sandbox (pasta temporária isolada onde o módulo filho é gerado); README (documentação pública do projeto).
 - **Regras e restrições**: preservar o comportamento atual de `moduleType`; manter o procedimento como fonte da verdade; manter o README coerente com o procedimento; não alterar o pós-processador (script que ajusta arquivos depois da geração), o catálogo (lista de flags do archetype) nem os templates de contrato (modelos JSON de contrato); não corrigir as falhas pré-existentes da base.
 - **Limites de compatibilidade**: o novo prompt entra na cadeia existente; o inventário (lista completa de arquivos do procedimento) e a ordem são atualizados; os prompts consumidores referenciam o novo dono; a contagem pública passa de 29 para 30 arquivos de procedimento; a distribuição passa de 2/7/10/6/4 para 2/8/10/6/4; a ordem global passa de 19 para 20 documentos.
 - **Precedentes de sucesso e aceite**: a feature 026 de modulação de domínio; os testes de contrato do procedimento; os testes de consistência do README; a constitution (conjunto de princípios do projeto).
-- **Non-goals e premissas**: não mudar a semântica de `moduleType`; não mudar o pós-processador, o catálogo ou os templates; não corrigir a base vermelha (base com testes falhando); não transformar a spec em inventário do sistema; o README é a documentação pública oficial.
+- **Non-goals e premissas**: não mudar a semântica de `moduleType`; não mudar o pós-processador, o catálogo ou os templates; não corrigir a base vermelha (base com testes falhando); não transformar a spec em inventário do sistema; não adicionar uma variante POSIX (padrão de sistemas operacionais parecidos com Unix) da command line (linha de comando); o README é a documentação pública oficial.
+- **Fontes**: README.md; specs/024-remover-mecanismo-autenticacao-jwt/spec.md; specs/025-remover-mecanismo-logback-elk/spec.md; specs/026-monolith-modular-domain-modulation-support/spec.md; .specify/memory/constitution.md; .specify/init-options.json; .specify/extensions.yml; .specify/extensions/git/extension.yml; .specify/extensions/git/git-config.yml.
 - **Lacunas**: a base tem 9 suítes (conjuntos de testes) vermelhas pré-existentes por encoding (codificação de texto) e drift (desvio entre o esperado e o real); corrigi-las não é requisito desta feature.
 
 ## Clarifications
@@ -26,6 +27,7 @@
 - Q: Onde o novo prompt de modulação entra na ordem canônica dos 20 documentos? → A: Antes da entrada de preparar coordenadas e destino, logo após a entrada de resolver nome e pacote (nova entrada 7).
 - Q: Na Fase 1, o README já deve mostrar as novas contagens ou essa atualização fica restrita à Fase 2? → A: A Fase 1 atualiza só inventário, ordem e testes do procedimento; o README muda inteiro na Fase 2.
 - Q: Como comprovar que a feature não piora a base com 9 suítes vermelhas? → A: Comparar a lista de suítes que falham antes e depois; nenhuma suíte nova pode falhar e as 9 antigas podem continuar falhando.
+- Q: Com o novo prompt dono da modulação, o trecho de destino do prompt atual de coordenadas continua igual? → A: O prompt de coordenadas passa a consumir o estado `modulo_resolvido` e mantém só a mecânica de `outputDirectory`.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -37,7 +39,9 @@ Como mantenedor do archetype, quero que o procedimento empacotado tenha um promp
 
 **Independent Test**: inspecionar o inventário do procedimento e os prompts consumidores; verificar que o contexto root/child (raiz/filho) é distinto; executar as verificações de contrato do procedimento e comparar com a base.
 
-**Fronteira de fase**: esta fase não altera o README; as contagens públicas entram na Fase 2.
+**Entra**: prompt dedicado de modulação; atualização do mapa, da ordem e do inventário; referências nos prompts de preparação das coordenadas, comando, execução, verificação e relatório; testes de contrato que verificam a contagem do inventário; preservação do comportamento de `moduleType`.
+
+**Fica para a fase seguinte**: a atualização da estrutura, da linha do tempo e do glossário do README; esta fase não altera o README.
 
 **Acceptance Scenarios**:
 
@@ -46,6 +50,7 @@ Como mantenedor do archetype, quero que o procedimento empacotado tenha um promp
 3. **Given** o inventário do procedimento, **When** a equipe conta arquivos e documentos, **Then** existem 30 arquivos, 24 Markdown, 6 JSON e 20 documentos na distribuição 2/8/10/6/4.
 4. **Given** o procedimento alterado, **When** as verificações de contrato rodam, **Then** a lista de suítes vermelhas não ganha nenhuma suíte nova além das 9 da base.
 5. **Given** a ordem canônica do procedimento, **When** o novo prompt de modulação é inserido, **Then** ele ocupa a entrada 7, imediatamente antes da preparação das coordenadas do módulo, e as entradas seguintes são deslocadas.
+6. **Given** a preparação das coordenadas, **When** ela monta o `outputDirectory`, **Then** consome o estado `modulo_resolvido` e não repete a regra de pai, destino e sandbox.
 
 ---
 
@@ -56,6 +61,10 @@ Como leitor da documentação pública, quero que a estrutura, a linha do tempo 
 **Why this priority**: depois que o procedimento tem um dono, a documentação pública precisa refletir a estrutura; antes disso, o README descreveria uma organização instável.
 
 **Independent Test**: ler o README e comparar a linha do tempo, as contagens e o glossário com o inventário do procedimento.
+
+**Entra**: tabela de tecnologias; visão geral da linha do tempo; contagens da cadeia de prompts; lista dos documentos na ordem; glossário.
+
+**Fica para a fase seguinte**: a descrição da pasta de prompts e a seção de modulação.
 
 **Acceptance Scenarios**:
 
@@ -73,6 +82,10 @@ Como leitor, quero que a descrição da pasta de prompts e a seção de modulaç
 
 **Independent Test**: ler a descrição da pasta e a seção de modulação; conferir as referências ao prompt dedicado e ao estado `modulo_resolvido` (estado com tipo, pai, destino do domínio e sandbox); executar a verificação de consistência da seção.
 
+**Entra**: descrição da pasta de prompts; descrição do 02-procedimento-do-agente; seção de modulação; fronteira das regras de formação do contrato; teste de consistência da seção.
+
+**Fica para a fase seguinte**: a seção da flag `moduleType`, a allowlist e o grafo de dependências.
+
 **Acceptance Scenarios**:
 
 1. **Given** a descrição da pasta de prompts, **When** ela é lida, **Then** cita o prompt dedicado e o estado `modulo_resolvido`.
@@ -89,6 +102,10 @@ Como mantenedor, quero que a referência da flag `moduleType`, a nota de `entity
 
 **Independent Test**: ler a seção da flag, a nota de `entity_name` e o grafo; comparar com o prompt de modulação e com a allowlist (lista de permissões).
 
+**Entra**: seção da flag `moduleType`; nota de derivação de `entity_name`; grafo de dependências.
+
+**Fica para a fase seguinte**: as contagens de build e o sanity check.
+
 **Acceptance Scenarios**:
 
 1. **Given** a seção da flag `moduleType`, **When** ela é lida, **Then** declara a resolução e a dependência do contexto.
@@ -104,6 +121,10 @@ Como mantenedor, quero que as referências de build (processo de montagem do pac
 **Why this priority**: é a última verificação de consistência pública; sem ela, o README pode continuar prometendo 29 arquivos.
 
 **Independent Test**: ler as regras de build e o sanity check (verificação rápida de sanidade); comparar a contagem com o inventário do procedimento.
+
+**Entra**: regras estruturais do build; sanity check completo.
+
+**Fica para a fase seguinte**: não há fase seguinte; esta é a fase final.
 
 **Acceptance Scenarios**:
 
@@ -127,9 +148,9 @@ Como mantenedor, quero que as referências de build (processo de montagem do pac
 ### Functional Requirements
 
 - **FR-001**: O procedimento empacotado MUST ter um prompt dedicado que seja o único dono da resolução de modulação.
-- **FR-002**: O prompt dedicado MUST distinguir o `targetDomainDir` (pasta do domínio no projeto pai) do `outputDirectory` (pasta de saída) e do sandbox de geração.
+- **FR-002**: O prompt dedicado MUST distinguir o `targetDomainDir` do `outputDirectory` (pasta de saída) e do sandbox de geração.
 - **FR-003**: O prompt dedicado MUST descobrir e validar o projeto pai antes da geração, sem presumir o caminho.
-- **FR-004**: Os prompts de comando, execução, verificação e relatório MUST consumir o mesmo contexto de modulação, sem repetir a regra completa.
+- **FR-004**: Os prompts de preparação das coordenadas, comando, execução, verificação e relatório MUST consumir o mesmo contexto de modulação (`modulo_resolvido`), sem repetir a regra completa; a preparação das coordenadas mantém apenas a mecânica de `outputDirectory`.
 - **FR-005**: O inventário e a ordem do procedimento MUST incluir o novo prompt como entrada 7 da ordem canônica, imediatamente antes da preparação das coordenadas do módulo, deslocando as entradas seguintes; as contagens públicas MUST refletir 30 arquivos, 24 Markdown, 6 JSON, 20 documentos e distribuição 2/8/10/6/4.
 - **FR-006**: O README MUST descrever o novo prompt, a ordem, as contagens e a fronteira da modulação em todas as seções afetadas: estrutura, linha do tempo, glossário, pasta de prompts, modulação, flag, allowlist, grafo, build e sanity check.
 - **FR-007**: A feature MUST preservar o comportamento atual de `moduleType` e MUST NOT alterar o pós-processador, o catálogo ou os templates de contrato.
@@ -172,7 +193,7 @@ Como mantenedor, quero que as referências de build (processo de montagem do pac
 |---|---|---|
 | Modulação | Forma de dividir a aplicação em módulos. | Contexto e Fase 1. |
 | `moduleType` | Opção que escolhe o tipo de módulo: raiz ou filho. | Contexto e Fase 1. |
-| `targetDomainDir` | Pasta do domínio dentro do projeto pai. | Contexto, Fase 1 e FR-002. |
+| `targetDomainDir` | Pasta do domínio dentro do projeto pai. | Fase 1. |
 | Sandbox | Pasta temporária isolada onde o módulo filho é gerado. | Contexto e Fase 1. |
 | Procedimento empacotado | Conjunto de instruções que o agente lê do JAR. | Contexto e Fase 1. |
 | Agente de código | Programa que lê o procedimento e executa a geração. | Contexto. |
@@ -182,7 +203,7 @@ Como mantenedor, quero que as referências de build (processo de montagem do pac
 | README | Documentação pública do projeto. | Contexto e Fases 2 a 5. |
 | Módulo raiz | Projeto que recebe domínios filhos. | Contexto e Fase 1. |
 | Módulo filho | Domínio gerado dentro de um módulo raiz. | Contexto e Fase 1. |
-| `modulo_resolvido` | Estado com tipo, pai, destino do domínio e sandbox. | Fase 3. |
+| `modulo_resolvido` | Estado com tipo, pai, destino do domínio e sandbox. | Fase 1, Fase 3 e FR-004. |
 | Prompt | Instrução que o agente segue. | Contexto e Fase 1. |
 | Pós-processador | Script que ajusta arquivos depois da geração. | Contexto. |
 | Catálogo | Lista de flags do archetype. | Contexto. |
