@@ -19,6 +19,14 @@
 - **Non-goals e premissas**: não mudar a semântica de `moduleType`; não mudar o pós-processador, o catálogo ou os templates; não corrigir a base vermelha (base com testes falhando); não transformar a spec em inventário do sistema; o README é a documentação pública oficial.
 - **Lacunas**: a base tem 9 suítes (conjuntos de testes) vermelhas pré-existentes por encoding (codificação de texto) e drift (desvio entre o esperado e o real); corrigi-las não é requisito desta feature.
 
+## Clarifications
+
+### Session 2026-12-11
+
+- Q: Onde o novo prompt de modulação entra na ordem canônica dos 20 documentos? → A: Antes da entrada de preparar coordenadas e destino, logo após a entrada de resolver nome e pacote (nova entrada 7).
+- Q: Na Fase 1, o README já deve mostrar as novas contagens ou essa atualização fica restrita à Fase 2? → A: A Fase 1 atualiza só inventário, ordem e testes do procedimento; o README muda inteiro na Fase 2.
+- Q: Como comprovar que a feature não piora a base com 9 suítes vermelhas? → A: Comparar a lista de suítes que falham antes e depois; nenhuma suíte nova pode falhar e as 9 antigas podem continuar falhando.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Fase 1 — Procedimento com dono único de modulação e build no estado da base (Priority: P1)
@@ -29,12 +37,15 @@ Como mantenedor do archetype, quero que o procedimento empacotado tenha um promp
 
 **Independent Test**: inspecionar o inventário do procedimento e os prompts consumidores; verificar que o contexto root/child (raiz/filho) é distinto; executar as verificações de contrato do procedimento e comparar com a base.
 
+**Fronteira de fase**: esta fase não altera o README; as contagens públicas entram na Fase 2.
+
 **Acceptance Scenarios**:
 
 1. **Given** uma spec com `moduleType=domain-child` e um projeto pai válido, **When** o procedimento resolve o contexto do módulo, **Then** o projeto pai, o `targetDomainDir` (pasta do domínio no projeto pai) e o sandbox são distintos e explícitos.
 2. **Given** uma spec com `moduleType=domain-root`, **When** o procedimento resolve o contexto, **Then** o módulo usa o destino da spec como saída e nenhum pai é exigido.
 3. **Given** o inventário do procedimento, **When** a equipe conta arquivos e documentos, **Then** existem 30 arquivos, 24 Markdown, 6 JSON e 20 documentos na distribuição 2/8/10/6/4.
-4. **Given** o procedimento alterado, **When** as verificações de contrato rodam, **Then** nenhuma verificação nova falha além das 9 falhas pré-existentes da base.
+4. **Given** o procedimento alterado, **When** as verificações de contrato rodam, **Then** a lista de suítes vermelhas não ganha nenhuma suíte nova além das 9 da base.
+5. **Given** a ordem canônica do procedimento, **When** o novo prompt de modulação é inserido, **Then** ele ocupa a entrada 7, imediatamente antes da preparação das coordenadas do módulo, e as entradas seguintes são deslocadas.
 
 ---
 
@@ -106,7 +117,7 @@ Como mantenedor, quero que as referências de build (processo de montagem do pac
 
 - O README já tem conteúdo e formatação próprios; a atualização preserva o que não pertence à modulação.
 - O inventário do procedimento pode estar dessincronizado; mapa, ordem, contagens e README devem ser atualizados juntos.
-- A base já tem suítes vermelhas; a feature não pode aumentar a quantidade de falhas.
+- A base já tem suítes vermelhas; a feature não pode acrescentar nenhuma suíte nova à lista de falhas.
 - Um contexto `domain-child` sem projeto pai válido deve ser recusado com mensagem clara, sem presumir o pai.
 - Um contexto `domain-root` não deve exigir projeto pai nem sandbox.
 - O comportamento existente de `moduleType` não pode mudar.
@@ -119,10 +130,10 @@ Como mantenedor, quero que as referências de build (processo de montagem do pac
 - **FR-002**: O prompt dedicado MUST distinguir o `targetDomainDir` (pasta do domínio no projeto pai) do `outputDirectory` (pasta de saída) e do sandbox de geração.
 - **FR-003**: O prompt dedicado MUST descobrir e validar o projeto pai antes da geração, sem presumir o caminho.
 - **FR-004**: Os prompts de comando, execução, verificação e relatório MUST consumir o mesmo contexto de modulação, sem repetir a regra completa.
-- **FR-005**: O inventário e a ordem do procedimento MUST incluir o novo prompt; as contagens públicas MUST refletir 30 arquivos, 24 Markdown, 6 JSON, 20 documentos e distribuição 2/8/10/6/4.
+- **FR-005**: O inventário e a ordem do procedimento MUST incluir o novo prompt como entrada 7 da ordem canônica, imediatamente antes da preparação das coordenadas do módulo, deslocando as entradas seguintes; as contagens públicas MUST refletir 30 arquivos, 24 Markdown, 6 JSON, 20 documentos e distribuição 2/8/10/6/4.
 - **FR-006**: O README MUST descrever o novo prompt, a ordem, as contagens e a fronteira da modulação em todas as seções afetadas: estrutura, linha do tempo, glossário, pasta de prompts, modulação, flag, allowlist, grafo, build e sanity check.
 - **FR-007**: A feature MUST preservar o comportamento atual de `moduleType` e MUST NOT alterar o pós-processador, o catálogo ou os templates de contrato.
-- **FR-008**: A feature MUST NOT aumentar a quantidade de verificações falhando em relação às 9 falhas pré-existentes da base.
+- **FR-008**: A feature MUST NOT introduzir nenhuma suíte nova falhando: a lista de suítes vermelhas depois da feature MUST conter, no máximo, as mesmas 9 suítes vermelhas da base.
 - **FR-009**: A atualização do README MUST preservar o conteúdo e o formato existentes que não pertencem à modulação.
 - **FR-010**: O procedimento e o README MUST concordar sobre a verificação e o relatório dos contextos `domain-root` e `domain-child`.
 
@@ -142,7 +153,7 @@ Como mantenedor, quero que as referências de build (processo de montagem do pac
 - **SC-002**: Em todos os cenários `domain-root` e `domain-child`, o destino do domínio e o sandbox são distinguíveis sem ambiguidade.
 - **SC-003**: O inventário do procedimento e o README concordam com 30 arquivos, 24 Markdown, 6 JSON, 20 documentos e distribuição 2/8/10/6/4.
 - **SC-004**: As seções afetadas do README citam o prompt dedicado e não mantêm referências antigas a 19 documentos ou 29 arquivos nesses pontos.
-- **SC-005**: As verificações de contrato não apresentam nenhuma falha nova além das 9 falhas pré-existentes da base.
+- **SC-005**: Nenhuma suíte nova aparece falhando: a lista de suítes vermelhas comparada por nome antes e depois contém, no máximo, as mesmas 9 suítes da base.
 - **SC-006**: O mantenedor consegue rastrear a regra de modulação até um único prompt e uma única seção pública.
 
 ## Assumptions
