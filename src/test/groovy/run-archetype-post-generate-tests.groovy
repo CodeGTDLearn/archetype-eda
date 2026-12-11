@@ -45,6 +45,9 @@ List<String> suites = [
         // composer failure paths + production pipeline
         "src/test/archetype-post-generate/ComposerFailurePathTest.groovy",
         "src/test/archetype-post-generate/PostProcessorPipelineTest.groovy",
+        "src/test/archetype-post-generate/ModuleTypeDispatchTest.groovy",
+        "src/test/archetype-post-generate/DomainChildFlowTest.groovy",
+        "src/test/archetype-post-generate/DomainChildContractTest.groovy",
         // documentation
         "src/test/archetype-post-generate/ReadmeConsistencyTest.groovy",
         // variables

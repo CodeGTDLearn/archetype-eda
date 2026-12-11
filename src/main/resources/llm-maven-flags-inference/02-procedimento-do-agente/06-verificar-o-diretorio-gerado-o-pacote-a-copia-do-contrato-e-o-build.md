@@ -49,7 +49,7 @@ Nunca edite o arquivo.
 Quando `enable_folder_src_test_java=true`, confirme:
 
 ```text
-src/test/resources/contracts/contract.json
+src/test/resources/contracts/<dominio>/contract.json
 ```
 
 O arquivo deve ser byte a byte igual ao contrato materializado.
@@ -79,3 +79,10 @@ mvn clean compile
 - Reexecute o archetype do zero.
 - Corrija a flag de entrada, não o arquivo gerado.
 - Reporte o comando antigo e o novo.
+
+## 4. Verificacao por tipo de modulo
+
+- `domain-root`: `mvn clean compile` dentro do modulo gerado.
+- `domain-child`: rode `mvn -q test-compile` no projeto pai. O contrato precisa existir em `src/test/resources/contracts/<dominio>/contract.json`.
+- O pai nao recebe `pom.xml`, `ApiStarter.java` nem `config/**` do filho.
+- Se a compilacao falhar, reporte o comando e a saida; nao edite o codigo gerado.

@@ -24,7 +24,7 @@ check("1.1 the harness exists", harnessFile.isFile())
 def root = { String prefix ->
     File dir = File.createTempDir(prefix, "")
     dir.deleteOnExit()
-    File contracts = new File(dir, "src/test/resources/contracts")
+    File contracts = new File(dir, "src/test/resources/contracts/contractentity")
     contracts.mkdirs()
     new File(contracts, "contract.json").text = "{}"
     return dir

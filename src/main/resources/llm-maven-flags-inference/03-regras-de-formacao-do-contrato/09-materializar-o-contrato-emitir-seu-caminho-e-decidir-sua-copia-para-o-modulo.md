@@ -70,7 +70,7 @@ Crie o diretório se ele não existir.
 O pós-processador copia o contrato para:
 
 ```text
-src/test/resources/contracts/contract.json
+src/test/resources/contracts/<dominio>/contract.json
 ```
 
 Somente quando:

@@ -161,8 +161,21 @@ def orphanBodyMarkers = bodyMarkersInOutput.findAll { entry ->
 check("7.4 no body marker without a matching file: ${orphanBodyMarkers*.marker}", orphanBodyMarkers.isEmpty())
 
 def bodyOrder = bodyMarkersInOutput*.nn
-check("7.5 the body NN sequence is strictly increasing in the output: ${bodyOrder}",
-        bodyOrder == bodyOrder.sort() && bodyOrder.toSet().size() == bodyOrder.size())
+// The authority of the body order is the SECTIONS list, not the NN value:
+// the dispatch/handlers (17-19) must run before the footer (11), so the output
+// order intentionally differs from the numeric order. This helper reads the
+// quoted body names from the composer, in declaration order.
+def composerMarkerOrder = { File source ->
+    def nn = []
+    (source.getText("UTF-8") =~ /"body-(\d{2})-[a-z0-9-]+\.groovy"/).each { m ->
+        int value = m[1] as int
+        if (value != 1) nn << value
+    }
+    nn.unique()
+}
+check("7.5 the body sequence in the output matches the SECTIONS declaration order: ${bodyOrder}",
+        bodyOrder.toSet().size() == bodyOrder.size() &&
+                bodyOrder == (composerMarkerOrder(composerFile)))
 
 check("7.6 the prepended imports prelude exists and carries NO marker",
         new File(bodyDir, IMPORTS_FILE).isFile() && !after.contains("BODY-01-IMPORTS"))

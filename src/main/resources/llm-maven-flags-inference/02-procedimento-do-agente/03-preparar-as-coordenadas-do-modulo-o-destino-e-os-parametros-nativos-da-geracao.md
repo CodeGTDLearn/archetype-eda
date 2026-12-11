@@ -111,3 +111,19 @@ Antes de montar a command line, confirme e exiba:
 - `package`;
 - pacote completo da entidade;
 - nome do jar (`<artifactId>-<version>.jar`).
+
+## 6. Tipo de modulo (`moduleType`)
+
+O tipo de modulo e inferido pelo contexto do destino (FR-015) e confirmado no spec:
+
+- destino dentro de um projeto pai com marcador `domain-root` -> `domain-child`;
+- destino que ainda nao existe como raiz -> `domain-root`.
+
+Regras:
+
+- `domain-root` gera o modulo raiz completo com `<edaModuleType>domain-root</edaModuleType>`.
+- `domain-child` exige o diretorio do projeto pai: o primeiro `pom.xml` acima do destino precisa ter `<edaModuleType>domain-root</edaModuleType>`. Se o primeiro pom nao tiver o marcador, interrompa com aviso e nao continue subindo.
+- O filho nasce em sandbox (`archetype-sandbox-*`) e copia para o pai apenas o dominio, as duas arvores de teste e o contrato namespaced.
+- Os valores `maven-root`, `maven-child`, `microservice-root` e `microservice-child` sao reservados: recuse antes de executar o Maven.
+- Um valor fora dos seis permitidos tambem e recusado antes do Maven.
+- O comando do filho roda a partir da raiz do pai e a verificacao usa `mvn -q test-compile`.

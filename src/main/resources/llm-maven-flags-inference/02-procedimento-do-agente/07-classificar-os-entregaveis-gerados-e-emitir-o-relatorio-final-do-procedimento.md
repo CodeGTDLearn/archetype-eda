@@ -70,3 +70,14 @@ Inclua:
 - Verificação do contrato copiado, quando aplicável.
 - Compilação do módulo gerado.
 - Relatório final com classificação, tokens e economia.
+
+## 6. Relatorio do dominio-filho
+
+Quando o tipo for `domain-child`, o relatorio final inclui:
+
+- alvos copiados: dominio, `src/test/java`, `src/test/resources` e contrato;
+- numero de arquivos copiados;
+- caminho do contrato namespaced: `contracts/<dominio>/contract.json`;
+- caminho do sandbox removido;
+- lock e journal removidos pelo dono;
+- passos manuais: classe de inicializacao do root, pom do pai, rotas e beans, schema do banco, `mvn test` no pai e regeneracao de raizes antigas sem o marcador.

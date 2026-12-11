@@ -87,9 +87,9 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Purpose**: confirmar a base do repositório antes de tocar no catálogo.
 
-- [ ] T001 Confirmar a estrutura e os caminhos do plano em `specs/026-monolith-modular-domain-modulation-support/plan.md` contra o repositório real.
-- [ ] T002 Confirmar os comandos de build e teste em `pom.xml` e `.github/workflows/ci.yml`.
-- [ ] T003 Confirmar o runner `src/test/groovy/run-archetype-post-generate-tests.groovy` e o harness `src/test/archetype-post-generate/PostProcessorHarness.groovy`.
+- [x] T001 Confirmar a estrutura e os caminhos do plano em `specs/026-monolith-modular-domain-modulation-support/plan.md` contra o repositório real.
+- [x] T002 Confirmar os comandos de build e teste em `pom.xml` e `.github/workflows/ci.yml`.
+- [x] T003 Confirmar o runner `src/test/groovy/run-archetype-post-generate-tests.groovy` e o harness `src/test/archetype-post-generate/PostProcessorHarness.groovy`.
 
 **Checkpoint**: a base do repositório está confirmada; nenhuma alteração de produto foi feita.
 
@@ -101,8 +101,8 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **⚠️ CRITICAL**: nenhuma user story começa antes de os contratos e as contagens estarem entendidos.
 
-- [ ] T004 Confirmar a tabela `MOD-01` a `MOD-12` e os 18 códigos de parada dura em `specs/026-monolith-modular-domain-modulation-support/contracts/domain-child-delivery.md` e `contracts/procedure-contract.md`.
-- [ ] T005 Confirmar os campos restritos `moduleType`, `parentRoot`, `pomPath`, `targetDomainDir`, `contractFile`, `lockFile`, `journalFile`, `contractResource` e `manualSteps` em `specs/026-monolith-modular-domain-modulation-support/data-model.md`.
+- [x] T004 Confirmar a tabela `MOD-01` a `MOD-12` e os 18 códigos de parada dura em `specs/026-monolith-modular-domain-modulation-support/contracts/domain-child-delivery.md` e `contracts/procedure-contract.md`.
+- [x] T005 Confirmar os campos restritos `moduleType`, `parentRoot`, `pomPath`, `targetDomainDir`, `contractFile`, `lockFile`, `journalFile`, `contractResource` e `manualSteps` em `specs/026-monolith-modular-domain-modulation-support/data-model.md`.
 
 **Checkpoint**: os contratos compartilhados estão confirmados; as fases podem começar.
 
@@ -150,33 +150,33 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Tests for User Story 2 (write first; expect failure) ⚠️
 
-- [ ] T024 [P] [US2] Criar `src/test/archetype-post-generate/ModuleTypeDispatchTest.groovy` cobrindo default, quatro reservados, desconhecido, stub do filho e ordem do relatório.
-- [ ] T025 [US2] Ligar `src/test/archetype-post-generate/ModuleTypeDispatchTest.groovy` em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
-- [ ] T026 [P] [US2] Atualizar `src/test/archetype-post-generate/CoverageRegistryTest.groovy` para resolver o alias `module_type` → `moduleType`, registrar as três variables derivadas em `NON_FLAG_ASSETS` e contar 64 fragmentos (19/23/4/18).
-- [ ] T027 [P] [US2] Atualizar `src/test/archetype-post-generate/PostProcessorPipelineTest.groovy` para o despacho, os handlers e o relatório depois do handler.
-- [ ] T028 [P] [US2] Atualizar `src/test/archetype-post-generate/ComposerTest.groovy` para o novo `SECTIONS` e os sete bodies novos.
-- [ ] T029 [P] [US2] Atualizar `src/test/archetype-post-generate/BodyVariablesTest.groovy` para os novos bodies e variables.
+- [x] T024 [P] [US2] Criar `src/test/archetype-post-generate/ModuleTypeDispatchTest.groovy` cobrindo default, quatro reservados, desconhecido, stub do filho e ordem do relatório.
+- [x] T025 [US2] Ligar `src/test/archetype-post-generate/ModuleTypeDispatchTest.groovy` em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
+- [x] T026 [P] [US2] Atualizar `src/test/archetype-post-generate/CoverageRegistryTest.groovy` para resolver o alias `module_type` → `moduleType`, registrar as três variables derivadas em `NON_FLAG_ASSETS` e contar 64 fragmentos (19/23/4/18).
+- [x] T027 [P] [US2] Atualizar `src/test/archetype-post-generate/PostProcessorPipelineTest.groovy` para o despacho, os handlers e o relatório depois do handler.
+- [x] T028 [P] [US2] Atualizar `src/test/archetype-post-generate/ComposerTest.groovy` para o novo `SECTIONS` e os sete bodies novos.
+- [x] T029 [P] [US2] Atualizar `src/test/archetype-post-generate/BodyVariablesTest.groovy` para os novos bodies e variables.
 
 ### Implementation for User Story 2
 
-- [ ] T030 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-08-module-type-variables.groovy` com a leitura de `properties.moduleType`, o default `domain-root`, o alias `module_type` e as listas de `data-model.md` `moduleType`.
-- [ ] T031 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-09-module-child-paths.groovy` com `parentRoot` (raiz do projeto pai), `pomPath` (primeiro `pom.xml` acima do destino) e `targetDomainDir` (diretório do domínio no pai) de `data-model.md` `Projeto pai`.
-- [ ] T032 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-15-module-child-inclusions.groovy` com as quatro inclusões e as exclusões `pom.xml`, `ApiStarter.java` e `config/**`.
-- [ ] T033 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-16-module-sandbox-variables.groovy` com `path` (`outputDirectory`), `canonicalPath`, `name` (prefixo `archetype-sandbox-`), `parent` (dentro de `java.io.tmpdir`), `lockFile` (`<parentRoot>/.archetype-domain-child.lock`) e `journalFile` (`<parentRoot>/.archetype-domain-child.journal`) de `data-model.md` `Sandbox`.
-- [ ] T034 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_variables/variables-37-module_type.groovy` ligando `properties.moduleType`.
-- [ ] T035 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_variables/variables-38-module_child_paths.groovy` para os caminhos do filho.
-- [ ] T036 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_variables/variables-39-module_child_inclusions.groovy` para a lista de inclusões.
-- [ ] T037 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_variables/variables-40-module_sandbox.groovy` para o sandbox, o lock e o journal.
-- [ ] T038 [US2] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-21-module-abort.groovy` com `abortModule(code, detail)` e a tabela `MOD-01` a `MOD-12` dos contratos.
-- [ ] T039 [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-17-module-dispatch.groovy` com o despacho `domain-root`/`domain-child`/reservado/desconhecido.
-- [ ] T040 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-18-module-root-handler.groovy` com o handler do root e a preparação do relatório.
-- [ ] T041 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-19-module-reserved-handlers.groovy` com os quatro handlers reservados e o stub do filho.
-- [ ] T042 [US2] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-11-footer.groovy` para imprimir o relatório depois do handler.
-- [ ] T043 [US2] Atualizar `src/main/groovy/ArchetypePostGenerateComposer.groovy` para inserir os sete bodies no `SECTIONS` na ordem correta.
-- [ ] T044 [US2] Atualizar `src/test/archetype-post-generate/PostProcessorHarness.groovy` para incluir os bodies de dados, referenciar despacho/handlers no caminho completo e aceitar `startDir`.
-- [ ] T045 [US2] Atualizar `README.md` para 64 fragmentos e a composição 19 `body/` + 23 `variables/` + 4 `generators/` + 18 `snippets/`.
-- [ ] T046 [US2] Rodar `mvn -B clean install "-Darchetype.test.skip=true"`; corrigir as falhas em `src/` e `src/test/`.
-- [ ] T047 [US2] Checkpoint: confirmar `MOD-10` para os quatro reservados, `MOD-11` para valor desconhecido, stub `domain-child` com `MOD-10` e relatório depois do handler em `src/test/archetype-post-generate/ModuleTypeDispatchTest.groovy`
+- [x] T030 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-08-module-type-variables.groovy` com a leitura de `properties.moduleType`, o default `domain-root`, o alias `module_type` e as listas de `data-model.md` `moduleType`.
+- [x] T031 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-09-module-child-paths.groovy` com `parentRoot` (raiz do projeto pai), `pomPath` (primeiro `pom.xml` acima do destino) e `targetDomainDir` (diretório do domínio no pai) de `data-model.md` `Projeto pai`.
+- [x] T032 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-15-module-child-inclusions.groovy` com as quatro inclusões e as exclusões `pom.xml`, `ApiStarter.java` e `config/**`.
+- [x] T033 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-16-module-sandbox-variables.groovy` com `path` (`outputDirectory`), `canonicalPath`, `name` (prefixo `archetype-sandbox-`), `parent` (dentro de `java.io.tmpdir`), `lockFile` (`<parentRoot>/.archetype-domain-child.lock`) e `journalFile` (`<parentRoot>/.archetype-domain-child.journal`) de `data-model.md` `Sandbox`.
+- [x] T034 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_variables/variables-37-module_type.groovy` ligando `properties.moduleType`.
+- [x] T035 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_variables/variables-38-module_child_paths.groovy` para os caminhos do filho.
+- [x] T036 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_variables/variables-39-module_child_inclusions.groovy` para a lista de inclusões.
+- [x] T037 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_variables/variables-40-module_sandbox.groovy` para o sandbox, o lock e o journal.
+- [x] T038 [US2] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-21-module-abort.groovy` com `abortModule(code, detail)` e a tabela `MOD-01` a `MOD-12` dos contratos.
+- [x] T039 [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-17-module-dispatch.groovy` com o despacho `domain-root`/`domain-child`/reservado/desconhecido.
+- [x] T040 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-18-module-root-handler.groovy` com o handler do root e a preparação do relatório.
+- [x] T041 [P] [US2] Criar `src/main/resources/META-INF/archetype_post_generate_body/body-19-module-reserved-handlers.groovy` com os quatro handlers reservados e o stub do filho.
+- [x] T042 [US2] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-11-footer.groovy` para imprimir o relatório depois do handler.
+- [x] T043 [US2] Atualizar `src/main/groovy/ArchetypePostGenerateComposer.groovy` para inserir os sete bodies no `SECTIONS` na ordem correta.
+- [x] T044 [US2] Atualizar `src/test/archetype-post-generate/PostProcessorHarness.groovy` para incluir os bodies de dados, referenciar despacho/handlers no caminho completo e aceitar `startDir`.
+- [x] T045 [US2] Atualizar `README.md` para 64 fragmentos e a composição 19 `body/` + 23 `variables/` + 4 `generators/` + 18 `snippets/`.
+- [x] T046 [US2] Rodar `mvn -B clean install "-Darchetype.test.skip=true"`; corrigir as falhas em `src/` e `src/test/`.
+- [x] T047 [US2] Checkpoint: confirmar `MOD-10` para os quatro reservados, `MOD-11` para valor desconhecido, stub `domain-child` com `MOD-10` e relatório depois do handler em `src/test/archetype-post-generate/ModuleTypeDispatchTest.groovy`
 
 **Checkpoint**: User Story 2 está funcional e testável isoladamente.
 
@@ -190,25 +190,25 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Tests for User Story 3 (write first; expect failure) ⚠️
 
-- [ ] T048 [P] [US3] Criar `src/test/archetype-post-generate/DomainChildFlowTest.groovy` cobrindo o caminho feliz, os oito códigos ativos e as guardas `MOD-03`/`MOD-06`.
-- [ ] T049 [US3] Ligar `src/test/archetype-post-generate/DomainChildFlowTest.groovy` em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
-- [ ] T050 [P] [US3] Atualizar `src/test/archetype-post-generate/CoverageRegistryTest.groovy` para os oito códigos ativos e a allowlist dos novos snippets/generators.
+- [x] T048 [P] [US3] Criar `src/test/archetype-post-generate/DomainChildFlowTest.groovy` cobrindo o caminho feliz, os oito códigos ativos e as guardas `MOD-03`/`MOD-06`.
+- [x] T049 [US3] Ligar `src/test/archetype-post-generate/DomainChildFlowTest.groovy` em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
+- [x] T050 [P] [US3] Atualizar `src/test/archetype-post-generate/CoverageRegistryTest.groovy` para os oito códigos ativos e a allowlist dos novos snippets/generators.
 
 ### Implementation for User Story 3
 
-- [ ] T051 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-22-module-child-parent.groovy` com a busca do primeiro `pom.xml`, as validações de `data-model.md` `Projeto pai` e as paradas `MOD-01`, `MOD-02`, `MOD-03` e `MOD-12`.
-- [ ] T052 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-23-module-child-sandbox.groovy` com as regras de `data-model.md` `Sandbox` e as paradas `MOD-05`/`MOD-12`.
-- [ ] T053 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-24-module-child-lock.groovy` com aquisição, dono e liberação do `lockFile`; paradas `MOD-07`/`MOD-08`.
-- [ ] T054 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-25-module-child-journal.groovy` com abertura, leitura e estado do `journalFile`; journal órfão para `MOD-08`.
-- [ ] T055 [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-26-module-child-copy.groovy` copiando a árvore do domínio e chamando os dois generators; conferir hash e disparar rollback em `MOD-04`/`MOD-06` (depende de T057 e T058).
-- [ ] T056 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-27-module-child-cleanup.groovy` com a remoção segura do sandbox e a parada `MOD-09`.
-- [ ] T057 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_generators/generator-05-module-child-test-trees.groovy` com a função que copia `src/test/java` e `src/test/resources` para o pai.
-- [ ] T058 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_generators/generator-06-module-child-contract.groovy` com a função que copia o contrato para o pai.
-- [ ] T059 [US3] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-19-module-reserved-handlers.groovy`: o handler do filho chama as seis funções e deixa de ser stub.
-- [ ] T060 [P] [US3] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-09-module-child-paths.groovy`, `src/main/resources/META-INF/archetype_post_generate_body/body-15-module-child-inclusions.groovy` e `src/main/resources/META-INF/archetype_post_generate_body/body-16-module-sandbox-variables.groovy` para expor os caminhos, as inclusões e o sandbox usados pelas funções.
-- [ ] T061 [US3] Atualizar `README.md` para 72 fragmentos (19/23/6/24).
-- [ ] T062 [US3] Rodar `mvn -B clean install "-Darchetype.test.skip=true"`; corrigir as falhas em `src/` e `src/test/`.
-- [ ] T063 [US3] Checkpoint: confirmar caminho feliz, sandbox removido, lock/journal, preservação do lock alheio, rollback e os oito códigos ativos em `src/test/archetype-post-generate/DomainChildFlowTest.groovy`
+- [x] T051 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-22-module-child-parent.groovy` com a busca do primeiro `pom.xml`, as validações de `data-model.md` `Projeto pai` e as paradas `MOD-01`, `MOD-02`, `MOD-03` e `MOD-12`.
+- [x] T052 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-23-module-child-sandbox.groovy` com as regras de `data-model.md` `Sandbox` e as paradas `MOD-05`/`MOD-12`.
+- [x] T053 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-24-module-child-lock.groovy` com aquisição, dono e liberação do `lockFile`; paradas `MOD-07`/`MOD-08`.
+- [x] T054 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-25-module-child-journal.groovy` com abertura, leitura e estado do `journalFile`; journal órfão para `MOD-08`.
+- [x] T055 [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-26-module-child-copy.groovy` copiando a árvore do domínio e chamando os dois generators; conferir hash e disparar rollback em `MOD-04`/`MOD-06` (depende de T057 e T058).
+- [x] T056 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-27-module-child-cleanup.groovy` com a remoção segura do sandbox e a parada `MOD-09`.
+- [x] T057 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_generators/generator-05-module-child-test-trees.groovy` com a função que copia `src/test/java` e `src/test/resources` para o pai.
+- [x] T058 [P] [US3] Criar `src/main/resources/META-INF/archetype_post_generate_generators/generator-06-module-child-contract.groovy` com a função que copia o contrato para o pai.
+- [x] T059 [US3] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-19-module-reserved-handlers.groovy`: o handler do filho chama as seis funções e deixa de ser stub.
+- [x] T060 [P] [US3] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-09-module-child-paths.groovy`, `src/main/resources/META-INF/archetype_post_generate_body/body-15-module-child-inclusions.groovy` e `src/main/resources/META-INF/archetype_post_generate_body/body-16-module-sandbox-variables.groovy` para expor os caminhos, as inclusões e o sandbox usados pelas funções.
+- [x] T061 [US3] Atualizar `README.md` para 72 fragmentos (19/23/6/24).
+- [x] T062 [US3] Rodar `mvn -B clean install "-Darchetype.test.skip=true"`; corrigir as falhas em `src/` e `src/test/`.
+- [x] T063 [US3] Checkpoint: confirmar caminho feliz, sandbox removido, lock/journal, preservação do lock alheio, rollback e os oito códigos ativos em `src/test/archetype-post-generate/DomainChildFlowTest.groovy`
 
 **Checkpoint**: User Story 3 está funcional e testável isoladamente.
 
@@ -222,19 +222,19 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Tests for User Story 4 (write first; expect failure) ⚠️
 
-- [ ] T064 [P] [US4] Criar `src/test/archetype-post-generate/DomainChildContractTest.groovy` cobrindo as 21 classes, o caminho `contracts/<domínio>/contract.json`, o `package` e a falha injetada.
-- [ ] T065 [US4] Ligar `src/test/archetype-post-generate/DomainChildContractTest.groovy` em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
-- [ ] T066 [P] [US4] Atualizar `src/test/archetype-post-generate/CoverageRegistryTest.groovy` para os generators novos e a contagem de 74 fragmentos.
+- [x] T064 [P] [US4] Criar `src/test/archetype-post-generate/DomainChildContractTest.groovy` cobrindo as 21 classes, o caminho `contracts/<domínio>/contract.json`, o `package` e a falha injetada.
+- [x] T065 [US4] Ligar `src/test/archetype-post-generate/DomainChildContractTest.groovy` em `src/test/groovy/run-archetype-post-generate-tests.groovy`.
+- [x] T066 [P] [US4] Atualizar `src/test/archetype-post-generate/CoverageRegistryTest.groovy` para os generators novos e a contagem de 74 fragmentos.
 
 ### Implementation for User Story 4
 
-- [ ] T067 [P] [US4] Criar `src/main/resources/META-INF/archetype_post_generate_generators/generator-07-module-child-package-rewrite.groovy` para reescrever `package` e `import` de todos os `.java` copiados para `<groupId do pai>.<domínio>`; falha dispara rollback.
-- [ ] T068 [P] [US4] Criar `src/main/resources/META-INF/archetype_post_generate_generators/generator-08-module-child-contract-package.groovy` para gravar `contractFile` em `src/test/resources/contracts/<domínio>/contract.json`, reescrever o `package` do contrato e remover o contrato antigo.
-- [ ] T069 [US4] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-18-module-root-handler.groovy` e `src/main/resources/META-INF/archetype_post_generate_body/body-19-module-reserved-handlers.groovy` para o relatório com `targets`, `fileCount`, `contractPath`, `sandboxPath`, `lockRemoved`, `journalRemoved` e `manualSteps` de `data-model.md` `Relatório final`.
-- [ ] T070 [US4] Atualizar `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/ContractJson.java` para `CONTRACT_RESOURCE = "/contracts/<domínio>/contract.json"`.
-- [ ] T071 [US4] Atualizar `README.md` para 74 fragmentos (19/23/8/24).
-- [ ] T072 [US4] Rodar `mvn -B clean install "-Darchetype.test.skip=true"`; corrigir as falhas em `src/` e `src/test/`.
-- [ ] T073 [US4] Checkpoint: confirmar pacote do pai, contrato namespaced, 21 classes, falha injetada com rollback e tokens do relatório em `src/test/archetype-post-generate/DomainChildContractTest.groovy`
+- [x] T067 [P] [US4] Criar `src/main/resources/META-INF/archetype_post_generate_generators/generator-07-module-child-package-rewrite.groovy` para reescrever `package` e `import` de todos os `.java` copiados para `<groupId do pai>.<domínio>`; falha dispara rollback.
+- [x] T068 [P] [US4] Criar `src/main/resources/META-INF/archetype_post_generate_generators/generator-08-module-child-contract-package.groovy` para gravar `contractFile` em `src/test/resources/contracts/<domínio>/contract.json`, reescrever o `package` do contrato e remover o contrato antigo.
+- [x] T069 [US4] Atualizar `src/main/resources/META-INF/archetype_post_generate_body/body-18-module-root-handler.groovy` e `src/main/resources/META-INF/archetype_post_generate_body/body-19-module-reserved-handlers.groovy` para o relatório com `targets`, `fileCount`, `contractPath`, `sandboxPath`, `lockRemoved`, `journalRemoved` e `manualSteps` de `data-model.md` `Relatório final`.
+- [x] T070 [US4] Atualizar `src/main/resources/archetype-resources/src/test/java/__entity_package_name__/contract/ContractJson.java` para `CONTRACT_RESOURCE = "/contracts/<domínio>/contract.json"`.
+- [x] T071 [US4] Atualizar `README.md` para 74 fragmentos (19/23/8/24).
+- [x] T072 [US4] Rodar `mvn -B clean install "-Darchetype.test.skip=true"`; corrigir as falhas em `src/` e `src/test/`.
+- [x] T073 [US4] Checkpoint: confirmar pacote do pai, contrato namespaced, 21 classes, falha injetada com rollback e tokens do relatório em `src/test/archetype-post-generate/DomainChildContractTest.groovy`
 
 **Checkpoint**: User Story 4 está funcional e testável isoladamente.
 
@@ -248,22 +248,22 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Tests for User Story 5 (write first; expect failure) ⚠️
 
-- [ ] T074 [P] [US5] Atualizar `src/test/archetype-post-generate/ProcedureContractTest.groovy` para `moduleType`, os seis valores, `archetype-sandbox-`, `edaModuleType`, `contracts/<domínio>/contract.json`, `package`, `-DmoduleType`, `mvn -q test-compile`, `spring-boot-starter-test`/H2 e `projectRoot`.
-- [ ] T075 [P] [US5] Atualizar `src/test/archetype-post-generate/HardStopContractTest.groovy` para manter os 18 códigos de parada dura e os 29 arquivos.
-- [ ] T076 [P] [US5] Atualizar `src/test/archetype-post-generate/CatalogSyncContractTest.groovy` para a décima linha crítica (`moduleType`): 3 literais e 7 descritivas.
+- [x] T074 [P] [US5] Atualizar `src/test/archetype-post-generate/ProcedureContractTest.groovy` para `moduleType`, os seis valores, `archetype-sandbox-`, `edaModuleType`, `contracts/<domínio>/contract.json`, `package`, `-DmoduleType`, `mvn -q test-compile`, `spring-boot-starter-test`/H2 e `projectRoot`.
+- [x] T075 [P] [US5] Atualizar `src/test/archetype-post-generate/HardStopContractTest.groovy` para manter os 18 códigos de parada dura e os 29 arquivos.
+- [x] T076 [P] [US5] Atualizar `src/test/archetype-post-generate/CatalogSyncContractTest.groovy` para a décima linha crítica (`moduleType`): 3 literais e 7 descritivas.
 
 ### Implementation for User Story 5
 
-- [ ] T077 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` para a ramificação `domain-root`/`domain-child`, `moduleType` e a exigência do diretório do pai, seguindo a heurística de FR-015.
-- [ ] T078 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md` com `-DmoduleType` e as coordenadas do pai.
-- [ ] T079 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md` para executar o filho a partir da raiz do pai, usar `projectRoot` e abortar com `MOD-01`.
-- [ ] T080 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` para `mvn -q test-compile` no filho e `mvn clean compile` no root.
-- [ ] T081 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md` com o relatório do filho e os passos manuais.
-- [ ] T082 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md` com `moduleType` na precedência e na allowlist.
-- [ ] T083 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md` com a linha de `moduleType` na tabela crítica.
-- [ ] T084 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` com o caminho namespaced do contrato.
-- [ ] T085 [US5] Rodar `mvn -B clean install "-Darchetype.test.skip=true"`; corrigir as falhas e conferir 29 arquivos (23 Markdown e 6 JSON na distribuição 2/7/10/6/4) em `src/main/resources/llm-maven-flags-inference/`
-- [ ] T086 [US5] Checkpoint: confirmar tokens, 18 hard stops, `projectRoot`, `MOD-01`, `mvn -q test-compile` e `mvn clean compile` em `src/main/resources/llm-maven-flags-inference/`
+- [x] T077 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` para a ramificação `domain-root`/`domain-child`, `moduleType` e a exigência do diretório do pai, seguindo a heurística de FR-015.
+- [x] T078 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md` com `-DmoduleType` e as coordenadas do pai.
+- [x] T079 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md` para executar o filho a partir da raiz do pai, usar `projectRoot` e abortar com `MOD-01`.
+- [x] T080 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` para `mvn -q test-compile` no filho e `mvn clean compile` no root.
+- [x] T081 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md` com o relatório do filho e os passos manuais.
+- [x] T082 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md` com `moduleType` na precedência e na allowlist.
+- [x] T083 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md` com a linha de `moduleType` na tabela crítica.
+- [x] T084 [P] [US5] Atualizar `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` com o caminho namespaced do contrato.
+- [x] T085 [US5] Rodar `mvn -B clean install "-Darchetype.test.skip=true"`; corrigir as falhas e conferir 29 arquivos (23 Markdown e 6 JSON na distribuição 2/7/10/6/4) em `src/main/resources/llm-maven-flags-inference/`
+- [x] T086 [US5] Checkpoint: confirmar tokens, 18 hard stops, `projectRoot`, `MOD-01`, `mvn -q test-compile` e `mvn clean compile` em `src/main/resources/llm-maven-flags-inference/`
 
 **Checkpoint**: User Story 5 está funcional e testável isoladamente.
 
@@ -277,17 +277,17 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Tests for User Story 6 (write first; expect failure) ⚠️
 
-- [ ] T087 [P] [US6] Atualizar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` com os checks da seção "Modulação de Domínio", dos seis valores e das contagens 30/45/74/15/96/29.
+- [x] T087 [P] [US6] Atualizar `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` com os checks da seção "Modulação de Domínio", dos seis valores e das contagens 30/45/74/15/96/29.
 
 ### Implementation for User Story 6
 
-- [ ] T088 [US6] Adicionar a seção "Modulação de Domínio" em `README.md` com os seis valores, o marcador do pai, o sandbox, as quatro inclusões, o contrato namespaced, o rollback, o lock, o journal, os tipos reservados, a conexão manual, o schema do banco e a exigência de testes no pai.
-- [ ] T089 [US6] Publicar em `README.md` as contagens 30 flags, 45 entidades, 74 fragmentos (19/23/8/24), 15 filesets, 96 templates e 29 arquivos de procedimento.
-- [ ] T090 [US6] Adicionar a linha `moduleType` na tabela de flags e a aresta `edaModuleType do pai → moduleType → targetDir` no grafo de `README.md`.
-- [ ] T091 [US6] Adicionar os cenários E (raiz + filho + `mvn -q test` no pai) e F (`MOD-01`, `MOD-04`, `MOD-10`, `MOD-11`, `MOD-12`) em `README.md`.
-- [ ] T092 [US6] Corrigir o texto da allowlist de inferência em `README.md`.
-- [ ] T093 [US6] Rodar `mvn -B clean install "-Darchetype.test.skip=true"` e o `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy`; corrigir as falhas em `README.md` e validar os cenários E/F.
-- [ ] T094 [US6] Checkpoint: confirmar a seção, as contagens, os cenários E/F e a busca vazia pelo texto antigo da allowlist em `README.md`
+- [x] T088 [US6] Adicionar a seção "Modulação de Domínio" em `README.md` com os seis valores, o marcador do pai, o sandbox, as quatro inclusões, o contrato namespaced, o rollback, o lock, o journal, os tipos reservados, a conexão manual, o schema do banco e a exigência de testes no pai.
+- [x] T089 [US6] Publicar em `README.md` as contagens 30 flags, 45 entidades, 74 fragmentos (19/23/8/24), 15 filesets, 96 templates e 29 arquivos de procedimento.
+- [x] T090 [US6] Adicionar a linha `moduleType` na tabela de flags e a aresta `edaModuleType do pai → moduleType → targetDir` no grafo de `README.md`.
+- [x] T091 [US6] Adicionar os cenários E (raiz + filho + `mvn -q test` no pai) e F (`MOD-01`, `MOD-04`, `MOD-10`, `MOD-11`, `MOD-12`) em `README.md`.
+- [x] T092 [US6] Corrigir o texto da allowlist de inferência em `README.md`.
+- [x] T093 [US6] Rodar `mvn -B clean install "-Darchetype.test.skip=true"` e o `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy`; corrigir as falhas em `README.md` e validar os cenários E/F.
+- [x] T094 [US6] Checkpoint: confirmar a seção, as contagens, os cenários E/F e a busca vazia pelo texto antigo da allowlist em `README.md`
 
 **Checkpoint**: User Story 6 está funcional e testável isoladamente.
 
@@ -297,12 +297,12 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Purpose**: validação final e reconciliação.
 
-- [ ] T095 Rodar a bateria completa: `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B clean integration-test` e `mvn -B test "-Deda.verify.installed.jar=true"` usando `pom.xml` e `.github/workflows/ci.yml`
-- [ ] T096 [P] Fazer uma checagem somente leitura de contagens, tokens, caminhos e textos antigos em `src/`, `README.md` e `specs/026-monolith-modular-domain-modulation-support/`.
-- [ ] T097 Executar os cenários Q1 a Q6 de `specs/026-monolith-modular-domain-modulation-support/quickstart.md` e registrar os resultados.
-- [ ] T098 Reconciliar `research.md`, `data-model.md` e `contracts/` se alguma decisão de implementação tiver mudado; não alterar o escopo.
-- [ ] T099 Revisar o Constitution Check e o `Complexity Tracking` de `specs/026-monolith-modular-domain-modulation-support/plan.md`; confirmar que não há violação.
-- [ ] T100 Validar o formato de todas as tarefas, os checkpoints e o `PHASE-MAP v1`; corrigir IDs, rótulos `[P]`/`[USn]` e caminhos em `specs/026-monolith-modular-domain-modulation-support/tasks.md`
+- [x] T095 Rodar a bateria completa: `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B clean integration-test` e `mvn -B test "-Deda.verify.installed.jar=true"` usando `pom.xml` e `.github/workflows/ci.yml`
+- [x] T096 [P] Fazer uma checagem somente leitura de contagens, tokens, caminhos e textos antigos em `src/`, `README.md` e `specs/026-monolith-modular-domain-modulation-support/`.
+- [x] T097 Executar os cenários Q1 a Q6 de `specs/026-monolith-modular-domain-modulation-support/quickstart.md` e registrar os resultados.
+- [x] T098 Reconciliar `research.md`, `data-model.md` e `contracts/` se alguma decisão de implementação tiver mudado; não alterar o escopo.
+- [x] T099 Revisar o Constitution Check e o `Complexity Tracking` de `specs/026-monolith-modular-domain-modulation-support/plan.md`; confirmar que não há violação.
+- [x] T100 Validar o formato de todas as tarefas, os checkpoints e o `PHASE-MAP v1`; corrigir IDs, rótulos `[P]`/`[USn]` e caminhos em `specs/026-monolith-modular-domain-modulation-support/tasks.md`
 
 **Checkpoint**: a feature está pronta para a validação final e para o fechamento.
 

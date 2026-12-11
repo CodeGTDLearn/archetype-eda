@@ -65,10 +65,17 @@ final List<String> SECTIONS = [
     "body-05-path-root-variables.groovy",          // 05: Path do projeto (projectRootFolder + git/docker)
     "body-06-path-src-main-variables.groovy",      // 06: Paths de src/main/java e src/main/resources
     "body-07-path-src-test-variables.groovy",      // 07: Paths de src/test/java e src/test/resources
+    "body-08-module-type-variables.groovy",        // 08: vocabulario do moduleType (valores e normalizacao)
+    "body-09-module-child-paths.groovy",           // 09: caminhos do projeto pai (domain-child)
     "body-10-binding-artifact-registry.groovy",    // 10: inventário dos artefatos de binding (dados)
+    "body-15-module-child-inclusions.groovy",      // 15: inclusoes/exclusoes da copia seletiva
+    "body-16-module-sandbox-variables.groovy",     // 16: sandbox, lock e journal (domain-child)
     "VARIABLES",                                        // (dinâmico) arquivos variables-*.groovy (ordem numérica)
     "GENERATORS",                                       // (dinâmico) arquivos generator-*.groovy (criam fontes Java)
     "SNIPPETS",                                         // (dinâmico) arquivos snippet-*.groovy (podam/renomeiam)
+    "body-17-module-dispatch.groovy",              // 17: despacho por tipo (MOD-10/MOD-11)
+    "body-18-module-root-handler.groovy",          // 18: handler do domain-root + relatorio
+    "body-19-module-reserved-handlers.groovy",     // 19: handlers reservados + ramo domain-child
     "body-11-footer.groovy",                       // 11: log de fim do pos-processor
     "body-12-file-functions.groovy",               // 12: helpers (deleteFile, renameFile, copyFile)
     "body-13-folder-functions.groovy",             // 13: helpers (deleteFolder, renameFolder, etc.)

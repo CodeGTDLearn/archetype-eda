@@ -96,16 +96,19 @@ def generatorAssets = listOf(generatorDir)
 
 check("4.1 every variable is named variables-NN-<flag>.groovy",
         variableAssets.every { it.name ==~ /^variables-\d{2}-[a-z][a-z0-9_]*\.groovy$/ })
-check("4.2 every snippet is named snippet-NN-<flag>[-<sub>].groovy",
-        snippetAssets.every { it.name ==~ /^snippet-\d{2}-[a-z][a-z0-9_]*(-[a-z0-9_]+)?\.groovy$/ })
-check("4.3 every generator is named generator-NN-<flag>.groovy",
-        generatorAssets.every { it.name ==~ /^generator-\d{2}-[a-z][a-z0-9_]*\.groovy$/ })
+check("4.2 every snippet is named snippet-NN-<flag>[-<sub>...].groovy",
+        snippetAssets.every { it.name ==~ /^snippet-\d{2}-[a-z][a-z0-9_]*(?:-[a-z0-9_]+)*\.groovy$/ })
+check("4.3 every generator is named generator-NN-<flag>[-<sub>...].groovy",
+        generatorAssets.every { it.name ==~ /^generator-\d{2}-[a-z][a-z0-9_]*(?:-[a-z0-9_]+)*\.groovy$/ })
 
 // The flag is the part of the name after the NN. A snippet may append a
 // sub-axis (-default, -list, ...), so the flag is matched by prefix.
+// The internal alias `module_type` resolves to the public key `moduleType`.
+def flagAliases = ["module_type": "moduleType"]
 def flagOf = { File f, String prefix ->
     String remainder = f.name.replaceFirst(/^/ + prefix + /-\d{2}-/, "").replace(".groovy", "")
-    return catalog.findAll { remainder == it || remainder.startsWith(it + "-") }
+    String candidate = flagAliases.containsKey(remainder) ? flagAliases[remainder] : remainder
+    return catalog.findAll { candidate == it || candidate.startsWith(it + "-") }
             .sort { -it.length() }
             .find { true }
 }
@@ -116,7 +119,35 @@ def NON_FLAG_ASSETS = [
         "snippet-20-contract_schema_test.groovy":
                 "derived from the persisted contract, never from a flag",
         "generator-04-contract_schema_tests.groovy":
-                "derived from the persisted contract, never from a flag"
+                "derived from the persisted contract, never from a flag",
+        "variables-38-module_child_paths.groovy":
+                "derived from the parent project discovery, no public flag",
+        "variables-39-module_child_inclusions.groovy":
+                "derived from the selective copy contract, no public flag",
+        "variables-40-module_sandbox.groovy":
+                "derived from the sandbox/lock/journal contract, no public flag",
+        "snippet-21-module-abort.groovy":
+                "shared abort table, not gated by a flag",
+        "snippet-22-module-child-parent.groovy":
+                "derived from the parent discovery, no user-facing flag",
+        "snippet-23-module-child-sandbox.groovy":
+                "derived from the sandbox contract, no user-facing flag",
+        "snippet-24-module-child-lock.groovy":
+                "derived from the protected execution contract, no user-facing flag",
+        "snippet-25-module-child-journal.groovy":
+                "derived from the protected execution contract, no user-facing flag",
+        "snippet-26-module-child-copy.groovy":
+                "derived from the selective copy contract, no user-facing flag",
+        "snippet-27-module-child-cleanup.groovy":
+                "derived from the sandbox safety contract, no user-facing flag",
+        "generator-05-module-child-test-trees.groovy":
+                "derived from the selective copy contract, no user-facing flag",
+        "generator-06-module-child-contract.groovy":
+                "derived from the contract delivery contract, no user-facing flag",
+        "generator-07-module-child-package-rewrite.groovy":
+                "derived from the parent package contract, no user-facing flag",
+        "generator-08-module-child-contract-package.groovy":
+                "derived from the contract package contract, no user-facing flag"
 ]
 def unresolved = []
 allAssets.each { assets, prefix ->

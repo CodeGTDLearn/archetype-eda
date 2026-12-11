@@ -50,3 +50,11 @@ Se duas fontes de mesma prioridade divergirem e não houver regra que decida:
 4. peça decisão.
 
 Nunca adivinhe.
+
+## 5. Tipo de modulo na precedencia
+
+- `moduleType` explicito no contrato -> `CONTRACT`.
+- `moduleType` inferido pelo contexto do destino (FR-015) -> `INFERENCE`.
+- Sem valor explicito nem contexto de pai -> `DEFAULT` (`domain-root`).
+
+`entity_name` e `moduleType` sao as flags elegiveis por allowlist de inferencia.

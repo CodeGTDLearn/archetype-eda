@@ -24,7 +24,22 @@ class PostProcessorHarness {
             "body-05-path-root-variables.groovy",
             "body-06-path-src-main-variables.groovy",
             "body-07-path-src-test-variables.groovy",
-            "body-10-binding-artifact-registry.groovy"
+            "body-08-module-type-variables.groovy",
+            "body-09-module-child-paths.groovy",
+            "body-10-binding-artifact-registry.groovy",
+            "body-15-module-child-inclusions.groovy",
+            "body-16-module-sandbox-variables.groovy"
+    ]
+
+    /**
+     * Bodies composed AFTER the dynamic sections (dispatch + handlers). They
+     * only run in the COMPOSED artifact exercised by runFull, never in the
+     * per-asset runs (`run`, `runGenerator`).
+     */
+    private static final List<String> FULL_FLOW_BODY_FILES = [
+            "body-17-module-dispatch.groovy",
+            "body-18-module-root-handler.groovy",
+            "body-19-module-reserved-handlers.groovy"
     ]
 
     /** Helper functions (resolved at runtime, so the position is irrelevant). */
@@ -117,6 +132,15 @@ class PostProcessorHarness {
      * printed by body-11-footer, not returned through the binding.
      */
     static String runFull(File root, Map<String, String> props) {
+        return runFull(root, props, null)
+    }
+
+    /**
+     * Same as runFull(root, props), but the `request.outputDirectory` can be
+     * overridden by `startDir` (the start directory used by the domain-child
+     * parent discovery).
+     */
+    static String runFull(File root, Map<String, String> props, File startDir) {
         File composed = new File("target/classes/META-INF/archetype-post-generate.groovy")
         if (!composed.isFile()) {
             throw new IllegalStateException("Composed post-processor not found: ${composed.path}")
@@ -134,7 +158,7 @@ class PostProcessorHarness {
         effective.each { k, v -> properties.put(k, v) }
 
         def binding = new Binding()
-        binding.setVariable("request", [outputDirectory: root.parentFile.absolutePath,
+        binding.setVariable("request", [outputDirectory: startDir == null ? root.parentFile.absolutePath : startDir.absolutePath,
                                        artifactId: root.name,
                                        properties: properties])
         binding.setVariable("properties", properties)

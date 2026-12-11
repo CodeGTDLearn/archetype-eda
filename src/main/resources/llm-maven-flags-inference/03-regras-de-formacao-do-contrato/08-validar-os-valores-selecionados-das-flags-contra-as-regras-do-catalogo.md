@@ -31,6 +31,7 @@ Toda flag precisa satisfazer a `validationRegex` do catálogo.
 | `entity_contract_file_path` | `none` (catálogo; não usado aqui) | `none` ou caminho `.json` |
 | `enable_custom_entity_attributes` | `false` | `true` ou `false` |
 | `enable_folder_src_test_java` | `false` | `true` ou `false` |
+| `moduleType` | `domain-root` | `domain-root`, `domain-child`, `maven-root`, `maven-child`, `microservice-root`, `microservice-child`; reservados recusados |
 
 O catálogo é a autoridade final. As regex acima são um resumo; em caso de divergência, vale o catálogo do JAR.
 

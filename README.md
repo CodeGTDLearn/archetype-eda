@@ -744,6 +744,26 @@
 | Entity Package | Sufixo do pacote da entidade; não entra no package base. |
 | Monolito modular | Um app, N módulos/pacotes de domínio, um jar. |
 
+<a id="modulacao-de-dominio" name="modulacao-de-dominio"></a>
+## Modulação de Domínio 🧱 <a href="#indice">↑ topo</a>
+
+> Como o archetype escolhe o tipo de módulo e entrega um domínio filho ao projeto pai.
+
+- **Flag** `moduleType` (default `domain-root`) com seis valores:
+  - implementados: `domain-root` e `domain-child`;
+  - reservados: `maven-root`, `maven-child`, `microservice-root` e `microservice-child` — recusados com `ERRO [<valor>] MOD-10`;
+  - valor desconhecido: `ERRO [<valor>] MOD-11`, com a lista dos seis valores permitidos.
+- **Marcador do pai**: `<edaModuleType>domain-root</edaModuleType>` no pom; a classe de inicialização varre o pacote base.
+- **Filho**: gerado em sandbox `archetype-sandbox-*` (dentro de `java.io.tmpdir`) e copiado para o pai.
+  - inclusões: domínio em `src/main/java/<groupId do pai>/<domínio>`, `src/test/java`, `src/test/resources` e `src/test/resources/contracts/<domínio>/contract.json`;
+  - exclusões: `pom.xml`, `ApiStarter.java` e `config/**`.
+- **Contrato namespaced**: `src/test/resources/contracts/<domínio>/contract.json`, com o campo `package` reescrito para `<groupId do pai>.<domínio>`.
+- **Proteção**: lock `.archetype-domain-child.lock` e journal `.archetype-domain-child.journal` no pai; só o dono remove; journal órfão aborta com `MOD-08`.
+- **Rollback**: qualquer falha de cópia ou ajuste desfaz o que foi criado e deixa o pai inalterado.
+- **Passos manuais**: classe de inicialização do root, pom do pai, rotas e beans, schema do banco, `mvn test` no pai e regeneração de raízes antigas sem o marcador.
+- **Cenários**: E (raiz + filho + `mvn -q test` no pai) e F (cinco abortos) na seção de testabilidade.
+- **Contagens públicas**: 30 flags, 45 entidades, 74 fragmentos (19 `body/` + 23 `variables/` + 8 `generators/` + 24 `snippets/`), 15 filesets, 96 templates e 29 arquivos de procedimento.
+
 <a id="modularizacao-da-aplicacao" name="modularizacao-da-aplicacao"></a>
 ## Modularização da Aplicação 🧩 <a href="#indice">↑ topo</a>
 
@@ -1230,7 +1250,7 @@ CONTRACT  >  CONTRACT_DERIVED  >  semântica da entidade  >  INFERENCE (use case
 ```
 
 * Um valor **literal** no contrato nunca é sobrescrito.
-* Um valor **inferido do use case** só entra quando o contrato silencia — e só para `entity_name`, a única flag da allowlist de inferência.
+* Um valor **inferido do use case** só entra quando o contrato silencia — e só para as flags da allowlist de inferência (`entity_name` e `moduleType`).
 * O **default** é o último recurso — e nunca é vazio.
 
 **O que é cada fase** (tabela de apoio):
@@ -1240,7 +1260,7 @@ CONTRACT  >  CONTRACT_DERIVED  >  semântica da entidade  >  INFERENCE (use case
 | ① CONTRACT | Valor escrito **literalmente** no JSON pelo operador | `"entityName": "Cliente"` | `CONTRACT` |
 | ② CONTRACT_DERIVED | Valor **calculado do contrato** por regra mecânica | `entity_package_name` ← `entity_name` em minúsculas | `CONTRACT_DERIVED` |
 | ③ Semântica da entidade | O que o **próprio contrato revela** ser a entidade: nome, pacote, atributos — e o **tipo vem do valor** (`true`→`Boolean`, decimal→`Double`, objeto→POJO em `.nested`, array→`String`) | `"ativo": true` → campo `Boolean ativo` | aparece como `CONTRACT` ou `CONTRACT_DERIVED` — é um **degrau de decisão**, não uma tag do relatório |
-| ④ INFERENCE (use case) | Proposta lida do **texto narrativo** — só para flags elegíveis: `entity_name` é a única da allowlist | contrato silencia + use-case menciona "clientes" → `Cliente` | `INFERENCE` (fora da allowlist vai para "descartadas") |
+| ④ INFERENCE (use case) | Proposta lida do **texto narrativo** — só para flags elegíveis: `entity_name` e `moduleType` estão na allowlist | contrato silencia + use-case menciona "clientes" → `Cliente` | `INFERENCE` (fora da allowlist vai para "descartadas") |
 | ⑤ DEFAULT (catálogo) | Valor de fábrica da flag no catálogo | `api_port=8080`, `java_version=21`, `entity_name=MyEntity` | `DEFAULT` |
 
 > **O `id` é campo técnico, não atributo.** O archetype gera sempre o campo `<entidade>Id` (`Long`); o template descarta qualquer atributo chamado `id` ou `<entidade>Id`. O `id` do contrato corresponde a esse campo técnico — ele **não** entra em `custom_entity_attributes_list` nem é listado como atributo derivado (`03/03` §1.3; a mesma regra está na descrição de `custom_entity_attributes_list` no catálogo).
@@ -1363,19 +1383,19 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 * **OBJETIVO**
   * Manter 1 arquivo final gerado em (`target/classes/META-INF/archetype-post-generate.groovy`) e consumido pelo (`maven-archetype-plugin`)
     durante o pos-processamento do projeto gerado,
-    mas organizado no source em modulos menores (12 arquivos de (`body/`) + 19 de (`variables/`) + 4 de (`generators/`) + 17 de (`snippets/`)).
+    mas organizado no source em modulos menores (19 arquivos de (`body/`) + 23 de (`variables/`) + 8 de (`generators/`) + 24 de (`snippets/`)).
 
 * **MECANISMO**
   * O arquivo final **nao existe como fonte unica** — ele e remontado a cada build a partir de 4 diretorios.
   * A [`List<String> SECTIONS`](src/main/groovy/ArchetypePostGenerateComposer.groovy) no topo do compositor e a **fonte unica da verdade da ordem**.
-  * Resultado: o source continua sendo uma colecao de 52 arquivos `.groovy` granulares, e o arquivo final e remontado sob demanda.
+  * Resultado: o source continua sendo uma colecao de 74 arquivos `.groovy` granulares, e o arquivo final e remontado sob demanda.
   * Visibilidade: (`target/`) esta no (`.gitignore`) e o IDE normalmente o exclui — o arquivo **nao aparece** na arvore do projeto. Use `mvn clean process-resources` e abra (`target/classes/META-INF/archetype-post-generate.groovy`), ou `Ctrl+Shift+N` no IntelliJ.
 
 * **ARTEFATOS A5–A6:**
 
 | # | Artefato | Local | Papel |
 |---|----------|-------|-------|
-| A5 | Pós-processador - `body/` + `variables/` + `generators/` + `snippets/` | `src/main/resources/META-INF/archetype_post_generate_{body,variables,generators,snippets}/` | 52 fragmentos Groovy (12 `body/` + 19 `variables/` + 4 `generators/` + 17 `snippets/`) |
+| A5 | Pós-processador - `body/` + `variables/` + `generators/` + `snippets/` | `src/main/resources/META-INF/archetype_post_generate_{body,variables,generators,snippets}/` | 74 fragmentos Groovy (19 `body/` + 23 `variables/` + 8 `generators/` + 24 `snippets/`) |
 | A6 | pós-processador montado | `src/main/groovy/ArchetypePostGenerateComposer.groovy` | remonta A5 em 1 arquivo: ordem canônica + consolidação de imports |
 
 * **PLUGIN** — [`groovy-maven-plugin`](https://groovy.github.io/gmaven/) 2.1.1
@@ -1387,7 +1407,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
   * O (`archetype-post-generate.groovy`) **nao existe** em (`src/main/resources/META-INF/`). O (`BuildArtifactsTest`) 1.4 falha se alguem recriar o monolito; assim o unico arquivo no classpath e o remontado.
 
 * **COMPOSITOR** — [`ArchetypePostGenerateComposer.groovy`](src/main/groovy/ArchetypePostGenerateComposer.groovy)
-  * Le os 12 arquivos de (`body/`) na ordem canonica da (`List<String> SECTIONS`); le os diretorios (`variables/`), (`generators/`) e (`snippets/`) em ordem do `NN` via (`listFiles().sort { it.name }`).
+  * Le os 19 arquivos de (`body/`) na ordem canonica da (`List<String> SECTIONS`); le os diretorios (`variables/`), (`generators/`) e (`snippets/`) em ordem do `NN` via (`listFiles().sort { it.name }`).
   * Aplica **consolidacao de imports** em 3 passos:
     1. Para cada arquivo concatenado, remove (`^import …`) e (`^//[[:space:]]*import`).
     2. Prepende o conteudo de (`archetype_post_generate_body/body-01-imports.groovy`) no topo, aplicando (`replaceAll('/', '')`) em cada linha.
@@ -2564,6 +2584,29 @@ C:\Temp\eda-005-destino-d
 
 
 
+<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho"></a>
+#### 7.5) Cenário E — raiz + filho + `mvn -q test` no pai <a href="#indice"> topo</a>
+
+1. Gere a raiz com `-DmoduleType=domain-root` (default) em `C:\Temp\eda-006-raiz`.
+2. Gere o filho com `-DmoduleType=domain-child` a partir da raiz do pai; o destino aponta para um sandbox `archetype-sandbox-*`.
+3. O pós-processador valida o pai, copia o domínio, as duas árvores de teste e o contrato namespaced, e remove o sandbox.
+4. Rode `mvn -q test` no pai.
+
+**O que esperar:** o domínio aparece em `src/main/java/<groupId do pai>/<domínio>`; o contrato em `src/test/resources/contracts/<domínio>/contract.json`; o pai compila e os testes passam; o relatório lista alvos, arquivos, contrato, sandbox, lock, journal e passos manuais.
+
+<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-f-cinco-abortos" name="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-f-cinco-abortos"></a>
+#### 7.6) Cenário F — cinco abortos <a href="#indice">↑ topo</a>
+
+| Aborto | Como provocar | Mensagem esperada |
+|---|---|---|
+| `MOD-01` | gerar o filho fora de um projeto pai | `ERRO [destino sem pom.xml acima] MOD-01` |
+| `MOD-04` | gerar duas vezes o mesmo domínio no pai | `ERRO [<destino do domínio>] MOD-04` |
+| `MOD-10` | usar um tipo reservado | `ERRO [maven-root] MOD-10` |
+| `MOD-11` | usar um valor fora da lista | `ERRO [<valor>] MOD-11` |
+| `MOD-12` | desligar `enable_folder_src_test_java` | `ERRO [enable_folder_src_test_java=false] MOD-12` |
+
+**O que esperar:** o pai fica inalterado em todos os abortos; o sandbox válido é removido e o inválido não é tocado.
+
 <a id="flags-do-mvn-archetype-generate" name="flags-do-mvn-archetype-generate"></a>
 ## Flags do mvn archetype:generate 🤖 <a href="#indice">↑ topo</a>
 
@@ -2670,7 +2713,7 @@ C:\Temp\eda-005-destino-d
   * Sem dependência.
   * *Derivação:* o agente (`llm-maven-flags-inference/03-regras-de-formacao-do-contrato/02` §2) resolve o nome
     **a partir do contrato** (campo `entityName`/`entity_name`/`entity`) e, na ausência dele,
-    aceita a inferência do use-case — `entity_name` é a única flag da *allowlist* de
+    aceita a inferência do use-case — `entity_name` e `moduleType` são as flags da *allowlist* de
     inferência (`03/07` §3). O default do catálogo só entra como último recurso:
     quando o use-case **não trouxer nenhum nome** de entidade. Se trouxer mais de um
     candidato, o agente **para e pergunta** — nunca adota `MyEntity` em silêncio.
@@ -2910,6 +2953,10 @@ entity_name
 
 enable_folder_src_test_java = true
   └─→ entity_contract_file_path (contrato copiado para src/test/resources/contracts/)
+
+moduleType = domain-child
+  ├─→ pai: primeiro pom.xml com <edaModuleType>domain-root</edaModuleType>
+  └─→ targetDir: src/main/java/<groupId do pai>/<dominio>
 ```
 
 
