@@ -326,7 +326,7 @@ check("3.7.11 02/03 states artifactId = application name",
 // 3.8 Domain modulation: the public contract of moduleType
 // ---------------------------------------------------------------------------
 def modulationStart = text.indexOf('<a id="modulacao-de-dominio" name=')
-def modulationEnd = text.indexOf('<a id="modularizacao-da-aplicacao" name=', modulationStart)
+def modulationEnd = text.indexOf('<a id="modulacao-da-aplicacao-modulacao-com-maven" name=', modulationStart)
 def modulation = (modulationStart >= 0 && modulationEnd > modulationStart)
         ? text.substring(modulationStart, modulationEnd) : ''
 check("3.8.1 the README carries the domain modulation section", !modulation.isEmpty())
@@ -357,6 +357,26 @@ def inference = (inferenceStart >= 0 && inferenceEnd > inferenceStart)
         ? text.substring(inferenceStart, inferenceEnd) : ''
 check("3.8.7 the inference allowlist names entity_name and moduleType",
         inference.contains("`entity_name`") && inference.contains("`moduleType`"))
+
+// ---------------------------------------------------------------------------
+// 3.9 App modulation umbrella: three types + the naming annex
+// ---------------------------------------------------------------------------
+def appModulationStart = text.indexOf('<a id="modulacao-da-aplicacao" name=')
+def appModulationEnd = text.indexOf('<a id="procedimento-para-especificacao-spec" name=', appModulationStart)
+def appModulation = (appModulationStart >= 0 && appModulationEnd > appModulationStart)
+        ? text.substring(appModulationStart, appModulationEnd) : ''
+check("3.9.1 the README carries the app modulation umbrella", !appModulation.isEmpty())
+check("3.9.2 the umbrella carries the three types and the naming annex",
+        ["modulacao-da-aplicacao-modulacao-de-dominio",
+         "modulacao-da-aplicacao-modulacao-com-maven",
+         "modulacao-da-aplicacao-modulacao-com-microservicos",
+         "modulacao-da-aplicacao-nomes-e-identidade"].every { appModulation.contains(it) })
+check("3.9.3 the reserved Maven and microservice types abort with MOD-10",
+        ["maven-root", "maven-child", "microservice-root", "microservice-child", "MOD-10"].every {
+            appModulation.contains(it)
+        })
+check("3.9.4 the domain type is the implemented one",
+        appModulation.contains("Implementados: `domain-root` e `domain-child`"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

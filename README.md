@@ -37,14 +37,18 @@
   - <a href="#glossario-conceitos">1) Conceitos que costumam confundir</a>
   - <a href="#glossario-termos">2) Termos</a>
 
-- <a href="#modularizacao-da-aplicacao">Modularização da Aplicação 🧩</a>
-  - <a href="#modularizacao-da-aplicacao-metodologia-monolito-modular">1) Metodologia: monolito modular</a>
-  - <a href="#modularizacao-da-aplicacao-os-nomes-que-nao-sao-a-mesma-coisa">2) Os nomes que não são a mesma coisa</a>
-  - <a href="#modularizacao-da-aplicacao-regras-de-inferencia-do-pacote">3) Regras de inferência do pacote</a>
-  - <a href="#modularizacao-da-aplicacao-exemplo-pet-shop-feliz">4) Exemplo: Pet Shop Feliz</a>
-  - <a href="#modularizacao-da-aplicacao-exemplo-clinica-do-dr-antonio">5) Exemplo: Clínica do Dr. Antônio</a>
-  - <a href="#modularizacao-da-aplicacao-combinacoes-e-erros-comuns">6) Combinações e erros comuns</a>
-  - <a href="#modularizacao-da-aplicacao-o-que-o-gerador-faz-com-esses-nomes">7) O que o gerador faz com esses nomes</a>
+- <a href="#modulacao-da-aplicacao">Modulação da Aplicação</a>
+  - <a href="#modulacao-da-aplicacao-modulacao-de-dominio">1) Modulação de Domínio</a>
+  - <a href="#modulacao-da-aplicacao-modulacao-com-maven">2) Modulação com Maven</a>
+  - <a href="#modulacao-da-aplicacao-modulacao-com-microservicos">3) Modulação com Microserviços</a>
+  - <a href="#modulacao-da-aplicacao-nomes-e-identidade">4) Nomes e Identidade da Aplicação</a>
+    - <a href="#modularizacao-da-aplicacao-metodologia-monolito-modular">4.1) Metodologia: monolito modular</a>
+    - <a href="#modularizacao-da-aplicacao-os-nomes-que-nao-sao-a-mesma-coisa">4.2) Os nomes que não são a mesma coisa</a>
+    - <a href="#modularizacao-da-aplicacao-regras-de-inferencia-do-pacote">4.3) Regras de inferência do pacote</a>
+    - <a href="#modularizacao-da-aplicacao-exemplo-pet-shop-feliz">4.4) Exemplo: Pet Shop Feliz</a>
+    - <a href="#modularizacao-da-aplicacao-exemplo-clinica-do-dr-antonio">4.5) Exemplo: Clínica do Dr. Antônio</a>
+    - <a href="#modularizacao-da-aplicacao-combinacoes-e-erros-comuns">4.6) Combinações e erros comuns</a>
+    - <a href="#modularizacao-da-aplicacao-o-que-o-gerador-faz-com-esses-nomes">4.7) O que o gerador faz com esses nomes</a>
 
 - <a href="#procedimento-para-especificacao-spec">Procedimento para Especificação/Spec</a>
   - <a href="#procedimento-para-especificacao-spec-como-usar-no-opencode-ou-no-github-spec-kit">Como usar no 'OpenCode' OU no 'GitHub Spec Kit'</a>
@@ -744,8 +748,19 @@
 | Entity Package | Sufixo do pacote da entidade; não entra no package base. |
 | Monolito modular | Um app, N módulos/pacotes de domínio, um jar. |
 
+<a id="modulacao-da-aplicacao" name="modulacao-da-aplicacao"></a>
+## Modulação da Aplicação 🧱 <a href="#indice">↑ topo</a>
+
+> Como o archetype organiza a aplicação em módulos.
+
+- A flag `moduleType` escolhe o tipo; são seis valores: `domain-root`, `domain-child`, `maven-root`, `maven-child`, `microservice-root` e `microservice-child`.
+- Implementados: `domain-root` e `domain-child` (modulação por domínio).
+- Reservados: `maven-root`, `maven-child`, `microservice-root` e `microservice-child`; qualquer um aborta com `ERRO [<valor>] MOD-10`.
+- Três tipos: domínio (1), Maven (2) e microserviços (3); nomes e identidade no anexo (4).
+
+<a id="modulacao-da-aplicacao-modulacao-de-dominio" name="modulacao-da-aplicacao-modulacao-de-dominio"></a>
 <a id="modulacao-de-dominio" name="modulacao-de-dominio"></a>
-## Modulação de Domínio 🧱 <a href="#indice">↑ topo</a>
+### 1) Modulação de Domínio <a href="#indice">↑ topo</a>
 
 > Como o archetype escolhe o tipo de módulo e entrega um domínio filho ao projeto pai.
 
@@ -765,13 +780,30 @@
 - **Cenários**: E (raiz + filho + `mvn -q test` no pai) e F (cinco abortos) na seção de testabilidade.
 - **Contagens públicas**: 30 flags, 45 entidades, 74 fragmentos (19 `body/` + 23 `variables/` + 8 `generators/` + 24 `snippets/`), 15 filesets, 96 templates e 29 arquivos de procedimento.
 
+<a id="modulacao-da-aplicacao-modulacao-com-maven" name="modulacao-da-aplicacao-modulacao-com-maven"></a>
+### 2) Modulação com Maven <a href="#indice">↑ topo</a>
+
+- Valores reservados: `maven-root` (raiz de um multi-módulo Maven) e `maven-child` (módulo filho).
+- Status: **não implementado** nesta versão; o pós-processador recusa com `ERRO [maven-root] MOD-10` ou `ERRO [maven-child] MOD-10`.
+- Desenho futuro: o pai agregaria os módulos no `pom.xml` (`<modules>`) e o filho entraria como `<module>`; a cópia seletiva e o contrato seguiriam o mesmo desenho do domínio.
+- Por enquanto: use `domain-root`/`domain-child`.
+
+<a id="modulacao-da-aplicacao-modulacao-com-microservicos" name="modulacao-da-aplicacao-modulacao-com-microservicos"></a>
+### 3) Modulação com Microserviços <a href="#indice">↑ topo</a>
+
+- Valores reservados: `microservice-root` (serviço raiz) e `microservice-child` (serviço derivado).
+- Status: **não implementado** nesta versão; o pós-processador recusa com `ERRO [microservice-root] MOD-10` ou `ERRO [microservice-child] MOD-10`.
+- Desenho futuro: cada serviço teria deploy e configuração próprios, com contrato e testes isolados; a topologia pai/filho seria opcional.
+- Por enquanto: use `domain-root`/`domain-child`.
+
+<a id="modulacao-da-aplicacao-nomes-e-identidade" name="modulacao-da-aplicacao-nomes-e-identidade"></a>
 <a id="modularizacao-da-aplicacao" name="modularizacao-da-aplicacao"></a>
-## Modularização da Aplicação 🧩 <a href="#indice">↑ topo</a>
+### 4) Nomes e Identidade da Aplicação <a href="#indice">↑ topo</a>
 
 > Como um Application Name, um Package Base e N entidades convivem no mesmo app.
 
 <a id="modularizacao-da-aplicacao-metodologia-monolito-modular" name="modularizacao-da-aplicacao-metodologia-monolito-modular"></a>
-### 1) Metodologia: monolito modular <a href="#indice">↑ topo</a>
+#### 4.1) Metodologia: monolito modular <a href="#indice">↑ topo</a>
 
 - Um app = um Application Name = um Artifact ID = um jar.
 - N entidades = N pacotes de domínio dentro do mesmo app.
@@ -789,7 +821,7 @@
 > C1 e C2 são topologias de monolito modular. O archetype atual gera um app; a divisão em N bibliotecas ou N pacotes é decisão posterior.
 
 <a id="modularizacao-da-aplicacao-os-nomes-que-nao-sao-a-mesma-coisa" name="modularizacao-da-aplicacao-os-nomes-que-nao-sao-a-mesma-coisa"></a>
-### 2) Os nomes que não são a mesma coisa <a href="#indice">↑ topo</a>
+#### 4.2) Os nomes que não são a mesma coisa <a href="#indice">↑ topo</a>
 
 | Nome | O que é | Exemplo Pet Shop |
 |---|---|---|
@@ -804,7 +836,7 @@
 - `entity_package_name` pode ser explícito no contrato; senão deriva de `entity_name`.
 
 <a id="modularizacao-da-aplicacao-regras-de-inferencia-do-pacote" name="modularizacao-da-aplicacao-regras-de-inferencia-do-pacote"></a>
-### 3) Regras de inferência do pacote <a href="#indice">↑ topo</a>
+#### 4.3) Regras de inferência do pacote <a href="#indice">↑ topo</a>
 
 O `PACKAGE BASE` tem duas origens possíveis:
 
@@ -846,7 +878,7 @@ O `PACKAGE BASE` tem duas origens possíveis:
 - Package base válido: `^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+$`.
 
 <a id="modularizacao-da-aplicacao-exemplo-pet-shop-feliz" name="modularizacao-da-aplicacao-exemplo-pet-shop-feliz"></a>
-### 4) Exemplo: Pet Shop Feliz <a href="#indice">↑ topo</a>
+#### 4.4) Exemplo: Pet Shop Feliz <a href="#indice">↑ topo</a>
 
 | Item | Valor |
 |---|---|
@@ -873,7 +905,7 @@ Override explícito:
 - `artifactId` continua `petshop-feliz`.
 
 <a id="modularizacao-da-aplicacao-exemplo-clinica-do-dr-antonio" name="modularizacao-da-aplicacao-exemplo-clinica-do-dr-antonio"></a>
-### 5) Exemplo: Clínica do Dr. Antônio <a href="#indice">↑ topo</a>
+#### 4.5) Exemplo: Clínica do Dr. Antônio <a href="#indice">↑ topo</a>
 
 - Domínio: `drantonio.com.br`.
 - `PACKAGE BASE=br.com.drantonio`.
@@ -890,7 +922,7 @@ Override explícito:
 - Sem package base explícito, o derivado seria `br.com.clinicadrantonio` e os pacotes `br.com.clinicadrantonio.medico`, `br.com.clinicadrantonio.enfermeiro` e `br.com.clinicadrantonio.paciente`.
 
 <a id="modularizacao-da-aplicacao-combinacoes-e-erros-comuns" name="modularizacao-da-aplicacao-combinacoes-e-erros-comuns"></a>
-### 6) Combinações e erros comuns <a href="#indice">↑ topo</a>
+#### 4.6) Combinações e erros comuns <a href="#indice">↑ topo</a>
 
 | Application Name | `PACKAGE BASE` | `groupId`/`package` | `artifactId` | Pacote da entidade |
 |---|---|---|---|---|
@@ -907,7 +939,7 @@ Erros comuns:
 - `PACKAGE BASE: br.com.clinica-dr-antonio`: hífen inválido.
 
 <a id="modularizacao-da-aplicacao-o-que-o-gerador-faz-com-esses-nomes" name="modularizacao-da-aplicacao-o-que-o-gerador-faz-com-esses-nomes"></a>
-### 7) O que o gerador faz com esses nomes <a href="#indice">↑ topo</a>
+#### 4.7) O que o gerador faz com esses nomes <a href="#indice">↑ topo</a>
 
 - `pom.xml`: `groupId` e `package` = package base; `artifactId` = application name.
 - Jar e pasta raiz: application name.
