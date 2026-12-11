@@ -6,7 +6,9 @@
 // files that vary with the flags. The guard is derived: it runs only when
 // src/test/resources/contracts/contract.json was persisted by generator-03.
 
-def _contractFile = srcTestResources.resolve("contracts").resolve("contract.json").toFile()
+def _contractFolderName = "${properties?.entity_package_name}".trim()
+if (_contractFolderName.isEmpty() || _contractFolderName == 'null') _contractFolderName = 'myentity'
+def _contractFile = srcTestResources.resolve("contracts").resolve(_contractFolderName).resolve("contract.json").toFile()
 if (!_contractFile.isFile()) {
     println "Contract schema tests skipped: no persisted contract"
     log_text += "\nCONTRACT_SCHEMA_TESTS: skipped (no persisted contract)\n"

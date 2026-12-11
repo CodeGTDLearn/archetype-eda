@@ -41,10 +41,10 @@ def pomText = pom.getText("UTF-8")
 check("2.1 the descriptor root is archetype-descriptor",
         metadataText.contains("<archetype-descriptor"))
 check("2.2 the identity transform removed the DOCTYPE", !metadataText.contains("<!DOCTYPE"))
-check("2.3 the catalog has 29 required properties",
-        (metadataText =~ /<requiredProperty\s+key=/).count == 29)
-check("2.4 the catalog carries 29 default values",
-        (metadataText =~ /<defaultValue>/).count == 29)
+check("2.3 the catalog has 30 required properties",
+        (metadataText =~ /<requiredProperty\s+key=/).count == 30)
+check("2.4 the catalog carries 30 default values",
+        (metadataText =~ /<defaultValue>/).count == 30)
 
 // ---------------------------------------------------------------------------
 // 3) Composed post-processor artifact

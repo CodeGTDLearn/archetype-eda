@@ -13,7 +13,7 @@ import tools.jackson.databind.json.JsonMapper;
  */
 public final class ContractJson {
 
-    public static final String CONTRACT_RESOURCE = "/contracts/contract.json";
+    public static final String CONTRACT_RESOURCE = "/contracts/${entity_package_name}/contract.json";
 
     private final String entityName;
     private final List<Attribute> attributes;

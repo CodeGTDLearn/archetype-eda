@@ -67,7 +67,7 @@ String outA = h.runFull(rootA, flagsA)
 
 check("2.1 the pipeline does not break", outA != null)
 check("2.2 the GENERATOR persisted the contract",
-        new File(rootA, "src/test/resources/contracts/contract.json").isFile())
+        new File(rootA, "src/test/resources/contracts/myentity/contract.json").isFile())
 check("2.3 the GENERATOR wrote the enum",
         new File(rootA, "src/main/java/it/pkg/myentity/Status.java").isFile())
 check("2.5 the FOOTER printed the report (the log flag reaches the binding)",
@@ -88,7 +88,7 @@ String outB = h.runFull(rootB, flagsB)
 
 check("3.1 the pipeline does not break with the src/test tree off", outB != null)
 check("3.2 the contract is NOT persisted with the src/test tree off",
-        !new File(rootB, "src/test/resources/contracts/contract.json").exists())
+        !new File(rootB, "src/test/resources/contracts/myentity/contract.json").exists())
 check("3.3 the report is NOT printed when the log flag is false",
         !outB.contains("POS-PROCESSOR"))
 
@@ -114,6 +114,22 @@ check("5.1 the composed artifact runs the generators before the snippets",
         generatorPos >= 0 && snippetPos > generatorPos)
 check("5.2 the composed artifact runs the footer before the helper functions",
         footerPos >= 0 && functionsPos > footerPos)
+
+// ---------------------------------------------------------------------------
+// E. moduleType dispatch: default root, report after the handler
+// ---------------------------------------------------------------------------
+int dispatchPos = composedSource.indexOf("// BODY-17-MODULE-DISPATCH.GROOVY")
+int rootHandlerPos = composedSource.indexOf("// BODY-18-MODULE-ROOT-HANDLER.GROOVY")
+check("6.1 the composed artifact carries the dispatch and the handlers",
+        dispatchPos >= 0 && rootHandlerPos > dispatchPos &&
+                composedSource.contains("// BODY-19-MODULE-RESERVED-HANDLERS.GROOVY"))
+check("6.2 the abort table is composed",
+        composedSource.contains("// SNIPPET-21-MODULE-ABORT.GROOVY") &&
+                composedSource.contains("def abortModule("))
+check("6.3 the default moduleType runs the root handler",
+        outA.contains("MODULE_REPORT: moduleType=domain-root"))
+check("6.4 the handler runs before the footer that prints the report",
+        rootHandlerPos > dispatchPos && footerPos > rootHandlerPos)
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

@@ -11,7 +11,9 @@
 // No user-facing flag: the presence of the persisted contract IS the trigger
 // (generator-03 runs before this snippet because GENERATORS precede SNIPPETS).
 
-def contractSchemaTestPersisted = srcTestResources.resolve("contracts").resolve("contract.json").toFile().isFile()
+def contractSchemaTestFolderName = "${properties?.entity_package_name}".trim()
+if (contractSchemaTestFolderName.isEmpty() || contractSchemaTestFolderName == 'null') contractSchemaTestFolderName = 'myentity'
+def contractSchemaTestPersisted = srcTestResources.resolve("contracts").resolve(contractSchemaTestFolderName).resolve("contract.json").toFile().isFile()
 
 def contractSchemaTestFolder = srcTestJava
 if (entity_package_name != null && !entity_package_name.trim().isEmpty() && entity_package_name.trim() != 'null') {

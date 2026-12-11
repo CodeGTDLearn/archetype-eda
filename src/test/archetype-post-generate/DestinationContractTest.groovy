@@ -125,7 +125,7 @@ if (catalogFile.isFile()) {
     propertyCount = catalog.requiredProperties.requiredProperty.size()
     fileSetCount = catalog.fileSets.fileSet.size()
 }
-check("6.1 the built catalog has 29 required properties: ${propertyCount}", propertyCount == 29)
+check("6.1 the built catalog has 30 required properties: ${propertyCount}", propertyCount == 30)
 check("6.2 the built catalog has 15 file sets: ${fileSetCount}", fileSetCount == 15)
 def catalogText = catalogFile.isFile() ? catalogFile.getText("UTF-8") : ""
 check("6.3 outputDirectory is NOT a catalog flag",

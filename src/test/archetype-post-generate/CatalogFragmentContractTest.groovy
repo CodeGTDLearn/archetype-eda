@@ -62,15 +62,18 @@ fragments.each { File f ->
 }
 check("1.1 every fragment parses and declares key + defaultValue + validationRegex: ${malformed}",
         malformed.isEmpty())
-check("1.2 the catalog declares 29 fragments", fragments.size() == 29)
+check("1.2 the catalog declares 30 fragments", fragments.size() == 30)
 
 // ---------------------------------------------------------------------------
 // B. the NN is contiguous and matches the key inside the fragment
 // ---------------------------------------------------------------------------
 def NAMING = ~/^property-(\d{2})-([a-z][a-z0-9_]*)\.xml$/
+def KEY_ALIASES = ["module_type": "moduleType"]
 def keyMismatch = fragments.findAll { File f ->
     def m = NAMING.matcher(f.name)
-    !m.matches() || parsed[f.name]?.key != m.group(2)
+    if (!m.matches()) return true
+    String expectedKey = KEY_ALIASES[m.group(2)] ?: m.group(2)
+    parsed[f.name]?.key != expectedKey
 }
 check("1.3 every fragment is named property-<NN>-<key>.xml and the key matches: ${keyMismatch*.name}",
         keyMismatch.isEmpty())
@@ -175,7 +178,7 @@ def deadFlags = (catalogFlags - readFlags).sort()
 def templateFlags = new TreeSet<String>()
 new File("src/main/resources/archetype-resources").eachFileRecurse { File f ->
     if (!f.isFile()) return
-    (f.getText("UTF-8") =~ /\$\{([a-z_][a-z0-9_]*)\}/).each { m -> templateFlags << m[1] }
+    (f.getText("UTF-8") =~ /\$\{([A-Za-z_][A-Za-z0-9_]*)\}/).each { m -> templateFlags << m[1] }
 }
 def allowedDead = ["llm_prompt_language", "project_i18n_language"]
 def unexpectedDead = (deadFlags - templateFlags - allowedDead).sort()

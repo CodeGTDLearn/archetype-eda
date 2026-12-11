@@ -143,8 +143,8 @@ check("4.1 no old procedure name or folder in the operational corpus: ${hits}", 
 // 5. Catalog invariants
 // ---------------------------------------------------------------------------
 def catalogText = catalog.isFile() ? catalog.getText("UTF-8") : ""
-check("5.1 catalog carries 29 required properties: ${(catalogText =~ /<requiredProperty\s+key=/).count}",
-        (catalogText =~ /<requiredProperty\s+key=/).count == 29)
+check("5.1 catalog carries 30 required properties: ${(catalogText =~ /<requiredProperty\s+key=/).count}",
+        (catalogText =~ /<requiredProperty\s+key=/).count == 30)
 check("5.2 catalog carries 15 filesets: ${(catalogText =~ /<fileSet\s/).count}",
         (catalogText =~ /<fileSet\s/).count == 15)
 

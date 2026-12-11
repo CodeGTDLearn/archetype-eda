@@ -13,3 +13,10 @@ Use o `comando_maven` entregue por `02/04`. Não reproduza o template completo; 
 Execute de qualquer diretório. O goal é invocado com a versão fixa `maven-archetype-plugin:3.4.1`. Ele declara `requiresProject=false` e `executePhase=generate-sources`, então uma pasta vazia funciona. O Maven usa o "Maven Stub Project (No POM)" (`standalone-pom`). O pin impede que outra versão resolvida no `~/.m2` mude esse comportamento. O destino de saída é outra coisa: ele diz onde o módulo nasce, não onde o Maven roda.
 
 Se a falha vier do catálogo ou do pós-processador, pare com STOP-EXEC-01.
+
+## 2. Projeto pai (`domain-child`)
+
+- Execute o comando a partir da raiz do pai (`projectRoot`): o primeiro `pom.xml` acima do destino.
+- Se o diretorio de execucao nao for a raiz do pai, interrompa antes do Maven com aviso (`MOD-01` no pos-processador).
+- O filho e gerado no sandbox e o pos-processador valida o pai, copia e limpa o sandbox.
+- O relatorio do filho lista os alvos, o contrato, o sandbox, o lock, o journal e os passos manuais.

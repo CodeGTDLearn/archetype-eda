@@ -26,6 +26,15 @@ check("0.1 the built catalog exists", metadata.isFile())
 def files = dir.listFiles().findAll { it.isFile() && it.name.endsWith(".groovy") }.sort { it.name }
 check("0.2 there is at least one variable fragment", !files.isEmpty())
 
+// Derived (non-flag) variables: they aggregate values computed by the data
+// bodies and carry no public catalog flag. They are asserted by the data-body
+// suites (BodyVariablesTest/ModuleTypeDispatchTest), not by the flag contract.
+def DERIVED_VARIABLES = [
+        "variables-38-module_child_paths.groovy",
+        "variables-39-module_child_inclusions.groovy",
+        "variables-40-module_sandbox.groovy"
+]
+
 def NAMING = ~/^variables-(\d{2})-([a-z][a-z0-9_]*)\.groovy$/
 def flagOf = { File f ->
     def m = NAMING.matcher(f.name)
@@ -36,15 +45,23 @@ check("0.3 every variable file follows variables-NN-<flag>.groovy: " +
         files.findAll { flagOf(it) == null }*.name,
         files.every { flagOf(it) != null })
 
-def notInCatalog = files.findAll { flagOf(it) != null && !catalog.contains(flagOf(it)) }
+def flagFiles = files.findAll { !DERIVED_VARIABLES.contains(it.name) }
+// Internal alias: the fragment is named after `module_type`, but the catalog
+// key (and the property read) is `moduleType`.
+def ALIASES = ["module_type": "moduleType"]
+def catalogFlagOf = { File f ->
+    String flag = flagOf(f)
+    return ALIASES.containsKey(flag) ? ALIASES[flag] : flag
+}
+def notInCatalog = flagFiles.findAll { flagOf(it) != null && !catalog.contains(catalogFlagOf(it)) }
 check("0.4 every variable flag is declared in the catalog: ${notInCatalog*.name}", notInCatalog.isEmpty())
 
 // The file must bind the local of the SAME name and read properties?.<flag>.
-def badBinding = files.findAll { File f ->
+def badBinding = flagFiles.findAll { File f ->
     String flag = flagOf(f)
     if (flag == null) return false
     String text = f.getText("UTF-8")
-    return !text.contains("def ${flag} = \"\${properties?.${flag}}\"")
+    return !text.contains("def ${flag} = \"\${properties?.${catalogFlagOf(f)}}\"")
 }
 check("0.5 every variable binds its flag to the local of the same name: ${badBinding*.name}",
         badBinding.isEmpty())
@@ -64,11 +81,12 @@ def evaluate = { File f, String flag, Map<String, String> props ->
 
 def unmapped = []
 def notNulled = []
-files.each { File f ->
+flagFiles.each { File f ->
     String flag = flagOf(f)
     if (flag == null) return
+    String readFlag = catalogFlagOf(f)
 
-    def mapped = evaluate(f, flag, [(flag): "sample-${flag}"])
+    def mapped = evaluate(f, flag, [(readFlag): "sample-${flag}"])
     if (mapped[flag] != "sample-${flag}") unmapped << f.name
 
     def missing = evaluate(f, flag, [:])
@@ -85,7 +103,7 @@ check("2.1 no duplicated flag across variable fragments", flags.size() == flags.
 
 def numbers = files.findAll { flagOf(it) != null }.collect { (it.name =~ NAMING)[0][1] as int }.sort()
 check("2.2 the NN sequence is strictly increasing and unique",
-        numbers == numbers.toSet().sort() && numbers.every { it >= 2 && it <= 36 })
+        numbers == numbers.toSet().sort() && numbers.every { it >= 2 && it <= 40 })
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

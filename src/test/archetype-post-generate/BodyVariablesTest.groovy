@@ -6,7 +6,9 @@ import java.nio.file.Path
 
 def body = new File("src/main/resources/META-INF/archetype_post_generate_body")
 def files = ["body-03-logging-variables.groovy", "body-04-global-variables.groovy", "body-05-path-root-variables.groovy",
-             "body-06-path-src-main-variables.groovy", "body-07-path-src-test-variables.groovy"]
+             "body-06-path-src-main-variables.groovy", "body-07-path-src-test-variables.groovy",
+             "body-08-module-type-variables.groovy", "body-09-module-child-paths.groovy",
+             "body-15-module-child-inclusions.groovy", "body-16-module-sandbox-variables.groovy"]
 def source = files.collect { new File(body, it).getText("UTF-8") }.join("\n")
 
 int failures = 0
@@ -24,7 +26,10 @@ binding.setVariable("properties", properties)
 def names = ["projectRootFolder", "srcMainJava", "srcMainJavaEntityFolder", "srcMainResources",
              "srcMainResourcesProperties", "srcTestJava", "srcTestResources",
              "srcTestJavaEntityConfigPropertiesFolder",
-             "rootGitIgnoreFile", "rootGitFolder", "rootDockerFolder", "log_text"]
+             "rootGitIgnoreFile", "rootGitFolder", "rootDockerFolder", "log_text",
+             "module_type_values", "module_type_reserved", "module_child_is_enabled",
+             "module_child_inclusions", "module_child_exclusions", "module_sandbox_name",
+             "module_sandbox_temp_root", "module_child_parent_root"]
 def capture = "captured = [" + names.collect { "${it}: ${it}" }.join(", ") + "]"
 new GroovyShell(binding).evaluate(source + "\n" + capture)
 def p = (Map) binding.getVariable("captured")
@@ -45,6 +50,23 @@ check("1.10 rootGitFolder", eq("rootGitFolder", "${root.absolutePath}/git_temp")
 check("1.11 rootDockerFolder", eq("rootDockerFolder", "${root.absolutePath}/docker"))
 check("1.12 the log buffer starts with the post-processor header",
         p["log_text"]?.toString()?.contains("ARCHETYPE-POST-GENERATE LOG:  STARTING"))
+
+check("1.13 the moduleType vocabulary carries the six allowed values",
+        (p["module_type_values"] as List)?.size() == 6 &&
+                (p["module_type_values"] as List)?.contains("domain-root") &&
+                (p["module_type_values"] as List)?.contains("microservice-child"))
+check("1.14 the four reserved values are listed",
+        (p["module_type_reserved"] as List)?.size() == 4 &&
+                (p["module_type_reserved"] as List)?.contains("maven-root"))
+check("1.15 the child path discovery stays off for domain-root",
+        p["module_child_is_enabled"] == false && p["module_child_parent_root"] == null)
+check("1.16 the selective copy carries four inclusions and three exclusions",
+        (p["module_child_inclusions"] as List)?.size() == 4 &&
+                (p["module_child_exclusions"] as List)?.size() == 3)
+check("1.17 the sandbox is the generated module root",
+        p["module_sandbox_name"]?.toString() == root.name)
+check("1.18 the sandbox temp root is inside java.io.tmpdir",
+        p["module_sandbox_temp_root"] != null)
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

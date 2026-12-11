@@ -19,10 +19,13 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
   '-Dpackage=<package-base>' `
   '-Dentity_name=<Entidade>' `
   '-Dentity_package_name=<pacote-da-entidade>' `
+  '-DmoduleType=<domain-root|domain-child>' `
   '-DoutputDirectory=<destino-absoluto>'
 ```
 
 A propriedade `outputDirectory` é nativa do plugin de geração de archetype e não é flag do catálogo. Ela precisa estar presente em toda geração. O módulo nasce em `<destino>/<artifactId>`.
+
+O valor de `moduleType` vem de `02/03` §6. No `domain-child`, o destino aponta para o sandbox `archetype-sandbox-*` e o comando roda a partir da raiz do pai; o filho é verificado no pai com `mvn -q test-compile`.
 
 `groupId`, `artifactId` e `version` seguem a identidade de `02/03` §2: `groupId` e `package` = package base resolvido, `artifactId` = application name, `version` = `1.0.0-SNAPSHOT`.
 

@@ -6,7 +6,7 @@
 // FR-023 (contract persistence): the contract that was extracted from the
 // prompt - the base of the module - is copied into the generated project:
 //
-//     src/test/resources/contracts/contract.json
+//     src/test/resources/contracts/<entity_package_name>/contract.json
 //
 // The generated module therefore carries the contract it was built from, so
 // that a future schema test can assert that the entity class still matches
@@ -32,7 +32,9 @@ if (enable_folder_src_test_java == 'true' && entity_contract_file_path != null &
         println "WARNING: entity_contract_file_path '" + entity_contract_file_path +
                 "' does not exist - the contract was NOT persisted."
     } else {
-        Path entityContractsFolder = srcTestResources.resolve("contracts")
+        String entityContractFolderName = "${properties?.entity_package_name}".trim()
+        if (entityContractFolderName.isEmpty() || entityContractFolderName == 'null') entityContractFolderName = 'myentity'
+        Path entityContractsFolder = srcTestResources.resolve("contracts").resolve(entityContractFolderName)
         entityContractsFolder.toFile().mkdirs()
         Path entityContractTarget = entityContractsFolder.resolve("contract.json")
         entityContractTarget.toFile().bytes = entityContractSourceFile.bytes

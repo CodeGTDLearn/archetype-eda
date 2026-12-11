@@ -14,6 +14,8 @@ Esta pasta e a matriz de integracao: **uma subpasta = um cenario** = um vetor de
 
 Ficam fora da assinatura (identidade/metadados): `project_description`, `entity_name`, `entity_package_name`, `java_version`, `show_archetype_post_generate_log`, `api_port`.
 
+> A flag `moduleType` nao entra nas assinaturas: as 24 fixtures usam o default `domain-root`. O fluxo `domain-child` tem suite dedicada e nao entra nesta matriz.
+
 ## Matriz por cluster
 
 ### `core`

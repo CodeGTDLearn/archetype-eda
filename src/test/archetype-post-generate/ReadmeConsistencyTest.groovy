@@ -322,6 +322,62 @@ check("3.7.10 02/04 carries the application name in the command line",
 check("3.7.11 02/03 states artifactId = application name",
         prompt03Text.contains("`artifactId` = application name"))
 
+// ---------------------------------------------------------------------------
+// 3.8 Domain modulation: the public contract of moduleType
+// ---------------------------------------------------------------------------
+def modulationStart = text.indexOf('<a id="modulacao-de-dominio" name=')
+def modulationEnd = text.indexOf('<a id="modulacao-da-aplicacao-modulacao-com-maven" name=', modulationStart)
+def modulation = (modulationStart >= 0 && modulationEnd > modulationStart)
+        ? text.substring(modulationStart, modulationEnd) : ''
+check("3.8.1 the README carries the domain modulation section", !modulation.isEmpty())
+check("3.8.2 the section names the six moduleType values",
+        ["domain-root", "domain-child", "maven-root", "maven-child",
+         "microservice-root", "microservice-child"].every { modulation.contains(it) })
+check("3.8.3 the section names the marker, the sandbox, the contract, the lock, the journal and the rollback",
+        ["<edaModuleType>domain-root</edaModuleType>", "archetype-sandbox-",
+         "contracts/<dom", ".archetype-domain-child.lock", ".archetype-domain-child.journal",
+         "Rollback"].every { modulation.contains(it) })
+check("3.8.4 the section publishes the public counts",
+        ["30 flags", "45 entidades", "74 fragmentos", "15 filesets", "96 templates",
+         "29 arquivos"].every { modulation.contains(it) })
+def scenarioEStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name=')
+def scenarioFStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-f-cinco-abortos" name=')
+check("3.8.5 scenario E exists and mentions the parent test command",
+        scenarioEStart >= 0 && scenarioFStart > scenarioEStart &&
+                text.substring(scenarioEStart, scenarioFStart).contains("mvn -q test"))
+def flagsAnchor = text.indexOf('<a id="flags-do-mvn-archetype-generate" name=', scenarioFStart)
+check("3.8.6 scenario F exists and lists the five aborts",
+        scenarioFStart >= 0 && flagsAnchor > scenarioFStart &&
+                ["MOD-01", "MOD-04", "MOD-10", "MOD-11", "MOD-12"].every {
+                    text.substring(scenarioFStart, flagsAnchor).contains(it)
+                })
+def inferenceStart = text.indexOf("**Precedência** (quem vence")
+def inferenceEnd = text.indexOf('<a id="inferencia-de-contrato-e-use-case', inferenceStart)
+def inference = (inferenceStart >= 0 && inferenceEnd > inferenceStart)
+        ? text.substring(inferenceStart, inferenceEnd) : ''
+check("3.8.7 the inference allowlist names entity_name and moduleType",
+        inference.contains("`entity_name`") && inference.contains("`moduleType`"))
+
+// ---------------------------------------------------------------------------
+// 3.9 App modulation umbrella: three types + the naming annex
+// ---------------------------------------------------------------------------
+def appModulationStart = text.indexOf('<a id="modulacao-da-aplicacao" name=')
+def appModulationEnd = text.indexOf('<a id="procedimento-para-especificacao-spec" name=', appModulationStart)
+def appModulation = (appModulationStart >= 0 && appModulationEnd > appModulationStart)
+        ? text.substring(appModulationStart, appModulationEnd) : ''
+check("3.9.1 the README carries the app modulation umbrella", !appModulation.isEmpty())
+check("3.9.2 the umbrella carries the three types and the naming annex",
+        ["modulacao-da-aplicacao-modulacao-de-dominio",
+         "modulacao-da-aplicacao-modulacao-com-maven",
+         "modulacao-da-aplicacao-modulacao-com-microservicos",
+         "modulacao-da-aplicacao-nomes-e-identidade"].every { appModulation.contains(it) })
+check("3.9.3 the reserved Maven and microservice types abort with MOD-10",
+        ["maven-root", "maven-child", "microservice-root", "microservice-child", "MOD-10"].every {
+            appModulation.contains(it)
+        })
+check("3.9.4 the domain type is the implemented one",
+        appModulation.contains("Implementados: `domain-root` e `domain-child`"))
+
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"
 if (failures > 0) throw new RuntimeException("${failures} CHECK(S) FAILED")

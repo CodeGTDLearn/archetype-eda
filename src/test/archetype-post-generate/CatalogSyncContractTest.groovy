@@ -33,7 +33,7 @@ def rows = table.findAll { it ==~ /^\| `.*\|$/ }
 def badRows = rows.findAll { splitRow(it).size() != 3 }
 
 check("1.1 the critical table header has exactly 3 columns", header != null && splitRow(header).size() == 3)
-check("1.2 the critical table carries 9 flag rows", rows.size() == 9)
+check("1.2 the critical table carries 10 flag rows", rows.size() == 10)
 check("1.3 every critical table row has exactly 3 columns: ${badRows.size()} bad", badRows.isEmpty())
 
 def firstBacktick = { String cell ->
@@ -57,12 +57,12 @@ def catalogRegex = { String flag ->
     m.find() ? m.group(1) : null
 }
 
-def flags = ["entity_name", "entity_package_name", "custom_entity_attributes_list",
+def flags = ["entity_name", "entity_package_name", "moduleType", "custom_entity_attributes_list",
              "custom_entity_attribute_imports", "contract_enum_definitions",
              "contract_nested_type_definitions", "entity_contract_file_path",
              "enable_custom_entity_attributes", "enable_folder_src_test_java"]
 def missingRows = flags.findAll { !tableByFlag.containsKey(it) }
-check("2.1 the table lists the 9 critical flags: ${missingRows}", missingRows.isEmpty())
+check("2.1 the table lists the 10 critical flags: ${missingRows}", missingRows.isEmpty())
 
 def defaultMismatch = flags.findAll { tableByFlag[it]?.defaultValue != catalogDefault(it) }
         .collect { "${it}: table=${tableByFlag[it]?.defaultValue} catalog=${catalogDefault(it)}" }
@@ -105,12 +105,13 @@ def descriptiveTokens = [
         "entity_contract_file_path"          : ["none", ".json"],
         "enable_custom_entity_attributes"    : ["true", "false"],
         "enable_folder_src_test_java"        : ["true", "false"],
+        "moduleType"                         : ["domain-root", "domain-child", "microservice-child"],
 ]
 def descriptiveMismatch = descriptiveTokens.findAll { flag, tokens ->
     def cell = unescapePipes(tableByFlag[flag]?.regex ?: "")
     !tokens.every { cell.contains(it) }
 }.collect { it.key }
-check("2.7 the 6 descriptive rows carry their examples: ${descriptiveMismatch}", descriptiveMismatch.isEmpty())
+check("2.7 the 7 descriptive rows carry their examples: ${descriptiveMismatch}", descriptiveMismatch.isEmpty())
 
 def pinnedDefaults = [
         "entity_name"                     : "MyEntity",
@@ -122,6 +123,7 @@ def pinnedDefaults = [
         "entity_contract_file_path"       : "none",
         "enable_custom_entity_attributes" : "false",
         "enable_folder_src_test_java"     : "false",
+        "moduleType"                      : "domain-root",
 ]
 def pinnedRegexes = [
         "entity_name"                     : '^[A-Z][a-zA-Z0-9_]+$',
@@ -133,13 +135,14 @@ def pinnedRegexes = [
         "entity_contract_file_path"       : '^(none|[^\\r\\n]*\\.json)$',
         "enable_custom_entity_attributes" : '^(true|false)$',
         "enable_folder_src_test_java"     : '^(true|false)$',
+        "moduleType"                      : '^(domain-root|domain-child|maven-root|maven-child|microservice-root|microservice-child)$',
 ]
 def catalogDefaultMismatch = flags.findAll { catalogDefault(it) != pinnedDefaults[it] }
         .collect { "${it}: ${catalogDefault(it)}" }
 def catalogRegexMismatch = flags.findAll { catalogRegex(it) != pinnedRegexes[it] }
         .collect { "${it}: ${catalogRegex(it)}" }
 
-check("3.1 the catalog carries 29 properties", (catalogText =~ /<requiredProperty /).count == 29)
+check("3.1 the catalog carries 30 properties", (catalogText =~ /<requiredProperty /).count == 30)
 check("3.2 the catalog carries 15 filesets", (catalogText =~ /<fileSet /).count == 15)
 check("3.3 no catalog default changed: ${catalogDefaultMismatch}", catalogDefaultMismatch.isEmpty())
 check("3.4 no catalog validation regex changed: ${catalogRegexMismatch}", catalogRegexMismatch.isEmpty())
@@ -151,6 +154,7 @@ def descriptiveExamples = [
         "entity_contract_file_path"       : "C:/tmp/contract.json",
         "enable_custom_entity_attributes" : "true",
         "enable_folder_src_test_java"     : "false",
+        "moduleType"                      : "domain-root",
 ]
 def descriptiveExampleMismatch = descriptiveExamples.findAll { flag, value ->
     def re = catalogRegex(flag) == null ? null : java.util.regex.Pattern.compile(catalogRegex(flag))
