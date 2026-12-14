@@ -127,7 +127,7 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 > **NOTE: Write this test FIRST; it must fail before the implementation tasks.**
 
-- [ ] T008 [US2] Update `src/test/archetype-post-generate/DomainChildFlowTest.groovy` to create `ApiStarter.java`, require `config/` and its tests, and require `ApiStarter.java` absent.
+- [ ] T008 [US2] Update `src/test/archetype-post-generate/DomainChildFlowTest.groovy` to create `ApiStarter.java`, require `config/` and its tests, require `ApiStarter.java` absent, and keep the namespaced `contracts/<domínio>/contract.json` with the old `contracts/contract.json` path absent.
 
 ### Implementation for User Story 2
 
@@ -135,7 +135,7 @@ Os prompts abaixo são o fallback manual de uma fase.
 - [ ] T010 [US2] Update `moduleChildCopy` in `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-26-module-child-copy.groovy` to receive the policy and pass the matchers.
 - [ ] T011 [P] [US2] Update `src/main/resources/META-INF/archetype_post_generate_body/body-19-module-reserved-handlers.groovy` to pass `module_child_exclusions` to `moduleChildCopy`.
 - [ ] T012 [P] [US2] Update `src/main/resources/META-INF/archetype_post_generate_generators/generator-05-module-child-test-trees.groovy` to remove the hardcoded filters and use the matchers.
-- [ ] T013 [US2] Run `mvn -B test` and confirm `DomainChildFlowTest.groovy` passes and no suites regress.
+- [ ] T013 [US2] Run `mvn -B test` and confirm `DomainChildFlowTest.groovy` passes, including the existing hash/lock/journal/rollback checks, with no suite regressions.
 
 **Checkpoint**: US1 e US2 funcionais; `ApiStarter.java` fora e `config/` dentro.
 
@@ -150,7 +150,7 @@ Os prompts abaixo são o fallback manual de uma fase.
 ### Tests for User Story 3
 
 - [ ] T014 [US3] Update the modulation section in `README.md` with the two exclusions, the "exclusões do filho" label and the `config/` note.
-- [ ] T015 [US3] Run `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` and confirm it passes.
+- [ ] T015 [US3] Add the README exclusion assertion to `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` and run it; confirm `**/ApiStarter.java`, no `config/**`, and the "exclusões do filho" label.
 
 **Checkpoint**: README alinhado à nova regra.
 
@@ -165,7 +165,7 @@ Os prompts abaixo são o fallback manual de uma fase.
 ### Tests for User Story 4
 
 - [ ] T016 [US4] Update section 4 of `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`.
-- [ ] T017 [US4] Run `src/test/archetype-post-generate/ProcedureContractTest.groovy` and `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy` and confirm they pass.
+- [ ] T017 [US4] Add the procedure text assertion to `src/test/archetype-post-generate/ProcedureContractTest.groovy` and run `ProcedureContractTest` and `ContractRuleRenameContractTest`.
 
 **Checkpoint**: procedimento alinhado à nova regra.
 

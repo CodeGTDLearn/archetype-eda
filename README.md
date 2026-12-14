@@ -821,10 +821,10 @@
     - `src/test/java`
     - `src/test/resources`
     - `src/test/resources/contracts/<domínio>/contract.json`;
-  - exclusões do domínio:
+  - exclusões do filho:
     - `pom.xml`
-    - `ApiStarter.java`
-    - `config/**`;
+    - `**/ApiStarter.java`;
+  - o `config/` pertence ao domínio e é copiado com ele.
   - recursos de identidade do filho (ficam fora do pai):
     - `application*.properties`
     - `application*.yml`
