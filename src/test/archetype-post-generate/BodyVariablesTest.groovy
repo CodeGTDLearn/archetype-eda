@@ -59,9 +59,20 @@ check("1.14 the four reserved values are listed",
                 (p["module_type_reserved"] as List)?.contains("maven-root"))
 check("1.15 the child path discovery stays off for domain-root",
         p["module_child_is_enabled"] == false && p["module_child_parent_root"] == null)
-check("1.16 the selective copy carries four inclusions and three exclusions",
+def expectedExclusions = [
+        'pom.xml',
+        '**/ApiStarter.java',
+        'src/test/resources/application.properties',
+        'src/test/resources/application.yml',
+        'src/test/resources/application.yaml',
+        'src/test/resources/banner.txt',
+        'src/test/resources/logback.xml',
+        'src/test/resources/logback-spring.xml',
+        'src/test/resources/contracts/**'
+]
+check("1.16 the selective copy carries four inclusions and nine exclusions",
         (p["module_child_inclusions"] as List)?.size() == 4 &&
-                (p["module_child_exclusions"] as List)?.size() == 3)
+                (p["module_child_exclusions"] as List) == expectedExclusions)
 check("1.17 the sandbox is the generated module root",
         p["module_sandbox_name"]?.toString() == root.name)
 check("1.18 the sandbox temp root is inside java.io.tmpdir",

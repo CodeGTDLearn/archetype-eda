@@ -106,7 +106,7 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 > **NOTE: Write this test FIRST; it must fail before T006.**
 
-- [ ] T005 [US1] Update `src/test/archetype-post-generate/BodyVariablesTest.groovy` to expect nine exclusions and no `config/**`.
+- [ ] T005 [US1] Update `src/test/archetype-post-generate/BodyVariablesTest.groovy` to assert the exact nine patterns: `pom.xml`; `**/ApiStarter.java`; `src/test/resources/application.properties`; `src/test/resources/application.yml`; `src/test/resources/application.yaml`; `src/test/resources/banner.txt`; `src/test/resources/logback.xml`; `src/test/resources/logback-spring.xml`; `src/test/resources/contracts/**`; and no `config/**`.
 
 ### Implementation for User Story 1
 
@@ -147,9 +147,12 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Independent Test**: Ler a seção do README e rodar `ReadmeConsistencyTest`.
 
-### Tests for User Story 3
+### Implementation for User Story 3
 
 - [ ] T014 [US3] Update the modulation section in `README.md` with the two exclusions, the "exclusões do filho" label and the `config/` note.
+
+### Tests for User Story 3
+
 - [ ] T015 [US3] Add the README exclusion assertion to `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` and run it; confirm `**/ApiStarter.java`, no `config/**`, and the "exclusões do filho" label.
 
 **Checkpoint**: README alinhado à nova regra.
@@ -162,9 +165,12 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Independent Test**: Ler a seção 4 do procedimento e rodar os testes de contrato do procedimento.
 
-### Tests for User Story 4
+### Implementation for User Story 4
 
 - [ ] T016 [US4] Update section 4 of `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`.
+
+### Tests for User Story 4
+
 - [ ] T017 [US4] Add the procedure text assertion to `src/test/archetype-post-generate/ProcedureContractTest.groovy` and run `ProcedureContractTest` and `ContractRuleRenameContractTest`.
 
 **Checkpoint**: procedimento alinhado à nova regra.
@@ -177,7 +183,7 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 - [ ] T018 Run the full suite with `mvn -B test`.
 - [ ] T019 Run `mvn -B clean install "-Darchetype.test.skip=true"` and `mvn -B clean integration-test` for CI parity.
-- [ ] T020 [P] Review `specs/029-monolith-modular-domain-modulation-refactoring/quickstart.md` and the design artifacts for consistency with the implemented policy.
+- [ ] T020 [P] Verify `specs/029-monolith-modular-domain-modulation-refactoring/quickstart.md` links to `spec.md`, `plan.md`, `data-model.md` and `contracts/domain-child-copy-policy.md`; confirm the nine patterns and the contract exception.
 - [ ] T021 [P] Review the diff and confirm only the planned files changed; no out-of-scope edits.
 
 **Checkpoint**: suíte completa e paridade com o CI verdes; entrega pronta.
