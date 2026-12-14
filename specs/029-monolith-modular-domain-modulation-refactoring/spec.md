@@ -8,6 +8,12 @@
 
 **Input**: User description: "Corrigir a cópia seletiva do módulo filho domain-child: excluir ApiStarter.java e preservar a pasta config/ do domínio, com uma política declarada, README e procedimento alinhados."
 
+## Clarifications
+
+### Session 2026-12-14
+
+- Q: O contrato namespaced continua sendo copiado para o pai mesmo com a exclusão do conteúdo de `contracts/`? → A: Sim; o contrato é copiado por um passo próprio, e a exclusão de `contracts/` vale só para a cópia genérica.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Fase 1 — Política declarada de exclusões (Priority: P1)
@@ -46,7 +52,7 @@ Como operador, quero que a cópia do módulo filho use a política declarada, pa
 
 **Objetivo**: aplicar a política à cópia do domínio e das árvores de teste e corrigir os dois sintomas.
 
-**Entra**: a política é avaliada a partir da raiz do sandbox; a cópia do domínio e das árvores de teste consulta a política; a lista declarada é a fonte única; os testes do módulo filho cobrem o `ApiStarter.java` fora e o `config/` dentro.
+**Entra**: a política é avaliada a partir da raiz do sandbox; a cópia do domínio e das árvores de teste consulta a política; a lista declarada é a fonte única; o contrato continua copiado pelo passo próprio; os testes do módulo filho cobrem o `ApiStarter.java` fora e o `config/` dentro.
 
 **Fica para a fase seguinte**: a documentação pública.
 
@@ -118,7 +124,7 @@ Como agente de código, quero que o procedimento empacotado verifique a nova reg
 - Quando o domínio não tem `config/`, a cópia não falha e não cria a pasta.
 - Quando o `ApiStarter.java` está em outro nível do domínio, a política o exclui mesmo assim.
 - Quando os recursos de identidade aparecem em subpastas de `src/test/resources`, só os do nível raiz são excluídos; os demais são copiados.
-- Quando o contrato já existe no pai, o comportamento atual de aborto permanece.
+- Quando o contrato já existe no pai, o comportamento atual de aborto permanece; a exclusão de `contracts/` não bloqueia a cópia do contrato pelo passo próprio.
 - Quando o `config/` contém arquivos e testes, todos são copiados.
 - Quando o pai já tem um arquivo de mesmo nome, o aborto atual permanece.
 - Quando o sandbox não tem `src/test/resources`, a cópia não falha.
@@ -131,9 +137,9 @@ Como agente de código, quero que o procedimento empacotado verifique a nova reg
 - **FR-001**: A cópia seletiva MUST consultar a política declarada de exclusões.
 - **FR-002**: A política MUST ser avaliada a partir da raiz do sandbox.
 - **FR-003**: A política MUST excluir `pom.xml` e qualquer `ApiStarter.java` do filho.
-- **FR-004**: A política MUST excluir os recursos de identidade do filho em `src/test/resources` e o conteúdo de `contracts/`.
+- **FR-004**: A política MUST excluir os recursos de identidade do filho em `src/test/resources` e o conteúdo de `contracts/` da cópia genérica; o contrato namespaced MUST ser copiado por um passo próprio.
 - **FR-005**: A cópia MUST preservar a pasta `config/` do domínio, incluindo subpastas e testes.
-- **FR-006**: A cópia MUST manter os destinos existentes: domínio, testes Java, recursos de teste e contrato.
+- **FR-006**: A cópia MUST manter os destinos existentes: domínio, testes Java, recursos de teste e contrato namespaced.
 - **FR-007**: A política MUST ter nove padrões declarados e MUST NOT conter `config/**`.
 - **FR-008**: O README MUST listar duas exclusões (`pom.xml` e `**/ApiStarter.java`) e registrar que o `config/` viaja com o domínio.
 - **FR-009**: O procedimento empacotado MUST declarar que o pai não recebe `pom.xml` nem `ApiStarter.java` e que o `config/` viaja com o domínio.
@@ -146,7 +152,7 @@ Como agente de código, quero que o procedimento empacotado verifique a nova reg
 - **Módulo filho**: domínio gerado dentro do módulo raiz, com a sua própria pasta `config/`.
 - **Política de exclusões**: lista declarada que define o que não é copiado do sandbox para o pai.
 - **Sandbox**: pasta temporária onde o filho é gerado; é a raiz de avaliação da política.
-- **Contrato**: arquivo que descreve a entidade e os campos; continua namespaced no pai.
+- **Contrato**: arquivo que descreve a entidade e os campos; continua namespaced no pai e é copiado por um passo próprio, fora da política.
 - **Recursos de identidade**: arquivos que carregam a identidade do filho e não devem ir para o pai.
 
 ## Success Criteria *(mandatory)*
