@@ -7,9 +7,19 @@
 // the sandbox package folder to the parent package folder. A conflict with an
 // existing target file aborts with MOD-06 and the handler rolls back.
 
-/** Package declared by the first .java file under `dir`. */
+/** Package declared by the domain root entity, or by the first nested .java. */
 def String moduleChildDetectPackage(Path dir) {
     if (dir == null || !dir.toFile().isDirectory()) return null
+
+    File[] rootFiles = dir.toFile().listFiles()
+    if (rootFiles != null) {
+        for (File entry : rootFiles) {
+            if (entry.isFile() && entry.name.endsWith('.java')) {
+                def matcher = (entry.getText('UTF-8') =~ /(?m)^\s*package\s+([^;\s]+)\s*;/)
+                if (matcher.find()) return matcher.group(1)
+            }
+        }
+    }
 
     String found = null
     dir.toFile().eachFileRecurse { File entry ->

@@ -282,4 +282,4 @@ With multiple developers:
 
 ## Phase 8: Convergence
 
-- [ ] T022 Fix `moduleChildDetectPackage` in `src/main/resources/META-INF/archetype_post_generate_generators/generator-07-module-child-package-rewrite.groovy` to derive the old package from the domain root entity instead of the first nested `.java`, and add a config-class regression to `src/test/archetype-post-generate/DomainChildFlowTest.groovy` per FR-005/FR-006 (partial)
+- [X] T022 Fix `moduleChildDetectPackage` in `src/main/resources/META-INF/archetype_post_generate_generators/generator-07-module-child-package-rewrite.groovy` to derive the old package from the domain root entity instead of the first nested `.java`, and add a config-class regression to `src/test/archetype-post-generate/DomainChildFlowTest.groovy` per FR-005/FR-006 (partial)
