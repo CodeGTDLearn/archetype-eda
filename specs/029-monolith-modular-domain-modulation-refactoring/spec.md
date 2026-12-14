@@ -13,6 +13,7 @@
 ### Session 2026-12-14
 
 - Q: O contrato namespaced continua sendo copiado para o pai mesmo com a exclusão do conteúdo de `contracts/`? → A: Sim; o contrato é copiado por um passo próprio, e a exclusão de `contracts/` vale só para a cópia genérica.
+- Q: Quais são os nove padrões que a política de exclusões deve declarar? → A: Os nove do plano: `pom.xml`; `**/ApiStarter.java`; `src/test/resources/application.properties`; `src/test/resources/application.yml`; `src/test/resources/application.yaml`; `src/test/resources/banner.txt`; `src/test/resources/logback.xml`; `src/test/resources/logback-spring.xml`; `src/test/resources/contracts/**`.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -140,7 +141,16 @@ Como agente de código, quero que o procedimento empacotado verifique a nova reg
 - **FR-004**: A política MUST excluir os recursos de identidade do filho em `src/test/resources` e o conteúdo de `contracts/` da cópia genérica; o contrato namespaced MUST ser copiado por um passo próprio.
 - **FR-005**: A cópia MUST preservar a pasta `config/` do domínio, incluindo subpastas e testes.
 - **FR-006**: A cópia MUST manter os destinos existentes: domínio, testes Java, recursos de teste e contrato namespaced.
-- **FR-007**: A política MUST ter nove padrões declarados e MUST NOT conter `config/**`.
+- **FR-007**: A política MUST ter exatamente estes nove padrões e MUST NOT conter `config/**`:
+  - `pom.xml`;
+  - `**/ApiStarter.java`;
+  - `src/test/resources/application.properties`;
+  - `src/test/resources/application.yml`;
+  - `src/test/resources/application.yaml`;
+  - `src/test/resources/banner.txt`;
+  - `src/test/resources/logback.xml`;
+  - `src/test/resources/logback-spring.xml`;
+  - `src/test/resources/contracts/**`.
 - **FR-008**: O README MUST listar duas exclusões (`pom.xml` e `**/ApiStarter.java`) e registrar que o `config/` viaja com o domínio.
 - **FR-009**: O procedimento empacotado MUST declarar que o pai não recebe `pom.xml` nem `ApiStarter.java` e que o `config/` viaja com o domínio.
 - **FR-010**: Os testes MUST cobrir o `ApiStarter.java` fora do pai e o `config/` dentro do pai.
