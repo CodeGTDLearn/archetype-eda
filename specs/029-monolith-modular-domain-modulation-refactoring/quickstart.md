@@ -21,7 +21,7 @@ mvn -B test
 
 Esperado:
 
-- 47 de 47 suítes Groovy passam.
+- 46 de 46 suítes Groovy passam.
 - `BodyVariablesTest` confirma os nove padrões e a ausência de `config/**`.
 - `DomainChildFlowTest` confirma o `ApiStarter.java` fora e o `config/` dentro.
 - `ReadmeConsistencyTest` e os testes de contrato do procedimento passam.

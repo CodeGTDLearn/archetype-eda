@@ -88,7 +88,9 @@ src/main/resources/llm-maven-flags-inference/
 
 src/test/archetype-post-generate/
 ├── BodyVariablesTest.groovy
-└── DomainChildFlowTest.groovy
+├── DomainChildFlowTest.groovy
+├── ProcedureContractTest.groovy
+└── ReadmeConsistencyTest.groovy
 
 src/test/groovy/
 └── run-archetype-post-generate-tests.groovy

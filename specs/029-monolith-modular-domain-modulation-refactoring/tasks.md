@@ -127,7 +127,7 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 > **NOTE: Write this test FIRST; it must fail before the implementation tasks.**
 
-- [ ] T008 [US2] Update `src/test/archetype-post-generate/DomainChildFlowTest.groovy` to create `ApiStarter.java`, require `config/` and its tests, require `ApiStarter.java` absent, and keep the namespaced `contracts/<domínio>/contract.json` with the old `contracts/contract.json` path absent.
+- [ ] T008 [US2] Update `src/test/archetype-post-generate/DomainChildFlowTest.groovy` to create `ApiStarter.java` at the domain root and in a nested package, require `config/` and its tests, require both `ApiStarter.java` files absent, and keep the namespaced `contracts/<domínio>/contract.json` with the old `contracts/contract.json` path absent.
 
 ### Implementation for User Story 2
 
@@ -147,13 +147,13 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Independent Test**: Ler a seção do README e rodar `ReadmeConsistencyTest`.
 
-### Implementation for User Story 3
-
-- [ ] T014 [US3] Update the modulation section in `README.md` with the two exclusions, the "exclusões do filho" label and the `config/` note.
-
 ### Tests for User Story 3
 
 - [ ] T015 [US3] Add the README exclusion assertion to `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` and run it; confirm `**/ApiStarter.java`, no `config/**`, and the "exclusões do filho" label.
+
+### Implementation for User Story 3
+
+- [ ] T014 [US3] Update the modulation section in `README.md` with the two exclusions, the "exclusões do filho" label and the `config/` note.
 
 **Checkpoint**: README alinhado à nova regra.
 
@@ -165,13 +165,13 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Independent Test**: Ler a seção 4 do procedimento e rodar os testes de contrato do procedimento.
 
-### Implementation for User Story 4
-
-- [ ] T016 [US4] Update section 4 of `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`.
-
 ### Tests for User Story 4
 
 - [ ] T017 [US4] Add the procedure text assertion to `src/test/archetype-post-generate/ProcedureContractTest.groovy` and run `ProcedureContractTest` and `ContractRuleRenameContractTest`.
+
+### Implementation for User Story 4
+
+- [ ] T016 [US4] Update section 4 of `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`.
 
 **Checkpoint**: procedimento alinhado à nova regra.
 
@@ -181,7 +181,7 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Purpose**: Validação final e paridade com o CI.
 
-- [ ] T018 Run the full suite with `mvn -B test`.
+- [ ] T018 Run the full suite with `mvn -B test`, including `ModuleTypeDispatchTest`; confirm no regression in `moduleType`.
 - [ ] T019 Run `mvn -B clean install "-Darchetype.test.skip=true"` and `mvn -B clean integration-test` for CI parity.
 - [ ] T020 [P] Verify `specs/029-monolith-modular-domain-modulation-refactoring/quickstart.md` links to `spec.md`, `plan.md`, `data-model.md` and `contracts/domain-child-copy-policy.md`; confirm the nine patterns and the contract exception.
 - [ ] T021 [P] Review the diff and confirm only the planned files changed; no out-of-scope edits.
