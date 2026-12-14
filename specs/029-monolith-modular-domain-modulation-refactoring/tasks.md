@@ -277,3 +277,9 @@ With multiple developers:
 - Commit after each phase or logical group.
 - Stop at any checkpoint to validate the story independently.
 - Avoid vague tasks, same-file conflicts and cross-story dependencies that break independence.
+
+---
+
+## Phase 8: Convergence
+
+- [ ] T022 Fix `moduleChildDetectPackage` in `src/main/resources/META-INF/archetype_post_generate_generators/generator-07-module-child-package-rewrite.groovy` to derive the old package from the domain root entity instead of the first nested `.java`, and add a config-class regression to `src/test/archetype-post-generate/DomainChildFlowTest.groovy` per FR-005/FR-006 (partial)
