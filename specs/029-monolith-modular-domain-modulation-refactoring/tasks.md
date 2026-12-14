@@ -78,8 +78,8 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Purpose**: Confirmar o contexto da feature e a estrutura existente antes das mudanças.
 
-- [ ] T001 [P] Confirm the feature branch and the target directories in `src/main/resources/META-INF/` and `src/test/archetype-post-generate/`.
-- [ ] T002 [P] Confirm the design artifacts in `specs/029-monolith-modular-domain-modulation-refactoring/plan.md`, `spec.md`, `research.md`, `data-model.md`, `contracts/domain-child-copy-policy.md` and `quickstart.md`.
+- [X] T001 [P] Confirm the feature branch and the target directories in `src/main/resources/META-INF/` and `src/test/archetype-post-generate/`.
+- [X] T002 [P] Confirm the design artifacts in `specs/029-monolith-modular-domain-modulation-refactoring/plan.md`, `spec.md`, `research.md`, `data-model.md`, `contracts/domain-child-copy-policy.md` and `quickstart.md`.
 
 ---
 
@@ -89,8 +89,8 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **⚠️ CRITICAL**: Nenhuma fase de user story começa antes desta fase.
 
-- [ ] T003 [P] Run the baseline suite with `mvn -B test` via `src/test/groovy/run-archetype-post-generate-tests.groovy` and record the result.
-- [ ] T004 [P] Confirm the nine patterns and the copy targets in `specs/029-monolith-modular-domain-modulation-refactoring/data-model.md` and `specs/029-monolith-modular-domain-modulation-refactoring/contracts/domain-child-copy-policy.md`.
+- [X] T003 [P] Run the baseline suite with `mvn -B test` via `src/test/groovy/run-archetype-post-generate-tests.groovy` and record the result.
+- [X] T004 [P] Confirm the nine patterns and the copy targets in `specs/029-monolith-modular-domain-modulation-refactoring/data-model.md` and `specs/029-monolith-modular-domain-modulation-refactoring/contracts/domain-child-copy-policy.md`.
 
 **Checkpoint**: base verde e contrato conferido; as user stories podem começar.
 
@@ -106,12 +106,12 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 > **NOTE: Write this test FIRST; it must fail before T006.**
 
-- [ ] T005 [US1] Update `src/test/archetype-post-generate/BodyVariablesTest.groovy` to assert the exact nine patterns: `pom.xml`; `**/ApiStarter.java`; `src/test/resources/application.properties`; `src/test/resources/application.yml`; `src/test/resources/application.yaml`; `src/test/resources/banner.txt`; `src/test/resources/logback.xml`; `src/test/resources/logback-spring.xml`; `src/test/resources/contracts/**`; and no `config/**`.
+- [X] T005 [US1] Update `src/test/archetype-post-generate/BodyVariablesTest.groovy` to assert the exact nine patterns: `pom.xml`; `**/ApiStarter.java`; `src/test/resources/application.properties`; `src/test/resources/application.yml`; `src/test/resources/application.yaml`; `src/test/resources/banner.txt`; `src/test/resources/logback.xml`; `src/test/resources/logback-spring.xml`; `src/test/resources/contracts/**`; and no `config/**`.
 
 ### Implementation for User Story 1
 
-- [ ] T006 [US1] Update `src/main/resources/META-INF/archetype_post_generate_body/body-15-module-child-inclusions.groovy` with the nine patterns and the identity comment.
-- [ ] T007 [US1] Run `mvn -B test` and confirm `BodyVariablesTest.groovy` passes; no copy behavior changed.
+- [X] T006 [US1] Update `src/main/resources/META-INF/archetype_post_generate_body/body-15-module-child-inclusions.groovy` with the nine patterns and the identity comment.
+- [X] T007 [US1] Run `mvn -B test` and confirm `BodyVariablesTest.groovy` passes; no copy behavior changed.
 
 **Checkpoint**: política declarada e testada; a cópia continua igual.
 
@@ -127,15 +127,15 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 > **NOTE: Write this test FIRST; it must fail before the implementation tasks.**
 
-- [ ] T008 [US2] Update `src/test/archetype-post-generate/DomainChildFlowTest.groovy` to create `ApiStarter.java` at the domain root and in a nested package, require `config/` and its tests, require both `ApiStarter.java` files absent, and keep the namespaced `contracts/<domínio>/contract.json` with the old `contracts/contract.json` path absent.
+- [X] T008 [US2] Update `src/test/archetype-post-generate/DomainChildFlowTest.groovy` to create `ApiStarter.java` at the domain root and in a nested package, require `config/` and its tests, require both `ApiStarter.java` files absent, and keep the namespaced `contracts/<domínio>/contract.json` with the old `contracts/contract.json` path absent.
 
 ### Implementation for User Story 2
 
-- [ ] T009 [US2] Add the matcher helpers and update `moduleChildCopyDirectory` in `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-26-module-child-copy.groovy`.
-- [ ] T010 [US2] Update `moduleChildCopy` in `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-26-module-child-copy.groovy` to receive the policy and pass the matchers.
-- [ ] T011 [P] [US2] Update `src/main/resources/META-INF/archetype_post_generate_body/body-19-module-reserved-handlers.groovy` to pass `module_child_exclusions` to `moduleChildCopy`.
-- [ ] T012 [P] [US2] Update `src/main/resources/META-INF/archetype_post_generate_generators/generator-05-module-child-test-trees.groovy` to remove the hardcoded filters and use the matchers.
-- [ ] T013 [US2] Run `mvn -B test` and confirm `DomainChildFlowTest.groovy` passes, including the existing hash/lock/journal/rollback checks, with no suite regressions.
+- [X] T009 [US2] Add the matcher helpers and update `moduleChildCopyDirectory` in `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-26-module-child-copy.groovy`.
+- [X] T010 [US2] Update `moduleChildCopy` in `src/main/resources/META-INF/archetype_post_generate_snippets/snippet-26-module-child-copy.groovy` to receive the policy and pass the matchers.
+- [X] T011 [P] [US2] Update `src/main/resources/META-INF/archetype_post_generate_body/body-19-module-reserved-handlers.groovy` to pass `module_child_exclusions` to `moduleChildCopy`.
+- [X] T012 [P] [US2] Update `src/main/resources/META-INF/archetype_post_generate_generators/generator-05-module-child-test-trees.groovy` to remove the hardcoded filters and use the matchers.
+- [X] T013 [US2] Run `mvn -B test` and confirm `DomainChildFlowTest.groovy` passes, including the existing hash/lock/journal/rollback checks, with no suite regressions.
 
 **Checkpoint**: US1 e US2 funcionais; `ApiStarter.java` fora e `config/` dentro.
 
@@ -149,11 +149,11 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Tests for User Story 3
 
-- [ ] T015 [US3] Add the README exclusion assertion to `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` and run it; confirm `**/ApiStarter.java`, no `config/**`, and the "exclusões do filho" label.
+- [X] T015 [US3] Add the README exclusion assertion to `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` and run it; confirm `**/ApiStarter.java`, no `config/**`, and the "exclusões do filho" label.
 
 ### Implementation for User Story 3
 
-- [ ] T014 [US3] Update the modulation section in `README.md` with the two exclusions, the "exclusões do filho" label and the `config/` note.
+- [X] T014 [US3] Update the modulation section in `README.md` with the two exclusions, the "exclusões do filho" label and the `config/` note.
 
 **Checkpoint**: README alinhado à nova regra.
 
@@ -167,11 +167,11 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Tests for User Story 4
 
-- [ ] T017 [US4] Add the procedure text assertion to `src/test/archetype-post-generate/ProcedureContractTest.groovy` and run `ProcedureContractTest` and `ContractRuleRenameContractTest`.
+- [X] T017 [US4] Add the procedure text assertion to `src/test/archetype-post-generate/ProcedureContractTest.groovy` and run `ProcedureContractTest` and `ContractRuleRenameContractTest`.
 
 ### Implementation for User Story 4
 
-- [ ] T016 [US4] Update section 4 of `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`.
+- [X] T016 [US4] Update section 4 of `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`.
 
 **Checkpoint**: procedimento alinhado à nova regra.
 
@@ -181,10 +181,10 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Purpose**: Validação final e paridade com o CI.
 
-- [ ] T018 Run the full suite with `mvn -B test`, including `ModuleTypeDispatchTest`; confirm no regression in `moduleType`.
-- [ ] T019 Run `mvn -B clean install "-Darchetype.test.skip=true"` and `mvn -B clean integration-test` for CI parity.
-- [ ] T020 [P] Verify `specs/029-monolith-modular-domain-modulation-refactoring/quickstart.md` links to `spec.md`, `plan.md`, `data-model.md` and `contracts/domain-child-copy-policy.md`; confirm the nine patterns and the contract exception.
-- [ ] T021 [P] Review the diff and confirm only the planned files changed; no out-of-scope edits.
+- [X] T018 Run the full suite with `mvn -B test`, including `ModuleTypeDispatchTest`; confirm no regression in `moduleType`.
+- [X] T019 Run `mvn -B clean install "-Darchetype.test.skip=true"` and `mvn -B clean integration-test` for CI parity.
+- [X] T020 [P] Verify `specs/029-monolith-modular-domain-modulation-refactoring/quickstart.md` links to `spec.md`, `plan.md`, `data-model.md` and `contracts/domain-child-copy-policy.md`; confirm the nine patterns and the contract exception.
+- [X] T021 [P] Review the diff and confirm only the planned files changed; no out-of-scope edits.
 
 **Checkpoint**: suíte completa e paridade com o CI verdes; entrega pronta.
 

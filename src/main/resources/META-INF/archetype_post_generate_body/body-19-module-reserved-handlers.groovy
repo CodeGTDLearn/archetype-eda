@@ -40,7 +40,8 @@ if (module_flow == 'domain-child') {
                 module_child_parent,
                 module_child_sandbox_info,
                 module_child_domain_folder,
-                module_sandbox_journal_file)
+                module_sandbox_journal_file,
+                module_child_exclusions)
 
         moduleChildRewritePackages(
                 module_child_parent,
