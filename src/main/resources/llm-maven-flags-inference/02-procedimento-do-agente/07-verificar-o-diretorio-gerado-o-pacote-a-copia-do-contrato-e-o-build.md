@@ -84,5 +84,6 @@ mvn clean compile
 
 - `domain-root`: `mvn clean compile` dentro do modulo gerado.
 - `domain-child`: rode `mvn -q test-compile` no projeto pai. O contrato precisa existir em `src/test/resources/contracts/<dominio>/contract.json`.
-- O pai nao recebe `pom.xml`, `ApiStarter.java` nem `config/**` do filho.
+- O pai nao recebe `pom.xml` nem `ApiStarter.java` do filho.
+- O `config/` do dominio viaja com o dominio.
 - Se a compilacao falhar, reporte o comando e a saida; nao edite o codigo gerado.

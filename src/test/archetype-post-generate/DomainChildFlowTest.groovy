@@ -94,10 +94,20 @@ def fixture = { Map options = [:] ->
     File domain = new File(sandbox, "src/main/java/it/pkg/myentity")
     domain.mkdirs()
     new File(domain, "MyEntity.java").setText("package it.pkg.myentity;\npublic class MyEntity {}\n", "UTF-8")
+    new File(domain, "ApiStarter.java").setText("package it.pkg.myentity;\npublic class ApiStarter {}\n", "UTF-8")
+    File domainNested = new File(domain, "nested")
+    domainNested.mkdirs()
+    new File(domainNested, "ApiStarter.java").setText(
+            "package it.pkg.myentity.nested;\npublic class ApiStarter {}\n", "UTF-8")
     File domainConfig = new File(domain, "config/properties")
     domainConfig.mkdirs()
     new File(domainConfig, "ApplicationProperties.java").setText(
             "package it.pkg.myentity.config.properties;\nclass ApplicationProperties {}\n", "UTF-8")
+    File domainConfigSupport = new File(domain, "config/support")
+    domainConfigSupport.mkdirs()
+    new File(domainConfigSupport, "domain.properties").setText("domain=child\n", "UTF-8")
+    new File(domainConfigSupport, "DomainConfig.java").setText(
+            "package it.pkg.myentity.config.support;\nclass DomainConfig {}\n", "UTF-8")
 
     File testJava = new File(sandbox, "src/test/java/it/pkg/myentity")
     testJava.mkdirs()
@@ -107,6 +117,10 @@ def fixture = { Map options = [:] ->
     testJavaConfig.mkdirs()
     new File(testJavaConfig, "ApplicationPropertiesTest.java").setText(
             "package it.pkg.myentity.config;\nclass ApplicationPropertiesTest {}\n", "UTF-8")
+    File testJavaConfigSupport = new File(testJavaConfig, "support")
+    testJavaConfigSupport.mkdirs()
+    new File(testJavaConfigSupport, "DomainConfigTest.java").setText(
+            "package it.pkg.myentity.config.support;\nclass DomainConfigTest {}\n", "UTF-8")
 
     File testResources = new File(sandbox, "src/test/resources")
     testResources.mkdirs()
@@ -162,10 +176,22 @@ check("1.4.2 the contract package is rewritten",
                 .getText("UTF-8").contains('"package":"archetype.it.myentity"'.toString()))
 check("1.5 the old contract path is not used by the copy",
         !new File(happyParent, "src/test/resources/contracts/contract.json").exists())
-check("1.6 the child config classes are not copied",
-        !new File(happyParent, "src/main/java/archetype/it/myentity/config").exists())
-check("1.7 the child config tests are not copied",
-        !new File(happyParent, "src/test/java/archetype/it/myentity/config").exists())
+def copiedDomainConfig = new File(happyParent, "src/main/java/archetype/it/myentity/config/support/DomainConfig.java")
+def copiedDomainConfigTest = new File(happyParent, "src/test/java/archetype/it/myentity/config/support/DomainConfigTest.java")
+check("1.6 the child config files are copied",
+        new File(happyParent, "src/main/java/archetype/it/myentity/config/support/domain.properties").isFile())
+check("1.6.1 the child config class is copied and package-rewritten",
+        copiedDomainConfig.isFile() &&
+                copiedDomainConfig.getText("UTF-8").contains("package archetype.it.myentity.config.support;"))
+check("1.6.2 the child ApiStarter at the domain root is not copied",
+        !new File(happyParent, "src/main/java/archetype/it/myentity/ApiStarter.java").exists())
+check("1.6.3 the child ApiStarter in a nested package is not copied",
+        !new File(happyParent, "src/main/java/archetype/it/myentity/nested/ApiStarter.java").exists())
+check("1.7 the child config tests are copied",
+        new File(happyParent, "src/test/java/archetype/it/myentity/config/ApplicationPropertiesTest.java").isFile())
+check("1.7.1 the child config test in a subfolder is copied and package-rewritten",
+        copiedDomainConfigTest.isFile() &&
+                copiedDomainConfigTest.getText("UTF-8").contains("package archetype.it.myentity.config.support;"))
 check("1.8 the parent test-resource identity is preserved",
         new File(happyParent, "src/test/resources/application.properties")
                 .getText("UTF-8").contains("parent-app"))

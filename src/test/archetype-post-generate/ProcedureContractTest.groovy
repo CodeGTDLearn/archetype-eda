@@ -344,6 +344,13 @@ def distribution = categories.collect { String category ->
 check("1.25 the procedure distribution is 2 / 8 / 10 / 6 / 4: ${distribution}",
         distribution == [2, 8, 10, 6, 4])
 
+def verifyFile = new File(procedure, "02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md")
+String verifyText = verifyFile.getText("UTF-8")
+check("1.26 the domain-child verification no longer excludes config/**",
+        verifyText.contains("ApiStarter.java") &&
+                !verifyText.contains("config/**") &&
+                verifyText.contains("config/"))
+
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"
 if (failures > 0) throw new RuntimeException("${failures} CHECK(S) FAILED")

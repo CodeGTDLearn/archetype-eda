@@ -358,6 +358,10 @@ def inference = (inferenceStart >= 0 && inferenceEnd > inferenceStart)
         ? text.substring(inferenceStart, inferenceEnd) : ''
 check("3.8.7 the inference allowlist names entity_name and moduleType",
         inference.contains("`entity_name`") && inference.contains("`moduleType`"))
+check("3.8.8 the modulation section describes the child exclusions",
+        modulation.contains("**/ApiStarter.java") &&
+                !modulation.contains("config/**") &&
+                modulation.contains("exclusões do filho"))
 
 // ---------------------------------------------------------------------------
 // 3.9 App modulation umbrella: three types + the naming annex

@@ -3,9 +3,10 @@
 // SNIPPET-26-MODULE-CHILD-COPY.GROOVY ----------------------------------------
 // SELECTIVE COPY + HASH ------------------------------------------------------
 // Copies the domain tree, the two test trees and the contract to the parent.
-// `config/**` of the child NEVER travels: the parent keeps its own
-// configuration, and a copied config class (or its test) would not compile
-// against the parent. The content is preserved byte a byte and a SHA-256 hash
+// The declared exclusion policy is applied to every path relative to the
+// sandbox root: the child's build, starter, test-resource identity and generic
+// contract stay out; the domain `config/` is content and travels with it.
+// The content is preserved byte a byte and a SHA-256 hash
 // is checked between origin and destination for EVERY copied pair (domain,
 // test java, test resources and contract). Existing top directories abort with
 // MOD-04; existing target files abort with MOD-06. Every created path is
@@ -19,13 +20,20 @@ def void moduleChildEnsureDir(Path dir, Path journalFile) {
     moduleChildJournalAppend(journalFile, 'dir', dir.toString(), '-', 'created')
 }
 
-/** True when the relative path has a directory segment named `config`. */
-def boolean moduleChildHasConfigSegment(Path relative) {
-    if (relative == null) return false
-    for (int index = 0; index < relative.nameCount - 1; index++) {
-        if (relative.getName(index).toString() == 'config') return true
-    }
-    return false
+/** Compiles the declared exclusion patterns into Java glob matchers. */
+def List<java.nio.file.PathMatcher> moduleChildCompileExclusions(List<String> patterns) {
+    if (patterns == null) return []
+    def fileSystem = java.nio.file.FileSystems.getDefault()
+    return patterns.findAll { it != null && !it.toString().isEmpty() }
+            .collect { String pattern -> fileSystem.getPathMatcher('glob:' + pattern) }
+}
+
+/** True when the sandbox-relative path matches one of the declared patterns. */
+def boolean moduleChildIsExcluded(Path sandboxRoot, Path path,
+                                  List<java.nio.file.PathMatcher> matchers) {
+    if (sandboxRoot == null || path == null || matchers == null || matchers.isEmpty()) return false
+    Path relative = sandboxRoot.relativize(path)
+    return matchers.any { it.matches(relative) }
 }
 
 def void moduleChildCopyFile(Path source, Path target, Path journalFile, List<Map> pairs) {
@@ -41,14 +49,14 @@ def void moduleChildCopyFile(Path source, Path target, Path journalFile, List<Ma
     }
 }
 
-def int moduleChildCopyDirectory(Path sourceDir, Path targetDir, Path journalFile,
-                                 List<Map> pairs, boolean excludeConfig) {
+def int moduleChildCopyDirectory(Path sandboxRoot, Path sourceDir, Path targetDir, Path journalFile,
+                                 List<Map> pairs, List<java.nio.file.PathMatcher> matchers) {
     if (sourceDir == null || !sourceDir.toFile().isDirectory()) return 0
     int copied = 0
     sourceDir.toFile().eachFileRecurse { File entry ->
         if (entry.isFile()) {
+            if (moduleChildIsExcluded(sandboxRoot, entry.toPath(), matchers)) return
             Path relative = sourceDir.relativize(entry.toPath())
-            if (excludeConfig && moduleChildHasConfigSegment(relative)) return
             moduleChildCopyFile(entry.toPath(), targetDir.resolve(relative), journalFile, pairs)
             copied++
         }
@@ -88,11 +96,13 @@ def String moduleChildPairsHash(List<Map> pairs, String side) {
  * Copies the four inclusion targets and returns the data used by the report.
  * The contract is copied by generator-06 and the test trees by generator-05.
  */
-def Map moduleChildCopy(Map parent, Map sandboxInfo, String domainFolder, Path journalFile) {
+def Map moduleChildCopy(Map parent, Map sandboxInfo, String domainFolder, Path journalFile,
+                        List<String> exclusionPatterns) {
 
     Path parentRoot = parent.parentRoot
     Path sandbox = sandboxInfo.path
     Path domainSource = parent.domainTree
+    List<java.nio.file.PathMatcher> matchers = moduleChildCompileExclusions(exclusionPatterns)
 
     Path groupFolder = parentRoot.resolve('src').resolve('main').resolve('java')
     parent.groupId.split('\\.').each { String part -> groupFolder = groupFolder.resolve(part) }
@@ -105,8 +115,8 @@ def Map moduleChildCopy(Map parent, Map sandboxInfo, String domainFolder, Path j
     List<Map> copiedPairs = []
 
     int fileCount = 0
-    fileCount += moduleChildCopyDirectory(domainSource, domainTarget, journalFile, copiedPairs, true)
-    fileCount += moduleChildCopyTestTrees(sandbox, parentRoot, journalFile, copiedPairs)
+    fileCount += moduleChildCopyDirectory(sandbox, domainSource, domainTarget, journalFile, copiedPairs, matchers)
+    fileCount += moduleChildCopyTestTrees(sandbox, parentRoot, journalFile, copiedPairs, matchers)
 
     Map contract = moduleChildCopyContract(sandbox, parentRoot, domainFolder, journalFile, copiedPairs)
     fileCount += 1
