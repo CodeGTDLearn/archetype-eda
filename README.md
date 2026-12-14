@@ -11,20 +11,25 @@
   - <a href="#tecnologias-utilizadas-inferencia-agentica-com-ai">4) Inferência Agêntica com IA</a>
   - <a href="#tecnologias-utilizadas-testabilidade">5) Testabilidade</a>
 
+
 - <a href="#maven-archetype-system">Maven Archetype System 🏗️</a>
   - <a href="#maven-archetype-system-cores">1) Cores ⚛️</a>
     - <a href="#maven-archetype-system-cores-flags-maven-archetype-generate">1.1) Flags p/ 'maven:Archetype:Generate'</a>
     - <a href="#maven-archetype-system-cores-manejo-de-arquivos-groovy">1.2) Manejo de Arquivos c/ Groovy</a>
     - <a href="#maven-archetype-system-cores-testes-relativos-ao-archetype">1.3) Testes Relativos ao Archetype</a>
 
+
   - <a href="#maven-archetype-system-fluxo">2) Anatomia dos 3 slots</a>
 
+
   - <a href="#maven-archetype-system-velocity">3) Velocity📍</a>
+
 
 - <a href="#maven-coordinates">Maven Coordinates do Projeto 📍</a>
   - <a href="#maven-coordinates-configuration-project">1) Configuration Project 🔧</a>
   - <a href="#maven-coordinates-pom-xml">2) POM.xml 📝</a>
   - <a href="#maven-coordinates-folder-structure">3) Folder Structure 🗂️</a>
+
 
 - <a href="#mapa-das-linhas-do-tempo">Mapa das Linhas do Tempo</a>
   - <a href="#mapa-tempo-visao">Visão geral — o ciclo completo</a>
@@ -33,9 +38,11 @@
   - <a href="#mapa-tempo-pos">Pós-processamento</a>
   - <a href="#mapa-tempo-artefato">Artefato — instalação do archetype no M2</a>
 
+
 - <a href="#glossario">Glossário</a>
   - <a href="#glossario-conceitos">1) Conceitos que costumam confundir</a>
   - <a href="#glossario-termos">2) Termos</a>
+
 
 - <a href="#modulacao-da-aplicacao">Modulação da Aplicação</a>
   - <a href="#modulacao-da-aplicacao-modulacao-de-dominio">1) Modulação de Domínio</a>
@@ -50,6 +57,7 @@
     - <a href="#modularizacao-da-aplicacao-combinacoes-e-erros-comuns">4.6) Combinações e erros comuns</a>
     - <a href="#modularizacao-da-aplicacao-o-que-o-gerador-faz-com-esses-nomes">4.7) O que o gerador faz com esses nomes</a>
 
+  
 - <a href="#procedimento-para-especificacao-spec">Procedimento para Especificação/Spec</a>
   - <a href="#procedimento-para-especificacao-spec-como-usar-no-opencode-ou-no-github-spec-kit">Como usar no 'OpenCode' OU no 'GitHub Spec Kit'</a>
   - <a href="#exemplo-de-prompt-para-spec">Exemplo de Prompt para Spec</a>
@@ -71,17 +79,19 @@
     - <a href="#llm-maven-flags-inference-04-templates-de-contrato">04-templates-de-contrato</a>
     - <a href="#llm-maven-flags-inference-05-referencias-normativas-do-procedimento">05-referencias-normativas-do-procedimento</a>
 
+
 - <a href="#montagem-dos-arquivos-de-archetype">Montagem do Artefato (Build) 🏗️</a>
   - <a href="#montagem-dos-arquivos-de-archetype-archetype-metadata-xml">1) Archetype-Metadata.xml 🏗️</a>
   - <a href="#montagem-dos-arquivos-de-archetype-archetype-post-generate-groovy">2) Archetype-Post-Generate.groovy 🧬</a>
+
 
 - <a href="#instalacao">Instalação do Archetype no M2 📦</a>
   - <a href="#instalacao-pre-requisitos">Pré-requisitos</a>
   - <a href="#instalacao-instalar-e-publicar-este-archetype">Instalar e publicar este archetype</a>
 
+
 - <a href="#acrescentando-novas-flags">Acrescentando Novas Flags ao Catálogo ➕️</a>
   - <a href="#acrescentando-novas-flags-areas-alteradas-pela-adicao">1) Areas alteradas pela adição:</a>
-
   - <a href="#acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo">2) EXEMPLO PRATICO (na mao) - Flag c/ MANIPULACAO de Pasta e Arquivo:</a>
     - <a href="#acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-passo-1-criar-a-pasta-e-os-arquivos-dentro-do-archetype-resources">PASSO 1 - Criar a pasta e os arquivos dentro do ARCHETYPE-RESOURCES:</a>
     - <a href="#acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-passo-2-criar-a-property-property-38-enable-s3-storage-xml">PASSO 2 - Criar a property 'PROPERTY-38-ENABLE_S3_STORAGE.XML':</a>
@@ -97,6 +107,7 @@
 
   - <a href="#acrescentando-novas-flags-padronizacao">3) Padronização:</a>
 
+
 - <a href="#testabilidade">Testabilidade: Artefato × Módulo Gerado 🧪</a>
   - <a href="#testabilidade-onde-os-testes-vivem">1) ONDE OS TESTES VIVEM</a>
   - <a href="#testabilidade-o-que-cada-pasta-cobre">2) O QUE CADA PASTA COBRE</a>
@@ -105,11 +116,12 @@
   - <a href="#testabilidade-verify-groovy-o-hook-pos-build">4) verify.groovy — o hook pós-build 🔬</a>
   - <a href="#testabilidade-trabalhar-com-um-verify-groovy">5) TRABALHAR COM UM <code>verify.groovy</code></a>
   - <a href="#testabilidade-sanity-check-completo-1-comando">6) SANITY CHECK COMPLETO (1 prompt)</a>
-  - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios">7) PROMPTS P/ TESTE DE HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪</a>
+  - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios">7) PROMPTS PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪</a>
     - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-a-contrato-plano-3-atributos">7.1) Cenário A - contrato plano (4 atributos)</a>
     - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-b-array-enum-contrato-aninhado-filho-neto">7.2) Cenário B — array-enum + contrato aninhado (filho + neto)</a>
     - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-c-contrato-com-array-puro">7.3) Cenário C — contrato com array puro</a>
     - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-d-contrato-com-objeto-aninhado-filho-neto-bisneto">7.4) Cenário D — contrato com objeto aninhado puro (filho + neto + bisneto)</a>
+
 
 - <a href="#flags-do-mvn-archetype-generate">Flags do mvn archetype:generate 🤖</a>
   - <a href="#flags-do-mvn-archetype-generate-onde-cada-efeito-acontece">Onde cada efeito acontece</a>
@@ -122,19 +134,20 @@
   - <a href="#flags-do-mvn-archetype-generate-dominio">2. Domínio</a>
   - <a href="#flags-do-mvn-archetype-generate-servidor-http">3. Servidor HTTP</a>
   - <a href="#flags-do-mvn-archetype-generate-seguranca">4. Segurança</a>
-  - <a href="#flags-do-mvn-archetype-generate-containers">5. Containers</a>
-  - <a href="#flags-do-mvn-archetype-generate-repositorio-git">6. Repositório Git</a>
-  - <a href="#flags-do-mvn-archetype-generate-produtividade">7. Produtividade</a>
-  - <a href="#flags-do-mvn-archetype-generate-observabilidade">8. Observabilidade</a>
-  - <a href="#flags-do-mvn-archetype-generate-externalizacao-de-propriedades">9. Externalização de Propriedades</a>
-    - <a href="#flags-do-mvn-archetype-generate-externalizacao-de-propriedades-formato-do-arquivo">9.1 Formato do arquivo</a>
-    - <a href="#flags-do-mvn-archetype-generate-externalizacao-de-propriedades-sistema-de-binding">9.2 Sistema de binding</a>
-    - <a href="#flags-do-mvn-archetype-generate-externalizacao-de-propriedades-testes-do-binding">9.3 Testes do binding</a>
-  - <a href="#flags-do-mvn-archetype-generate-estrutura-de-testes">10. Estrutura de testes</a>
+  - <a href="#flags-do-mvn-archetype-generate-repositorio-git">5. Repositório Git</a>
+  - <a href="#flags-do-mvn-archetype-generate-produtividade">6. Produtividade</a>
+  - <a href="#flags-do-mvn-archetype-generate-observabilidade">7. Observabilidade</a>
+  - <a href="#flags-do-mvn-archetype-generate-externalizacao-de-propriedades">8. Externalização de Propriedades</a>
+    - <a href="#flags-do-mvn-archetype-generate-externalizacao-de-propriedades-formato-do-arquivo">8.1 Formato do arquivo</a>
+    - <a href="#flags-do-mvn-archetype-generate-externalizacao-de-propriedades-sistema-de-binding">8.2 Sistema de binding</a>
+    - <a href="#flags-do-mvn-archetype-generate-externalizacao-de-propriedades-testes-do-binding">8.3 Testes do binding</a>
+  - <a href="#flags-do-mvn-archetype-generate-estrutura-de-testes">9. Estrutura de testes</a>
   - <a href="#flags-do-mvn-archetype-generate-grafo-de-dependencias">Grafo de dependências</a>
+
 
 - <a href="#funcionalidades">Funcionalidades do Módulo Gerado 🛠️</a>
   - <a href="#funcionalidades-contratos-a-fonte-da-verdade-do-modulo-da-api">Contratos📜: a 'Fonte da Verdade' do Módulo da API</a>
+
 
 - <a href="#cronograma-do-projeto">Cronograma do Projeto 🏗️</a>
   - <a href="#cronograma-do-projeto-milestones">1) Milestones 📅</a>
@@ -178,10 +191,10 @@
 | Tecnologia | Versão | Por quê |
 |---|---|---|
 | **Apache Velocity** | (via plugin) | Motor de templates do `filtered="true"`: renderiza os placeholders `${...}` nos `archetype-resources/` durante a geração. |
-| **XML + XML Entities + XSLT** | - | O catálogo de flags é fragmentado (30 `property-*.xml` + 15 `fileset-*.xml` + DOCTYPE com 45 entities) e materializado por um XSLT identidade — evita um XML monolítico e mantém cada flag revisável isoladamente. |
+| **XML + XML Entities + XSLT** | - | O catálogo de flags é fragmentado (29 `property-*.xml` + 13 `fileset-*.xml` + DOCTYPE com 42 entities) e materializado por um XSLT identidade — evita um XML monolítico e mantém cada flag revisável isoladamente. |
 | **XML Maven Plugin** | 1.2.1 | Executa a transformação XSLT na fase `generate-resources`, gerando o `archetype-metadata.xml` final em `target/classes`. |
 
-**Árvore de templates:** **96 templates** em `src/main/resources/archetype-resources/` (contagem guardada por teste).
+**Árvore de templates:** **87 templates** em `src/main/resources/archetype-resources/` (contagem guardada por teste).
 
 <a id="tecnologias-utilizadas-scripts-e-automacao" name="tecnologias-utilizadas-scripts-e-automacao"></a>
 ### 3) Scripts e Automação <a href="#indice">↑ topo</a>
@@ -236,7 +249,7 @@
     * [src \ "MAIN" \ resources \ _META-INF_ \ _**"MAVEN"**_ \ ](src/main/resources/META-INF/maven)
     * 02 - Setores (**_FileSet_** + **_RequiredProperties_**):
       * **_Setor 01:_** [_FileSets_](src/main/resources/META-INF/maven/archetype_metadata_filesets)
-        * **Distribuicao atual:** **15 arquivos** `fileset-<NN>-<flag>[-parte].xml`, com **um `<fileSet>` por arquivo** (numerados `01` a `15`).
+        * **Distribuicao atual:** **13 arquivos** `fileset-<NN>-<flag>[-parte].xml`, com **um `<fileSet>` por arquivo** (numerados `01` a `13`).
         * **Packaged** Tag:
           * **Conceito:**
             - A tag `packaged` controla como os arquivos serao estruturados
@@ -328,7 +341,7 @@
         ```
 
       * **_Setor 02:_** [_RequiredProperty_](src/main/resources/META-INF/maven/archetype_metadata_required_properties)
-         * **Distribuicao atual:** **30 arquivos** `property-<NN>-<flag>.xml` (numerados `02` a `37`, com lacunas), **um por flag**.
+         * **Distribuicao atual:** **29 arquivos** `property-<NN>-<flag>.xml` (numerados `02` a `37`, com lacunas), **um por flag**.
          * Conceito:
            - Define propriedades que serao capturadas pelo **_SWITCHES -D_** do Maven CLI
          * Utilidade Pratica:
@@ -572,7 +585,7 @@
 │ 1. CATÁLOGO DE FLAGS                         │
 │    descrições das propriedades e filesets    │
 │    no archetype-metadata.xml                 │
-│    30 properties + 15 filesets + 45 entities │
+│    29 properties + 13 filesets + 42 entities │
 └──────────────────────┬───────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────┐
@@ -607,10 +620,10 @@
 ┌──────────────────────────────────────────────┐
 │ ENTRADAS DO COMPOSER                         │
 │                                              │
-│ body/ (15)       imports, paths, helpers     │
-│ variables/ (25)  flags                       │
-│ generators/ (4)  enums, POJOs, contrato      │
-│ snippets/ (20)   mantém/exclui/renomeia      │
+│ body/ (19)       imports, paths, helpers     │
+│ variables/ (22)  flags                       │
+│ generators/ (8)  enums, POJOs, contrato      │
+│ snippets/ (23)   mantém/exclui/renomeia      │
 └──────────────────────┬───────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────┐
@@ -650,9 +663,9 @@
 │    montado por xml-maven-plugin +            │
 │    archetype-metadata-identity.xsl           │
 │    a partir de:                              │
-│    archetype_metadata_filesets/ (18)         │
+│    archetype_metadata_filesets/ (13)         │
 │    archetype_metadata_required_properties/   │
-│    (35)                                      │
+│    (29)                                      │
 └──────────────────────┬───────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────┐
@@ -661,13 +674,13 @@
 │    montado por                               │
 │    ArchetypePostGenerateComposer.groovy      │
 │    a partir de:                              │
-│    body (15)                                 │
+│    body (19)                                 │
 │      (archetype_post_generate_body/)        │
-│    variables (25)                            │
+│    variables (22)                            │
 │      (archetype_post_generate_variables/)   │
-│    generators (4)                            │
+│    generators (8)                            │
 │      (archetype_post_generate_generators/)  │
-│    snippets (20)                             │
+│    snippets (23)                             │
 │      (archetype_post_generate_snippets/)    │
 └──────────────────────┬───────────────────────┘
                        ▼
@@ -682,7 +695,7 @@
 ┌──────────────────────────────────────────────┐
 │ 4. FIXTURES + verify.groovy                  │
 │    src/test/resources/projects/              │
-│    22 pastas                                 │
+│    24 pastas                                 │
 │    cada uma com:                             │
 │    archetype.properties, goal.txt,           │
 │    verify.groovy                             │
@@ -835,15 +848,15 @@
 - **Cenários**: E (raiz + filho + `mvn -q test` no pai) e F (cinco abortos) na seção de testabilidade.
 
 - **Contagens públicas**:
-  - 30 flags
-  - 45 entidades
-  - 74 fragmentos:
+  - 29 flags
+  - 42 entidades
+  - 72 fragmentos:
     - 19 `body/`
-    - 23 `variables/`
+    - 22 `variables/`
     - 8 `generators/`
-    - 24 `snippets/`
-  - 15 filesets
-  - 96 templates
+    - 23 `snippets/`
+  - 13 filesets
+  - 87 templates
   - 30 arquivos de procedimento.
 
 - **Exemplo de 'Menção/Invocação no Agente'**:
@@ -884,7 +897,6 @@
 - N entidades = N pacotes de domínio dentro do mesmo app.
 - Cada entidade é gerada com o mesmo Application Name; mudam apenas `entity_name` e `entity_package_name`.
 - O archetype gera um app por execução. A divisão em N bibliotecas (C1) ou N pacotes (C2) é decisão posterior.
-- Docker é opcional. O `container_name` atual é fixo/comentado e não entra nesta convenção.
 
 | Topologia | Apps | Módulos | Jars | É monolito modular? |
 |---|---|---|---|---|
@@ -1071,47 +1083,8 @@ Erros comuns:
 
 <a id="exemplo-de-prompt-para-spec" name="exemplo-de-prompt-para-spec"></a>
 #### Exemplo de Prompt p/ Spec <a href="#indice">↑ topo</a>
-
-```text
-# TAREFA: Gerar módulo com o Maven Archetype EDA
-
-0. PROCEDIMENTO:
-- Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no
-  repositório local, leia
-  llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
-  de dentro do JAR e siga-o antes de derivar.
-- Este spec pode ser executado fora da pasta do repositório do archetype.
-
-1. TIPO DE MÓDULO:
-[X] RAIZ
-[ ] SECUNDARIO
-
-2. APPLICATION NAME:
-petshop-feliz
-
-3. PACKAGE BASE (opcional, sem o nome da entidade):
-br.com.petshopfeliz
-
-4. USE-CASE:
-- Cadastro de veterinários do Pet Shop Feliz.
-- O cadastro coleta nome, CRM, especialidade, e-mail e se o veterinário está ativo.
-- O sistema expõe uma API REST na porta 8080.
-
-5. CONTRATO JSON do módulo:
-{
-  "entityName": "Veterinario",
-  "nome": "Ana Souza",
-  "crm": "CRMV-12345",
-  "especialidade": "Dermatologia",
-  "email": "ana@example.com",
-  "ativo": true,
-  
-  "api_port": 8080
-}
-
-6. PASTA DE DESTINO:
-C:\Temp\eda-sandbox
-```
+- Checar em:
+  - [7) PROMPTS PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪](#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios)
 
 * A ordem é normativa: 
   * Sequencia: 
@@ -1252,7 +1225,7 @@ Reúne as quatro referências normativas consultadas pelos prompts: A1 fixa o vo
 
 * **A pergunta:** 
   * o operador entrega um **use case** (texto) + um **contrato JSON**; 
-    * o `mvn archetype:generate` resolve **30 flags `-D`** a partir do catálogo.
+    * o `mvn archetype:generate` resolve **29 flags `-D`** a partir do catálogo.
       * Quem faz a ponte?
 * **A resposta:** 
   * o **agente**, seguindo os elementos (prompts + JSONs) empacotados dentro do JAR na pasta `llm-maven-flags-inference/`. 
@@ -1438,12 +1411,12 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 * **OBJETIVO**
   * Manter 1 arquivo final [ARCHETYPE-METADATA.XML](src/main/resources/META-INF/maven/archetype-metadata.xml) consumido pelo (`maven-archetype-plugin`),
-    mas organizado no source em modulos menores (**30 arquivos de propriedades + 15 de filesets**).
+    mas organizado no source em modulos menores (**29 arquivos de propriedades + 13 de filesets**).
 
 * **MECANISMO**
   * O XML "core" declara DOCTYPE com (`ENTITY property-<NN>-<flag> SYSTEM ".../property-<NN>-<flag>.xml"`) para cada snippet de propriedade
     e (`ENTITY fileset-<NN>-<flag> SYSTEM ".../fileset-<NN>-<flag>.xml"`) para cada snippet de fileset.
-  * O total e **45 entidades** (30 + 15).
+  * O total e **42 entidades** (29 + 13).
   * O corpo referencia as entities como (`&property-<NN>-<flag>;`) (em (`requiredProperties`)) e (`&fileset-<NN>-<flag>;`) (em (`fileSets`)).
   * Resultado: o arquivo-fonte continua sendo um unico XML valido, legivel, com (`&`) no lugar dos blocos.
 
@@ -1451,9 +1424,9 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 | # | Artefato | Local | Papel |
 |---|----------|-------|-------|
-| A1 | Catálogo de flags - `archetype_metadata_required_properties` | `src/main/resources/META-INF/maven/archetype_metadata_required_properties/` | 30 flags: `key`, `defaultValue`, `validationRegex`; descrição e `DEPENDS_ON` em comentário XML |
-| A2 | Filesets — `archetype_metadata_filesets` | `src/main/resources/META-INF/maven/archetype_metadata_filesets/` | 15 arquivos, um `<fileSet>` cada; mapeia `archetype-resources/` → árvore do projeto gerado |
-| A3 | Core do metadata (Catalogo Montado) | `src/main/resources/META-INF/maven/archetype-metadata.xml` | DOCTYPE com 45 entities (30 `property-<NN>-<flag>` + 15 `fileset-<NN>-<flag>`) |
+| A1 | Catálogo de flags - `archetype_metadata_required_properties` | `src/main/resources/META-INF/maven/archetype_metadata_required_properties/` | 29 flags: `key`, `defaultValue`, `validationRegex`; descrição e `DEPENDS_ON` em comentário XML |
+| A2 | Filesets — `archetype_metadata_filesets` | `src/main/resources/META-INF/maven/archetype_metadata_filesets/` | 13 arquivos, um `<fileSet>` cada; mapeia `archetype-resources/` → árvore do projeto gerado |
+| A3 | Core do metadata (Catalogo Montado) | `src/main/resources/META-INF/maven/archetype-metadata.xml` | DOCTYPE com 42 entities (29 `property-<NN>-<flag>` + 13 `fileset-<NN>-<flag>`) |
 | A4 | XSLT identidade | `src/main/resources/META-INF/maven/archetype-metadata-identity.xsl` | resolve as entities `SYSTEM` e materializa os blocos inline |
 
 * **PLUGIN** — [`xml-maven-plugin`](https://www.mojohaus.org/xml-maven-plugin/) 1.2.1
@@ -1472,11 +1445,11 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 * **LAYOUT FISICO**
   * [`archetype_metadata_required_properties/`](src/main/resources/META-INF/maven/archetype_metadata_required_properties)
-    => **30** (`property-<NN>-<flag>.xml`) (**1 por flag**, numerados `02` a `37`, com lacunas).
+    => **29** (`property-<NN>-<flag>.xml`) (**1 por flag**, numerados `02` a `37`, com lacunas).
   * [`archetype_metadata_filesets/`](src/main/resources/META-INF/maven/archetype_metadata_filesets)
-    => **15** (`fileset-<NN>-<flag>[-parte].xml`) (**1 `<fileSet>` por arquivo**, numerados `01` a `15`).
+    => **13** (`fileset-<NN>-<flag>[-parte].xml`) (**1 `<fileSet>` por arquivo**, numerados `01` a `13`).
   * [`archetype-metadata-identity.xsl`](src/main/resources/META-INF/maven/archetype-metadata-identity.xsl) => folha de estilo XSLT.
-  * [`archetype-metadata.xml`](src/main/resources/META-INF/maven/archetype-metadata.xml) => core (DOCTYPE com 45 entidades + (`&property-<NN>-<flag>;`)/(`&fileset-<NN>-<flag>;`)).
+  * [`archetype-metadata.xml`](src/main/resources/META-INF/maven/archetype-metadata.xml) => core (DOCTYPE com 42 entidades + (`&property-<NN>-<flag>;`)/(`&fileset-<NN>-<flag>;`)).
 
 * **FLUXO BUILD**
   * source (`archetype-metadata.xml`) (com (`&entity;`))
@@ -1491,19 +1464,19 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 * **OBJETIVO**
   * Manter 1 arquivo final gerado em (`target/classes/META-INF/archetype-post-generate.groovy`) e consumido pelo (`maven-archetype-plugin`)
     durante o pos-processamento do projeto gerado,
-    mas organizado no source em modulos menores (19 arquivos de (`body/`) + 23 de (`variables/`) + 8 de (`generators/`) + 24 de (`snippets/`)).
+    mas organizado no source em modulos menores (19 arquivos de (`body/`) + 22 de (`variables/`) + 8 de (`generators/`) + 23 de (`snippets/`)).
 
 * **MECANISMO**
   * O arquivo final **nao existe como fonte unica** — ele e remontado a cada build a partir de 4 diretorios.
   * A [`List<String> SECTIONS`](src/main/groovy/ArchetypePostGenerateComposer.groovy) no topo do compositor e a **fonte unica da verdade da ordem**.
-  * Resultado: o source continua sendo uma colecao de 74 arquivos `.groovy` granulares, e o arquivo final e remontado sob demanda.
+  * Resultado: o source continua sendo uma colecao de 72 arquivos `.groovy` granulares, e o arquivo final e remontado sob demanda.
   * Visibilidade: (`target/`) esta no (`.gitignore`) e o IDE normalmente o exclui — o arquivo **nao aparece** na arvore do projeto. Use `mvn clean process-resources` e abra (`target/classes/META-INF/archetype-post-generate.groovy`), ou `Ctrl+Shift+N` no IntelliJ.
 
 * **ARTEFATOS A5–A6:**
 
 | # | Artefato | Local | Papel |
 |---|----------|-------|-------|
-| A5 | Pós-processador - `body/` + `variables/` + `generators/` + `snippets/` | `src/main/resources/META-INF/archetype_post_generate_{body,variables,generators,snippets}/` | 74 fragmentos Groovy (19 `body/` + 23 `variables/` + 8 `generators/` + 24 `snippets/`) |
+| A5 | Pós-processador - `body/` + `variables/` + `generators/` + `snippets/` | `src/main/resources/META-INF/archetype_post_generate_{body,variables,generators,snippets}/` | 72 fragmentos Groovy (19 `body/` + 22 `variables/` + 8 `generators/` + 23 `snippets/`) |
 | A6 | pós-processador montado | `src/main/groovy/ArchetypePostGenerateComposer.groovy` | remonta A5 em 1 arquivo: ordem canônica + consolidação de imports |
 
 * **PLUGIN** — [`groovy-maven-plugin`](https://groovy.github.io/gmaven/) 2.1.1
@@ -1668,7 +1641,7 @@ mvn clean install
     * Ela traz **2 arquivos** e **1 pasta**:
       + `src/main/resources/config/s3-storage.properties` (arquivo)
       + `src/main/java/.../config/StorageProperties.java` (arquivo)
-      + pasta `docker/minio/` com `docker-compose.yml` (pasta)
+      + pasta `src/main/resources/s3/` com `s3-bucket.properties` (pasta)
 
   * **Total de arquivos tocados:** 9 CRIADOS + 3 EDITADOS (em 2 arquivos existentes)
 
@@ -1681,14 +1654,13 @@ mvn clean install
 ```bash
 src/main/resources/archetype-resources/
 ├── src/main/resources/               <- JA EXISTE
-│   └── config/                       <- CRIAR
-│       └── s3-storage.properties     <- CRIAR
+│   ├── config/                       <- CRIAR
+│   │   └── s3-storage.properties     <- CRIAR
+│   └── s3/                           <- CRIAR
+│       └── s3-bucket.properties      <- CRIAR
 ├── src/main/java/                    <- JA EXISTE
 │   └── config/
 │       └── StorageProperties.java    <- CRIAR
-└── docker/                           <- JA EXISTE
-    └── minio/                        <- CRIAR
-        └── docker-compose.yml        <- CRIAR
 ```
 
   * Conteudo de `src/main/resources/config/s3-storage.properties`:
@@ -1716,13 +1688,10 @@ public class StorageProperties {
 ```
     - OBS: aqui o `${package}` **FUNCIONA**, porque o arquivo passa pelo Velocity.
 
-  * Conteudo de `docker/minio/docker-compose.yml`:
-```yaml
-services:
-  minio:
-    image: minio/minio:latest
-    ports:
-      - "9000:9000"
+  * Conteudo de `src/main/resources/s3/s3-bucket.properties`:
+```properties
+storage.bucket=app-uploads
+storage.endpoint=http://localhost:9000
 ```
 
 ---
@@ -1733,7 +1702,7 @@ services:
   * Local: [_archetype_metadata_required_properties_](src/main/resources/META-INF/maven/archetype_metadata_required_properties/)
   * Nome do arquivo: `property-38-enable_s3_storage.xml`
   * Convencao: `property-<NN>-<flag>.xml`, com **um arquivo por flag**.
-    * `NN` = proximo numero livre na ordem canonica. O catalogo atual tem **30 arquivos** (`02` a `37`), entao esta flag seria a **`38`**.
+    * `NN` = proximo numero livre na ordem canonica. O catalogo atual tem **29 arquivos** (`02` a `37`), entao esta flag seria a **`38`**.
   * Conteudo completo (FORMATO OBRIGATORIO):
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1782,17 +1751,17 @@ services:
 
   * Local: [_archetype_metadata_filesets_](src/main/resources/META-INF/maven/archetype_metadata_filesets)
   * Convencao: `fileset-<NN>-<flag>[-parte].xml`.
-    * `NN` = posicao na ordem canonica dos `<fileSet>` (hoje `01` a `15`); o proximo numero livre seria **`16`**.
+    * `NN` = posicao na ordem canonica dos `<fileSet>` (hoje `01` a `13`); o proximo numero livre seria **`14`**.
       - O `NN` e a **ordem** do `<fileSet>` no bloco `<fileSets>` — e o que torna a ordem visivel no nome do arquivo.
       - Escala **propria** dos filesets: nao reaproveita o `NN` das properties (8 filesets `base-*` nao tem flag, e uma flag pode ter varios filesets).
     * **Um arquivo = um `<fileSet>`**.
     * Quando a mesma flag precisa de varios `<fileSet>`, use um sufixo descritivo
-      (`-config`, `-docker-minio`, `-src-main-java-config`, ...).
+      (`-config`, `-s3`, `-src-main-java-config`, ...).
   * Como a flag traz **2 arquivos e 1 pasta**, crie **3 arquivos**:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-16-ENABLE_S3_STORAGE-CONFIG.XML ___________________ -->
+<!-- FILESET-14-ENABLE_S3_STORAGE-CONFIG.XML ___________________ -->
 <!-- S3 / MINIO SUPPORT - CONFIG -->
 <fileSet filtered="true" encoding="UTF-8">
     <directory>src/main/resources/config</directory>
@@ -1804,7 +1773,7 @@ services:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-17-ENABLE_S3_STORAGE-SRC-MAIN-JAVA-CONFIG.XML _____ -->
+<!-- FILESET-15-ENABLE_S3_STORAGE-SRC-MAIN-JAVA-CONFIG.XML _____ -->
 <!-- S3 / MINIO SUPPORT - JAVA CONFIG -->
 <fileSet filtered="true" encoding="UTF-8">
     <directory>src/main/java/config</directory>
@@ -1816,12 +1785,12 @@ services:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-18-ENABLE_S3_STORAGE-DOCKER-MINIO.XML ____________ -->
-<!-- S3 / MINIO SUPPORT - DOCKER -->
+<!-- FILESET-16-ENABLE_S3_STORAGE-S3.XML ______________________ -->
+<!-- S3 / MINIO SUPPORT - S3 -->
 <fileSet filtered="true" encoding="UTF-8">
-    <directory>docker/minio</directory>
+    <directory>src/main/resources/s3</directory>
     <includes>
-        <include>**/*.*</include>
+        <include>**/*.properties</include>
     </includes>
 </fileSet>
 ```
@@ -1836,12 +1805,12 @@ services:
   * No mesmo arquivo do Passo 3, faca **tres** edicoes no `<fileSets>`
     (uma referencia para cada arquivo criado no Passo 4):
 ```xml
-        &fileset-16-enable_s3_storage-config;
-        &fileset-17-enable_s3_storage-src-main-java-config;
-        &fileset-18-enable_s3_storage-docker-minio;
+        &fileset-14-enable_s3_storage-config;
+        &fileset-15-enable_s3_storage-src-main-java-config;
+        &fileset-16-enable_s3_storage-s3;
 ```
     - A ordem das referencias deve ser a mesma das entidades no `<!DOCTYPE>`.
-    - A ordem e a **ordem numerica** (`16`, `17`, `18`) — o `NN` do nome do arquivo e a posicao no bloco.
+    - A ordem e a **ordem numerica** (`14`, `15`, `16`) — o `NN` do nome do arquivo e a posicao no bloco.
 
 ---
 
@@ -1850,7 +1819,7 @@ services:
 
   * Local: [_archetype_post_generate_variables_](src/main/resources/META-INF/archetype_post_generate_variables)
   * Nome do arquivo: `variables-NN-s3-storage.groovy` (`NN` = proximo numero livre)
-    * Os `variables/` usam hoje `04`–`36` **com lacunas**: livres = `01`, `02`, `03`, `11`, `15`, `16`, `21`, `24`–`32`, `35`.
+    * Os `variables/` usam hoje `04`–`36` **com lacunas**: livres = `01`, `02`, `03`, `11`, `12`, `15`, `16`, `21`, `24`–`32`, `35`.
   * Objetivo: "ler" a flag e storing em uma variavel Groovy:
 ```groovy
 // -----------------------------------------------------------------------------// VARIABLES-NN-S3-STORAGE.GROOVY -----------------------------------------------
@@ -1902,13 +1871,13 @@ if (keep_s3_storage == 'false') {
 // SNIPPET-NN-S3-STORAGE.GROOVY -------------------------------------------------
 if (keep_s3_storage == 'false') {
 
-    Path minioFolder =
+    Path s3Folder =
             Paths.get(request.outputDirectory,
                     request.artifactId,
-                    'docker', 'minio')
+                    'src', 'main', 'resources', 's3')
 
-    log_text += "\nFOLDER_MINIO:\n $minioFolder\n"
-    deleteFolder(minioFolder.toFile())
+    log_text += "\nFOLDER_S3:\n $s3Folder\n"
+    deleteFolder(s3Folder.toFile())
 }
 ```
     - **REGRA IMPORTANTE:** `import` **nao** e declarado no snippet. O compositor remove `import`/`//import` de todos os fragmentos e usa o preludio `archetype_post_generate_body/body-01-imports.groovy`, onde `Path`, `Paths` e `Files` ja estao ativos.
@@ -1956,7 +1925,7 @@ mvn archetype:generate \
   -DarchetypeVersion=0.0.1-SNAPSHOT \
   -Denable_s3_storage=true
 ```
-    - Se aparecer a pasta `docker/minio/` e o `StorageProperties.java` -> FUNCIONOU.
+    - Se aparecer a pasta `src/main/resources/s3/` e o `StorageProperties.java` -> FUNCIONOU.
 
   * Testar a geracao (flag DESLIGADA):
 ```bash
@@ -1977,12 +1946,12 @@ mvn archetype:generate \
 |----|---------|------|
 | 01 | `archetype-resources/src/main/resources/config/s3-storage.properties` | CRIAR |
 | 02 | `archetype-resources/src/main/java/config/StorageProperties.java` | CRIAR |
-| 03 | `archetype-resources/docker/minio/docker-compose.yml` | CRIAR |
+| 03 | `archetype-resources/src/main/resources/s3/s3-bucket.properties` | CRIAR |
 | 04 | `archetype_metadata_required_properties/property-38-enable_s3_storage.xml` | CRIAR |
 | 05 | `archetype-metadata.xml` | **EDITAR** (2 pontos: DOCTYPE + requiredProperties) |
-| 06 | `archetype_metadata_filesets/fileset-16-enable_s3_storage-config.xml` | CRIAR |
-| 07 | `archetype_metadata_filesets/fileset-17-enable_s3_storage-src-main-java-config.xml` | CRIAR |
-| 08 | `archetype_metadata_filesets/fileset-18-enable_s3_storage-docker-minio.xml` | CRIAR |
+| 06 | `archetype_metadata_filesets/fileset-14-enable_s3_storage-config.xml` | CRIAR |
+| 07 | `archetype_metadata_filesets/fileset-15-enable_s3_storage-src-main-java-config.xml` | CRIAR |
+| 08 | `archetype_metadata_filesets/fileset-16-enable_s3_storage-s3.xml` | CRIAR |
 | 09 | `archetype-metadata.xml` | **EDITAR** (1 ponto: fileSets, com 3 referencias) |
 | 10 | `archetype_post_generate_variables/variables-NN-s3-storage.groovy` | CRIAR |
 | 11 | `archetype_post_generate_snippets/snippet-NN-s3-storage.groovy` | CRIAR |
@@ -2005,28 +1974,28 @@ mvn archetype:generate \
 <a id="acrescentando-novas-flags-padronizacao" name="acrescentando-novas-flags-padronizacao"></a>
 ### 3) Padronização: <a href="#indice">↑ topo</a>
 
-  * **FORMATO OBRIGATORIO** _(o mesmo dos 30 arquivos existentes)_:
+  * **FORMATO OBRIGATORIO** _(o mesmo dos 29 arquivos existentes)_:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- PROPERTY-12-ENABLE_DOCKER_SUPPORT.XML _____________________________ -->
-<!-- FLAG: enable_docker_support -->
-<!--   DESCRIPTION : Habilita o suporte a Docker (Dockerfile + docker-compose) no projeto gerado. -->
-<!--   PROMPT      : Enable Docker Support -->
+<!-- PROPERTY-36-ENABLE_FOLDER_SRC_TEST_JAVA.XML _______________ -->
+<!-- FLAG: enable_folder_src_test_java -->
+<!--   DESCRIPTION : Habilita a geracao da pasta src/test/java (esqueleto de testes). -->
+<!--   PROMPT      : Enable 'Folder src/test/java' -->
 <!--   TYPE        : boolean -->
 <!--   DEFAULT     : false -->
 <!--   DOMAIN      : true | false -->
 <!--   DEPENDS_ON  : nao aplicavel -->
 <!--   VALIDATION  : ^(true|false)$ -->
-<requiredProperty key="enable_docker_support">
+<requiredProperty key="enable_folder_src_test_java">
     <defaultValue>false</defaultValue>
     <validationRegex>^(true|false)$</validationRegex>
 </requiredProperty>
 ```
     - **NOMENCLATURA:** `property-<NN>-<flag>.xml` — **um arquivo por flag**.
-      + `NN` = posicao na ordem canonica (`02` a `37`); o proximo numero livre seria `38`.
+      + `NN` = posicao na ordem canonica (`02` a `37`, com lacunas; o catalogo tem 29 arquivos).
       + O trecho `<flag>` deve ser **identico** ao `<requiredProperty key="...">`.
     - **REGRA CRITICA**: o `<defaultValue>` **NUNCA** pode ser vazio.
-    - **REGRA DE INDENTACAO**: **4 ESPACOS** _(nao 8)_. Veja os 30 arquivos
+    - **REGRA DE INDENTACAO**: **4 ESPACOS** _(nao 8)_. Veja os 29 arquivos
       existentes em [_archetype_metadata_required_properties_](src/main/resources/META-INF/maven/archetype_metadata_required_properties/)
       como referencia canonica.
 
@@ -2043,12 +2012,12 @@ mvn archetype:generate \
     * apos o `NN`, o nome exato da _'SWITCH -D'_ criada
     * um sufixo descritivo quando a flag tiver **mais de um** `<fileSet>`
     * Exemplos:
-      * fileset-01-enable_docker_support.xml
-      * fileset-09-base-src-main-resources-application.xml
+      * fileset-11-enable_folder_src_test_java-src-test-java.xml
+      * fileset-08-base-src-main-resources-application.xml
       * 
-      * fileset-14-enable_folder_src_test_java-src-test-resources.xml
+      * fileset-12-enable_folder_src_test_java-src-test-resources.xml
 
-  * **FORMATO DO ARQUIVO** _(o mesmo dos 15 arquivos de filesets existentes)_:
+  * **FORMATO DO ARQUIVO** _(o mesmo dos 13 arquivos de filesets existentes)_:
     * **linha 1**: `<?xml version="1.0" encoding="UTF-8"?>`
     * **linha 2**: o comentario de identificacao — `<!-- FILESET-<NN>-<FLAG>.XML ______ -->`
       (1 espaco apos `<!--` e 1 antes do run de `_`, como nas properties)
@@ -2061,27 +2030,26 @@ mvn archetype:generate \
       diferenciando pelo sufixo (ex.: `-src-test-resources`, `-src-test-java`).
 
   * **REGRA DE INDENTACAO**: **4 ESPACOS** para os filhos do `<fileSet>`; `<fileSet>` na coluna 1
-    * Veja os 15 arquivos existentes em [_archetype_metadata_filesets_](src/main/resources/META-INF/maven/archetype_metadata_filesets)
+    * Veja os 13 arquivos existentes em [_archetype_metadata_filesets_](src/main/resources/META-INF/maven/archetype_metadata_filesets)
     * como referencia canonica.
 
-  * EXEMPLO 01 - **_'fileSet' de "PASTA"_** criado no arquivo 'fileset-01-enable_docker_support.xml':
+  * EXEMPLO 01 - **_'fileSet' de "PASTA"_** criado no arquivo 'fileset-11-enable_folder_src_test_java-src-test-java.xml':
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-01-ENABLE_DOCKER_SUPPORT.XML __________________________________ -->
-<!-- DOCKER SUPPORT -->
+<!-- FILESET-11-ENABLE_FOLDER_SRC_TEST_JAVA-SRC_TEST_JAVA.XML -->
+<!-- SRC\TEST\JAVA -->
 <fileSet filtered="true" encoding="UTF-8">
-    <directory>docker</directory>
+    <directory>src/test/java</directory>
     <includes>
-        <include>**/*compose*.yml</include>
-        <include>**/*Dockerfile*</include>
+        <include>**/*.java</include>
     </includes>
 </fileSet>
 ```
 
-* EXEMPLO 02 - **_'fileSet' de "ARQUIVOS"_** criado no arquivo 'fileset-09-base-src-main-resources-application.xml':
+* EXEMPLO 02 - **_'fileSet' de "ARQUIVOS"_** criado no arquivo 'fileset-08-base-src-main-resources-application.xml':
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-09-BASE-SRC-MAIN-RESOURCES-APPLICATION.XML _____________ -->
+<!-- FILESET-08-BASE-SRC-MAIN-RESOURCES-APPLICATION.XML _____________ -->
 <!-- SRC\MAIN\RESOURCES FILES -->
 <fileSet filtered="true" encoding="UTF-8">
     <directory>src/main/resources</directory>
@@ -2093,10 +2061,10 @@ mvn archetype:generate \
 </fileSet>
 ```
 
-* EXEMPLO 03 - **_'fileSet' de "ARQUIVOS/PROPERTIES"_** criado no arquivo 'fileset-15-enable_folder_src_test_java-src-test-resources-properties.xml':
+* EXEMPLO 03 - **_'fileSet' de "ARQUIVOS/PROPERTIES"_** criado no arquivo 'fileset-13-enable_folder_src_test_java-src-test-resources-properties.xml':
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-15-ENABLE_FOLDER_SRC_TEST_JAVA-SRC_TEST_RESOURCES_PROPERTIES.XML  -->
+<!-- FILESET-13-ENABLE_FOLDER_SRC_TEST_JAVA-SRC_TEST_RESOURCES_PROPERTIES.XML  -->
 <!-- SRC\TEST\RESOURCES\PROPERTIES -->
 <fileSet filtered="true" encoding="UTF-8">
     <directory>src/test/resources/properties</directory>
@@ -2122,19 +2090,19 @@ mvn archetype:generate \
     * **'variables-NN-'**(PLURAL) como prefixo (`NN` = proximo numero livre)
     * apos o prefixo, um texto semelhante ao _'SWITCH -D'_ criado
     * Exemplo:
-      * variables-NN-docker.groovy
+      * variables-36-enable_folder_src_test_java.groovy
 
   * _Dentro deste 'arquivo.GROOVY'_, a 'property' tera **nome semelhante** ao da _'SWITCH -D'_
 
   * EXEMPLO:
 
 ```groovy
-// -----------------------------------------------------------------------------// VARIABLES-NN-DOCKER.GROOVY ---------------------------------------------------
-def keep_docker_support = "${properties?.enable_docker_support}"
+// -----------------------------------------------------------------------------// VARIABLES-36-ENABLE_FOLDER_SRC_TEST_JAVA.GROOVY -----------------------------------------------
+def enable_folder_src_test_java = "${properties?.enable_folder_src_test_java}"
 ```
   * **CONVENCAO** _(nao obrigatoria)_: o nome da variavel costuma ser
     `keep_` + nome da flag, em `snake_case`.
-    + `enable_docker_support` -> `keep_docker_support`
+    + `enable_folder_src_test_java` -> `enable_folder_src_test_java`
     + `enable_git_support` -> `keep_git_support`
 
   7. Crie uma **pos generate _'SNIPPET 'GROOVY' P/ MANIPULACAO'_** do 'arquivo/pasta' (se necessario)
@@ -2145,12 +2113,12 @@ def keep_docker_support = "${properties?.enable_docker_support}"
     * **'snippet-NN-'** como prefixo (`NN` = proximo numero livre)
     * apos o prefixo, um texto semelhante ao _'SWITCH -D'_ criado
     * Exemplo:
-      * snippet-NN-docker.groovy
+      * snippet-19-enable_folder_src_test_java.groovy
 
   * _Os imports_ não são declarados no fragmento: o compositor remove `import`/`//import` de todos os fragmentos e usa o prelúdio `archetype_post_generate_body/body-01-imports.groovy`. Se precisar de um import novo, adicione-o lá como `//import ...`.
   * Se o fragmento **GERA fontes Java**, use `generator-NN-<flag>.groovy` em `archetype_post_generate_generators/` (mesmas regras de marcador e `NN`).
 
-  * EXEMPLO de remocao de **_"FILE"_**:
+  * EXEMPLO de remocao de **_"FOLDER"_**:
 ```groovy
 
 // -----------------------------------------------------------------------------
@@ -2160,17 +2128,15 @@ def keep_docker_support = "${properties?.enable_docker_support}"
 
 
 
-// SNIPPET-NN-DOCKER.GROOVY --------------------------------------------------------
-if (keep_docker_support == 'false') {
+// SNIPPET-19-ENABLE_FOLDER_SRC_TEST_JAVA.GROOVY -------------------------------
+if (enable_folder_src_test_java == 'false') {
 
-    Path dockerPath =
-            Paths.get(request.outputDirectory,
-                    request.artifactId,
-                    'docker')
+    log_text += "\nFOLDER_SRC_TEST_JAVA:\n $srcTestJava\n"
+    deleteFolder(srcTestJava.toFile())
 
-    log_text += "\nFOLDER_DOCKER:\n $dockerPath\n"
 
-    deleteFolder(dockerPath.toFile())
+    log_text += "\nFOLDER_SRC_TEST_RESOURCES:\n $srcTestResources\n"
+    deleteFolder(srcTestResources.toFile())
 }
 ```
 
@@ -2237,7 +2203,7 @@ if (keep_binding_properties == 'false') {
 ### 2) O QUE CADA PASTA COBRE <a href="#indice">↑ topo</a>
 
   * **`src/test/archetype-post-generate/`** — é plana, sem subpastas; agrupada por assunto:
-    * **Pós-processador** — helpers de arquivo/pasta, variáveis, geradores (enums, POJOs aninhados) e todos os snippets (binding, docker, git, contrato, filetype).
+    * **Pós-processador** - helpers de arquivo/pasta, variáveis, geradores (enums, POJOs aninhados) e todos os snippets (binding, git, contrato, filetype).
     * **Lado Maven** — fragmentos do catálogo, catálogo montado, filesets × templates, wiring do build (3 slots, `llm-maven-flags-inference/` no JAR).
     * **Templates Velocity** — flags declaradas, guards `#if` vivos, `<include>`/imports resolvidos, paridade `.properties` × `.yml`.
     * **Procedimento e cobertura** — o `llm-maven-flags-inference/` empacotado e o gate que amarra suítes ↔ arquivos ↔ runner.
@@ -2376,7 +2342,7 @@ if (keep_binding_properties == 'false') {
     ```
 
 <a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios" name="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios"></a>
-### 7) PROMPTS P/ TESTE DE HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪 <a href="#indice">↑ topo</a>
+### 7) PROMPTS PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪 <a href="#indice">↑ topo</a>
 
   * Estes prompts **simulam o spec** que o operador entrega:
     * tipo de módulo, application name, package base, use case, contrato JSON e pasta de destino;
@@ -2394,20 +2360,19 @@ if (keep_binding_properties == 'false') {
 # TAREFA: Gerar módulo com o Maven Archetype EDA
 
 0. PROCEDIMENTO:
-- Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no
-  repositório local, leia
-  llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
+- Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no repositório local, 
+- leia llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
-1. TIPO DE MÓDULO:
+1. TIPO DE MÓDULO (Dominio Simples):
 [X] RAIZ
 [ ] SECUNDARIO
 
 2. APPLICATION NAME:
 loja-virtual
 
-3. PACKAGE BASE (opcional, sem o nome da entidade):
+3. PACKAGE BASE (Obrigatorio - aceita somente underline):
 br.com.loja
 
 4. USE-CASE:
@@ -2431,10 +2396,10 @@ C:\Temp\eda-005-destino-a
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
 - Depois de gerar, rode "mvn clean compile" na pasta do projeto gerado.
-- Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente:
-  "idea64 <pasta_do_projeto_gerado>".
-- O projeto gerado TEM o proprio pom.xml; ele nao e um modulo do archetype.
+- Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente: "idea64 <pasta_do_projeto_gerado>".
 - A API gerada deve ter amplo suporte a testabilidade.
+- Caso necessario, use o sistema de 'input de questionamentos' default deste Agente.
+- O PACKAGE BASE e obrigatorio, e nao pode ser o proprio nome da Entidade
 ```
 
   * **O que esperar:** 
@@ -2456,20 +2421,19 @@ C:\Temp\eda-005-destino-a
 # TAREFA: Gerar módulo com o Maven Archetype EDA
 
 0. PROCEDIMENTO:
-- Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no
-  repositório local, leia
-  llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
+- Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no repositório local, 
+- leia llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
-1. TIPO DE MÓDULO:
+1. TIPO DE MÓDULO (Dominio Simples):
 [X] RAIZ
 [ ] SECUNDARIO
 
 2. APPLICATION NAME:
 loja-virtual
 
-3. PACKAGE BASE (opcional, sem o nome da entidade):
+3. PACKAGE BASE (Obrigatorio - aceita somente underline):
 br.com.loja
 
 4. USE-CASE:
@@ -2503,10 +2467,10 @@ C:\Temp\eda-005-destino-b
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
 - Depois de gerar, rode "mvn clean compile" na pasta do projeto gerado.
-- Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente:
-  "idea64 <pasta_do_projeto_gerado>".
-- O projeto gerado TEM o proprio pom.xml; ele nao e um modulo do archetype.
+- Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente: "idea64 <pasta_do_projeto_gerado>".
 - A API gerada deve ter amplo suporte a testabilidade.
+- Caso necessario, use o sistema de 'input de questionamentos' default deste Agente.
+- O PACKAGE BASE e obrigatorio, e nao pode ser o proprio nome da Entidade
 ```
 
   * **O que esperar:**
@@ -2533,20 +2497,19 @@ C:\Temp\eda-005-destino-b
 # TAREFA: Gerar módulo com o Maven Archetype EDA
 
 0. PROCEDIMENTO:
-- Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no
-  repositório local, leia
-  llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
+- Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no repositório local, 
+- leia llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
-1. TIPO DE MÓDULO:
+1. TIPO DE MÓDULO (Modulacao via Maven):
 [X] RAIZ
 [ ] SECUNDARIO
 
 2. APPLICATION NAME:
 loja-virtual
 
-3. PACKAGE BASE (opcional, sem o nome da entidade):
+3. PACKAGE BASE (Obrigatorio - aceita somente underline):
 br.com.loja
 
 4. USE-CASE:
@@ -2575,10 +2538,10 @@ C:\Temp\eda-005-destino-c
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
 - Depois de gerar, rode "mvn clean compile" na pasta do projeto gerado.
-- Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente:
-  "idea64 <pasta_do_projeto_gerado>".
-- O projeto gerado TEM o proprio pom.xml; ele nao e um modulo do archetype.
+- Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente: "idea64 <pasta_do_projeto_gerado>".
 - A API gerada deve ter amplo suporte a testabilidade.
+- Caso necessario, use o sistema de 'input de questionamentos' default deste Agente.
+- O PACKAGE BASE e obrigatorio, e nao pode ser o proprio nome da Entidade
 ```
 
   * **O que esperar:**
@@ -2603,20 +2566,19 @@ C:\Temp\eda-005-destino-c
 # TAREFA: Gerar módulo com o Maven Archetype EDA
 
 0. PROCEDIMENTO:
-- Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no
-  repositório local, leia
-  llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
+- Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no repositório local, 
+- leia llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
-1. TIPO DE MÓDULO:
+1. TIPO DE MÓDULO (Modulacao via Maven):
 [X] RAIZ
 [ ] SECUNDARIO
 
 2. APPLICATION NAME:
 loja-virtual
 
-3. PACKAGE BASE (opcional, sem o nome da entidade):
+3. PACKAGE BASE (Obrigatorio - aceita somente underline):
 br.com.loja
 
 4. USE-CASE:
@@ -2652,10 +2614,10 @@ C:\Temp\eda-005-destino-d
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
 - Depois de gerar, rode "mvn clean compile" na pasta do projeto gerado.
-- Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente:
-  "idea64 <pasta_do_projeto_gerado>".
-- O projeto gerado TEM o proprio pom.xml; ele nao e um modulo do archetype.
+- Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente: "idea64 <pasta_do_projeto_gerado>".
 - A API gerada deve ter amplo suporte a testabilidade.
+- Caso necessario, use o sistema de 'input de questionamentos' default deste Agente.
+- O PACKAGE BASE e obrigatorio, e nao pode ser o proprio nome da Entidade
 ```
 
   * **O que esperar:**
@@ -2732,10 +2694,10 @@ C:\Temp\eda-005-destino-d
 | Camada | Onde age | Flags com efeito nesta camada |
 |---|---|---|
 | **Velocity** (`filtered="true"`) | conteúdo dos arquivos de `archetype-resources/` | `api_port`, `java_version`, `project_description`, `entity_name`, `entity_package_name`, `custom_entity_attributes_list`, `custom_entity_attribute_imports`, `contract_nested_type_definitions`, `enable_lombok_support`, `enable_folder_src_test_java`, `moduleType`, `enable_binding_external_properties` + `enable_binding_external_properties_validation`, `git_repo_url`, `git_repo_branch` |
-| **Pós-processador** (`archetype-post-generate.groovy`) | mantém / exclui / renomeia na árvore gerada | `enable_docker_support`, `enable_git_support`, `enable_binding_external_properties*`, `config_file_format`, `enable_folder_src_test_java`, `extra_pom_dependencies`, `entity_contract_file_path`, `contract_enum_definitions`, `contract_nested_type_definitions`, `show_archetype_post_generate_log` |
-| **Catálogo** (`archetype-metadata.xml`) | resolve as flags `-D` (CLI > `defaultValue` > prompt) | todas as 30 |
+| **Pós-processador** (`archetype-post-generate.groovy`) | mantém / exclui / renomeia na árvore gerada | `enable_git_support`, `enable_binding_external_properties*`, `config_file_format`, `enable_folder_src_test_java`, `extra_pom_dependencies`, `entity_contract_file_path`, `contract_enum_definitions`, `contract_nested_type_definitions`, `show_archetype_post_generate_log` |
+| **Catálogo** (`archetype-metadata.xml`) | resolve as flags `-D` (CLI > `defaultValue` > prompt) | todas as 29 |
 
-> `enable_lombok_support` é consumida apenas pelo Velocity — não tem fragmento em `archetype_post_generate_variables/` nem snippet. O mesmo vale para `api_port`, `java_version`, `project_description`, `git_repo_url` e `git_repo_branch`; a flag Lombok é a que troca anotações em 4 templates.
+> `enable_lombok_support` é consumida apenas pelo Velocity — não tem fragmento em `archetype_post_generate_variables/` nem snippet. O mesmo vale para `api_port`, `java_version`, `project_description`, `git_repo_url` e `git_repo_branch`; a flag Lombok é a que troca anotações em 3 templates.
 
 <a id="flags-do-mvn-archetype-generate-property-built-in-fora-do-catalogo" name="flags-do-mvn-archetype-generate-property-built-in-fora-do-catalogo"></a>
 ### 0. Property built-in (fora do catálogo) <a href="#indice">↑ topo</a>
@@ -2926,16 +2888,8 @@ C:\Temp\eda-005-destino-d
 
 * Nenhuma flag de segurança é publicada nesta versão.
 
-<a id="flags-do-mvn-archetype-generate-containers" name="flags-do-mvn-archetype-generate-containers"></a>
-### 5. Containers <a href="#indice">↑ topo</a>
-
-* **`enable_docker_support`**
-  * Padrão: `false`
-  * Efeito: quando `false`, deleta a pasta `docker/` inteira — `docker-compose.yml`, `api_Dockerfile`, `api-compose.yml`, `db-mongo-compose.yml` e `nginx-compose.yml`. Quando `true`, a pasta é mantida inteira.
-  * Sem dependência.
-
 <a id="flags-do-mvn-archetype-generate-repositorio-git" name="flags-do-mvn-archetype-generate-repositorio-git"></a>
-### 6. Repositório Git <a href="#indice">↑ topo</a>
+### 5. Repositório Git <a href="#indice">↑ topo</a>
 
 * **`enable_git_support`**
   * Padrão: `false`
@@ -2953,24 +2907,24 @@ C:\Temp\eda-005-destino-d
   * **Depende de:** `enable_git_support = true`
 
 <a id="flags-do-mvn-archetype-generate-produtividade" name="flags-do-mvn-archetype-generate-produtividade"></a>
-### 7. Produtividade <a href="#indice">↑ topo</a>
+### 6. Produtividade <a href="#indice">↑ topo</a>
 
 * **`enable_lombok_support`**
   * Padrão: `false`
   * Efeito: injeta `org.projectlombok:lombok` no `pom.xml` e exclui o Lombok do jar executável no `spring-boot-maven-plugin`. Não há `annotationProcessorPaths` explícito.
-  * É consumida apenas pelo Velocity (não tem fragmento em `archetype_post_generate_variables/` nem snippet): 4 templates do `archetype-resources/` trocam anotações Lombok por getters/setters explícitos — a entidade, `AdminCredentials`, o `pom.xml` e o `README.md` gerado. `api_port`, `java_version`, `project_description`, `git_repo_url` e `git_repo_branch` também são consumidas só pelo Velocity, mas não trocam anotações.
+  * É consumida apenas pelo Velocity (não tem fragmento em `archetype_post_generate_variables/` nem snippet): 3 templates do `archetype-resources/` trocam anotações Lombok por getters/setters explícitos - a entidade, o `pom.xml` e o `README.md` gerado. `api_port`, `java_version`, `project_description`, `git_repo_url` e `git_repo_branch` também são consumidas só pelo Velocity, mas não trocam anotações.
   * Sem dependência.
 
 <a id="flags-do-mvn-archetype-generate-observabilidade" name="flags-do-mvn-archetype-generate-observabilidade"></a>
-### 8. Observabilidade <a href="#indice">↑ topo</a>
+### 7. Observabilidade <a href="#indice">↑ topo</a>
 
 * Nenhuma flag de observabilidade nesta versão: o módulo gerado usa o logging padrão do Spring Boot.
 
 <a id="flags-do-mvn-archetype-generate-externalizacao-de-propriedades" name="flags-do-mvn-archetype-generate-externalizacao-de-propriedades"></a>
-### 9. Externalização de Propriedades <a href="#indice">↑ topo</a>
+### 8. Externalização de Propriedades <a href="#indice">↑ topo</a>
 
 <a id="flags-do-mvn-archetype-generate-externalizacao-de-propriedades-formato-do-arquivo" name="flags-do-mvn-archetype-generate-externalizacao-de-propriedades-formato-do-arquivo"></a>
-#### 9.1 Formato do arquivo <a href="#indice">↑ topo</a>
+#### 8.1 Formato do arquivo <a href="#indice">↑ topo</a>
 
 * **`config_file_format`**
   * Padrão: `1`
@@ -2978,7 +2932,7 @@ C:\Temp\eda-005-destino-d
   * Sem dependência.
 
 <a id="flags-do-mvn-archetype-generate-externalizacao-de-propriedades-sistema-de-binding" name="flags-do-mvn-archetype-generate-externalizacao-de-propriedades-sistema-de-binding"></a>
-#### 9.2 Sistema de binding <a href="#indice">↑ topo</a>
+#### 8.2 Sistema de binding <a href="#indice">↑ topo</a>
 
 * **`enable_binding_external_properties`**
   * Padrão: `false`
@@ -3012,7 +2966,7 @@ C:\Temp\eda-005-destino-d
   * **Depende de:** `enable_default_binding_external_properties = true`
 
 <a id="flags-do-mvn-archetype-generate-externalizacao-de-propriedades-testes-do-binding" name="flags-do-mvn-archetype-generate-externalizacao-de-propriedades-testes-do-binding"></a>
-#### 9.3 Testes do binding <a href="#indice">↑ topo</a>
+#### 8.3 Testes do binding <a href="#indice">↑ topo</a>
 
 * **`enable_binding_external_properties_tests`**
   * Padrão: `false`
@@ -3020,7 +2974,7 @@ C:\Temp\eda-005-destino-d
   * **Depende de:** `enable_folder_src_test_java = true` **E** pelo menos um sub-módulo de binding ligado
 
 <a id="flags-do-mvn-archetype-generate-estrutura-de-testes" name="flags-do-mvn-archetype-generate-estrutura-de-testes"></a>
-### 10. Estrutura de testes <a href="#indice">↑ topo</a>
+### 9. Estrutura de testes <a href="#indice">↑ topo</a>
 
 * **`enable_folder_src_test_java`**
   * Padrão: `false`
@@ -3180,8 +3134,7 @@ moduleType = domain-child
   - Mensagens
   - I18N
   - Rotas
-  - Credentials (Unpushaveis)
-  - etc...
+    - etc...
 
 * Type Safe 'Externalized Properties/Configuration' Binding
   - Filetypes:
@@ -3357,11 +3310,6 @@ moduleType = domain-child
   - Shield Dtos:
     - BeanValidation REGEX
   - OWASP
-  - Credentials Protection
-    - Externalized Properties-File FROM .Env-file
-    - Gitleaks (SAST)
-      - Nao sera usado, pois depende de instalacao local
-      - Apenas 'Recomendado como 2 layer de protecao"'
   - Sanitização de URL:
     - pré despatcherServlet
     - Header Request
@@ -3385,12 +3333,11 @@ moduleType = domain-child
     - Excecoes
   - I18N (Traducoes)
   - Rotas
-  - Credentials(secrets) Vault 'Unpushaveis'
 
 <a id="cronograma-do-projeto-concluded-tasks" name="cronograma-do-projeto-concluded-tasks"></a>
 ### 3) Concluded Tasks ✅ <a href="#indice">↑ topo</a>
 
-- [x] Credentials protection
+- [ ] Credentials protection (removida do archetype na v2; retomada junto com Seguranca)
   - [x] Gitleaks / GitGuardian (Alternative Approaches)
     - CONS:
       - GitGuardian:

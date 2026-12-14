@@ -63,18 +63,18 @@ descriptor.fileSets.fileSet.each { fs ->
     fileSets << [dir: dir, includes: incs, excludes: excs]
 }
 
-check("1.2 the catalog declares 15 fileSets", fileSets.size() == 15)
+check("1.2 the catalog declares 13 fileSets", fileSets.size() == 13)
 
 def files = []
 resourcesRoot.eachFileRecurse { File f ->
     if (f.isFile()) files << f.absolutePath.substring(resourcesRoot.absolutePath.length() + 1).replace('\\', '/')
 }
-check("1.3 the template tree has 96 files", files.size() == 96)
+check("1.3 the template tree has 87 files", files.size() == 87)
 def loggingConfig = files.findAll { it.toLowerCase() =~ /logback|logstash|elk/ }
 check("1.3.1 the template tree carries no logging configuration: ${loggingConfig}", loggingConfig.isEmpty())
-check("1.4 the 15 fileset fragments exist (one per <fileSet>)",
+check("1.4 the 13 fileset fragments exist (one per <fileSet>)",
         filesetFragmentsDir.isDirectory() &&
-                filesetFragmentsDir.listFiles().findAll { it.name.endsWith(".xml") }.size() == 15)
+                filesetFragmentsDir.listFiles().findAll { it.name.endsWith(".xml") }.size() == 13)
 
 // ---------------------------------------------------------------------------
 // 1b) The fragments are NUMBERED: fileset-<NN>-<flag>[-<parte>].xml
@@ -106,14 +106,14 @@ def declaredEntities = []
 (aggregatorText =~ /<!ENTITY\s+(fileset-[A-Za-z0-9_.-]+)\s+SYSTEM\s+"([^"]+)">/).each { m ->
     declaredEntities << [name: m[1], path: m[2]]
 }
-check("1.7 the aggregator declares 15 fileset entities", declaredEntities.size() == 15)
+check("1.7 the aggregator declares 13 fileset entities", declaredEntities.size() == 13)
 
 // The <fileSets> references, in document order.
 def referencedEntities = []
 (aggregatorText =~ /&(fileset-[A-Za-z0-9_.-]+);/).each { m ->
     referencedEntities << m[1]
 }
-check("1.8 the <fileSets> block references 15 fileset entities", referencedEntities.size() == 15)
+check("1.8 the <fileSets> block references 13 fileset entities", referencedEntities.size() == 13)
 
 def nnOf = { String name ->
     def m = name =~ /^fileset-(\d{2})-/ 

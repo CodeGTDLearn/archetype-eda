@@ -25,7 +25,6 @@ def baseFlags = [
         enable_map_binding_external_properties: "false",
         enable_binding_external_properties_validation: "false",
         binding_external_properties_mutability: "none",
-        enable_docker_support: "false",
         enable_custom_entity_attributes: "false",
         custom_entity_attributes_list: "false",
         custom_entity_attribute_imports: "none",

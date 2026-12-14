@@ -226,7 +226,7 @@ def contentExpectations = [
         [file: new File(resources, "pom.xml"),
          on: [enable_lombok_support: "true"], marker: "lombok"],
         [file: new File(resources, "README.md"),
-         on: [enable_docker_support: "true"], marker: "Docker Support"]
+         on: [enable_git_support: "true"], marker: "Git Repo:"]
 ]
 contentExpectations.eachWithIndex { Map expectation, int index ->
     File file = expectation.file

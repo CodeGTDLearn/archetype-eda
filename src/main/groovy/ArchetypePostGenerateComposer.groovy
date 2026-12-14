@@ -62,7 +62,7 @@ final List<String> SECTIONS = [
     "body-02-header.groovy",                       // 02: cabeçalho inicial (Properties properties = request.properties)
     "body-03-logging-variables.groovy",            // 03: infraestrutura do log (log_text/header/footer)
     "body-04-global-variables.groovy",             // 04: constantes de domínio (project_package, folders)
-    "body-05-path-root-variables.groovy",          // 05: Path do projeto (projectRootFolder + git/docker)
+    "body-05-path-root-variables.groovy",          // 05: Path do projeto (projectRootFolder + git)
     "body-06-path-src-main-variables.groovy",      // 06: Paths de src/main/java e src/main/resources
     "body-07-path-src-test-variables.groovy",      // 07: Paths de src/test/java e src/test/resources
     "body-08-module-type-variables.groovy",        // 08: vocabulario do moduleType (valores e normalizacao)

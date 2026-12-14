@@ -3,7 +3,7 @@
  *
  * Catches the class of bug where a template imports a config file that does
  * not exist in the generated tree:
- *   - application.yml / application.yml(test) importing a credentials file
+ *   - application.yml / application.yml(test) importing a config file
  *     that was never created (a YAML startup failure);
  *   - a classpath: key pointing at a file name that does not exist (and at
  *     backslash paths, which YAML eats as escapes);
@@ -13,7 +13,7 @@
  *              (main/test x yml/properties), in EVERY Velocity branch, must
  *              resolve to a real file in archetype-resources.
  * Direction B: every classpath: reference in the templates and in the
- *              protected_properties files must resolve to a real file.
+ *              properties files must resolve to a real file.
  * Direction C: a .yml file must mirror the keys of its .properties twin.
  *
  * Run from repo root:
@@ -32,13 +32,10 @@ def check = { String name, boolean cond ->
 // ---------------------------------------------------------------------------
 // Template inventory: folder placeholder -> concrete directory
 // ---------------------------------------------------------------------------
-// The test templates import protected_properties from the MAIN resources
+// The test templates import properties from the MAIN resources
 // (the generated project's runtime classpath carries main before test).
 def folderFor = { boolean testTemplate, String placeholder ->
-    if (placeholder == "properties_folder") {
-        return testTemplate ? new File(testRoot, "properties") : new File(mainRoot, "properties")
-    }
-    return new File(mainRoot, "protected_properties")
+    return testTemplate ? new File(testRoot, "properties") : new File(mainRoot, "properties")
 }
 
 def templates = [
@@ -59,8 +56,8 @@ templates.each { t ->
         return
     }
     def regex = t.yml
-            ? /^\s*-\s+\$\{(properties_folder|protected_properties_folder)\}\/(.+?)\s*$/
-            : /^spring\.config\.import=\$\{(properties_folder|protected_properties_folder)\}\/(.+?)\s*$/
+            ? /^\s*-\s+\$\{(properties_folder)\}\/(.+?)\s*$/
+            : /^spring\.config\.import=\$\{(properties_folder)\}\/(.+?)\s*$/
     (text.readLines() =~ regex).each { m ->
         String placeholder = m[0][1]
         String name = m[0][2].trim()
@@ -111,7 +108,6 @@ def scanClasspath = { File f ->
     }
 }
 templates.each { if (it.file.isFile()) scanClasspath(it.file) }
-new File(mainRoot, "protected_properties").listFiles().findAll { it.isFile() }.each { scanClasspath(it) }
 check("1.2 every classpath: reference resolves to a real file (and never uses \\): ${brokenClasspath}",
         brokenClasspath.isEmpty())
 
@@ -204,18 +200,10 @@ def checkPairs = { File dir ->
         }
     }
 }
-checkPairs(new File(mainRoot, "protected_properties"))
 checkPairs(new File(mainRoot, "properties"))
 checkPairs(new File(testRoot, "properties"))
 check("1.3 every .yml mirror has the SAME keys as its .properties twin: ${drifted}",
         drifted.isEmpty())
-
-// ---------------------------------------------------------------------------
-// 2) The administrative credentials YAML file exists (the generic example)
-// ---------------------------------------------------------------------------
-def protectedDir = new File(mainRoot, "protected_properties")
-check("2.1 admin_credentials.yml exists",
-        new File(protectedDir, "admin_credentials.yml").isFile())
 
 println ""
 if (failures == 0) { println "ALL CHECKS PASSED" } else { println "${failures} CHECK(S) FAILED" }

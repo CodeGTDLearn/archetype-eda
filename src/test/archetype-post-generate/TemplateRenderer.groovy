@@ -13,9 +13,7 @@ import org.apache.velocity.runtime.RuntimeConstants
  *   - the resolved requiredProperties (the flag values), catalog default
  *     included.
  *
- * Undefined references render LITERALLY - the same as the plugin - which is
- * what keeps the `${SECRET_*}` placeholders of the credentials files intact
- * for Spring to resolve at runtime.
+ * Undefined references render LITERALLY - the same as the plugin.
  */
 class TemplateRenderer {
 

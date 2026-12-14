@@ -53,17 +53,10 @@
               <li>Spring Actuator</li>
             </ul>
           </li>
-          <li>Contenairization:
-            <ul>
-              <li>Docker</li>
-              <li>Docker Compose</li>
-            </ul>
-          </li>
           <li>Maintenance CPanel:
             <ul>
               <li>Health Check - Graphana</li>
               <li>DBA Client (Robo3T, MongoCompass, PhpMyAdmin, Adminer)</li>
-              <li>Dockerization Client - Portainer</li>
             </ul>
           </li>
         </ul>
@@ -77,13 +70,9 @@
   #if(${enable_lombok_support} == "true")
     <li>Lombok</li>
   #end
-  #if(${enable_docker_support} == "true")
-    <li>Docker Support</li>
-  #end
   #if(${enable_git_support} == "true")
     <li>Git Repo: <a href="${git_repo_url}">${git_repo_url}</a></li>
   #end
-  <li><a href="#credentials-protection-top">Credentials Protection</a></li>
   #if(${enable_binding_external_properties} == "true")
     <li><a href="#type-safe-binding-configuration-top">Type-Safe Binding Configuration</a></li>
   #end
@@ -91,51 +80,6 @@
 <hr>
 
 
-<!-- ====================================================
-     2. Seção: Credentials Protection (Collapse Simples)
-======================================================= -->
-<details>
-  <summary id="credentials-protection-top">
-    <b>
-      🔐 Credentials Protection <a href="#technical-specifications">[top]</a>
-    </b>
-  </summary>
-  <div>
-    <h4> ✅ Strategy based on: </h4>
-    <ul>
-      <li> OS Encrypted Folder Vault </li>
-      <li> Global GitIgnore Implementation </li>
-      <li> Project Protected Properties Folder </li>
-    </ul>
-    <h4> 🔒 OS Encrypted Folder Vault </h4>
-    <ul>
-      <li> Utilizes Windows 10 BitLocker for encryption </li>
-      <li> Stores all credential files individually </li>
-      <li> Automatic encryption of all folder-content (files + subfolders) </li>
-      <li> Completely separated from project structure </li>
-      <li> Environment variable integration with <b>"Project Protected Properties Folder"</b> </li>
-    </ul>
-    <h4> 🚫 Global GitIgnore Implementation </h4>
-    <ul>
-      <li> Centralized sensitive file exclusion </li>
-      <li> Keyword-based file exclusion, such as: </li>
-      <li> CLI Configuration: </li>
-    </ul>
-    <ul>
-      <li> Create new global gitignore (if not exists yet) </li>
-      <pre>  git config --global core.excludesfile C:\your-path\.gitignore_global </pre>
-      <li> Find existing file </li>
-      <pre> git config --global core.excludesfile  </pre>
-    </ul>
-    <h4> 🛡️ Project Protected Properties Folder </h4>
-    <ul>
-      <li> Project Dedicated folder for sensitive properties </li>
-      <li>Environment variable integration with <i>"OS Encrypted Folder Vault"</i></li>
-      <li> Localized inside the project </li>
-    </ul>
-  </div>
-</details>
-<hr>
 
 #if(${enable_binding_external_properties} == "true")
 <!-- ====================================================

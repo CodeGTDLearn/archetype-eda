@@ -106,24 +106,24 @@ check("4.2 the composer names the missing imports prelude",
 // 5) an import that is not declared in body-01-imports
 File undeclaredImport = freshWorkspace()
 new File(undeclaredImport,
-        "src/main/resources/META-INF/archetype_post_generate_snippets/snippet-14-enable_docker_support.groovy")
-        .setText("import java.util.UUID\n// SNIPPET-14-ENABLE_DOCKER_SUPPORT.GROOVY\n", "UTF-8")
+        "src/main/resources/META-INF/archetype_post_generate_snippets/snippet-16-enable_git_support.groovy")
+        .setText("import java.util.UUID\n// SNIPPET-16-ENABLE_GIT_SUPPORT.GROOVY\n", "UTF-8")
 def undeclaredImportResult = runComposer(undeclaredImport)
 check("5.1 the composer fails on an import that is not declared", undeclaredImportResult.exit != 0)
 check("5.2 the composer names the undeclared import",
         undeclaredImportResult.out.contains("is not declared in") &&
-                undeclaredImportResult.out.contains("snippet-14-enable_docker_support.groovy"))
+                undeclaredImportResult.out.contains("snippet-16-enable_git_support.groovy"))
 
 // 6) an asset without the composer marker
 File missingMarker = freshWorkspace()
 new File(missingMarker,
-        "src/main/resources/META-INF/archetype_post_generate_snippets/snippet-14-enable_docker_support.groovy")
-        .setText("// SNIPPET-14-DISABLED\n", "UTF-8")
+        "src/main/resources/META-INF/archetype_post_generate_snippets/snippet-16-enable_git_support.groovy")
+        .setText("// SNIPPET-16-DISABLED\n", "UTF-8")
 def missingMarkerResult = runComposer(missingMarker)
 check("6.1 the composer fails when an asset has no marker", missingMarkerResult.exit != 0)
 check("6.2 the composer names the asset without a marker",
         missingMarkerResult.out.contains("is missing its composer marker") &&
-                missingMarkerResult.out.contains("snippet-14-enable_docker_support.groovy"))
+                missingMarkerResult.out.contains("snippet-16-enable_git_support.groovy"))
 
 // 7) an empty asset folder
 File emptyFolder = freshWorkspace()

@@ -16,13 +16,9 @@ def projectRoot = new File(basedirFile, "project/${expectedArtifactId}")
 if (!projectRoot.exists()) projectRoot = basedirFile
 
 // every optional module is pruned
-// (the credentials sub-folder always survives: it is not part of the binding
-// module)
 [
         'src/test/java',
         'src/test/resources',
-        'docker',
-        'src/main/java/it/pkg/myentity/config/authentication',
         'src/main/java/it/pkg/myentity/config/properties/ApplicationProperties.java',
         'src/main/java/it/pkg/myentity/config/properties/ApplicationPropertiesRecord.java',
         'src/main/java/it/pkg/myentity/config/properties/list_properties',

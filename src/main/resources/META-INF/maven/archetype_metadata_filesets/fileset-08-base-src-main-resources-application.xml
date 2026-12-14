@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FILESET-09-BASE-SRC-MAIN-RESOURCES-APPLICATION.XML _____________ -->
+<!-- FILESET-08-BASE-SRC-MAIN-RESOURCES-APPLICATION.XML _____________ -->
 <!-- SRC\MAIN\RESOURCES FILES -->
 <fileSet filtered="true" encoding="UTF-8">
     <directory>src/main/resources</directory>

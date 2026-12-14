@@ -8,9 +8,8 @@
  *   A. every <include resource="..."> of an XML template resolves to a
  *      real file of the generated project (a typo in the file name would
  *      ship a template pointing at a resource that does not exist);
- *   B. every ${...} of the Docker files and of the root templates is a
- *      declared catalog flag (an undefined placeholder is rendered LITERALLY
- *      by Velocity and reaches the Dockerfile);
+ *   B. every ${...} of the root templates is a declared catalog flag (an
+ *      undefined placeholder is rendered LITERALLY by Velocity);
  *   C. every spring.config.import of the four config templates resolves to a
  *      real file - including the multi-line (continuation) form;
  *   D. the .properties <-> .yml parity also covers the application.* pair,
@@ -62,11 +61,9 @@ def brokenIncludes = []
 check("1.1 every <include resource> resolves to a real file: ${brokenIncludes}", brokenIncludes.isEmpty())
 
 // ---------------------------------------------------------------------------
-// B. every placeholder of the Docker files and of the root templates is a
-//    catalog flag (case-sensitive - Velocity does not fold the case) or a
-//    generation builtin.
-//    Commented lines of the Docker files are skipped: a commented command is
-//    never executed, so an undefined placeholder there is documentation.
+// B. every placeholder of the root templates is a catalog flag
+//    (case-sensitive - Velocity does not fold the case) or a generation
+//    builtin.
 // ---------------------------------------------------------------------------
 def invalidPlaceholders = []
 def scanPlaceholders = { File f, boolean skipComments ->
@@ -77,24 +74,9 @@ def scanPlaceholders = { File f, boolean skipComments ->
         }
     }
 }
-def dockerDir = new File(resources, "docker")
-dockerDir.eachFileRecurse { File f ->
-    if (!f.isFile()) return
-    // only the ACTIVE lines: a commented line is not executed
-    f.readLines("UTF-8").each { String line ->
-        String t = line.trim()
-        if (t.isEmpty() || t.startsWith("#")) return
-        (line =~ /\$\{([A-Za-z_][A-Za-z0-9_]*)\}/).each { m ->
-            String name = m[1]
-            if (!catalogFlags.contains(name) && !builtins.contains(name)) {
-                invalidPlaceholders << "${f.name} -> \${${name}}"
-            }
-        }
-    }
-}
 scanPlaceholders(new File(resources, "pom.xml"), false)
 scanPlaceholders(new File(resources, "README.md"), false)
-check("1.2 every placeholder of docker/ and of the root templates is a declared flag: ${invalidPlaceholders}",
+check("1.2 every placeholder of the root templates is a declared flag: ${invalidPlaceholders}",
         invalidPlaceholders.isEmpty())
 
 // ---------------------------------------------------------------------------
@@ -102,10 +84,7 @@ check("1.2 every placeholder of docker/ and of the root templates is a declared 
 //    continuation form).
 // ---------------------------------------------------------------------------
 def folderOf = { String placeholder, boolean testScope ->
-    if (placeholder == "properties_folder") {
-        return testScope ? new File(testRoot, "properties") : new File(mainRoot, "properties")
-    }
-    return new File(mainRoot, "protected_properties")
+    return testScope ? new File(testRoot, "properties") : new File(mainRoot, "properties")
 }
 def logicalLines = { File f ->
     def logical = []
@@ -135,7 +114,7 @@ def brokenImports = []
             if (!t.startsWith("spring.config.import")) return
             String value = t.contains("=") ? t.substring(t.indexOf("=") + 1) : ""
             value.split(",").collect { it.trim() }.findAll { it }.each { String entry ->
-                def m = entry =~ /\$\{(properties_folder|protected_properties_folder)\}\/(.+)/
+                def m = entry =~ /\$\{(properties_folder)\}\/(.+)/
                 if (!m.matches()) {
                     brokenImports << "${name} -> entrada nao resolvida: ${entry}"
                     return
@@ -243,10 +222,7 @@ check("1.5 the renderer applies the catalog values and the generation builtins",
         renderedOn.contains("server.port=9090") &&
                 renderedOn.contains("spring.application.name=full") &&
                 renderedOn.contains("spring.application.version=0.1-SNAPSHOT"))
-def credentials = new File(mainRoot, "protected_properties/admin_credentials.properties")
-def renderedCredentials = renderer.render(credentials, generationBuiltins, renderer.flags([:]))
-check("1.8 the renderer keeps an undefined placeholder literal (the SECRET contract)",
-        renderedCredentials.contains("\${SECRET_ADMIN_PASSWORD}"))
+
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

@@ -18,13 +18,11 @@ if (!projectRoot.exists()) projectRoot = basedirFile
 
 def mustExist = [
         'src/main/resources/application.yml',
-        'src/test/resources/application.yml',
-        'src/main/resources/protected_properties/admin_credentials.yml'
+        'src/test/resources/application.yml'
 ]
 def mustBeGone = [
         'src/main/resources/application.properties',
-        'src/test/resources/application.properties',
-        'src/main/resources/protected_properties/admin_credentials.properties'
+        'src/test/resources/application.properties'
 ]
 
 mustExist.each { String rel ->

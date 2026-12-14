@@ -19,7 +19,7 @@ def check = { String n, boolean c -> if (c) { println "PASS: ${n}" } else { prin
 
 def snippetDir = new File("src/main/resources/META-INF/archetype_post_generate_snippets")
 def snippets = snippetDir.listFiles().findAll { it.isFile() && it.name.endsWith(".groovy") }.sort { it.name }*.name
-check("1.1 the post-processor has 24 snippets", snippets.size() == 24)
+check("1.1 the post-processor has 23 snippets", snippets.size() == 23)
 
 // Every artifact a snippet may touch.
 def artifacts = [
@@ -51,7 +51,6 @@ def artifacts = [
         "src/test/resources/properties/application_list_test.yml",
         "src/test/resources/properties/application_map_test.properties",
         "src/test/resources/properties/application_map_test.yml",
-        "docker/docker-compose.yml",
         "git_temp/config",
         "gitignore",
         "src/test/java/it/pkg/myentity/SomeTest.java",

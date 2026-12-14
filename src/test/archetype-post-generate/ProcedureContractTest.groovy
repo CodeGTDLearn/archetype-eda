@@ -235,7 +235,7 @@ def allowedUncited = [
         "api_port", "binding_external_properties_mutability", "config_file_format",
         "enable_binding_external_properties",
         "enable_binding_external_properties_tests", "enable_binding_external_properties_validation",
-        "enable_default_binding_external_properties", "enable_docker_support",
+        "enable_default_binding_external_properties",
         "enable_git_support", "enable_list_binding_external_properties",
         "enable_lombok_support", "enable_map_binding_external_properties", "extra_pom_dependencies",
         "git_repo_branch", "git_repo_url", "java_version", "llm_prompt_language",

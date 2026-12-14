@@ -13,6 +13,5 @@ import java.nio.file.Paths
 Path projectRootFolder = Paths.get(request.outputDirectory, request.artifactId)
 
 Path rootGitFolder = projectRootFolder.resolve("git_temp")
-Path rootDockerFolder = projectRootFolder.resolve("docker")
 
 Path rootGitIgnoreFile = projectRootFolder.resolve("gitignore")

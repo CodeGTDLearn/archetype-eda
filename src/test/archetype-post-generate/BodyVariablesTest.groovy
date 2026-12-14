@@ -26,7 +26,7 @@ binding.setVariable("properties", properties)
 def names = ["projectRootFolder", "srcMainJava", "srcMainJavaEntityFolder", "srcMainResources",
              "srcMainResourcesProperties", "srcTestJava", "srcTestResources",
              "srcTestJavaEntityConfigPropertiesFolder",
-             "rootGitIgnoreFile", "rootGitFolder", "rootDockerFolder", "log_text",
+             "rootGitIgnoreFile", "rootGitFolder", "log_text",
              "module_type_values", "module_type_reserved", "module_child_is_enabled",
              "module_child_inclusions", "module_child_exclusions", "module_sandbox_name",
              "module_sandbox_temp_root", "module_child_parent_root"]
@@ -47,7 +47,6 @@ check("1.8 srcTestJavaEntityConfigPropertiesFolder",
         eq("srcTestJavaEntityConfigPropertiesFolder", "${root.absolutePath}/src/test/java/myentity/config/properties"))
 check("1.9 rootGitIgnoreFile points to the generated 'gitignore'", eq("rootGitIgnoreFile", "${root.absolutePath}/gitignore"))
 check("1.10 rootGitFolder", eq("rootGitFolder", "${root.absolutePath}/git_temp"))
-check("1.11 rootDockerFolder", eq("rootDockerFolder", "${root.absolutePath}/docker"))
 check("1.12 the log buffer starts with the post-processor header",
         p["log_text"]?.toString()?.contains("ARCHETYPE-POST-GENERATE LOG:  STARTING"))
 

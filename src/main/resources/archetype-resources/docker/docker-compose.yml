@@ -1,9 +1,0 @@
-name: API
-
-networks:
-  api-db-net:
-
-include:
-  - db-mongo-compose.yml
-  - api-compose.yml
-#  - nginx-compose.yml

@@ -142,23 +142,6 @@ def specSectionStart = text.indexOf('<a id="procedimento-para-especificacao-spec
 def specSectionEnd = specSectionStart < 0 ? -1 : text.indexOf("### Onde estão as regras", specSectionStart)
 def specSection = (specSectionStart >= 0 && specSectionEnd > specSectionStart)
         ? text.substring(specSectionStart, specSectionEnd) : ""
-check("3.4 the operator spec section exists", !specSection.isEmpty())
-check("3.4.1 the operator spec section documents PASTA DE DESTINO",
-        specSection.contains("PASTA DE DESTINO"))
-check("3.4.2 the operator spec section names Gate D", specSection.contains("Gate D"))
-check("3.4.3 the operator spec example carries the destination section",
-        specSection.contains("6. PASTA DE DESTINO:"))
-
-// ---------------------------------------------------------------------------
-// 3.5 The operator spec is portable: preamble, canonical entries and no
-//     module identity. The preamble points at the packaged procedure; the
-//     module identity stays in the procedure. The four §7 scenarios A-D are
-//     validated as spec templates, one exclusive slice per scenario anchor.
-// ---------------------------------------------------------------------------
-def pom = new File("pom.xml")
-def pomText = pom.isFile() ? pom.getText("UTF-8") : ""
-def versionMatcher = pomText =~ /(?s)<artifactId>eda-archetype<\/artifactId>\s*<version>([^<]+)<\/version>/
-def archetypeVersion = versionMatcher.find() ? versionMatcher.group(1).trim() : ""
 
 def scenarioAStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-a-contrato-plano-3-atributos" name=')
 def scenarioBStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-b-array-enum-contrato-aninhado-filho-neto" name=')
@@ -174,7 +157,25 @@ def scenarioC = (scenarioCStart >= 0 && scenarioDStart > scenarioCStart)
 def scenarioD = (scenarioDStart >= 0 && flagsStart > scenarioDStart)
         ? text.substring(scenarioDStart, flagsStart) : ""
 
-def specSections = [canonical: specSection, scenarioA: scenarioA, scenarioB: scenarioB,
+check("3.4 the operator spec section exists", !specSection.isEmpty())
+check("3.4.1 the operator spec section documents PASTA DE DESTINO",
+        specSection.contains("PASTA DE DESTINO"))
+check("3.4.2 the operator spec section names Gate D", specSection.contains("Gate D"))
+check("3.4.3 the operator spec section links to the detailed examples and scenario A carries the destination section",
+        specSection.contains("#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios") &&
+                scenarioA.contains("6. PASTA DE DESTINO:"))
+
+// ---------------------------------------------------------------------------
+// 3.5 The operator spec is portable: preamble, six entries and no module
+//     identity. The canonical section is an index; the four §7 scenarios A-D
+//     are the templates, one exclusive slice per scenario anchor.
+// ---------------------------------------------------------------------------
+def pom = new File("pom.xml")
+def pomText = pom.isFile() ? pom.getText("UTF-8") : ""
+def versionMatcher = pomText =~ /(?s)<artifactId>eda-archetype<\/artifactId>\s*<version>([^<]+)<\/version>/
+def archetypeVersion = versionMatcher.find() ? versionMatcher.group(1).trim() : ""
+
+def specSections = [scenarioA: scenarioA, scenarioB: scenarioB,
                     scenarioC: scenarioC, scenarioD: scenarioD]
 
 def missingPreamble = []
@@ -203,7 +204,7 @@ check("3.5.3 every spec template pins the pom version ${archetypeVersion}: ${mis
 def requiredEntries = [
         "1. TIPO DE MÓDULO",
         "2. APPLICATION NAME",
-        "3. PACKAGE BASE (opcional, sem o nome da entidade)",
+        "3. PACKAGE BASE",
         "4. USE-CASE",
         "5. CONTRATO JSON",
         "6. PASTA DE DESTINO"
@@ -338,7 +339,7 @@ check("3.8.3 the section names the marker, the sandbox, the contract, the lock, 
          "contracts/<dom", ".archetype-domain-child.lock", ".archetype-domain-child.journal",
          "Rollback"].every { modulation.contains(it) })
 check("3.8.4 the section publishes the public counts",
-        ["30 flags", "45 entidades", "74 fragmentos", "15 filesets", "96 templates",
+        ["29 flags", "42 entidades", "72 fragmentos", "13 filesets", "87 templates",
          "30 arquivos"].every { modulation.contains(it) })
 def scenarioEStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name=')
 def scenarioFStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-f-cinco-abortos" name=')

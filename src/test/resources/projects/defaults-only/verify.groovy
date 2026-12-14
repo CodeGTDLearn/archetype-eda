@@ -1,7 +1,7 @@
 /**
  * verify.groovy - the defaults-only profile.
  *
- * The profile omits 30 flags: every one of them falls back to the catalog
+ * The profile omits 29 flags: every one of them falls back to the catalog
  * default (false). It proves that the ABSENT flags really behave as "off" -
  * the same shape the minimal profile produces, but reached through the
  * catalog defaults instead of through an explicit false.
@@ -19,8 +19,6 @@ if (!projectRoot.exists()) projectRoot = basedirFile
 // the flags that were omitted fall back to the catalog default (false)
 [
         'src/test/java',
-        'docker',
-        'src/main/java/it/pkg/myentity/config/authentication',
         'src/main/java/it/pkg/myentity/config/properties/ApplicationProperties.java',
         'src/main/java/it/pkg/myentity/config/properties/ApplicationPropertiesRecord.java',
         'src/main/java/it/pkg/myentity/config/properties/list_properties',

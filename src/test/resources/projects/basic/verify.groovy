@@ -57,8 +57,6 @@ if (!testJava.isDirectory()) {
 
 // the optional modules are OFF
 [
-        'docker',
-        'src/main/java/it/pkg/myentity/config/authentication',
         'src/main/resources/properties'
 ].each { String rel ->
     File f = new File(projectRoot, rel)

@@ -61,7 +61,6 @@ List<String> suites = [
         "src/test/archetype-post-generate/SnippetBindingExternalPropertiesTestTest.groovy",
         "src/test/archetype-post-generate/SnippetContractEnumsTest.groovy",
         "src/test/archetype-post-generate/SnippetContractNestedTypesTest.groovy",
-        "src/test/archetype-post-generate/SnippetDockerTest.groovy",
         "src/test/archetype-post-generate/SnippetEntityContractTest.groovy",
         "src/test/archetype-post-generate/SnippetContractSchemaTestTest.groovy",
         "src/test/archetype-post-generate/SnippetExtraPomDependenciesTest.groovy",
