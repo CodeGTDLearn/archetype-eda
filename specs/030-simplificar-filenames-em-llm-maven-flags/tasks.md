@@ -57,9 +57,9 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Purpose**: Confirmar o baseline e o inventário antes das edições.
 
-- [ ] T001 Executar `mvn clean test` a partir da raiz do repositório (`pom.xml`) e registrar o baseline verde.
-- [ ] T002 Conferir no mapa `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md` os 30 arquivos, 24 Markdown, 6 JSON, 20 documentos e a distribuição 2/8/10/6/4.
-- [ ] T003 Conferir as três suítes `src/test/archetype-post-generate/BuildArtifactsTest.groovy`, `src/test/archetype-post-generate/PathRenameContractTest.groovy` e `src/test/archetype-post-generate/HardStopContractTest.groovy`.
+- [X] T001 Executar `mvn clean test` a partir da raiz do repositório (`pom.xml`) e registrar o baseline verde.
+- [X] T002 Conferir no mapa `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md` os 30 arquivos, 24 Markdown, 6 JSON, 20 documentos e a distribuição 2/8/10/6/4.
+- [X] T003 Conferir as três suítes `src/test/archetype-post-generate/BuildArtifactsTest.groovy`, `src/test/archetype-post-generate/PathRenameContractTest.groovy` e `src/test/archetype-post-generate/HardStopContractTest.groovy`.
 
 **Checkpoint**: Baseline e inventário conhecidos; a Fase 2 pode começar.
 
@@ -71,11 +71,11 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **⚠️ CRITICAL**: nenhuma user story começa antes desta fase.
 
-- [ ] T004 Ler `specs/030-simplificar-filenames-em-llm-maven-flags/contracts/rename-manifest.md` e `specs/030-simplificar-filenames-em-llm-maven-flags/data-model.md`; confirmar os quatro pares de nomes, os comprimentos 37/38/40/43 e o corte de 40% a 51%.
-- [ ] T005 Conferir que os quatro nomes novos não existem em `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/` antes de renomear.
-- [ ] T006 Conferir no mapa `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md` as posições 27 a 30 e a linha que cita A3 na regra de falha; registrar que o mapa é a única fonte do inventário e da ordem.
-- [ ] T007 Conferir em `specs/030-simplificar-filenames-em-llm-maven-flags/data-model.md` as contagens 5 linhas do mapa, 18 linhas da A2, 24 linhas em 20 arquivos, 12 linhas em 3 suítes e 28 linhas em 9 specs.
-- [ ] T008 Confirmar em `specs/030-simplificar-filenames-em-llm-maven-flags/plan.md` e `specs/030-simplificar-filenames-em-llm-maven-flags/quickstart.md` que o install final usa `mvn clean install -Darchetype.test.skip=true` e que as fixtures de integração não são executadas.
+- [X] T004 Ler `specs/030-simplificar-filenames-em-llm-maven-flags/contracts/rename-manifest.md` e `specs/030-simplificar-filenames-em-llm-maven-flags/data-model.md`; confirmar os quatro pares de nomes, os comprimentos 37/38/40/43 e o corte de 40% a 51%.
+- [X] T005 Conferir que os quatro nomes novos não existem em `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/` antes de renomear.
+- [X] T006 Conferir no mapa `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md` as posições 27 a 30 e a linha que cita A3 na regra de falha; registrar que o mapa é a única fonte do inventário e da ordem.
+- [X] T007 Conferir em `specs/030-simplificar-filenames-em-llm-maven-flags/data-model.md` as contagens 5 linhas do mapa, 18 linhas da A2, 24 linhas em 20 arquivos, 12 linhas em 3 suítes e 28 linhas em 9 specs.
+- [X] T008 Confirmar em `specs/030-simplificar-filenames-em-llm-maven-flags/plan.md` e `specs/030-simplificar-filenames-em-llm-maven-flags/quickstart.md` que o install final usa `mvn clean install -Darchetype.test.skip=true` e que as fixtures de integração não são executadas.
 
 **Checkpoint**: Contrato, contagens e comandos conhecidos; as user stories podem começar.
 
@@ -89,17 +89,17 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Implementation for User Story 1
 
-- [ ] T009 [P] [US1] Renomear `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md` para `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`.
-- [ ] T010 [P] [US1] Renomear `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md` para `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`.
-- [ ] T011 [P] [US1] Renomear `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md` para `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md`.
-- [ ] T012 [P] [US1] Renomear `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md` para `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`.
-- [ ] T013 [US1] Atualizar as 5 linhas do mapa em `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`: quatro entradas do inventário nas posições 27 a 30 e a linha que cita A3 na regra de falha; usar `data-model.md` `MapEntry.caminho`.
-- [ ] T014 [P] [US1] Atualizar as 4 linhas de `src/test/archetype-post-generate/BuildArtifactsTest.groovy` com os quatro caminhos novos.
-- [ ] T015 [P] [US1] Atualizar as 4 linhas de `src/test/archetype-post-generate/PathRenameContractTest.groovy` com os quatro caminhos novos.
-- [ ] T016 [P] [US1] Atualizar as 4 linhas de `src/test/archetype-post-generate/HardStopContractTest.groovy` com os caminhos novos de A1 e A2.
-- [ ] T017 [US1] Verificar em `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/` os quatro nomes novos, a ausência dos antigos, os comprimentos 37/38/40/43 e a distribuição 2/8/10/6/4.
-- [ ] T018 [US1] Executar `mvn clean test` a partir da raiz (`pom.xml`) e confirmar as três suítes de contrato verdes.
-- [ ] T019 [US1] Procurar os quatro nomes antigos em `src/test/` e confirmar zero ocorrências.
+- [X] T009 [P] [US1] Renomear `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md` para `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`.
+- [X] T010 [P] [US1] Renomear `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md` para `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`.
+- [X] T011 [P] [US1] Renomear `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md` para `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md`.
+- [X] T012 [P] [US1] Renomear `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md` para `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`.
+- [X] T013 [US1] Atualizar as 5 linhas do mapa em `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`: quatro entradas do inventário nas posições 27 a 30 e a linha que cita A3 na regra de falha; usar `data-model.md` `MapEntry.caminho`.
+- [X] T014 [P] [US1] Atualizar as 4 linhas de `src/test/archetype-post-generate/BuildArtifactsTest.groovy` com os quatro caminhos novos.
+- [X] T015 [P] [US1] Atualizar as 4 linhas de `src/test/archetype-post-generate/PathRenameContractTest.groovy` com os quatro caminhos novos.
+- [X] T016 [P] [US1] Atualizar as 4 linhas de `src/test/archetype-post-generate/HardStopContractTest.groovy` com os caminhos novos de A1 e A2.
+- [X] T017 [US1] Verificar em `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/` os quatro nomes novos, a ausência dos antigos, os comprimentos 37/38/40/43 e a distribuição 2/8/10/6/4.
+- [X] T018 [US1] Executar `mvn clean test` a partir da raiz (`pom.xml`) e confirmar as três suítes de contrato verdes.
+- [X] T019 [US1] Procurar os quatro nomes antigos em `src/test/` e confirmar zero ocorrências.
 
 **Checkpoint**: Fase 1 completa; caminhos, mapa e testes coerentes.
 
