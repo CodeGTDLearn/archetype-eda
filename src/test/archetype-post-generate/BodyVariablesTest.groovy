@@ -75,8 +75,49 @@ check("1.16 the selective copy carries four inclusions and nine exclusions",
                 (p["module_child_exclusions"] as List) == expectedExclusions)
 check("1.17 the sandbox is the generated module root",
         p["module_sandbox_name"]?.toString() == root.name)
-check("1.18 the sandbox temp root is inside java.io.tmpdir",
-        p["module_sandbox_temp_root"] != null)
+check("1.18 the sandbox temp root is inside java.io.tmpdir and canonical",
+        p["module_sandbox_temp_root"] != null &&
+                (p["module_sandbox_temp_root"] as Path).toFile().getCanonicalFile().toPath() ==
+                        (p["module_sandbox_temp_root"] as Path))
+
+// 1.19: a NON-CANONICAL java.io.tmpdir (junction alias) must still come out canonical.
+File alias = new File(root.parentFile, "body-vars-alias-" + System.nanoTime())
+boolean isWindowsHost = System.getProperty("os.name", "").toLowerCase().contains("windows")
+Process mklink = null
+String mklinkOutput = ""
+if (isWindowsHost) {
+    def mklinkBuilder = new ProcessBuilder("cmd", "/c", "mklink", "/J",
+            '"' + alias.absolutePath + '"', '"' + root.parentFile.absolutePath + '"')
+    mklinkBuilder.redirectErrorStream(true)
+    mklink = mklinkBuilder.start()
+    mklinkOutput = mklink.inputStream.getText("UTF-8").trim()
+}
+boolean aliasCreated = mklink != null && mklink.waitFor() == 0 && alias.isDirectory()
+if (aliasCreated) {
+    String savedTmp = System.getProperty("java.io.tmpdir")
+    Path aliasTempRoot = null
+    try {
+        System.setProperty("java.io.tmpdir", alias.absolutePath)
+        def aliasBinding = new Binding()
+        aliasBinding.setVariable("request", [outputDirectory: alias.absolutePath, artifactId: "alias-probe"])
+        aliasBinding.setVariable("properties", properties)
+        new GroovyShell(aliasBinding).evaluate(source + "\n" + capture)
+        aliasTempRoot = (Path) ((Map) aliasBinding.getVariable("captured"))["module_sandbox_temp_root"]
+    } finally {
+        System.setProperty("java.io.tmpdir", savedTmp)
+        def rmdir = new ProcessBuilder("cmd", "/c", "rmdir", '"' + alias.absolutePath + '"').start()
+        rmdir.inputStream.getText("UTF-8")
+        rmdir.waitFor()
+    }
+    check("1.19 a non-canonical java.io.tmpdir is canonicalised",
+            aliasTempRoot != null &&
+                    aliasTempRoot == root.parentFile.getCanonicalFile().toPath())
+} else if (isWindowsHost) {
+    println "FAIL: 1.19 junction unavailable - mklink exit ${mklink.exitValue()} output: ${mklinkOutput}"
+    check("1.19 a non-canonical java.io.tmpdir is canonicalised", false)
+} else {
+    println "SKIP (non-Windows): 1.19 junction is a Windows feature"
+}
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

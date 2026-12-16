@@ -11,6 +11,11 @@ Path module_sandbox_path = projectRootFolder
 Path module_sandbox_parent = module_sandbox_path.parent
 String module_sandbox_name = module_sandbox_path.fileName == null ? '' : module_sandbox_path.fileName.toString()
 Path module_sandbox_temp_root = Paths.get(System.getProperty('java.io.tmpdir')).toAbsolutePath().normalize()
+try {
+    module_sandbox_temp_root = module_sandbox_temp_root.toFile().getCanonicalFile().toPath()
+} catch (Exception ignored) {
+    // A non-resolvable temp root keeps the absolute normalised form.
+}
 Path module_sandbox_canonical_path = module_sandbox_path.toAbsolutePath().normalize()
 
 try {

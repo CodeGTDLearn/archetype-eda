@@ -25,3 +25,6 @@ __pycache__/
 ### SpecKit extension cache ###
 .specify/extensions/.cache/
 
+### Local single-fixture copy (fixtures README) ###
+it-single/
+

@@ -69,6 +69,6 @@ Ficam fora da assinatura (identidade/metadados): `project_description`, `entity_
 
 ## Como rodar
 
-- Todas: `mvn clean integration-test` na raiz do projeto.
-- Uma so: copie a fixture para `target/it-single/` e rode `mvn clean integration-test -Darchetype.test.projectsDirectory=target/it-single` (o plugin 3.4.1 nao tem filtro por nome).
+- Todas: `mvn -B clean install "-Darchetype.test.skip=true"` e depois `mvn clean integration-test` na raiz do projeto (o passo 2 le o artefato instalado).
+- Uma so: copie a fixture para `it-single/` e rode `mvn clean integration-test -Darchetype.test.projectsDirectory=it-single` (o plugin 3.4.1 nao tem filtro por nome; a copia fica fora de `target/`, que o `clean` apaga; o artefato instalado vem do comando anterior).
 - Contexto no README principal: secao **Testabilidade**.
