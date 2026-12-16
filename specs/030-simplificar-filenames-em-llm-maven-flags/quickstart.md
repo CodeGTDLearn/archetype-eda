@@ -28,7 +28,7 @@ Esperado: quatro arquivos com os nomes novos do contrato `contracts/rename-manif
 
 ```powershell
 $mapa = "src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md"
-Select-String -Path $mapa -Pattern "05-referencias-normativas-do-procedimento" | Select-Object LineNumber, Line
+Select-String -Path $mapa -Pattern "05-referencias-normativas-do-procedimento/0[1-4]-" | Select-Object LineNumber, Line
 ```
 
 Esperado: 5 linhas afetadas com os nomes novos: 4 entradas do inventário nas posições 27 a 30 e a linha que cita A3 na regra de falha. O mapa mantém 30 entradas e a ordem global.
