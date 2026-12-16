@@ -96,6 +96,7 @@ boolean aliasCreated = mklink != null && mklink.waitFor() == 0 && alias.isDirect
 if (aliasCreated) {
     String savedTmp = System.getProperty("java.io.tmpdir")
     Path aliasTempRoot = null
+    Path aliasCanonical = alias.getCanonicalFile().toPath()
     try {
         System.setProperty("java.io.tmpdir", alias.absolutePath)
         def aliasBinding = new Binding()
@@ -111,7 +112,7 @@ if (aliasCreated) {
     }
     check("1.19 a non-canonical java.io.tmpdir is canonicalised",
             aliasTempRoot != null &&
-                    aliasTempRoot == root.parentFile.getCanonicalFile().toPath())
+                    aliasTempRoot == aliasCanonical)
 } else if (isWindowsHost) {
     println "FAIL: 1.19 junction unavailable - mklink exit ${mklink.exitValue()} output: ${mklinkOutput}"
     check("1.19 a non-canonical java.io.tmpdir is canonicalised", false)
