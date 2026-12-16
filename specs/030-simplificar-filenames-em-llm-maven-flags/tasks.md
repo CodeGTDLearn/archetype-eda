@@ -348,3 +348,12 @@ Glossário
 | Baseline | Estado atual dos testes antes da mudança. | Phase 1 |
 | Template | Modelo de texto usado como base para gerar outro texto. | Phase 2 |
 | Implement | Comando que executa as tarefas; por exemplo, `/speckit.implement`. | Como executar |
+
+---
+
+## Phase 8: Convergence
+
+- [ ] T066 [US2] Concluir a Fase 2: executar a tarefa T020 e substituir o caminho antigo de A1 pelo novo nas 18 linhas `Dicionário` de `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; validar 18 ocorrências novas, zero antigas, 18 códigos e 18 mensagens per FR-010 (missing).
+- [ ] T067 [US3] Concluir a Fase 3: executar as tarefas T023 a T042 e atualizar as 24 linhas de referências cruzadas nos 20 arquivos de `src/main/resources/llm-maven-flags-inference/`; confirmar zero nomes antigos per FR-011 (missing).
+- [ ] T068 [US4] Concluir a Fase 4: executar as tarefas T045 a T053 e atualizar as 28 linhas nos 9 arquivos de `specs/017-recompose-procedure-files/` e `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/`; confirmar zero nomes antigos per FR-013 (missing).
+- [ ] T069 Concluir o Polish: executar as tarefas T058 a T065, validar `specs/030-simplificar-filenames-em-llm-maven-flags/quickstart.md`, confirmar README/`graphify-out/`/`target/` intactos e nenhuma fixture executada, instalar o JAR com `mvn clean install -Darchetype.test.skip=true` em `$env:USERPROFILE\.m2\repository\com\eda-archetype\eda-archetype` e conferir quatro caminhos novos e zero antigos per FR-019, SC-010 e SC-012 (partial).
