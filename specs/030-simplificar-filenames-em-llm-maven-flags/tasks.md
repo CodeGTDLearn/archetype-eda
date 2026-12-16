@@ -113,9 +113,9 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Implementation for User Story 2
 
-- [ ] T020 [US2] Substituir o caminho antigo de A1 pelo novo nas 18 linhas `Dicionário` de `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; preservar 18 códigos, 18 mensagens, campos, exemplos e opções; usar `data-model.md` `StopDictionaryLine.linha_dicionario`.
-- [ ] T021 [US2] Verificar em `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md` 18 ocorrências do caminho novo de A1, zero do antigo, 18 códigos e 18 mensagens; comparar o restante do conteúdo.
-- [ ] T022 [US2] Executar `mvn clean test` a partir da raiz (`pom.xml`) e confirmar as suítes existentes verdes, sem criar teste novo.
+- [X] T020 [US2] Substituir o caminho antigo de A1 pelo novo nas 18 linhas `Dicionário` de `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; preservar 18 códigos, 18 mensagens, campos, exemplos e opções; usar `data-model.md` `StopDictionaryLine.linha_dicionario`.
+- [X] T021 [US2] Verificar em `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md` 18 ocorrências do caminho novo de A1, zero do antigo, 18 códigos e 18 mensagens; comparar o restante do conteúdo.
+- [X] T022 [US2] Executar `mvn clean test` a partir da raiz (`pom.xml`) e confirmar as suítes existentes verdes, sem criar teste novo.
 
 **Checkpoint**: Fase 2 completa; A2 aponta para o dicionário novo.
 
@@ -129,28 +129,28 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Implementation for User Story 3
 
-- [ ] T023 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md`; atualizar 2 linhas e preservar o restante.
-- [ ] T024 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md`; atualizar 1 linha.
-- [ ] T025 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md`; atualizar 2 linhas.
-- [ ] T026 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md`; atualizar 1 linha.
-- [ ] T027 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`; atualizar 1 linha.
-- [ ] T028 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md`; atualizar 1 linha.
-- [ ] T029 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md`; atualizar 1 linha.
-- [ ] T030 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`; atualizar 1 linha.
-- [ ] T031 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md`; atualizar 1 linha.
-- [ ] T032 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md`; atualizar 1 linha.
-- [ ] T033 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md`; atualizar 1 linha.
-- [ ] T034 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`; atualizar 1 linha.
-- [ ] T035 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md`; atualizar 1 linha.
-- [ ] T036 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md`; atualizar 1 linha.
-- [ ] T037 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md`; atualizar 1 linha.
-- [ ] T038 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md`; atualizar 1 linha.
-- [ ] T039 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md`; atualizar 2 linhas.
-- [ ] T040 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md`; atualizar 2 linhas.
-- [ ] T041 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md`; atualizar 1 linha.
-- [ ] T042 [P] [US3] Substituir os quatro caminhos antigos pelos novos na linha de consumidores de `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`; atualizar 1 linha.
-- [ ] T043 [US3] Procurar os quatro nomes antigos nos 20 arquivos listados em `specs/030-simplificar-filenames-em-llm-maven-flags/data-model.md`; confirmar zero ocorrências, 24 linhas com nomes novos, 30 arquivos e a distribuição 2/8/10/6/4.
-- [ ] T044 [US3] Executar `mvn clean test` a partir da raiz (`pom.xml`) e confirmar as suítes verdes, sem criar teste novo.
+- [X] T023 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md`; atualizar 2 linhas e preservar o restante.
+- [X] T024 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md`; atualizar 1 linha.
+- [X] T025 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md`; atualizar 2 linhas.
+- [X] T026 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md`; atualizar 1 linha.
+- [X] T027 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`; atualizar 1 linha.
+- [X] T028 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md`; atualizar 1 linha.
+- [X] T029 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md`; atualizar 1 linha.
+- [X] T030 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`; atualizar 1 linha.
+- [X] T031 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md`; atualizar 1 linha.
+- [X] T032 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md`; atualizar 1 linha.
+- [X] T033 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md`; atualizar 1 linha.
+- [X] T034 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`; atualizar 1 linha.
+- [X] T035 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md`; atualizar 1 linha.
+- [X] T036 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md`; atualizar 1 linha.
+- [X] T037 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md`; atualizar 1 linha.
+- [X] T038 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md`; atualizar 1 linha.
+- [X] T039 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md`; atualizar 2 linhas.
+- [X] T040 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md`; atualizar 2 linhas.
+- [X] T041 [P] [US3] Substituir os quatro caminhos antigos pelos novos em `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md`; atualizar 1 linha.
+- [X] T042 [P] [US3] Substituir os quatro caminhos antigos pelos novos na linha de consumidores de `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`; atualizar 1 linha.
+- [X] T043 [US3] Procurar os quatro nomes antigos nos 20 arquivos listados em `specs/030-simplificar-filenames-em-llm-maven-flags/data-model.md`; confirmar zero ocorrências, 24 linhas com nomes novos, 30 arquivos e a distribuição 2/8/10/6/4.
+- [X] T044 [US3] Executar `mvn clean test` a partir da raiz (`pom.xml`) e confirmar as suítes verdes, sem criar teste novo.
 
 **Checkpoint**: Fase 3 completa; 20 arquivos e 24 linhas coerentes.
 
@@ -164,19 +164,19 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 ### Implementation for User Story 4
 
-- [ ] T045 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/017-recompose-procedure-files/plan.md`; atualizar 8 linhas e preservar o restante.
-- [ ] T046 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/017-recompose-procedure-files/spec.md`; atualizar 4 linhas e preservar o restante.
-- [ ] T047 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/017-recompose-procedure-files/tasks.md`; atualizar 4 linhas e preservar o restante.
-- [ ] T048 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/017-recompose-procedure-files/contracts/prompt-interface.md`; atualizar 1 linha.
-- [ ] T049 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/017-recompose-procedure-files/contracts/procedure-inventory.md`; atualizar 4 linhas.
-- [ ] T050 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/017-recompose-procedure-files/_gen/speckit-gen-specify.md`; atualizar 4 linhas.
-- [ ] T051 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/plan.md`; atualizar 1 linha.
-- [ ] T052 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/tasks.md`; atualizar 1 linha.
-- [ ] T053 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/contracts/mapa-procedimento.md`; atualizar 1 linha.
-- [ ] T054 [US4] Procurar os quatro nomes antigos nos 9 arquivos de `specs/017-recompose-procedure-files/` e `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/`; confirmar zero ocorrências e 28 linhas com nomes novos; usar `data-model.md` `HistoricalSpecReference.linhas`.
-- [ ] T055 [US4] Executar `mvn clean test` a partir da raiz (`pom.xml`) e confirmar o build de contrato verde.
-- [ ] T056 [US4] Executar `mvn clean install -Darchetype.test.skip=true` a partir da raiz (`pom.xml`); não executar `mvn clean integration-test`.
-- [ ] T057 [US4] Inspecionar o JAR instalado em `$env:USERPROFILE\.m2\repository\com\eda-archetype\eda-archetype` e confirmar os quatro caminhos novos e zero nomes antigos.
+- [X] T045 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/017-recompose-procedure-files/plan.md`; atualizar 8 linhas e preservar o restante.
+- [X] T046 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/017-recompose-procedure-files/spec.md`; atualizar 4 linhas e preservar o restante.
+- [X] T047 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/017-recompose-procedure-files/tasks.md`; atualizar 4 linhas e preservar o restante.
+- [X] T048 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/017-recompose-procedure-files/contracts/prompt-interface.md`; atualizar 1 linha.
+- [X] T049 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/017-recompose-procedure-files/contracts/procedure-inventory.md`; atualizar 4 linhas.
+- [X] T050 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/017-recompose-procedure-files/_gen/speckit-gen-specify.md`; atualizar 4 linhas.
+- [X] T051 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/plan.md`; atualizar 1 linha.
+- [X] T052 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/tasks.md`; atualizar 1 linha.
+- [X] T053 [P] [US4] Substituir os quatro caminhos antigos pelos novos em `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/contracts/mapa-procedimento.md`; atualizar 1 linha.
+- [X] T054 [US4] Procurar os quatro nomes antigos nos 9 arquivos de `specs/017-recompose-procedure-files/` e `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/`; confirmar zero ocorrências e 28 linhas com nomes novos; usar `data-model.md` `HistoricalSpecReference.linhas`.
+- [X] T055 [US4] Executar `mvn clean test` a partir da raiz (`pom.xml`) e confirmar o build de contrato verde.
+- [X] T056 [US4] Executar `mvn clean install -Darchetype.test.skip=true` a partir da raiz (`pom.xml`); não executar `mvn clean integration-test`.
+- [X] T057 [US4] Inspecionar o JAR instalado em `$env:USERPROFILE\.m2\repository\com\eda-archetype\eda-archetype` e confirmar os quatro caminhos novos e zero nomes antigos.
 
 **Checkpoint**: Fase 4 completa; specs, build e JAR coerentes.
 
@@ -186,14 +186,14 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Purpose**: Validação final do trajeto e das restrições de escopo.
 
-- [ ] T058 [P] Confirmar que `README.md` não foi alterado e que não cita os nomes dos arquivos renomeados.
-- [ ] T059 [P] Confirmar que `graphify-out/` e `target/` não foram editados.
-- [ ] T060 [P] Confirmar que nenhuma fixture de integração de `src/test/resources/projects/` foi executada e que `mvn clean integration-test` não entrou no fluxo.
-- [ ] T061 [P] Confirmar em `src/main/resources/llm-maven-flags-inference/` as outras 26 unidades intactas e as contagens 30/24/6/20/2/8/10/6/4.
-- [ ] T062 [P] Confirmar que nenhum redirect, atalho ou cópia de compatibilidade foi criado em `src/main/resources/llm-maven-flags-inference/`.
-- [ ] T063 Executar a validação de `specs/030-simplificar-filenames-em-llm-maven-flags/quickstart.md` do início ao fim.
-- [ ] T064 Procurar os quatro nomes antigos no mapa, na A2, nos 20 arquivos, nas 3 suítes e nos 9 arquivos de specs em `src/main/resources/llm-maven-flags-inference/` e `specs/`; confirmar zero, exceto na tabela de mapeamento da `spec.md` e nos registros `_gen`.
-- [ ] T065 Revisar `src/main/resources/META-INF/`, `src/main/groovy/` e `src/main/resources/archetype-resources/` para confirmar que catálogo, templates, pós-processador e comportamento de geração não mudaram.
+- [X] T058 [P] Confirmar que `README.md` não foi alterado e que não cita os nomes dos arquivos renomeados.
+- [X] T059 [P] Confirmar que `graphify-out/` e `target/` não foram editados.
+- [X] T060 [P] Confirmar que nenhuma fixture de integração de `src/test/resources/projects/` foi executada e que `mvn clean integration-test` não entrou no fluxo.
+- [X] T061 [P] Confirmar em `src/main/resources/llm-maven-flags-inference/` as outras 26 unidades intactas e as contagens 30/24/6/20/2/8/10/6/4.
+- [X] T062 [P] Confirmar que nenhum redirect, atalho ou cópia de compatibilidade foi criado em `src/main/resources/llm-maven-flags-inference/`.
+- [X] T063 Executar a validação de `specs/030-simplificar-filenames-em-llm-maven-flags/quickstart.md` do início ao fim.
+- [X] T064 Procurar os quatro nomes antigos no mapa, na A2, nos 20 arquivos, nas 3 suítes e nos 9 arquivos de specs em `src/main/resources/llm-maven-flags-inference/` e `specs/`; confirmar zero, exceto na tabela de mapeamento da `spec.md` e nos registros `_gen`.
+- [X] T065 Revisar `src/main/resources/META-INF/`, `src/main/groovy/` e `src/main/resources/archetype-resources/` para confirmar que catálogo, templates, pós-processador e comportamento de geração não mudaram.
 
 **Checkpoint**: Trajeto consistente e escopo preservado.
 
@@ -353,7 +353,7 @@ Glossário
 
 ## Phase 8: Convergence
 
-- [ ] T066 [US2] Concluir a Fase 2: executar a tarefa T020 e substituir o caminho antigo de A1 pelo novo nas 18 linhas `Dicionário` de `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; validar 18 ocorrências novas, zero antigas, 18 códigos e 18 mensagens per FR-010 (missing).
-- [ ] T067 [US3] Concluir a Fase 3: executar as tarefas T023 a T042 e atualizar as 24 linhas de referências cruzadas nos 20 arquivos de `src/main/resources/llm-maven-flags-inference/`; confirmar zero nomes antigos per FR-011 (missing).
-- [ ] T068 [US4] Concluir a Fase 4: executar as tarefas T045 a T053 e atualizar as 28 linhas nos 9 arquivos de `specs/017-recompose-procedure-files/` e `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/`; confirmar zero nomes antigos per FR-013 (missing).
-- [ ] T069 Concluir o Polish: executar as tarefas T058 a T065, validar `specs/030-simplificar-filenames-em-llm-maven-flags/quickstart.md`, confirmar README/`graphify-out/`/`target/` intactos e nenhuma fixture executada, instalar o JAR com `mvn clean install -Darchetype.test.skip=true` em `$env:USERPROFILE\.m2\repository\com\eda-archetype\eda-archetype` e conferir quatro caminhos novos e zero antigos per FR-019, SC-010 e SC-012 (partial).
+- [X] T066 [US2] Concluir a Fase 2: executar a tarefa T020 e substituir o caminho antigo de A1 pelo novo nas 18 linhas `Dicionário` de `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; validar 18 ocorrências novas, zero antigas, 18 códigos e 18 mensagens per FR-010 (missing).
+- [X] T067 [US3] Concluir a Fase 3: executar as tarefas T023 a T042 e atualizar as 24 linhas de referências cruzadas nos 20 arquivos de `src/main/resources/llm-maven-flags-inference/`; confirmar zero nomes antigos per FR-011 (missing).
+- [X] T068 [US4] Concluir a Fase 4: executar as tarefas T045 a T053 e atualizar as 28 linhas nos 9 arquivos de `specs/017-recompose-procedure-files/` e `specs/027-separando-responsabilidade-de-modulacao-no-pre-processamento/`; confirmar zero nomes antigos per FR-013 (missing).
+- [X] T069 Concluir o Polish: executar as tarefas T058 a T065, validar `specs/030-simplificar-filenames-em-llm-maven-flags/quickstart.md`, confirmar README/`graphify-out/`/`target/` intactos e nenhuma fixture executada, instalar o JAR com `mvn clean install -Darchetype.test.skip=true` em `$env:USERPROFILE\.m2\repository\com\eda-archetype\eda-archetype` e conferir quatro caminhos novos e zero antigos per FR-019, SC-010 e SC-012 (partial).

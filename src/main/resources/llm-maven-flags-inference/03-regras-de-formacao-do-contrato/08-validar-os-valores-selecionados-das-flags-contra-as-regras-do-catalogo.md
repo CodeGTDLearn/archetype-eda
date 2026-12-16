@@ -2,7 +2,7 @@
 **Entradas**: `flags_selecionadas`; `catalogo`
 **Entrega**: `flags_validadas`
 **Paradas**: `STOP-DER-02`
-**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
+**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Validar os valores selecionados das flags contra as regras do catálogo
 
@@ -10,7 +10,7 @@
 
 Toda flag precisa satisfazer a `validationRegex` do catálogo.
 
-- `FR-006` é o requisito que cria o dicionário de 20 termos técnicos, disponível em `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+- `FR-006` é o requisito que cria o dicionário de 20 termos técnicos, disponível em `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 
 - Valor válido → mantém valor e fonte.
 - Valor inválido → usa o `defaultValue` do catálogo, com nota e aviso.

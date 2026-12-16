@@ -39,10 +39,10 @@ As linhas abaixo são a ordem do inventário do mapa, não a ordem de execução
 | 23 | `04-templates-de-contrato/04-contrato-enums.json` | JSON | template de contrato |
 | 24 | `04-templates-de-contrato/05-contrato-tipos-do-projeto.json` | JSON | template de contrato |
 | 25 | `04-templates-de-contrato/06-contrato-attributes-explicito.json` | JSON | template de contrato |
-| 26 | `05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md` | Markdown | referência normativa |
-| 27 | `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md` | Markdown | referência normativa |
-| 28 | `05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md` | Markdown | referência normativa |
-| 29 | `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md` | Markdown | referência normativa |
+| 26 | `05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md` | Markdown | referência normativa |
+| 27 | `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md` | Markdown | referência normativa |
+| 28 | `05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md` | Markdown | referência normativa |
+| 29 | `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md` | Markdown | referência normativa |
 
 ## Ordem global de execução
 

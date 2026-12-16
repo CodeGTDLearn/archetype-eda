@@ -2,7 +2,7 @@
 **Entradas**: `tipos_resolvidos`; `atributos_derivados`
 **Entrega**: `modelo_aninhado`
 **Paradas**: Nenhuma
-**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
+**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Derivar o modelo dos objetos aninhados e suas definições de POJOs
 

@@ -75,7 +75,7 @@ Todo prompt executável começa com os cinco campos abaixo, nesta ordem:
 **Entradas**: `contrato_validado`; `destino`; `catalogo`
 **Entrega**: `contrato_materializado`
 **Paradas**: `STOP-CONTRATO-INVALIDO`
-**Referências normativas**: `05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md`
+**Referências normativas**: `05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md`
 ```
 
 ## Verificação

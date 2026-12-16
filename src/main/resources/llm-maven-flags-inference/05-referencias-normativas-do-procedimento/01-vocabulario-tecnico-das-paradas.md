@@ -2,7 +2,7 @@
 
 **Referência normativa**: A1
 **Assunto**: `vocabulario`
-**Consumidores**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md`
+**Consumidores**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md`
 
 ## Uso
 

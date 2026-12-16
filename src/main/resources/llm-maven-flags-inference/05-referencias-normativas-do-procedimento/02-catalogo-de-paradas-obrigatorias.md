@@ -53,7 +53,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o spec e recomece pelo Gate A do prompt de entrada (`01/00`).
 > **O que não fazer:** não infira o nome pelo contrato; não invente um use-case.
 > **Segurança:** não coloque segredos ou credenciais no use-case.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -77,7 +77,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o spec e recomece pelo Gate B do prompt de entrada (`01/00`).
 > **O que não fazer:** não use `{}`; não use array ou texto no lugar do objeto; não infira o nome.
 > **Segurança:** não inclua segredos no contrato.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -101,7 +101,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o spec e recomece pelo Gate C do prompt de entrada (`01/00`).
 > **O que não fazer:** não reordene apenas os marcadores; não prossiga.
 > **Segurança:** não mova segredos para o use-case.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -125,7 +125,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o spec e recomece pelo Gate D do prompt de entrada (`01/00`).
 > **O que não fazer:** não use a pasta do archetype; não use `src/` nem `target/`; não presuma o diretório atual.
 > **Segurança:** não exponha caminhos de usuário em relatórios.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -149,7 +149,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o spec e recomece pela leitura da entrada.
 > **O que não fazer:** não use o nome da entidade como application name. Não repita o nome da entidade no package base.
 > **Segurança:** não inclua dados sensíveis no application name.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -173,7 +173,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** volte ao início e leia o JAR instalado.
 > **O que não fazer:** não edite o JAR à mão; não use a árvore-fonte como substituta.
 > **Segurança:** não baixe JARs de fontes não confiáveis.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -197,7 +197,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** volte ao início e confira a lista de integridade de A3.
 > **O que não fazer:** não continue com um JAR parcial; não crie os arquivos à mão.
 > **Segurança:** não altere o JAR instalado.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -221,7 +221,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** volte ao início e leia o catálogo.
 > **O que não fazer:** não invente flags, defaults ou regex; não use o README como catálogo.
 > **Segurança:** não altere o catálogo à mão.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -245,7 +245,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** volte ao início e confira a lista de integridade.
 > **O que não fazer:** não gere sem o pós-processador; não edite o JAR.
 > **Segurança:** não altere o pós-processador instalado.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -269,7 +269,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o spec e recomece pela leitura da versão.
 > **O que não fazer:** não pegue a versão mais nova em silêncio; não use o pom do projeto hospedeiro.
 > **Segurança:** não apague versões sem confirmação.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -293,7 +293,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o spec e recomece pela derivação do nome.
 > **O que não fazer:** não use `MyEntity` em silêncio; não adivinhe.
 > **Segurança:** não inclua dados pessoais no nome.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -317,7 +317,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o contrato corrigido e comece o procedimento de novo, desde a leitura do use-case.
 > **O que não fazer:** não use "String:name"; não edite o código gerado; não rode o Maven.
 > **Segurança:** não coloque senhas, chaves ou credenciais no contrato; não exponha o contrato completo.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -341,7 +341,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o spec e recomece pela precedência.
 > **O que não fazer:** não adivinhe; não misture as fontes.
 > **Segurança:** não mostre segredos das fontes.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -365,7 +365,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** salve o contrato e recomece pela materialização.
 > **O que não fazer:** não use `none`; não use caminho relativo; não grave no archetype.
 > **Segurança:** não grave o contrato em pasta pública.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -389,7 +389,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** repita a geração do zero.
 > **O que não fazer:** não edite o código gerado; não faça patch no JAR.
 > **Segurança:** não anexe segredos à saída.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -413,7 +413,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** atualize o procedimento e recomece.
 > **O que não fazer:** não improvise; não invente uma flag.
 > **Segurança:** não inclua dados sensíveis no relato.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -437,7 +437,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** confirme a criação e o procedimento continua.
 > **O que não fazer:** não crie dentro do archetype; não presuma a pasta.
 > **Segurança:** não crie a pasta em local público.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 
@@ -461,6 +461,6 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Como retomar:** confirme a escolha e o procedimento continua.
 > **O que não fazer:** não apague o módulo sem confirmação; não use o archetype como destino.
 > **Segurança:** não sobrescreva dados sem backup.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
