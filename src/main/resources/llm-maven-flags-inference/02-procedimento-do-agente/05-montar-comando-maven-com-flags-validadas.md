@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` → `02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md` → `03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` → `02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md` → `03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md`
 **Entradas**: `flags_validadas`; `coordenadas_modulo`; `contrato_materializado`; `destino_validado`; `modulo_resolvido`
 **Entrega**: `comando_maven`
 **Paradas**: Nenhuma
@@ -25,9 +25,9 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 A propriedade `outputDirectory` é nativa do plugin de geração de archetype e não é flag do catálogo. Ela precisa estar presente em toda geração. O módulo nasce em `<destino>/<artifactId>`.
 
-O valor de `moduleType` vem de `02/03` §6. No `domain-child`, o destino aponta para o sandbox `archetype-sandbox-*` e o comando roda a partir da raiz do pai; o filho é verificado no pai com `mvn -q test-compile`.
+O valor de `moduleType` vem de `02/03` §2. No `domain-child`, o destino aponta para o sandbox `archetype-sandbox-*` e o comando roda a partir da raiz do pai; o filho é verificado no pai com `mvn -q test-compile`.
 
-`groupId`, `artifactId` e `version` seguem a identidade de `02/03` §2: `groupId` e `package` = package base resolvido, `artifactId` = application name, `version` = `1.0.0-SNAPSHOT`.
+`groupId`, `artifactId` e `version` seguem a identidade de `02/04` §2: `groupId` e `package` = package base resolvido, `artifactId` = application name, `version` = `1.0.0-SNAPSHOT`.
 
 ## 2. Regras de PowerShell
 

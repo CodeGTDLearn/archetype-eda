@@ -1,4 +1,4 @@
-**Sequência**: `02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md` → `02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` → `02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md`
+**Sequência**: `02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md` → `02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md` → `02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md`
 **Entradas**: `modulo_gerado`; `contrato_materializado`; `coordenadas_modulo`; `modulo_resolvido`
 **Entrega**: `modulo_verificado`
 **Paradas**: `STOP-EXEC-01`

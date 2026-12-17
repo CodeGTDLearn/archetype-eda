@@ -1,4 +1,4 @@
-**Sequência**: `02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md` → `02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` → `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`
+**Sequência**: `02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md` → `02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md` → `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`
 **Entradas**: `spec_validada`; `destino_validado`; `modulo_resolvido`; `entidade_resolvida`; `catalogo`
 **Entrega**: `coordenadas_modulo`
 **Paradas**: `STOP-IN-04`, `STOP-IN-05`, `STOP-CONF-01`, `STOP-CONF-02`
@@ -116,16 +116,11 @@ Antes de montar a command line, confirme e exiba:
 
 ## 6. Tipo de modulo (`moduleType`)
 
-O tipo de modulo e inferido pelo contexto do destino (FR-015) e confirmado no spec:
-
-- destino dentro de um projeto pai com marcador `domain-root` -> `domain-child`;
-- destino que ainda nao existe como raiz -> `domain-root`.
+O `moduleType` e `modulo_resolvido.tipo`, resolvido em `02/03` §2 a partir do spec. Este prompt nao infere o tipo pelo destino.
 
 Regras:
 
 - `domain-root` gera o modulo raiz completo com `<edaModuleType>domain-root</edaModuleType>`.
 - `domain-child` exige o diretorio do projeto pai: o primeiro `pom.xml` acima do destino precisa ter `<edaModuleType>domain-root</edaModuleType>`. Se o primeiro pom nao tiver o marcador, interrompa com aviso e nao continue subindo.
 - O filho nasce em sandbox (`archetype-sandbox-*`) e copia para o pai apenas o dominio, as duas arvores de teste e o contrato namespaced.
-- Os valores `maven-root`, `maven-child`, `microservice-root` e `microservice-child` sao reservados: recuse antes de executar o Maven.
-- Um valor fora dos seis permitidos tambem e recusado antes do Maven.
 - O comando do filho roda a partir da raiz do pai e a verificacao usa `mvn -q test-compile`.

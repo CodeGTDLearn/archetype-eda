@@ -40,16 +40,16 @@ def categories = [
 ]
 
 def procedureFiles = [
-        "01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md",
-        "01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md",
-        "02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md",
-        "02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md",
-        "02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md",
-        "02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md",
-        "02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md",
-        "02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md",
-        "02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md",
-        "02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md",
+        "01-inicializacao/00-validacao-da-entrada-e-destino.md",
+        "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md",
+        "02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md",
+        "02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md",
+        "02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md",
+        "02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md",
+        "02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md",
+        "02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md",
+        "02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md",
+        "02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md",
         "03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md",
         "03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md",
         "03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md",
@@ -72,9 +72,9 @@ def procedureFiles = [
         "05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md"
 ]
 
-def canonical = "llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md"
-def entryRelative = "01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md"
-def mapRelative = "01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md"
+def canonical = "llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md"
+def entryRelative = "01-inicializacao/00-validacao-da-entrada-e-destino.md"
+def mapRelative = "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md"
 
 // ---------------------------------------------------------------------------
 // A. the new root keeps the five subfolders and the 29 locked files

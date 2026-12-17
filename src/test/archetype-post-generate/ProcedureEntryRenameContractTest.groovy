@@ -24,22 +24,22 @@ def filesOf = { File root ->
 
 def p01 = new File(procedure, "01-inicializacao")
 def p02 = new File(procedure, "02-procedimento-do-agente")
-def index = new File(p01, "01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md")
+def index = new File(p01, "01-mapa-dos-arquivos-e-ordem-de-execucao.md")
 def indexText = index.isFile() ? index.getText("UTF-8") : ""
 
 def p01Names = [
-        "00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md",
-        "01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md"
+        "00-validacao-da-entrada-e-destino.md",
+        "01-mapa-dos-arquivos-e-ordem-de-execucao.md"
 ]
 def p02Names = [
-        "01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md",
-        "02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md",
-        "03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md",
-        "04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md",
-        "05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md",
-        "06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md",
-        "07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md",
-        "08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md"
+        "01-definir-papel-e-restricoes-do-agente.md",
+        "02-localizar-archetype-e-carregar-catalogo.md",
+        "03-resolver-modulo-pai-destino-e-sandbox.md",
+        "04-preparar-coordenadas-e-parametros-nativos.md",
+        "05-montar-comando-maven-com-flags-validadas.md",
+        "06-executar-geracao-do-modulo-com-maven.md",
+        "07-verificar-diretorio-pacote-contrato-e-build.md",
+        "08-classificar-entregaveis-e-emitir-relatorio.md"
 ]
 def expectedPaths = p01Names.collect { "01-inicializacao/${it}" } +
         p02Names.collect { "02-procedimento-do-agente/${it}" }

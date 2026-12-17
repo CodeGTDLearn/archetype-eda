@@ -11,7 +11,7 @@
  */
 def procedure = new File("src/main/resources/llm-maven-flags-inference")
 def packaged = new File("target/classes/llm-maven-flags-inference")
-def index = new File(procedure, "01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md")
+def index = new File(procedure, "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md")
 def suitesDir = new File("src/test/archetype-post-generate")
 def runner = new File("src/test/groovy/run-archetype-post-generate-tests.groovy")
 

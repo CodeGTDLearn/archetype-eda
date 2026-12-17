@@ -8,7 +8,7 @@
  * the site scan and the file counts.
  */
 def procedure = new File("target/classes/llm-maven-flags-inference")
-def entry = new File(procedure, "01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md")
+def entry = new File(procedure, "01-inicializacao/00-validacao-da-entrada-e-destino.md")
 def a1 = new File(procedure, "05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md")
 def a2 = new File(procedure, "05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md")
 def entryText = entry.isFile() ? entry.getText("UTF-8") : ""
@@ -187,7 +187,7 @@ if (System.getProperty("eda.verify.installed.jar") == "true") {
     check("5.1 the installed artifact exists", jar.isFile())
     if (jar.isFile()) {
         def zip = new java.util.zip.ZipFile(jar)
-        def entryZip = zip.getEntry("llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md")
+        def entryZip = zip.getEntry("llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md")
         def a1Zip = zip.getEntry("llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md")
         def a2Zip = zip.getEntry("llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md")
         def installedEntry = entryZip == null ? "" : zip.getInputStream(entryZip).getText("UTF-8")
