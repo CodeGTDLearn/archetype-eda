@@ -1,4 +1,4 @@
-**Sequência**: `início` → `01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md` → `01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`
+**Sequência**: `início` → `01-inicializacao/00-validacao-da-entrada-e-destino.md` → `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`
 **Entradas**: `spec`
 **Entrega**: `spec_validada`; `contrato_validado`; `destino_validado`
 **Paradas**: `STOP-IN-01`, `STOP-IN-02`, `STOP-IN-03`, `STOP-IN-04`, `STOP-IN-05`
@@ -139,7 +139,7 @@ O que um gate **admite** é a correção da entrada. Um gate acionado interrompe
 
 ## 1. O que fazer agora
 
-1. Leia `llm-maven-flags-inference/01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`.
+1. Leia `llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`.
 2. Siga a ordem indicada no índice.
 3. Leia todos os arquivos marcados como obrigatórios antes de derivar ou executar.
 4. Só então derive a entidade, os atributos e as flags.

@@ -8,8 +8,8 @@ Este mapa é o inventário único dos 30 arquivos e a única fonte da ordem glob
 
 | # | Caminho | Formato | Categoria |
 |---|---|---|---|
-| 1 | `01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md` | Markdown | prompt executável |
-| 2 | `01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md` | Markdown | documento de enquadramento |
+| 1 | `01-inicializacao/00-validacao-da-entrada-e-destino.md` | Markdown | prompt executável |
+| 2 | `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` | Markdown | documento de enquadramento |
 
 ### 02-procedimento-do-agente (8 arquivos)
 
@@ -63,8 +63,8 @@ Este mapa é o inventário único dos 30 arquivos e a única fonte da ordem glob
 
 A sequência abaixo é a única ordem aceita. Cada item usa o caminho completo do arquivo.
 
-1. `01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md`
-2. `01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`
+1. `01-inicializacao/00-validacao-da-entrada-e-destino.md`
+2. `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`
 3. `02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md`
 4. `02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md`
 5. `03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md`
