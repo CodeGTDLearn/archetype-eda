@@ -1,0 +1,58 @@
+# OpenSpec snapshot configuration
+# Copiado de C:\Users\edufi\.config\opencode\openspec\git\git-config.template.yml
+
+# fixed | conventional | snapshot
+commit_style: snapshot
+
+# Prefixo do titulo do snapshot.
+snapshot_prefix: "📸"
+
+# Numeracao da branch criada no Explore.
+# sequential: <NNN>-<slug> (fase 1)
+# timestamp: YYYYMMDD-HHMMSS-<slug> (fase 2, ainda nao implementado)
+branch_numbering: sequential
+
+# Liga/desliga o snapshot por evento.
+# before_* fica desligado por padrao (rollback opcional).
+# after_* fica ligado por padrao.
+auto_commit:
+  default: false
+
+  before_propose:
+    enabled: false
+    optional: false
+  after_propose:
+    enabled: true
+    optional: false
+
+  before_sync:
+    enabled: false
+    optional: false
+  after_sync:
+    enabled: true
+    optional: false
+
+  before_apply:
+    enabled: false
+    optional: false
+  after_apply:
+    enabled: true
+    optional: false
+
+  before_update:
+    enabled: false
+    optional: false
+  after_update:
+    enabled: true
+    optional: false
+
+  before_archive:
+    enabled: false
+    optional: false
+  after_archive:
+    enabled: true
+    optional: false
+
+  after_explore:
+    enabled: true
+    optional: false

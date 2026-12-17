@@ -1,0 +1,75 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
+
+# Snapshot commits (OpenSpec lifecycle Actions)
+# Apply and Archive commit through the native lifecycle hooks.
+# Explore, Propose, Sync and Update commit from their command post-steps.
+lifecycle:
+  actions:
+    snapshot-apply:
+      title: "Snapshot · Apply"
+      description: "Commit no estilo snapshot depois de aplicar a mudança"
+      instructions: |
+        Execute o snapshot da fase Apply.
+        0. Rode:
+           powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\opencode\openspec\git\worktree.ps1" status -RepoRoot .
+           - Se mode != linked ou detached = true, reporte e pare.
+           - Se openspec_config_tracked ou openspec_git_config_tracked = false, reporte e pare.
+        1. Leia $env:USERPROFILE\.config\opencode\openspec\git\snapshot.md, seção "Apply (after)".
+        2. Monte título, itens e sinopse conforme a seção.
+        3. Rode:
+           powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\opencode\openspec\git\auto-commit.ps1" -Event after_apply -Change "<nome-da-mudança>" -TitleFile <title> -ItemsFile <items> -SynopsisFile <synopsis>
+        4. Em falha, reporte e pare. Em sucesso, imprima o resultado e continue.
+
+    snapshot-archive:
+      title: "Snapshot · Archive"
+      description: "Commit no estilo snapshot depois de arquivar a mudança"
+      instructions: |
+        Execute o snapshot da fase Archive.
+        0. Rode:
+           powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\opencode\openspec\git\worktree.ps1" status -RepoRoot .
+           - Se mode != linked ou detached = true, reporte e pare.
+           - Se openspec_config_tracked ou openspec_git_config_tracked = false, reporte e pare.
+        1. Leia $env:USERPROFILE\.config\opencode\openspec\git\snapshot.md, seção "Archive (after)".
+        2. Monte título, itens e sinopse conforme a seção.
+        3. Rode:
+           powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\opencode\openspec\git\auto-commit.ps1" -Event after_archive -Change "<nome-da-mudança>" -TitleFile <title> -ItemsFile <items> -SynopsisFile <synopsis>
+        4. Em falha, reporte e pare. Em sucesso, imprima o resultado e continue.
+
+  triggers:
+    - on: change.apply.completed
+      action: snapshot-apply
+      mode: auto
+    - on: change.archive.completed
+      action: snapshot-archive
+      mode: auto
