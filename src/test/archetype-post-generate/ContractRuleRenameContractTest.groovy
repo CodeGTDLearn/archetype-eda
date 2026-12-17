@@ -56,7 +56,7 @@ def fixtureFiles = [
         "src/test/resources/projects/custom-enums-from-payload/archetype.properties"
 ]
 def expectedPaths = expected03.collect { "${folderName}/${it}" }
-def index = new File(procedure, "01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md")
+def index = new File(procedure, "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md")
 def indexText = index.isFile() ? index.getText("UTF-8") : ""
 
 // ---------------------------------------------------------------------------

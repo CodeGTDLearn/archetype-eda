@@ -15,14 +15,14 @@ Este mapa é o inventário único dos 30 arquivos e a única fonte da ordem glob
 
 | # | Caminho | Formato | Categoria |
 |---|---|---|---|
-| 3 | `02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md` | Markdown | documento de enquadramento |
-| 4 | `02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md` | Markdown | prompt executável |
-| 5 | `02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md` | Markdown | prompt executável |
-| 6 | `02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` | Markdown | prompt executável |
-| 7 | `02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md` | Markdown | prompt executável |
-| 8 | `02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md` | Markdown | prompt executável |
-| 9 | `02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` | Markdown | prompt executável |
-| 10 | `02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md` | Markdown | prompt executável |
+| 3 | `02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md` | Markdown | documento de enquadramento |
+| 4 | `02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md` | Markdown | prompt executável |
+| 5 | `02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md` | Markdown | prompt executável |
+| 6 | `02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md` | Markdown | prompt executável |
+| 7 | `02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md` | Markdown | prompt executável |
+| 8 | `02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md` | Markdown | prompt executável |
+| 9 | `02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md` | Markdown | prompt executável |
+| 10 | `02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md` | Markdown | prompt executável |
 
 ### 03-regras-de-formacao-do-contrato (10 arquivos)
 
@@ -65,12 +65,12 @@ A sequência abaixo é a única ordem aceita. Cada item usa o caminho completo d
 
 1. `01-inicializacao/00-validacao-da-entrada-e-destino.md`
 2. `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`
-3. `02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md`
-4. `02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md`
+3. `02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md`
+4. `02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md`
 5. `03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md`
 6. `03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md`
-7. `02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md`
-8. `02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`
+7. `02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md`
+8. `02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md`
 9. `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`
 10. `03-regras-de-formacao-do-contrato/04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md`
 11. `03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md`
@@ -78,11 +78,11 @@ A sequência abaixo é a única ordem aceita. Cada item usa o caminho completo d
 13. `03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md`
 14. `03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md`
 15. `03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md`
-16. `02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md`
+16. `02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md`
 17. `03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md`
-18. `02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md`
-19. `02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md`
-20. `02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md`
+18. `02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md`
+19. `02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md`
+20. `02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md`
 
 ## 3. Regra de manutenção
 

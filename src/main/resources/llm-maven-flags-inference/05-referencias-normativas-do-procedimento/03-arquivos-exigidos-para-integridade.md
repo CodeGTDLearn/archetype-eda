@@ -2,7 +2,7 @@
 
 **Referência normativa**: A3
 **Assunto**: `integridade`
-**Consumidores**: `02-procedimento-do-agente/02-localizar-o-archetype-verificar-sua-integridade-e-carregar-o-catalogo-de-flags.md`
+**Consumidores**: `02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md`
 
 ## Regra de integridade
 
@@ -23,4 +23,4 @@ Se qualquer item obrigatório faltar, pare com STOP-ENV-02 e reporte o JAR como 
 
 ## Referência ao inventário
 
-O inventário e a ordem global estão em `01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`. Consulte o mapa; não mantenha uma segunda lista de caminhos.
+O inventário e a ordem global estão em `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`. Consulte o mapa; não mantenha uma segunda lista de caminhos.

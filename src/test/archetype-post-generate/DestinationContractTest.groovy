@@ -29,11 +29,11 @@ def read = { String relative ->
     new File(packaged, relative).getText("UTF-8")
 }
 
-def p00 = read("01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md")
-def p03 = read("02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md")
-def p04 = read("02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md")
-def p05 = read("02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md")
-def p07 = read("02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md")
+def p00 = read("01-inicializacao/00-validacao-da-entrada-e-destino.md")
+def p03 = read("02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md")
+def p04 = read("02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md")
+def p05 = read("02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md")
+def p07 = read("02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md")
 def r01 = read("03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md")
 def r10 = read("03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md")
 
@@ -142,7 +142,7 @@ if (System.getProperty("eda.verify.installed.jar") == "true") {
     check("7.1 the installed artifact exists", jar.isFile())
     if (jar.isFile()) {
         def zip = new java.util.zip.ZipFile(jar)
-        def entry = zip.getEntry("llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md")
+        def entry = zip.getEntry("llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md")
         def installed = entry == null ? "" : zip.getInputStream(entry).getText("UTF-8")
         zip.close()
         check("7.2 the installed artifact carries the destination rule",

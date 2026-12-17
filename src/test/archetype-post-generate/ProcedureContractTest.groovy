@@ -278,8 +278,8 @@ def prompts = mdFiles.findAll {
     String path = relPath(it)
     (path.startsWith("01-inicializacao/") || path.startsWith("02-procedimento-do-agente/") ||
             path.startsWith("03-regras-de-formacao-do-contrato/")) &&
-            path != "01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md" &&
-            path != "02-procedimento-do-agente/01-definir-o-papel-do-agente-e-as-restricoes-de-interpretacao-e-execucao.md"
+            path != "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md" &&
+            path != "02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md"
 }
 def headerFields = ["**Sequência**:", "**Entradas**:", "**Entrega**:", "**Paradas**:", "**Referências normativas**:"]
 def badHeaders = prompts.findAll { File f ->
@@ -291,10 +291,10 @@ check("1.15 the 18 prompts carry the five header fields: ${badHeaders*.name}", b
 
 def templateHits = containing("maven-archetype-plugin:3.4.1:generate")
 check("1.16 the complete command line lives only in 02/05: ${templateHits}",
-        templateHits == ["02-procedimento-do-agente/05-montar-a-linha-de-comando-do-maven-com-os-parametros-e-as-flags-validadas.md"])
+        templateHits == ["02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md"])
 check("1.17 02/06 consumes comando_maven and does not reproduce the template",
-        texts["02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md"].contains("comando_maven") &&
-                !texts["02-procedimento-do-agente/06-executar-a-geracao-do-modulo-com-o-comando-maven-preparado.md"].contains("maven-archetype-plugin:3.4.1:generate"))
+        texts["02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md"].contains("comando_maven") &&
+                !texts["02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md"].contains("maven-archetype-plugin:3.4.1:generate"))
 
 def classificationHits = containing("`entityName`, `entity`, `package`, `description`, `attributes`, `fields`")
 check("1.18 the classification lives only in 03/01: ${classificationHits}",
@@ -344,7 +344,7 @@ def distribution = categories.collect { String category ->
 check("1.25 the procedure distribution is 2 / 8 / 10 / 6 / 4: ${distribution}",
         distribution == [2, 8, 10, 6, 4])
 
-def verifyFile = new File(procedure, "02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md")
+def verifyFile = new File(procedure, "02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md")
 String verifyText = verifyFile.getText("UTF-8")
 check("1.26 the domain-child verification no longer excludes config/**",
         verifyText.contains("ApiStarter.java") &&

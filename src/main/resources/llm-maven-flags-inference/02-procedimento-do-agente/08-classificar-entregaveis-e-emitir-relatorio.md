@@ -1,4 +1,4 @@
-**Sequência**: `02-procedimento-do-agente/07-verificar-o-diretorio-gerado-o-pacote-a-copia-do-contrato-e-o-build.md` → `02-procedimento-do-agente/08-classificar-os-entregaveis-gerados-e-emitir-o-relatorio-final-do-procedimento.md` → `fim`
+**Sequência**: `02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md` → `02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md` → `fim`
 **Entradas**: `modulo_verificado`; `proveniencia`; `comando_maven`; `destino_validado`; `modulo_resolvido`
 **Entrega**: `relatorio_final`
 **Paradas**: Nenhuma

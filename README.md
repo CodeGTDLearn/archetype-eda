@@ -778,7 +778,7 @@
     - `microservice-root`
     - `microservice-child`
 
-- **Quem resolve a modulação:** o prompt `02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md`. Ele lê o tipo, descobre e valida o projeto pai, distingue o `targetDomainDir` (a pasta do domínio no pai) do `outputDirectory` e registra o sandbox. A saída é o estado `modulo_resolvido`, consumido pelos prompts seguintes: nenhum outro prompt repete a regra.
+- **Quem resolve a modulação:** o prompt `02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md`. Ele lê o tipo, descobre e valida o projeto pai, distingue o `targetDomainDir` (a pasta do domínio no pai) do `outputDirectory` e registra o sandbox. A saída é o estado `modulo_resolvido`, consumido pelos prompts seguintes: nenhum outro prompt repete a regra.
 - `targetDomainDir` e `outputDirectory` nunca são o mesmo caminho; o sandbox é temporário e nunca vira destino final.
 - A modulação não forma contrato: as regras de contrato ficam em `03-regras-de-formacao-do-contrato/`; aqui só se resolve o módulo.
 
@@ -1095,7 +1095,7 @@ Erros comuns:
     * com o contrato antes do use-case
     * ou com destino dentro da árvore do archetype
     * o procedimento para (Gates A, B, C e D de `01/00` §0).
-* O agente começa por `llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md`
+* O agente começa por `llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md`
   * dentro do JAR empacotado/instalado (`com.eda-archetype:eda-archetype`).
 * O `-Dpackage` é sempre o **pacote-base**: o archetype concatena `entity_package_name` automaticamente.
   - ✅ `-Dpackage=br.com.petshopfeliz` → `package br.com.petshopfeliz.veterinario;`
@@ -1155,7 +1155,7 @@ Erros comuns:
 **Em ambos os casos**, o seu modelo mental é o mesmo: descrição em cima,
 JSON indentado embaixo. A parte técnica (`stdin`, flags, `-D` na saída)
 fica a cargo do procedimento empacotado no JAR —
-`llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md` e as regras em
+`llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md` e as regras em
 `llm-maven-flags-inference/03-regras-de-formacao-do-contrato/`.
 
 
@@ -1398,7 +1398,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 > O `-DoutputDirectory` mantém o projeto gerado **fora** da árvore do archetype — sem arquivos `untracked` no Git e sem o IDE indexar dois `pom.xml` aninhados. A propriedade é **nativa do plugin de geração de archetype** (não é uma flag do catálogo) e o valor vem da marcação **PASTA DE DESTINO** do spec. O exemplo acima é ilustração; a regra normativa está em `llm-maven-flags-inference/`.
 
-> **Onde está o detalhe de cada coluna?** Em [`src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/`](src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/): `01` (classificação), `02` (entidade), `03` (atributos), `04` (tipos e enums), `05` (aninhados), `06` (serialização), `07` (precedência), `08` (validação), `09` (materialização) e `10` (proveniência). O ponto de entrada é `llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md`.
+> **Onde está o detalhe de cada coluna?** Em [`src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/`](src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/): `01` (classificação), `02` (entidade), `03` (atributos), `04` (tipos e enums), `05` (aninhados), `06` (serialização), `07` (precedência), `08` (validação), `09` (materialização) e `10` (proveniência). O ponto de entrada é `llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md`.
 
 
 <a id="montagem-dos-arquivos-de-archetype" name="montagem-dos-arquivos-de-archetype"></a>
@@ -2361,7 +2361,7 @@ if (keep_binding_properties == 'false') {
 
 0. PROCEDIMENTO:
 - Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no repositório local, 
-- leia llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
+- leia llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
@@ -2422,7 +2422,7 @@ C:\Temp\eda-005-destino-a
 
 0. PROCEDIMENTO:
 - Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no repositório local, 
-- leia llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
+- leia llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
@@ -2498,7 +2498,7 @@ C:\Temp\eda-005-destino-b
 
 0. PROCEDIMENTO:
 - Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no repositório local, 
-- leia llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
+- leia llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
@@ -2567,7 +2567,7 @@ C:\Temp\eda-005-destino-c
 
 0. PROCEDIMENTO:
 - Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no repositório local, 
-- leia llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md
+- leia llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 

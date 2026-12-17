@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md` → `02-procedimento-do-agente/03-resolver-o-sistema-de-modulo-o-projeto-pai-o-destino-do-dominio-e-o-sandbox.md` → `02-procedimento-do-agente/04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md` → `02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md` → `02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md`
 **Entradas**: `spec_validada`; `destino_validado`
 **Entrega**: `modulo_resolvido`
 **Paradas**: `STOP-IN-04`, `STOP-RULE-01`
@@ -32,6 +32,7 @@ O spec declara o tipo em `RAIZ` ou `SECUNDARIO`. Converta:
 | `SECUNDARIO` | `domain-child` | `domain-child` |
 
 - Tipo ausente ou fora da tabela: pare com `STOP-RULE-01` e mostre os dois valores aceitos.
+- Os valores reservados do catálogo (`maven-root`, `maven-child`, `microservice-root`, `microservice-child`) e qualquer valor fora dos seis permitidos são recusados com `STOP-RULE-01` antes de qualquer comando Maven.
 - Nunca derive o tipo do contrato, do package ou do destino.
 
 ## 3. Resolver `domain-root`
@@ -79,5 +80,5 @@ Nunca presuma o pai: não use o diretório corrente, a raiz do repositório nem 
 
 Publique `modulo_resolvido` para os prompts seguintes:
 
-- `04-preparar-as-coordenadas-do-modulo-o-destino-e-os-parametros-nativos-da-geracao.md` consome `output_directory` e mantém apenas a mecânica de `outputDirectory`.
+- `04-preparar-coordenadas-e-parametros-nativos.md` consome `output_directory` e mantém apenas a mecânica de `outputDirectory`.
 - `05`, `06`, `07` e `08` consomem `modulo_resolvido` sem repetir a regra de pai, destino e sandbox.
