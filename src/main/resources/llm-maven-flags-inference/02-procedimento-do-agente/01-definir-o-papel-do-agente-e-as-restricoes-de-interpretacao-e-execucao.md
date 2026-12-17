@@ -27,4 +27,4 @@ mvn archetype:generate --batch-mode -D...
 
 ## 3. Políticas globais
 
-As fontes da verdade, as proibições, o determinismo e a segurança estão em A4 (`05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`). Consulte A4 antes de interpretar ou executar qualquer prompt.
+As fontes da verdade, as proibições, o determinismo e a segurança estão em A4 (`05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`). Consulte A4 antes de interpretar ou executar qualquer prompt.

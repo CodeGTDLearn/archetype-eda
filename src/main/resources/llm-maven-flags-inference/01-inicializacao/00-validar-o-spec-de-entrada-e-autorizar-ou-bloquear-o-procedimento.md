@@ -2,7 +2,7 @@
 **Entradas**: `spec`
 **Entrega**: `spec_validada`; `contrato_validado`; `destino_validado`
 **Paradas**: `STOP-IN-01`, `STOP-IN-02`, `STOP-IN-03`, `STOP-IN-04`, `STOP-IN-05`
-**Referências normativas**: `05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`; `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
+**Referências normativas**: `05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`; `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Validar o spec de entrada e autorizar ou bloquear o procedimento
 
@@ -127,7 +127,7 @@ Regras de redação:
 > **Como retomar:** o que corrigir e de onde o procedimento recomeça.
 > **O que não fazer:** proibições específicas do caso.
 > **Segurança:** não exponha segredos, credenciais ou o contrato completo.
-> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md`).
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 ---
 ```
 

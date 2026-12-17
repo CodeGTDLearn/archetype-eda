@@ -2,7 +2,7 @@
 **Entradas**: `spec_validada`; `destino_validado`; `modulo_resolvido`; `entidade_resolvida`; `catalogo`
 **Entrega**: `coordenadas_modulo`
 **Paradas**: `STOP-IN-04`, `STOP-IN-05`, `STOP-CONF-01`, `STOP-CONF-02`
-**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
+**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Preparar as coordenadas do módulo, o destino e os parâmetros nativos da geração
 

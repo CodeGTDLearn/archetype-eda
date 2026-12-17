@@ -115,10 +115,10 @@ src/
 │           │   ├── 05-contrato-tipos-do-projeto.json
 │           │   └── 06-contrato-attributes-explicito.json
 │           └── 05-referencias-normativas-do-procedimento/  # 4 arquivos
-│               ├── 01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md
-│               ├── 02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md
-│               ├── 03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md
-│               └── 04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md
+│               ├── 01-vocabulario-tecnico-das-paradas.md
+│               ├── 02-catalogo-de-paradas-obrigatorias.md
+│               ├── 03-arquivos-exigidos-para-integridade.md
+│               └── 04-politicas-e-seguranca-do-procedimento.md
 └── test/
     ├── archetype-post-generate/                       # 11 suítes afetadas
     │   ├── BuildArtifactsTest.groovy
@@ -167,10 +167,10 @@ Regras do faseamento:
 **Objetivo**: criar as quatro referências normativas e deixar explícito quem consome cada uma, sem alterar o comportamento.
 
 **Artefatos**:
-- `05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md` (A1).
-- `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md` (A2).
-- `05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md` (A3).
-- `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md` (A4).
+- `05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md` (A1).
+- `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md` (A2).
+- `05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md` (A3).
+- `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md` (A4).
 
 **Passos técnicos**:
 1. Ler a porta de entrada atual e separar os blocos de vocabulário (`00-entry-point.md:130-155`), catálogo de paradas (`00-entry-point.md:157-612`), integridade (`00-entry-point.md:703-732` e `01-mapa-dos-arquivos-e-ordem-de-leitura.md:64-68`) e políticas (`00-entry-point.md:639-650,662-669`, `01-papel-e-restricoes-do-agente.md:28-44`, `02-localizar-e-ler-o-archetype.md:136-142` e `05-materializar-e-emitir-o-contrato.md:94-98`).

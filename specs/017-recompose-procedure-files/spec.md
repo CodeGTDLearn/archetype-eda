@@ -24,10 +24,10 @@ Como mantenedor do archetype, quando separo o vocabulário, as paradas, a integr
 
 **O que entra**:
 
-- Criar `05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md` com os mesmos 20 termos e traduções de `00-entry-point.md:130-155`.
-- Criar `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md` com o registro dos 18 códigos e das 18 mensagens de `00-entry-point.md:157-612`; preservar campos, exemplos e opções atuais.
-- Criar `05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md` com a regra de integridade e os artefatos externos obrigatórios de `00-entry-point.md:703-732` e `01-mapa-dos-arquivos-e-ordem-de-leitura.md:64-68`; referenciar o inventário do mapa, sem duplicar os 29 caminhos; manter catálogo, pós-processador e `archetype-resources/` como obrigatórios.
-- Criar `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md` com as políticas transversais de `00-entry-point.md:639-650,662-669`, `01-papel-e-restricoes-do-agente.md:28-44`, `02-localizar-e-ler-o-archetype.md:136-142` e `05-materializar-e-emitir-o-contrato.md:94-98`; incluir a regra geral "mesma entrada → mesmas flags"; não repetir as regras específicas dos Gates.
+- Criar `05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md` com os mesmos 20 termos e traduções de `00-entry-point.md:130-155`.
+- Criar `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md` com o registro dos 18 códigos e das 18 mensagens de `00-entry-point.md:157-612`; preservar campos, exemplos e opções atuais.
+- Criar `05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md` com a regra de integridade e os artefatos externos obrigatórios de `00-entry-point.md:703-732` e `01-mapa-dos-arquivos-e-ordem-de-leitura.md:64-68`; referenciar o inventário do mapa, sem duplicar os 29 caminhos; manter catálogo, pós-processador e `archetype-resources/` como obrigatórios.
+- Criar `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md` com as políticas transversais de `00-entry-point.md:639-650,662-669`, `01-papel-e-restricoes-do-agente.md:28-44`, `02-localizar-e-ler-o-archetype.md:136-142` e `05-materializar-e-emitir-o-contrato.md:94-98`; incluir a regra geral "mesma entrada → mesmas flags"; não repetir as regras específicas dos Gates.
 - Atualizar os caminhos citados e fazer a referência de paradas (A2) referenciar a referência de vocabulário (A1) nas mensagens.
 - Manter as regras específicas dos Gates no prompt de entrada.
 

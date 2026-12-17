@@ -54,10 +54,10 @@ Este mapa é o inventário único dos 30 arquivos e a única fonte da ordem glob
 
 | # | Caminho | Formato | Categoria |
 |---|---|---|---|
-| 27 | `05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md` | Markdown | referência normativa |
-| 28 | `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md` | Markdown | referência normativa |
-| 29 | `05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md` | Markdown | referência normativa |
-| 30 | `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md` | Markdown | referência normativa |
+| 27 | `05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md` | Markdown | referência normativa |
+| 28 | `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md` | Markdown | referência normativa |
+| 29 | `05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md` | Markdown | referência normativa |
+| 30 | `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md` | Markdown | referência normativa |
 
 ## 2. Ordem global de execução
 
@@ -93,4 +93,4 @@ A sequência abaixo é a única ordem aceita. Cada item usa o caminho completo d
 
 ## 4. Regra de falha
 
-Arquivo obrigatório ausente → pare com STOP-ENV-02 e reporte. A regra de integridade está em A3 (`05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md`).
+Arquivo obrigatório ausente → pare com STOP-ENV-02 e reporte. A regra de integridade está em A3 (`05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md`).

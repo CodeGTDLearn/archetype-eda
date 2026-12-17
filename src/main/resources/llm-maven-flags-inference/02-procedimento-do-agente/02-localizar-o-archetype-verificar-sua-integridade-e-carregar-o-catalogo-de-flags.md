@@ -2,7 +2,7 @@
 **Entradas**: `spec_validada`; `versao_do_archetype`
 **Entrega**: `catalogo`; `versao_do_archetype`
 **Paradas**: `STOP-ENV-01`, `STOP-ENV-02`, `STOP-ENV-03`, `STOP-ENV-04`, `STOP-ENV-05`
-**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
+**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Localizar o archetype, verificar sua integridade e carregar o catálogo de flags
 
@@ -127,4 +127,4 @@ Use o repositório-fonte apenas quando o usuário pedir explicitamente. O caminh
 
 ## 7. Integridade e políticas
 
-A regra de integridade está em A3 (`05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md`). As políticas de fontes da verdade, proibições, determinismo e segurança estão em A4 (`05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`).
+A regra de integridade está em A3 (`05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md`). As políticas de fontes da verdade, proibições, determinismo e segurança estão em A4 (`05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`).

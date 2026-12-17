@@ -2,7 +2,7 @@
 **Entradas**: `flags_validadas`; `contrato_validado`; `destino_validado`
 **Entrega**: `contrato_materializado`
 **Paradas**: `STOP-DER-04`
-**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
+**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Materializar o contrato, emitir seu caminho e decidir sua cópia para o módulo
 
@@ -97,7 +97,7 @@ Se o arquivo de origem não existir:
 
 ## 8. Segredos
 
-As regras de segurança da materialização estão em A4 (`05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`).
+As regras de segurança da materialização estão em A4 (`05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`).
 
 ## 9. Checklist das propriedades
 

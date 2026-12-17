@@ -95,7 +95,7 @@ README.md                                      # documentação pública
 - Entradas do novo prompt: `spec_validada` e `destino_validado`; entrega: `modulo_resolvido` com tipo, projeto pai, `targetDomainDir`, sandbox e `output_directory`.
 - Renumerar `02/03` a `02/07` para `02/04` a `02/08` e corrigir `Sequência` e referências cruzadas nos 10 arquivos que citam esses caminhos.
 - Atualizar o mapa `01-inicializacao/01-mapear-os-arquivos-do-procedimento-e-definir-a-ordem-obrigatoria-de-execucao.md`: 30 arquivos, 24 Markdown, 6 JSON, 20 documentos, distribuição 2/8/10/6/4 e nova entrada 7.
-- Atualizar `05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md` (29 → 30 caminhos).
+- Atualizar `05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md` (29 → 30 caminhos).
 - Ajustar `02/04` (coordenadas) para consumir `modulo_resolvido` e manter apenas a mecânica de `outputDirectory`.
 - Ajustar `02/05`, `02/06`, `02/07` e `02/08` para referenciar `modulo_resolvido` sem repetir a regra.
 - Atualizar `ProcedureContractTest.groovy` (17 → 18 prompts; distribuição 2/8/10/6/4) e `ReadmeConsistencyTest.groovy` (29/23/6 → 30/24/6; distribuição).

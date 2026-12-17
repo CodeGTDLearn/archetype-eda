@@ -33,7 +33,7 @@ As entradas 8 a 20 correspondem às antigas 7 a 19, deslocadas em +1.
 
 ## Consumidores
 
-- `05-referencias-normativas-do-procedimento/03-declarar-os-arquivos-exigidos-para-a-integridade-do-procedimento.md` cita o total (29 → 30) e aponta para o mapa.
+- `05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md` cita o total (29 → 30) e aponta para o mapa.
 - README publica as mesmas contagens.
 - `ProcedureContractTest` 1.25 e `ReadmeConsistencyTest` 2.3 / 2.3.1 guardam os números.
 

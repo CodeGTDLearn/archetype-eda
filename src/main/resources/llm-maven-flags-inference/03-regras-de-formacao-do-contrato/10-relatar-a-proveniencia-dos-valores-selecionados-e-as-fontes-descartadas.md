@@ -2,7 +2,7 @@
 **Entradas**: `flags_validadas`; `flags_selecionadas`; `contrato_materializado`
 **Entrega**: `proveniencia`
 **Paradas**: Nenhuma
-**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md`; `05-referencias-normativas-do-procedimento/04-estabelecer-as-politicas-de-fontes-da-verdade-proibicoes-determinismo-e-seguranca.md`
+**Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Relatar a proveniência dos valores selecionados e as fontes descartadas
 

@@ -9,8 +9,8 @@
  */
 def procedure = new File("target/classes/llm-maven-flags-inference")
 def entry = new File(procedure, "01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md")
-def a1 = new File(procedure, "05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md")
-def a2 = new File(procedure, "05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md")
+def a1 = new File(procedure, "05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md")
+def a2 = new File(procedure, "05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md")
 def entryText = entry.isFile() ? entry.getText("UTF-8") : ""
 def a1Text = a1.isFile() ? a1.getText("UTF-8") : ""
 def a2Text = a2.isFile() ? a2.getText("UTF-8") : ""
@@ -188,8 +188,8 @@ if (System.getProperty("eda.verify.installed.jar") == "true") {
     if (jar.isFile()) {
         def zip = new java.util.zip.ZipFile(jar)
         def entryZip = zip.getEntry("llm-maven-flags-inference/01-inicializacao/00-validar-o-spec-de-entrada-e-autorizar-ou-bloquear-o-procedimento.md")
-        def a1Zip = zip.getEntry("llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-definir-o-vocabulario-controlado-das-mensagens-de-parada.md")
-        def a2Zip = zip.getEntry("llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogar-as-paradas-obrigatorias-do-procedimento-e-suas-mensagens.md")
+        def a1Zip = zip.getEntry("llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md")
+        def a2Zip = zip.getEntry("llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md")
         def installedEntry = entryZip == null ? "" : zip.getInputStream(entryZip).getText("UTF-8")
         def installedA1 = a1Zip == null ? "" : zip.getInputStream(a1Zip).getText("UTF-8")
         def installedA2 = a2Zip == null ? "" : zip.getInputStream(a2Zip).getText("UTF-8")
