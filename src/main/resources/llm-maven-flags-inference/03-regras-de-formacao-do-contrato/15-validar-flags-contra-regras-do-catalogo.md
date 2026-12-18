@@ -1,7 +1,7 @@
 **Sequência**: `03-regras-de-formacao-do-contrato/14-selecionar-valor-final-por-precedencia.md` → `03-regras-de-formacao-do-contrato/15-validar-flags-contra-regras-do-catalogo.md` → `03-regras-de-formacao-do-contrato/16-materializar-contrato.md`
 **Entradas**: `flags_selecionadas`; `catalogo`
 **Entrega**: `flags_validadas`
-**Paradas**: `STOP-DER-02`
+**Paradas**: `STOP-IN-02`, `STOP-DER-02`
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Validar os valores selecionados das flags contra as regras do catálogo
@@ -42,4 +42,4 @@ O catálogo é a autoridade final. As regex acima são um resumo; em caso de div
 - `custom_entity_attribute_imports`, `contract_enum_definitions` e `contract_nested_type_definitions` são derivados apenas quando há atributos.
 - `entity_contract_file_path` só produz cópia com `enable_folder_src_test_java=true`.
 - `entity_contract_file_path` usa barras normais.
-- `entity_contract_file_path` é sempre um caminho `.json`: sem contrato, pare com STOP-IN-02 pelo Gate B de `01/00` §0.
+- `entity_contract_file_path` é sempre um caminho `.json`: sem contrato, pare com STOP-IN-02 pelo Gate B de `01/01` §2.

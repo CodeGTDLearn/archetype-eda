@@ -28,4 +28,4 @@ No `domain-child`, siga para `02-procedimento-do-agente/05-resolver-domain-child
 ## 4. Consumidores
 
 - `02-procedimento-do-agente/06-verificar-sandbox.md` registra o sandbox e a verificação.
-- `02-procedimento-do-agente/10-montar-comando-maven-com-flags-validadas.md` consome `output_directory`.
+- `02-procedimento-do-agente/10-montar-template-do-comando-maven.md` consome `output_directory`.

@@ -1,4 +1,4 @@
-**Sequência**: `01-inicializacao/02-resolver-application-name.md` → `01-inicializacao/03-resolver-pacote-base.md` → `02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md`
+**Sequência**: `01-inicializacao/06-resolver-application-name.md` → `01-inicializacao/07-resolver-pacote-base.md` → `02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md`
 **Entradas**: `application_name`
 **Entrega**: `pacote_base`
 **Paradas**: `STOP-IN-05`

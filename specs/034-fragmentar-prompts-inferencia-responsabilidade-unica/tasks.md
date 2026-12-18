@@ -73,9 +73,9 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Purpose**: fixar o estado de partida antes de qualquer divisão.
 
-- [ ] T001 [P] Rodar a linha de base das suítes com `mvn -B clean test -Deda.verify.installed.jar=true` e registrar o resultado em `pom.xml` (referência de build do projeto)
-- [ ] T002 [P] Copiar o inventário atual (30 arquivos, 2/8/10/6/4) de `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` para o rascunho de trabalho da sessão
-- [ ] T003 [P] Registrar a saída de referência dos cenários de geração em `src/test/resources/projects/scenario-a`, `scenario-b`, `scenario-c` e `scenario-d`
+- [X] T001 [P] Rodar a linha de base das suítes com `mvn -B clean test -Deda.verify.installed.jar=true` e registrar o resultado em `pom.xml` (referência de build do projeto)
+- [X] T002 [P] Copiar o inventário atual (30 arquivos, 2/8/10/6/4) de `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` para o rascunho de trabalho da sessão
+- [X] T003 [P] Registrar a saída de referência dos cenários de geração em `src/test/resources/projects/scenario-a`, `scenario-b`, `scenario-c` e `scenario-d`
 
 ---
 
@@ -139,9 +139,9 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Independent Test**: trocar apenas o texto do use case e conferir que contrato, identidade e destino não mudam.
 
-- [ ] T023 [US3] Extrair de `src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md` o prompt de use case
-- [ ] T024 [US3] Ajustar o novo prompt de use case para declarar `Entradas` e `Entrega` conforme `specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/contracts/prompt-file-contract.md` (depende de T023)
-- [ ] T025 [US3] Atualizar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`, as referências do use case e as três suítes; validar com `mvn -B clean test` (depende de T024)
+- [X] T023 [US3] Extrair de `src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md` o prompt de use case
+- [X] T024 [US3] Ajustar o novo prompt de use case para declarar `Entradas` e `Entrega` conforme `specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/contracts/prompt-file-contract.md` (depende de T023)
+- [X] T025 [US3] Atualizar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`, as referências do use case e as três suítes; validar com `mvn -B clean test` (depende de T024)
 
 **Checkpoint**: o use case tem um único dono e é rastreável a um arquivo.
 
@@ -153,14 +153,14 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Independent Test**: percorrer as cinco subpastas e conferir, um a um, que o título anuncia um único assunto.
 
-- [ ] T026 [P] [US4] Dividir `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md` em template e checklist
-- [ ] T027 [P] [US4] Dividir `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md` em verificação e falha/compilação
-- [ ] T028 [P] [US4] Dividir `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md` em classificação e relatório
-- [ ] T029 [US4] Extrair de `src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md` os prompts restantes: validação de entrada, contrato de entrada e destino
-- [ ] T030 [US4] Revisar e, se necessário, ajustar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md`, `02-localizar-archetype-e-carregar-catalogo.md` e `06-executar-geracao-do-modulo-com-maven.md`
-- [ ] T031 [US4] Conferir que `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/` permanece com quatro arquivos, um assunto cada
-- [ ] T032 [US4] Renumerar as subpastas afetadas e atualizar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` (depende de T026–T031)
-- [ ] T033 [US4] Atualizar as três suítes em `src/test/archetype-post-generate/` e validar com `mvn -B clean test` (depende de T032)
+- [X] T026 [P] [US4] Dividir `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md` em template e checklist
+- [X] T027 [P] [US4] Dividir `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md` em verificação e falha/compilação
+- [X] T028 [P] [US4] Dividir `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md` em classificação e relatório
+- [X] T029 [US4] Extrair de `src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md` os prompts restantes: validação de entrada, contrato de entrada e destino
+- [X] T030 [US4] Revisar e, se necessário, ajustar `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md`, `02-localizar-archetype-e-carregar-catalogo.md` e `06-executar-geracao-do-modulo-com-maven.md`
+- [X] T031 [US4] Conferir que `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/` permanece com quatro arquivos, um assunto cada
+- [X] T032 [US4] Renumerar as subpastas afetadas e atualizar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` (depende de T026–T031)
+- [X] T033 [US4] Atualizar as três suítes em `src/test/archetype-post-generate/` e validar com `mvn -B clean test` (depende de T032)
 
 **Checkpoint**: nenhum prompt do procedimento com dois assuntos.
 
@@ -172,11 +172,13 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Independent Test**: comparar o mapa com as pastas, conferir a contagem e rodar as suítes.
 
-- [ ] T034 [US5] Reescrever `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` com o inventário novo (46 prompts, 52 arquivos, 7/16/19/6/4) e a ordem real de uso
-- [ ] T035 [US5] Atualizar as três suítes em `src/test/archetype-post-generate/` para a contagem e os caminhos finais (depende de T034)
-- [ ] T036 [US5] Procurar caminhos antigos em `src/main/resources/llm-maven-flags-inference/` e em `src/test/archetype-post-generate/`; corrigir todas as ocorrências (depende de T034)
-- [ ] T037 [US5] Rodar `mvn -B clean test` e conferir as três suítes verdes em `src/test/archetype-post-generate/` (depende de T035, T036)
-- [ ] T038 [US5] Rodar `mvn -B clean install -Darchetype.test.skip=true` a partir de `pom.xml` e os cenários de `src/test/resources/projects/`; comparar com a referência de T003 (depende de T037)
+- [X] T034 [US5] Reescrever `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` com o inventário novo (46 prompts, 52 arquivos, 7/16/19/6/4) e a ordem real de uso
+- [X] T035 [US5] Atualizar as três suítes em `src/test/archetype-post-generate/` para a contagem e os caminhos finais (depende de T034)
+- [X] T036 [US5] Procurar caminhos antigos em `src/main/resources/llm-maven-flags-inference/` e em `src/test/archetype-post-generate/`; corrigir todas as ocorrências (depende de T034)
+- [X] T037 [US5] Rodar `mvn -B clean test` e conferir as três suítes verdes em `src/test/archetype-post-generate/` (depende de T035, T036)
+- [X] T038 [US5] Rodar `mvn -B clean install -Darchetype.test.skip=true` a partir de `pom.xml` e os cenários de `src/test/resources/projects/`; comparar com a referência de T003 (depende de T037)
+
+**Registro T038/T051**: o estado anterior à fragmentação (commit `f35c50f`) e o estado atual geraram os cenários A–D com 69 arquivos idênticos, mesmos caminhos e mesmo SHA256. O mapa final (`01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md`) registra 52 arquivos, 46 Markdown, 6 JSON e 42 documentos na distribuição 7 / 16 / 19 / 6 / 4. O JAR atual foi reinstalado depois da comparação.
 
 **Checkpoint**: inventário, ordem e suítes coerentes; geração reproduzível.
 
@@ -186,12 +188,12 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Purpose**: fechar consistência fora do caminho crítico.
 
-- [ ] T039 [P] Revisar `README.md` e ajustar qualquer menção à contagem ou aos caminhos do procedimento
-- [ ] T040 [P] Revisar a consistência dos termos nos prompts de `src/main/resources/llm-maven-flags-inference/` (prompt, assunto, núcleo, mapa)
-- [ ] T041 Consolidar a contagem final e registrá-la em `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` (depende de T038)
-- [ ] T042 [P] Conferir que `src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/` mantém os 6 JSON inalterados e que a pasta do procedimento continua com as cinco subpastas (FR-014, FR-017)
-- [ ] T043 Conferir que todo prompt novo em `src/main/resources/llm-maven-flags-inference/` traz `Entradas`, `Entrega`, `Paradas` e `Referências`, conforme `specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/contracts/prompt-file-contract.md` (FR-016)
-- [ ] T044 [P] Amostrar cinco assuntos em `src/main/resources/llm-maven-flags-inference/` e confirmar que o nome do arquivo basta para localizá-los (FR-004, SC-002, SC-006)
+- [X] T039 [P] Revisar `README.md` e ajustar qualquer menção à contagem ou aos caminhos do procedimento
+- [X] T040 [P] Revisar a consistência dos termos nos prompts de `src/main/resources/llm-maven-flags-inference/` (prompt, assunto, núcleo, mapa)
+- [X] T041 Consolidar a contagem final e registrá-la em `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` (depende de T038)
+- [X] T042 [P] Conferir que `src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/` mantém os 6 JSON inalterados e que a pasta do procedimento continua com as cinco subpastas (FR-014, FR-017)
+- [X] T043 Conferir que todo prompt novo em `src/main/resources/llm-maven-flags-inference/` traz `Entradas`, `Entrega`, `Paradas` e `Referências`, conforme `specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/contracts/prompt-file-contract.md` (FR-016)
+- [X] T044 [P] Amostrar cinco assuntos em `src/main/resources/llm-maven-flags-inference/` e confirmar que o nome do arquivo basta para localizá-los (FR-004, SC-002, SC-006)
 
 ---
 
@@ -282,9 +284,18 @@ Phase 8 Polish
 
 ## Phase 11: Convergence
 
-- [ ] T050 Corrigir os sites de `STOP-DER-02`, `STOP-DER-03` e `STOP-DER-04` no catálogo A2 para `03/06`+`03/15`, `03/14` e `03/16`+`03/17`, respectivamente (FR-012, partial; HIGH)
-- [ ] T051 Registrar a saída de referência dos cenários A–D a partir do estado anterior à fragmentação e comparar com a geração atual, documentando as diferenças (FR-021, SC-005, partial; HIGH)
-- [ ] T052 Corrigir a opção 3 de `STOP-ENV-03` no A2 para 29 propriedades e 13 filesets, coerente com o catálogo (FR-012, contradicts; MEDIUM)
-- [ ] T053 Substituir a contagem fixa "19 arquivos" da opção 2 de `STOP-ENV-02` por instrução baseada no mapa (FR-012, partial; MEDIUM)
-- [ ] T054 Remover a contagem fixa "30 caminhos" do A3 e citar o mapa como única fonte do inventário (FR-010, partial; MEDIUM)
-- [ ] T055 Trocar, em `02/07` e `02/08`, a reimplementação da derivação de `entity_package_name` por citação a `03/03` (RC-06 do contrato de prompt, partial; MEDIUM)
+- [X] T050 Corrigir os sites de `STOP-DER-02`, `STOP-DER-03` e `STOP-DER-04` no catálogo A2 para `03/06`+`03/15`, `03/14` e `03/16`+`03/17`, respectivamente (FR-012, partial; HIGH)
+- [X] T051 Registrar a saída de referência dos cenários A–D a partir do estado anterior à fragmentação e comparar com a geração atual, documentando as diferenças (FR-021, SC-005, partial; HIGH)
+- [X] T052 Corrigir a opção 3 de `STOP-ENV-03` no A2 para 29 propriedades e 13 filesets, coerente com o catálogo (FR-012, contradicts; MEDIUM)
+- [X] T053 Substituir a contagem fixa "19 arquivos" da opção 2 de `STOP-ENV-02` por instrução baseada no mapa (FR-012, partial; MEDIUM)
+- [X] T054 Remover a contagem fixa "30 caminhos" do A3 e citar o mapa como única fonte do inventário (FR-010, partial; MEDIUM)
+- [X] T055 Trocar, em `02/07` e `02/08`, a reimplementação da derivação de `entity_package_name` por citação a `03/03` (RC-06 do contrato de prompt, partial; MEDIUM)
+
+---
+
+## Phase 12: Convergence
+
+- [X] T056 Declarar `STOP-IN-02` no campo `Paradas` de `03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md`, `15-validar-flags-contra-regras-do-catalogo.md` e `17-emitir-caminho-do-contrato.md`, que já o disparam no corpo (FR-016, RC-04, partial; MEDIUM)
+- [X] T057 Acrescentar ao corpo de `02-procedimento-do-agente/08-emitir-coordenadas-do-application-name.md` a guarda de `STOP-IN-05` já declarada no `Paradas` (RC-04, partial; LOW)
+- [X] T058 Ajustar `02-procedimento-do-agente/13-verificar-modulo-gerado.md`: remover `STOP-EXEC-01` do `Paradas` e trocar a reexecução do zero pela citação a `02/14` (RC-04, RC-06, partial; LOW)
+- [X] T059 Trocar a cláusula de emissão de `01-inicializacao/05-resolver-o-destino-da-entrada.md` por citação a `02/09`, dono do formato de `outputDirectory` (RC-06, partial; LOW)

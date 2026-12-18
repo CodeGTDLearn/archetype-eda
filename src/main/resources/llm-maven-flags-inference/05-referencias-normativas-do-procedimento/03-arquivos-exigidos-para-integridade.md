@@ -6,7 +6,7 @@
 
 ## Regra de integridade
 
-Antes de derivar, confirme que o JAR contém todos os arquivos listados no mapa do procedimento. O mapa é a única fonte do inventário e da ordem; este documento não repete os 30 caminhos.
+Antes de derivar, confirme que o JAR contém todos os arquivos listados no mapa do procedimento. O mapa é a única fonte do inventário e da ordem; este documento não repete os caminhos.
 
 O JAR também precisa conter, obrigatoriamente:
 
@@ -23,4 +23,4 @@ Se qualquer item obrigatório faltar, pare com STOP-ENV-02 e reporte o JAR como 
 
 ## Referência ao inventário
 
-O inventário e a ordem global estão em `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`. Consulte o mapa; não mantenha uma segunda lista de caminhos.
+O inventário e a ordem global estão em `01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md`. Consulte o mapa; não mantenha uma segunda lista de caminhos.

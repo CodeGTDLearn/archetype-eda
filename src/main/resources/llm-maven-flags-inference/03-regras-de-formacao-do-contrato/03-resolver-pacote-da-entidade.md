@@ -20,7 +20,7 @@ Exemplos:
 | `Cliente` | `cliente` |
 | `PedidoItem` | `pedidoitem` |
 
-O package base já foi resolvido em `01/03`. Não derive novamente.
+O package base já foi resolvido em `01/07`. Não derive novamente.
 
 O valor explícito de `entity_package_name` no contrato vence a derivação de `entity_name`.
 

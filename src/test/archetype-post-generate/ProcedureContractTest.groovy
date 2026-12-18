@@ -174,8 +174,9 @@ def nonFlagTerms = ["CONTRACT_DERIVED", "DEPENDS_ON", "XDG_CACHE_HOME",
                     "nome_da_entidade", "output_directory", "pacote_base",
                     "pacote_da_entidade", "projeto_pai", "relatorio_final",
                     "sandbox_e_verificacao", "spec_validada", "target_domain_dir",
-                    "tipo_de_modulo", "tipos_resolvidos",
-                    "versao_do_archetype"]
+                    "tipo_de_modulo", "tipos_resolvidos", "template_do_comando",
+                    "use_case_validado", "diagnostico_de_falha",
+                    "classificacao_do_modulo", "versao_do_archetype"]
 def unknownTerms = []
 mdFiles.each { File f ->
     (f.getText("UTF-8") =~ /`([^`]+)`/).each { m ->
@@ -287,7 +288,7 @@ def prompts = mdFiles.findAll {
     String path = relPath(it)
     (path.startsWith("01-inicializacao/") || path.startsWith("02-procedimento-do-agente/") ||
             path.startsWith("03-regras-de-formacao-do-contrato/")) &&
-            path != "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md" &&
+            path != "01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md" &&
             path != "02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md"
 }
 def headerFields = ["**Sequência**:", "**Entradas**:", "**Entrega**:", "**Paradas**:", "**Referências normativas**:"]
@@ -295,15 +296,15 @@ def badHeaders = prompts.findAll { File f ->
     def lines = f.readLines()
     !(0..4).every { int i -> lines[i] != null && lines[i].startsWith(headerFields[i]) }
 }
-check("1.14 the procedure carries exactly 34 prompts: ${prompts.size()}", prompts.size() == 34)
-check("1.15 the 34 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
+check("1.14 the procedure carries exactly 40 prompts: ${prompts.size()}", prompts.size() == 40)
+check("1.15 the 40 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
 
 def templateHits = containing("maven-archetype-plugin:3.4.1:generate")
 check("1.16 the complete command line lives only in 02/10: ${templateHits}",
-        templateHits == ["02-procedimento-do-agente/10-montar-comando-maven-com-flags-validadas.md"])
-check("1.17 02/11 consumes comando_maven and does not reproduce the template",
-        texts["02-procedimento-do-agente/11-executar-geracao-do-modulo-com-maven.md"].contains("comando_maven") &&
-                !texts["02-procedimento-do-agente/11-executar-geracao-do-modulo-com-maven.md"].contains("maven-archetype-plugin:3.4.1:generate"))
+        templateHits == ["02-procedimento-do-agente/10-montar-template-do-comando-maven.md"])
+check("1.17 02/12 consumes comando_maven and does not reproduce the template",
+        texts["02-procedimento-do-agente/12-executar-geracao-do-modulo-com-maven.md"].contains("comando_maven") &&
+                !texts["02-procedimento-do-agente/12-executar-geracao-do-modulo-com-maven.md"].contains("maven-archetype-plugin:3.4.1:generate"))
 
 def classificationHits = containing("`entityName`, `entity`, `package`, `description`, `attributes`, `fields`")
 check("1.18 the classification lives only in 03/01: ${classificationHits}",
@@ -340,7 +341,7 @@ check("1.24 the provenance lives only in 03/10: ${provenanceHits}",
         provenanceHits == ["03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md"])
 
 // ---------------------------------------------------------------------------
-// I. the procedure keeps the 4 / 13 / 19 / 6 / 4 distribution
+// I. the procedure keeps the 7 / 16 / 19 / 6 / 4 distribution
 // ---------------------------------------------------------------------------
 def categories = [
         "01-inicializacao",
@@ -353,10 +354,10 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("1.25 the procedure distribution is 4 / 13 / 19 / 6 / 4: ${distribution}",
-        distribution == [4, 13, 19, 6, 4])
+check("1.25 the procedure distribution is 7 / 16 / 19 / 6 / 4: ${distribution}",
+        distribution == [7, 16, 19, 6, 4])
 
-def verifyFile = new File(procedure, "02-procedimento-do-agente/12-verificar-diretorio-pacote-contrato-e-build.md")
+def verifyFile = new File(procedure, "02-procedimento-do-agente/13-verificar-modulo-gerado.md")
 String verifyText = verifyFile.getText("UTF-8")
 check("1.26 the domain-child verification no longer excludes config/**",
         verifyText.contains("ApiStarter.java") &&

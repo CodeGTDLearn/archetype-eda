@@ -37,7 +37,7 @@ Prova: FR-001, FR-002, FR-016, SC-001, SC-002.
 
 ## 3. Ordem real de uso
 
-Abrir `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` e conferir:
+Abrir `01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md` e conferir:
 
 - inventário com todos os arquivos, cada um uma vez;
 - ordem global igual à sequência real;

@@ -65,10 +65,10 @@ def procedureDistribution = ["01-inicializacao", "02-procedimento-do-agente",
     new File(procedureDir, dir).eachFileRecurse { File f -> if (f.isFile()) n++ }
     n
 }
-check("2.3 the procedure tree publishes 46 files, 40 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
-        procedureCount == 46 && procedureMd == 40 && procedureJson == 6)
-check("2.3.1 the procedure tree publishes the 4 / 13 / 19 / 6 / 4 distribution: ${procedureDistribution}",
-        procedureDistribution == [4, 13, 19, 6, 4])
+check("2.3 the procedure tree publishes 52 files, 46 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
+        procedureCount == 52 && procedureMd == 46 && procedureJson == 6)
+check("2.3.1 the procedure tree publishes the 7 / 16 / 19 / 6 / 4 distribution: ${procedureDistribution}",
+        procedureDistribution == [7, 16, 19, 6, 4])
 check("2.4 the README publishes the size of the post-processor: ${fragmentCount} fragmentos",
         text.contains("${fragmentCount} fragmentos"))
 check("2.5 the README publishes the composition of the post-processor",
@@ -177,7 +177,7 @@ specSections.each { String name, String body ->
 check("3.5.1 every spec template carries the 0. PROCEDIMENTO preamble: ${missingPreamble}",
         missingPreamble.isEmpty())
 
-def prompt00Path = "llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md"
+def prompt00Path = "llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md"
 def missingPromptPath = []
 specSections.each { String name, String body ->
     if (!body.contains(prompt00Path)) missingPromptPath << name
@@ -259,9 +259,9 @@ check("3.5.11 the single prompt publishes the four top-level attributes",
 def pluginVersionMatcher = pomText =~ /(?s)<artifactId>maven-archetype-plugin<\/artifactId>\s*<version>([^<]+)<\/version>/
 def pluginVersion = pluginVersionMatcher.find() ? pluginVersionMatcher.group(1).trim() : ""
 def pluginCoordinate = "maven-archetype-plugin:${pluginVersion}"
-def prompt04 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/10-montar-comando-maven-com-flags-validadas.md")
+def prompt04 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/10-montar-template-do-comando-maven.md")
 def prompt04Text = prompt04.isFile() ? prompt04.getText("UTF-8") : ""
-def prompt05 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/11-executar-geracao-do-modulo-com-maven.md")
+def prompt05 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/12-executar-geracao-do-modulo-com-maven.md")
 def prompt05Text = prompt05.isFile() ? prompt05.getText("UTF-8") : ""
 check("3.6.1 the pom pins the archetype plugin: ${pluginVersion}",
         pluginVersion.length() > 0)
@@ -269,7 +269,7 @@ check("3.6.2 the README generation example pins the archetype plugin: ${pluginCo
         text.contains(pluginCoordinate))
 check("3.6.3 the packaged procedure pins the archetype plugin in 02/10: ${pluginCoordinate}",
         prompt04Text.contains(pluginCoordinate))
-check("3.6.4 02/11 keeps the requiresProject=false note",
+check("3.6.4 02/12 keeps the requiresProject=false note",
         prompt05Text.contains("requiresProject=false") && prompt05Text.contains("standalone-pom"))
 
 // ---------------------------------------------------------------------------
@@ -298,15 +298,15 @@ check("3.7.6 the section documents STOP-IN-05", modular.contains("STOP-IN-05"))
 check("3.7.7 the section states artifactId = application name",
         modular.contains("`artifactId` = application name"))
 
-def prompt00 = new File("src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md")
+def prompt00 = new File("src/main/resources/llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md")
 def prompt00Text = prompt00.isFile() ? prompt00.getText("UTF-8") : ""
-def promptIdentity = new File("src/main/resources/llm-maven-flags-inference/01-inicializacao/03-resolver-pacote-base.md")
+def promptIdentity = new File("src/main/resources/llm-maven-flags-inference/01-inicializacao/07-resolver-pacote-base.md")
 def promptIdentityText = promptIdentity.isFile() ? promptIdentity.getText("UTF-8") : ""
 def prompt03 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-emitir-coordenadas-do-pacote-base.md")
 def prompt03Text = prompt03.isFile() ? prompt03.getText("UTF-8") : ""
 def promptArtifact = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/08-emitir-coordenadas-do-application-name.md")
 def promptArtifactText = promptArtifact.isFile() ? promptArtifact.getText("UTF-8") : ""
-check("3.7.8 01/00 requires APPLICATION NAME and 01/03 declares ORG_DOMAIN",
+check("3.7.8 01/01 requires APPLICATION NAME and 01/07 declares ORG_DOMAIN",
         prompt00Text.contains("APPLICATION NAME") && promptIdentityText.contains("ORG_DOMAIN"))
 check("3.7.9 02/07 stops when package base duplicates entity_package_name",
         prompt03Text.contains("entity_package_name") && prompt03Text.contains("STOP-IN-05") &&
@@ -333,7 +333,7 @@ check("3.8.3 the section names the marker, the sandbox, the contract, the lock, 
          "Rollback"].every { modulation.contains(it) })
 check("3.8.4 the section publishes the public counts",
         ["29 flags", "42 entidades", "72 fragmentos", "13 filesets", "87 templates",
-         "46 arquivos"].every { modulation.contains(it) })
+         "52 arquivos"].every { modulation.contains(it) })
 def scenarioEStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name=')
 def scenarioFStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-f-cinco-abortos" name=')
 check("3.8.5 scenario E exists and mentions the parent test command",
