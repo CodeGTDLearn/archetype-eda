@@ -26,6 +26,8 @@
 - Q: Os arquivos devem ser renumerados para refletir a ordem real de uso, ou a numeração atual fica como está e só o mapa mostra a ordem? → A: Renumerar todos os prompts pela ordem real de uso.
 - Q: Nas referências normativas, o catálogo com 18 códigos e 18 mensagens de parada deve continuar em um único arquivo ou ser dividido item por item? → A: Uma referência por regra; o catálogo de paradas permanece inteiro em um único arquivo.
 - Q: Como provar que a inferência ficou igual ou melhor depois da fragmentação? → A: Reexecutar os cenários de geração já existentes e comparar o resultado antes e depois.
+- Q: A regra de um assunto por arquivo, em todas as cinco subpastas, vale também para os seis modelos de contrato em JSON? → A: Vale apenas para os prompts; os modelos de contrato em JSON ficam fora.
+- Q: A spec deve ter uma seção de Glossário com tabela de termos, ou as definições curtas no texto bastam? → A: Adicionar a seção Glossário com a tabela Termo / Explicação simples / Onde aparece.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -169,7 +171,7 @@ Como mantenedor do archetype, quero o inventário, a ordem de uso e as verifica�
 
 ### Functional Requirements
 
-- **FR-001**: O procedimento MUST ter, ao final da entrega, exatamente um assunto por arquivo, em todas as cinco subpastas.
+- **FR-001**: O procedimento MUST ter, ao final da entrega, exatamente um assunto por prompt, em todas as cinco subpastas; os modelos de contrato em JSON ficam fora desta regra.
 - **FR-002**: O nome de cada arquivo MUST anunciar o assunto que ele trata, sem exigir a leitura do corpo.
 - **FR-003**: A ordem dos arquivos no mapa MUST corresponder ao fluxo real de uso, e não a uma convenção herdada.
 - **FR-004**: O mantenedor MUST conseguir identificar o arquivo de um assunto apenas pelo nome.
@@ -222,3 +224,31 @@ Como mantenedor do archetype, quero o inventário, a ordem de uso e as verifica�
 - Nenhum conteúdo normativo se perde: o texto de cada regra migra para o arquivo dono do assunto.
 - As verificações automatizadas existentes são a referência de aceite para contagem, caminho e comportamento.
 - A ordem real de uso é a ordem em que o agente precisa dos valores para gerar o módulo, começando pela entrada e terminando no relatório.
+
+## Glossário
+
+| Termo | Explicação simples | Onde aparece |
+|---|---|---|
+| Prompt | Texto de instrução que o agente lê e executa. | Contexto e seção 1 |
+| Inferência | Dedução automática de um valor a partir do que foi escrito pelo operador. | Contexto e seção 1 |
+| Operador | Pessoa que escreve a spec entregue ao agente. | Contexto |
+| Subpasta | Pasta dentro da pasta principal do procedimento. | Contexto |
+| Núcleo | Assunto central da inferência, como contrato ou tipo de módulo. | Contexto |
+| Contrato | Objeto JSON que descreve os dados que o módulo entrega. | Contexto |
+| Use case | Descrição do que o módulo faz para quem o usa. | Contexto |
+| Tipo de módulo | Classificação do módulo gerado: domínio simples, Maven ou microserviço. | Contexto |
+| Application name | Nome da aplicação gerada. | Contexto |
+| Pacote base | Caminho de pastas que agrupa o código gerado. | Contexto |
+| Flag | Opção que liga ou desliga uma capacidade do módulo gerado. | FR-006 |
+| Archetype | Molde que gera um projeto a partir de um comando. | Contexto |
+| Procedimento empacotado | Conjunto de instruções guardado dentro do JAR e lido pelo agente. | Contexto |
+| Agente de código | Programa que lê o procedimento e executa a geração. | Contexto |
+| JAR | Arquivo compactado que reúne o artefato e seus recursos. | Contexto |
+| Mapa | Documento que lista os arquivos do procedimento e fixa a ordem de execução. | Fase 1 e FR-003 |
+| Ordem de execução | Sequência em que o agente lê e aplica os arquivos. | Fase 5 |
+| Parada | Código e mensagem que interrompem o procedimento. | Fase 2 e FR-012 |
+| Referência normativa | Documento que fixa uma regra do procedimento. | Fase 3 e Fase 4 |
+| Inventário | Lista completa e ordenada dos arquivos. | Fase 4, Fase 5 e FR-010 |
+| Verificação automatizada | Prova que fixa contagem, caminho ou comportamento esperado do procedimento. | Fase 5 e FR-013 |
+| Assunto coeso | Tema único de um arquivo, com as flags do mesmo tema juntas. | FR-019 |
+| Determinismo | Propriedade em que a mesma entrada produz a mesma saída. | Fase 1 e FR-007 |
