@@ -27,27 +27,45 @@ def folderName = "03-regras-de-formacao-do-contrato"
 def folder = new File(procedure, folderName)
 def expected03 = [
         "01-classificar-chaves-em-flags-e-atributos.md",
-        "02-resolver-nome-e-pacote-da-entidade.md",
-        "03-extrair-normalizar-e-serializar-atributos.md",
-        "04-resolver-tipos-enums-e-imports.md",
-        "05-derivar-pojos-de-objetos-aninhados.md",
-        "06-serializar-tipos-enums-e-imports-em-flags.md",
-        "07-selecionar-valor-final-por-precedencia.md",
-        "08-validar-flags-contra-regras-do-catalogo.md",
-        "09-materializar-contrato-e-emitir-caminho.md",
-        "10-relatar-proveniencia-e-fontes-descartadas.md"
+        "02-resolver-nome-da-entidade.md",
+        "03-resolver-pacote-da-entidade.md",
+        "04-extrair-atributos.md",
+        "05-normalizar-atributos.md",
+        "06-serializar-atributos.md",
+        "07-resolver-tipos.md",
+        "08-resolver-enums.md",
+        "09-resolver-imports.md",
+        "10-derivar-pojos-de-objetos-aninhados.md",
+        "11-serializar-tipos-em-flags.md",
+        "12-serializar-enums-em-flags.md",
+        "13-serializar-imports-em-flags.md",
+        "14-selecionar-valor-final-por-precedencia.md",
+        "15-validar-flags-contra-regras-do-catalogo.md",
+        "16-materializar-contrato.md",
+        "17-emitir-caminho-do-contrato.md",
+        "18-relatar-proveniencia.md",
+        "19-relatar-fontes-descartadas.md"
 ]
 def expectedRoles = [
         "Classificar as chaves do contrato",
-        "Resolver o nome e o pacote da entidade",
-        "Extrair, normalizar e serializar os atributos",
+        "Resolver o nome da entidade",
+        "Resolver o pacote da entidade",
+        "Extrair os atributos de negócio",
+        "Normalizar o nome dos atributos",
+        "Serializar a lista de atributos",
         "Resolver o sistema de tipos",
+        "Resolver os enums",
+        "Resolver os imports",
         "Derivar o modelo dos objetos aninhados",
         "Serializar as definições de tipos aninhados",
+        "Serializar as definições de enums",
+        "Serializar os imports",
         "Selecionar o valor final de cada flag",
         "Validar os valores selecionados das flags",
         "Materializar o contrato",
-        "Relatar a proveniência"
+        "Emitir o caminho do contrato",
+        "Relatar a proveniência",
+        "Relatar as fontes descartadas"
 ]
 def fixtureFiles = [
         "src/test/resources/projects/custom-nested-edge-cases/archetype.properties",
@@ -56,7 +74,7 @@ def fixtureFiles = [
         "src/test/resources/projects/custom-enums-from-payload/archetype.properties"
 ]
 def expectedPaths = expected03.collect { "${folderName}/${it}" }
-def index = new File(procedure, "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md")
+def index = new File(procedure, "01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md")
 def indexText = index.isFile() ? index.getText("UTF-8") : ""
 
 // ---------------------------------------------------------------------------
@@ -69,28 +87,28 @@ def distribution = ["01-inicializacao", "02-procedimento-do-agente", folderName,
     filesOf(new File(procedure, it)).size()
 }
 
-check("1.1 source procedure carries 30 files: ${source.size()}", source.size() == 30)
-check("1.2 source procedure carries 24 Markdown and 6 JSON",
-        source.count { it.name.endsWith(".md") } == 24 && source.count { it.name.endsWith(".json") } == 6)
+check("1.1 source procedure carries 52 files: ${source.size()}", source.size() == 52)
+check("1.2 source procedure carries 46 Markdown and 6 JSON",
+        source.count { it.name.endsWith(".md") } == 46 && source.count { it.name.endsWith(".json") } == 6)
 check("1.3 source procedure has 5 top-level subfolders",
         procedure.listFiles().findAll { it.isDirectory() }.size() == 5)
-check("1.4 the distribution is 2 / 8 / 10 / 6 / 4: ${distribution}", distribution == [2, 8, 10, 6, 4])
-check("1.5 subfolder 03 carries 10 files: ${filesOf(folder).size()}", filesOf(folder).size() == 10)
-check("1.6 target/classes carries 30 files: ${target.size()}", target.size() == 30)
-check("1.7 target/classes carries 24 Markdown and 6 JSON",
-        target.count { it.name.endsWith(".md") } == 24 && target.count { it.name.endsWith(".json") } == 6)
+check("1.4 the distribution is 7 / 16 / 19 / 6 / 4: ${distribution}", distribution == [7, 16, 19, 6, 4])
+check("1.5 subfolder 03 carries 19 files: ${filesOf(folder).size()}", filesOf(folder).size() == 19)
+check("1.6 target/classes carries 52 files: ${target.size()}", target.size() == 52)
+check("1.7 target/classes carries 46 Markdown and 6 JSON",
+        target.count { it.name.endsWith(".md") } == 46 && target.count { it.name.endsWith(".json") } == 6)
 
 // ---------------------------------------------------------------------------
 // 2. Files and roles
 // ---------------------------------------------------------------------------
-check("2.1 03 carries exactly the ten expected names",
+check("2.1 03 carries exactly the nineteen expected names",
         filesOf(folder)*.name.sort() == expected03.sort())
 check("2.2 no legacy regras-* name remains",
         filesOf(folder).every { !it.name.startsWith("regras-") })
 check("2.3 no como- file remains",
         filesOf(folder).every { !it.name.contains("-como-") })
 check("2.4 every file carries its updated role in the H1",
-        (0..9).every { int i ->
+        (0..18).every { int i ->
             def firstLine = new File(folder, expected03[i]).readLines().find { it.startsWith("# ") }
             firstLine != null && firstLine.contains(expectedRoles[i])
         })
@@ -99,16 +117,16 @@ check("2.4 every file carries its updated role in the H1",
 // 3. Index: rows 10-19, order and categories
 // ---------------------------------------------------------------------------
 def tableRows = indexText.readLines().findAll { it ==~ /^\| \d+ \|.*/ }
-check("3.1 index carries 30 rows: ${tableRows.size()}", tableRows.size() == 30)
-check("3.2 rows 11-20 carry the expected paths",
-        tableRows.size() == 30 && (0..9).every { int i ->
-            tableRows[10 + i].startsWith("| ${11 + i} |") && tableRows[10 + i].contains(expectedPaths[i])
+check("3.1 index carries 52 rows: ${tableRows.size()}", tableRows.size() == 52)
+check("3.2 rows 24-42 carry the expected paths",
+        tableRows.size() == 52 && (0..18).every { int i ->
+            tableRows[23 + i].startsWith("| ${24 + i} |") && tableRows[23 + i].contains(expectedPaths[i])
         })
-check("3.3 rows 11-20 carry the prompt-executável category",
-        tableRows.size() == 30 && (0..9).every { int i -> tableRows[10 + i].contains("prompt executável") })
+check("3.3 rows 24-42 carry the prompt-executável category",
+        tableRows.size() == 52 && (0..18).every { int i -> tableRows[23 + i].contains("prompt executável") })
 check("3.4 index is the single source of the global order",
         indexText.contains("única fonte da ordem global"))
-check("3.5 index declares the 30 files count", indexText.contains("30 arquivos"))
+check("3.5 index declares the 52 files count", indexText.contains("52 arquivos"))
 
 // ---------------------------------------------------------------------------
 // 4. Fixtures

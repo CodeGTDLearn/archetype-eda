@@ -8,7 +8,7 @@
  * the site scan and the file counts.
  */
 def procedure = new File("target/classes/llm-maven-flags-inference")
-def entry = new File(procedure, "01-inicializacao/00-validacao-da-entrada-e-destino.md")
+def entry = new File(procedure, "01-inicializacao/01-validar-a-entrada.md")
 def a1 = new File(procedure, "05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md")
 def a2 = new File(procedure, "05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md")
 def entryText = entry.isFile() ? entry.getText("UTF-8") : ""
@@ -147,7 +147,7 @@ mdFiles.each { File f ->
 check("4.1 every line with pare cites a registered code: ${badPare}", badPare.isEmpty())
 check("4.2 every PARADA DURA block cites a code: ${badParada}", badParada.isEmpty())
 
-def regras03 = new File(procedure, "03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-atributos.md").getText("UTF-8")
+def regras03 = new File(procedure, "03-regras-de-formacao-do-contrato/06-serializar-atributos.md").getText("UTF-8")
 check("4.3 the invalid list stops with STOP-DER-02 and has no fallback",
         regras03.contains("pare com STOP-DER-02") && !regras03.contains("O desfecho é o de"))
 
@@ -160,9 +160,9 @@ check("4.4 the procedure carries no secret pattern: ${secretHits}", secretHits.i
 
 def files = []
 if (procedure.isDirectory()) procedure.eachFileRecurse { if (it.isFile()) files << it }
-check("4.5 the procedure carries 30 files: ${files.size()}", files.size() == 30)
-check("4.6 the procedure carries 24 Markdown and 6 JSON",
-        files.count { it.name.endsWith(".md") } == 24 && files.count { it.name.endsWith(".json") } == 6)
+check("4.5 the procedure carries 52 files: ${files.size()}", files.size() == 52)
+check("4.6 the procedure carries 46 Markdown and 6 JSON",
+        files.count { it.name.endsWith(".md") } == 46 && files.count { it.name.endsWith(".json") } == 6)
 
 def categories = [
         "01-inicializacao",
@@ -175,8 +175,8 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("4.7 the distribution is 2 / 8 / 10 / 6 / 4: ${distribution}",
-        distribution == [2, 8, 10, 6, 4])
+check("4.7 the distribution is 7 / 16 / 19 / 6 / 4: ${distribution}",
+        distribution == [7, 16, 19, 6, 4])
 
 // ---------------------------------------------------------------------------
 // 5. Opt-in: the installed artifact carries the contract
@@ -187,7 +187,7 @@ if (System.getProperty("eda.verify.installed.jar") == "true") {
     check("5.1 the installed artifact exists", jar.isFile())
     if (jar.isFile()) {
         def zip = new java.util.zip.ZipFile(jar)
-        def entryZip = zip.getEntry("llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md")
+        def entryZip = zip.getEntry("llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md")
         def a1Zip = zip.getEntry("llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md")
         def a2Zip = zip.getEntry("llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md")
         def installedEntry = entryZip == null ? "" : zip.getInputStream(entryZip).getText("UTF-8")

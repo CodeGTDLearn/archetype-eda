@@ -2,7 +2,7 @@
 
 **Referência normativa**: A4
 **Assunto**: `politicas`
-**Consumidores**: todos os 17 prompts executáveis (inventário em `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`)
+**Consumidores**: todos os prompts executáveis (inventário em `01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md`)
 
 ## Fontes da verdade
 

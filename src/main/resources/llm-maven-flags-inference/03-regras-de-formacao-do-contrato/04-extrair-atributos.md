@@ -1,10 +1,10 @@
-**Sequência**: `02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md` → `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-atributos.md` → `03-regras-de-formacao-do-contrato/04-resolver-tipos-enums-e-imports.md`
+**Sequência**: `02-procedimento-do-agente/09-emitir-destino-da-geracao.md` → `03-regras-de-formacao-do-contrato/04-extrair-atributos.md` → `03-regras-de-formacao-do-contrato/05-normalizar-atributos.md`
 **Entradas**: `entidade_resolvida`; `contrato_validado`; `chaves_classificadas`
-**Entrega**: `atributos_derivados`
-**Paradas**: `STOP-DER-02`
+**Entrega**: `atributos_extraidos`
+**Paradas**: Nenhuma
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
-# Extrair, normalizar e serializar os atributos de negócio da entidade
+# Extrair os atributos de negócio da entidade
 
 ## 1. Extração dos atributos
 
@@ -68,52 +68,3 @@ Consequências no relatório:
 - a ausência de `id` no contrato não é erro: o campo técnico continua existindo na entidade.
 
 Essa regra é a mesma da descrição da flag `custom_entity_attributes_list` no catálogo. O `id` é estrutural e o template o descarta.
-
-## 2. Nome do atributo
-
-- O nome deve satisfazer `^[a-z][a-zA-Z0-9_]*$`.
-- Normalize acentos e caracteres inválidos.
-- Um nome inválido é descartado com aviso.
-- Nomes duplicados são descartados com aviso.
-- O nome `id`, em qualquer caixa, é reservado: ver §1.3. Ele não vira atributo.
-
-## 3. Lista de atributos
-
-Monte a lista estritamente como:
-
-```text
-Type:name,Type:name
-```
-
-Regras:
-
-- Sem espaços.
-- Na ordem do contrato.
-- Cada tipo deve satisfazer `^[A-Z][a-zA-Z0-9_]*$`.
-- Cada nome deve satisfazer `^[a-z][a-zA-Z0-9_]*$`.
-
-Exemplo:
-
-```text
-Integer:codigo,String:nome,Boolean:ativo
-```
-
-Valide a lista final contra a regex do catálogo. Se violar, pare com STOP-DER-02. Não use o `defaultValue` `String:name` como fallback. Mantenha os avisos de nome e tipo já definidos nas seções anteriores. Registre a rejeição na proveniência e não emita a command line.
-
-## 4. Flag de ativação
-
-- `true` sempre que houver atributos derivados.
-- `false` quando não houver atributos.
-
-O template da entidade só renderiza os campos no ramo `true`.
-
-## 5. Contrato sem atributos
-
-Se o contrato não tiver `attributes`, `fields` nem campos de negócio:
-
-- não invente atributos;
-- mantenha `enable_custom_entity_attributes=false`;
-- mantenha `custom_entity_attributes_list` no default do catálogo;
-- registre a ausência no relatório.
-
-Se o contrato trouxer **apenas** o atributo `id`, ele não é um atributo comum (ver §1.3). O contrato não tem atributos comuns, e o campo técnico `<entidade>Id` é gerado pelo archetype de qualquer forma. Mantenha `enable_custom_entity_attributes=false`.

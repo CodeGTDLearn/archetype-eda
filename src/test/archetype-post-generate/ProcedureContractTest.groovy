@@ -13,11 +13,12 @@
  *   E. the nested-type rules agree with what the entity template renders;
  *   F. the flags the procedure does NOT cite are an explicit allowlist;
  *   G. the destination is native, not a catalog flag;
- *   H. each rule has a single owner: five fields in the 17 prompts, the
- *      command line only in 02/04, classification only in 03/01, the nested
- *      model only in 03/05, the three serialized formats only in 03/06, the
- *      precedence only in 03/07, the critical table only in 03/08, the
- *      materialization only in 03/09 and the provenance only in 03/10.
+ *   H. each rule has a single owner: five fields in the 34 prompts, the
+ *      command line only in 02/10, classification only in 03/01, the nested
+ *      model only in 03/10, the three serialized formats only in 03/11, 03/12
+ *      and 03/13, the precedence only in 03/14, the critical table only in
+ *      03/15, the materialization only in 03/16 and the provenance only in
+ *      03/18.
  */
 import groovy.json.JsonSlurper
 
@@ -161,12 +162,21 @@ def relPath = { File f ->
 // terms that look like a flag but are not one (metadata keywords, env vars,
 // pipeline state and source categories)
 def nonFlagTerms = ["CONTRACT_DERIVED", "DEPENDS_ON", "XDG_CACHE_HOME",
-                    "atributos_derivados", "chaves_classificadas", "comando_maven",
+                    "application_name", "atributos_derivados", "atributos_extraidos",
+                    "atributos_normalizados", "caminhos_do_modulo",
+                    "caminho_do_contrato", "chaves_classificadas", "comando_maven",
                     "contrato_materializado", "contrato_validado", "coordenadas_modulo",
-                    "destino_validado", "entidade_resolvida", "flags_selecionadas",
-                    "flags_serializadas", "flags_validadas", "modelo_aninhado",
-                    "modulo_gerado", "modulo_resolvido", "modulo_verificado", "relatorio_final",
-                    "spec_validada", "tipos_resolvidos", "versao_do_archetype"]
+                    "destino_do_dominio", "destino_validado", "entidade_resolvida",
+                    "enum_definitions", "enums_resolvidos", "flags_selecionadas",
+                    "flags_serializadas", "flags_validadas", "fontes_descartadas",
+                    "imports_resolvidos", "modelo_aninhado", "modulo_gerado",
+                    "modulo_resolvido", "modulo_verificado", "nested_type_definitions",
+                    "nome_da_entidade", "output_directory", "pacote_base",
+                    "pacote_da_entidade", "projeto_pai", "relatorio_final",
+                    "sandbox_e_verificacao", "spec_validada", "target_domain_dir",
+                    "tipo_de_modulo", "tipos_resolvidos", "template_do_comando",
+                    "use_case_validado", "diagnostico_de_falha",
+                    "classificacao_do_modulo", "versao_do_archetype"]
 def unknownTerms = []
 mdFiles.each { File f ->
     (f.getText("UTF-8") =~ /`([^`]+)`/).each { m ->
@@ -205,7 +215,7 @@ check("1.5 every path the procedure points at exists in the JAR layout: ${broken
 def entityTemplate = new File(resources,
         "archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java")
 def rulesFile = new File(procedure,
-        "03-regras-de-formacao-do-contrato/05-derivar-pojos-de-objetos-aninhados.md")
+        "03-regras-de-formacao-do-contrato/10-derivar-pojos-de-objetos-aninhados.md")
 def exampleFile = new File(contractTemplates, "03-contrato-objetos-aninhados.json")
 
 def templateUsesFqn = entityTemplate.getText("UTF-8").contains("\${nested_package_full}.\${attrib.type}")
@@ -278,7 +288,7 @@ def prompts = mdFiles.findAll {
     String path = relPath(it)
     (path.startsWith("01-inicializacao/") || path.startsWith("02-procedimento-do-agente/") ||
             path.startsWith("03-regras-de-formacao-do-contrato/")) &&
-            path != "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md" &&
+            path != "01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md" &&
             path != "02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md"
 }
 def headerFields = ["**Sequência**:", "**Entradas**:", "**Entrega**:", "**Paradas**:", "**Referências normativas**:"]
@@ -286,15 +296,15 @@ def badHeaders = prompts.findAll { File f ->
     def lines = f.readLines()
     !(0..4).every { int i -> lines[i] != null && lines[i].startsWith(headerFields[i]) }
 }
-check("1.14 the procedure carries exactly 18 prompts: ${prompts.size()}", prompts.size() == 18)
-check("1.15 the 18 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
+check("1.14 the procedure carries exactly 40 prompts: ${prompts.size()}", prompts.size() == 40)
+check("1.15 the 40 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
 
 def templateHits = containing("maven-archetype-plugin:3.4.1:generate")
-check("1.16 the complete command line lives only in 02/05: ${templateHits}",
-        templateHits == ["02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md"])
-check("1.17 02/06 consumes comando_maven and does not reproduce the template",
-        texts["02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md"].contains("comando_maven") &&
-                !texts["02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md"].contains("maven-archetype-plugin:3.4.1:generate"))
+check("1.16 the complete command line lives only in 02/10: ${templateHits}",
+        templateHits == ["02-procedimento-do-agente/10-montar-template-do-comando-maven.md"])
+check("1.17 02/12 consumes comando_maven and does not reproduce the template",
+        texts["02-procedimento-do-agente/12-executar-geracao-do-modulo-com-maven.md"].contains("comando_maven") &&
+                !texts["02-procedimento-do-agente/12-executar-geracao-do-modulo-com-maven.md"].contains("maven-archetype-plugin:3.4.1:generate"))
 
 def classificationHits = containing("`entityName`, `entity`, `package`, `description`, `attributes`, `fields`")
 check("1.18 the classification lives only in 03/01: ${classificationHits}",
@@ -302,33 +312,36 @@ check("1.18 the classification lives only in 03/01: ${classificationHits}",
 
 def nestedHits = containing("### 1.2 Campos do POJO")
 check("1.19 the nested model lives only in 03/05: ${nestedHits}",
-        nestedHits == ["03-regras-de-formacao-do-contrato/05-derivar-pojos-de-objetos-aninhados.md"])
+        nestedHits == ["03-regras-de-formacao-do-contrato/10-derivar-pojos-de-objetos-aninhados.md"])
 
 def formatHits = containing("## 1. `contract_nested_type_definitions`").findAll {
     texts[it].contains("## 2. `custom_entity_attribute_imports`") &&
             texts[it].contains("## 3. `contract_enum_definitions`")
 }
-check("1.20 the three serialized formats live only in 03/06: ${formatHits}",
-        formatHits == ["03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md"])
+check("1.20 the three serialized formats live in separate files and only 03/11, 03/12 and 03/13 carry them: ${formatHits}",
+        formatHits.isEmpty() &&
+                texts["03-regras-de-formacao-do-contrato/11-serializar-tipos-em-flags.md"].contains("## 1. `contract_nested_type_definitions`") &&
+                texts["03-regras-de-formacao-do-contrato/12-serializar-enums-em-flags.md"].contains("## 1. `contract_enum_definitions`") &&
+                texts["03-regras-de-formacao-do-contrato/13-serializar-imports-em-flags.md"].contains("## 1. `custom_entity_attribute_imports`"))
 
 def precedenceHits = containing("## 1. Precedência")
 check("1.21 the precedence lives only in 03/07: ${precedenceHits}",
-        precedenceHits == ["03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md"])
+        precedenceHits == ["03-regras-de-formacao-do-contrato/14-selecionar-valor-final-por-precedencia.md"])
 
 def criticalHits = containing("### 1.1 Flags críticas")
 check("1.22 the critical table lives only in 03/08: ${criticalHits}",
-        criticalHits == ["03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md"])
+        criticalHits == ["03-regras-de-formacao-do-contrato/15-validar-flags-contra-regras-do-catalogo.md"])
 
 def materializeHits = containing("## 1. Forma canônica")
 check("1.23 the materialization lives only in 03/09: ${materializeHits}",
-        materializeHits == ["03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md"])
+        materializeHits == ["03-regras-de-formacao-do-contrato/16-materializar-contrato.md"])
 
 def provenanceHits = containing("## 1. Quando mostrar")
 check("1.24 the provenance lives only in 03/10: ${provenanceHits}",
-        provenanceHits == ["03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md"])
+        provenanceHits == ["03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md"])
 
 // ---------------------------------------------------------------------------
-// I. the procedure keeps the 2 / 8 / 10 / 6 / 4 distribution
+// I. the procedure keeps the 7 / 16 / 19 / 6 / 4 distribution
 // ---------------------------------------------------------------------------
 def categories = [
         "01-inicializacao",
@@ -341,10 +354,10 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("1.25 the procedure distribution is 2 / 8 / 10 / 6 / 4: ${distribution}",
-        distribution == [2, 8, 10, 6, 4])
+check("1.25 the procedure distribution is 7 / 16 / 19 / 6 / 4: ${distribution}",
+        distribution == [7, 16, 19, 6, 4])
 
-def verifyFile = new File(procedure, "02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md")
+def verifyFile = new File(procedure, "02-procedimento-do-agente/13-verificar-modulo-gerado.md")
 String verifyText = verifyFile.getText("UTF-8")
 check("1.26 the domain-child verification no longer excludes config/**",
         verifyText.contains("ApiStarter.java") &&

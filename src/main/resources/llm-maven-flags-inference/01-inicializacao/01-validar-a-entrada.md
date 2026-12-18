@@ -1,10 +1,10 @@
-**Sequência**: `início` → `01-inicializacao/00-validacao-da-entrada-e-destino.md` → `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`
+**Sequência**: `início` → `01-inicializacao/01-validar-a-entrada.md` → `01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md`
 **Entradas**: `spec`
-**Entrega**: `spec_validada`; `contrato_validado`; `destino_validado`
+**Entrega**: `spec_validada`
 **Paradas**: `STOP-IN-01`, `STOP-IN-02`, `STOP-IN-03`, `STOP-IN-04`, `STOP-IN-05`
 **Referências normativas**: `05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`; `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
-# Validar o spec de entrada e autorizar ou bloquear o procedimento
+# Validar a entrada e autorizar ou bloquear o procedimento
 
 Este é o ponto de entrada do **Procedimento para Especificação** do archetype EDA.
 
@@ -16,7 +16,7 @@ com.eda-archetype:eda-archetype
 
 A partir daqui, o JAR é a fonte da verdade do procedimento. O spec que você recebeu contém apenas as entradas personalizáveis.
 
-## 0. Premissa de entrada — irretratável
+## 1. Estrutura da entrada
 
 Toda inferência começa por exatamente um spec com duas partes, nesta ordem:
 
@@ -25,18 +25,17 @@ Toda inferência começa por exatamente um spec com duas partes, nesta ordem:
 
 O contrato vem sempre depois do use-case.
 
-### 0.1 Marcadores
+O conteúdo de cada parte tem um dono único:
 
-Identifique as partes pelos marcadores:
+- use-case: `01-inicializacao/03-resolver-o-use-case.md`;
+- contrato: `01-inicializacao/04-validar-o-contrato-de-entrada.md`;
+- destino: `01-inicializacao/05-resolver-o-destino-da-entrada.md`.
 
-- use-case: `USE-CASE` ou `USE CASE`;
-- contrato: `CONTRATO` ou `CONTRATO JSON`.
-
-Sem marcador reconhecível, a parte é tratada como ausente.
-
-### 0.2 Gates
+## 2. Gates
 
 Avalie sempre nesta ordem: Gate A, Gate B, Gate C, Gate D.
+
+Cada gate é uma decisão deste prompt. As regras de conteúdo de cada entrada ficam no prompt dono citado em cada gate.
 
 **Gate A — use-case ausente**
 
@@ -44,6 +43,7 @@ Pare com STOP-IN-01 quando o use-case não existir, estiver em branco ou não ti
 
 - Não leia nem avalie o contrato.
 - Não derive entidade, atributos ou flags.
+- Os marcadores do use-case estão em `01-inicializacao/03-resolver-o-use-case.md`.
 
 **Gate B — contrato ausente**
 
@@ -59,6 +59,8 @@ Não infira o nome pelo use-case.
 Não use default (`MyEntity`).
 
 Não emita `entity_contract_file_path=none`.
+
+- A forma válida do contrato está em `01-inicializacao/04-validar-o-contrato-de-entrada.md`.
 
 **Gate C — ordem violada**
 
@@ -76,11 +78,20 @@ Pare com STOP-IN-04 e pergunte — sem derivar e sem executar — quando a pasta
 - for caminho relativo, contiver `~` ou sinalização de fim de arquivo;
 - estiver dentro da árvore do archetype.
 
-O destino dentro da árvore do archetype é proibido de forma **absoluta**: não existe confirmação do operador que o autorize. Ao recusar, avise e pergunte onde fica o destino. Se o operador insistir que o destino é a própria pasta do archetype, finalize com STOP-IN-04. Se continuar sem informar um destino, faça o mesmo.
+As regras do destino estão em `01-inicializacao/05-resolver-o-destino-da-entrada.md`.
 
-Nunca presuma destino. Não use o diretório de trabalho corrente, a raiz do archetype, `src/`, `target/` ou pasta do próprio archetype. Uma sugestão de pasta temporária, fora da árvore do archetype, só pode ser aplicada após confirmação explícita do operador.
+**Identidade da aplicação**
 
-### 0.3 Contrato de Parada Dura
+Application name ou `PACKAGE BASE` explícito ausente, em branco ou inválido para com STOP-IN-05.
+
+- application name: `01-inicializacao/06-resolver-application-name.md`;
+- package base: `01-inicializacao/07-resolver-pacote-base.md`.
+
+Nenhum gate admite exceção, contorno ou tentativa de prosseguir.
+
+O que um gate **admite** é a correção da entrada. Um gate acionado interrompe o fluxo e reporta o que falta. O operador pode fornecer a entrada que falta, e o procedimento recomeça do começo. Isso não é exceção — é o caminho normal. O que nenhum gate admite é **prosseguir** com o defeito presente.
+
+## 3. Contrato de Parada Dura
 
 Toda parada dura usa este contrato. A mensagem tem 10 campos e é escrita em português.
 
@@ -133,42 +144,26 @@ Regras de redação:
 
 A linha `Dicionário` é adicional; não conta como um dos 10 campos.
 
-Nenhum gate admite exceção, contorno ou tentativa de prosseguir.
+## 4. O que fazer agora
 
-O que um gate **admite** é a correção da entrada. Um gate acionado interrompe o fluxo e reporta o que falta. O operador pode fornecer a entrada que falta, e o procedimento recomeça do começo. Isso não é exceção — é o caminho normal. O que nenhum gate admite é **prosseguir** com o defeito presente.
-
-## 1. O que fazer agora
-
-1. Leia `llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`.
+1. Leia `llm-maven-flags-inference/01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md`.
 2. Siga a ordem indicada no índice.
 3. Leia todos os arquivos marcados como obrigatórios antes de derivar ou executar.
 4. Só então derive a entidade, os atributos e as flags.
 5. Mostre a proveniência antes de executar.
 6. Execute o Maven, valide o resultado e entregue o relatório.
 
-## 2. Entradas externas permitidas
+## 5. Entradas externas permitidas
 
 O spec é o único arquivo externo que você deve consumir. Ele contém:
 
-- tipo de módulo (`RAIZ` ou `SECUNDARIO`);
-- application name, no marcador `APPLICATION NAME`;
-- package base, no marcador `PACKAGE BASE` (opcional);
-- use-case;
-- contrato JSON;
-- pasta de destino da geração, na marcação `PASTA DE DESTINO`.
+- tipo de módulo (`RAIZ` ou `SECUNDARIO`), resolvido em `02-procedimento-do-agente/03-resolver-tipo-de-modulo.md`;
+- application name, no marcador `APPLICATION NAME`, resolvido em `01-inicializacao/06-resolver-application-name.md`;
+- package base, no marcador `PACKAGE BASE` (opcional), resolvido em `01-inicializacao/07-resolver-pacote-base.md`;
+- use-case, resolvido em `01-inicializacao/03-resolver-o-use-case.md`;
+- contrato JSON, validado em `01-inicializacao/04-validar-o-contrato-de-entrada.md`;
+- pasta de destino da geração, na marcação `PASTA DE DESTINO`, resolvida em `01-inicializacao/05-resolver-o-destino-da-entrada.md`.
 
 Nada disso é regra do archetype. São dados da geração. A pasta de destino pertence ao spec e **nunca** ao contrato.
 
-### 2.1 Identidade da aplicação
-
-- `APPLICATION NAME` é obrigatório e vem do spec.
-- `APPLICATION NAME` nunca é derivado de `entity_name`.
-- `PACKAGE BASE` explícito vence a convenção.
-- Sem `PACKAGE BASE`, derive `ORG_DOMAIN + "." + application name sem hífens`.
-- `ORG_DOMAIN` é a configuração fixa do produto: `br.com`.
-- Application name válido: `^[a-z][a-z0-9]*(-[a-z0-9]+)*$`.
-- Package base válido: `^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+$`.
-- Application name ausente ou inválido: pare com `STOP-IN-05`.
-- `PACKAGE BASE` explícito inválido: pare com `STOP-IN-05`.
-- `PACKAGE BASE` explícito inválido nunca cai na convenção.
-- `spec_validada` entrega o package base resolvido.
+`spec_validada` confirma a estrutura do spec e o resultado dos gates; cada prompt dono entrega o valor resolvido da sua entrada.

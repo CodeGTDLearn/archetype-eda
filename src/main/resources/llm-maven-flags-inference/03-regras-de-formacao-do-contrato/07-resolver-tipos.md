@@ -1,10 +1,10 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-atributos.md` → `03-regras-de-formacao-do-contrato/04-resolver-tipos-enums-e-imports.md` → `03-regras-de-formacao-do-contrato/05-derivar-pojos-de-objetos-aninhados.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/06-serializar-atributos.md` → `03-regras-de-formacao-do-contrato/07-resolver-tipos.md` → `03-regras-de-formacao-do-contrato/08-resolver-enums.md`
 **Entradas**: `atributos_derivados`; `catalogo`
 **Entrega**: `tipos_resolvidos`
 **Paradas**: Nenhuma
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
-# Resolver o sistema de tipos dos atributos, enums e imports
+# Resolver o sistema de tipos dos atributos
 
 ## 1. Tipo declarado
 
@@ -68,10 +68,10 @@ Quando não há tipo declarado válido:
 | decimal | `Double` |
 | string | `String` |
 | `null` | `String` |
-| objeto | derivado como POJO por `03/05` |
+| objeto | derivado como POJO por `03/10` |
 | array/lista | `String` |
 
-Um objeto sem tipo declarado **não** é `String`: ele é derivado como POJO por `03/05`. A linha acima registra o destino final, não um `String` intermediário.
+Um objeto sem tipo declarado **não** é `String`: ele é derivado como POJO por `03/10`. A linha acima registra o destino final, não um `String` intermediário.
 
 ### 2.1 Valor `null`
 
@@ -94,50 +94,7 @@ EnderecoCliente -> enderecoCliente
 - O nome derivado do tipo tem precedência; se já estiver em uso, o segundo atributo mantém o nome do contrato.
 - A entidade nunca declara o mesmo campo duas vezes.
 
-## 4. Enums
-
-### 4.1 Sinais de enum
-
-Um enum existe quando:
-
-- um tipo do projeto tem valor textual (o valor observado);
-- um tipo do projeto tem `enumValues` ou `values` explícitos;
-- um campo sem tipo declarado tem um array não vazio de strings MAIÚSCULAS.
-
-Um array vazio, misto, com minúsculas ou com não-strings não é enum. Ele cai em `String` com aviso.
-
-### 4.2 Nome do enum
-
-- Array de MAIÚSCULAS sem tipo declarado: o nome vem da chave do campo em PascalCase.
-  - `status` → `Status`.
-- Tipo do projeto declarado: o nome é o nome simples do tipo.
-  - `StatusPedido` → `StatusPedido`.
-
-### 4.3 Constantes
-
-As constantes vêm de:
-
-1. `enumValues`, quando presente;
-2. `values`, quando `enumValues` não existir;
-3. o próprio valor observado.
-
-Cada constante é normalizada para um identificador Java válido:
-
-- maiúsculas;
-- caracteres não alfanuméricos viram `_`;
-- o resultado deve satisfazer `^[A-Z][A-Z0-9_]*$`.
-
-### 4.4 Pacote do enum
-
-Regras de pacote:
-
-- `Type` sem pacote → pacote da entidade.
-- `Type` com pacote → pacote próprio.
-- Enum de campo aninhado → marcador `nested.Type`, gerado em `<entity_package>.nested`.
-
-Um arquivo de enum já existente não é sobrescrito; a geração é pulada com aviso.
-
-## 5. Arrays e listas
+## 4. Arrays e listas
 
 A entidade não tem `List<T>`:
 
@@ -146,11 +103,3 @@ A entidade não tem `List<T>`:
 - array sem tipo declarado e sem enum → `String`, com aviso.
 
 Nunca invente uma coleção.
-
-## 6. Imports e FQNs
-
-- `none` quando não houver tipo do projeto com pacote.
-- Cada FQN aparece uma vez.
-- O template emite um `import` por FQN.
-- O import do próprio pacote da entidade é omitido pelo template.
-- Dois tipos com o mesmo nome simples e pacotes diferentes geram aviso: a entidade pode não compilar.

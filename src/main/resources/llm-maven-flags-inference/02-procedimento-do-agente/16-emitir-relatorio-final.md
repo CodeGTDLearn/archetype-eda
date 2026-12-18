@@ -1,32 +1,12 @@
-**Sequência**: `02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md` → `02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md` → `fim`
-**Entradas**: `modulo_verificado`; `proveniencia`; `comando_maven`; `destino_validado`; `modulo_resolvido`
+**Sequência**: `02-procedimento-do-agente/15-classificar-entregaveis.md` → `02-procedimento-do-agente/16-emitir-relatorio-final.md` → `fim`
+**Entradas**: `classificacao_do_modulo`; `modulo_verificado`; `proveniencia`; `comando_maven`; `destino_validado`; `modulo_resolvido`
 **Entrega**: `relatorio_final`
 **Paradas**: Nenhuma
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
-# Classificar os entregáveis gerados e emitir o relatório final do procedimento
+# Emitir o relatório final do procedimento
 
-## 1. Classificação do módulo
-
-Informe se o módulo é **central** ou **secundário**.
-
-A classificação é inferida; o JAR não define esses termos.
-
-### Central
-
-- Concentra a entidade principal do domínio.
-- Outros módulos dependem dele.
-- Expõe ou publica eventos que outros consomem.
-
-### Secundário
-
-- Apoia o domínio.
-- Depende de outros módulos.
-- Não é referência para eles.
-
-Justifique em 2 ou 3 linhas, com base no use-case.
-
-## 2. Relatório de tokens
+## 1. Relatório de tokens
 
 Tabela:
 
@@ -40,14 +20,14 @@ Tabela:
 
 Se não for possível medir com precisão, marque como **estimativa**.
 
-## 3. Economia
+## 2. Economia
 
 - Liste os arquivos gerados.
 - Estime os tokens que o modelo gastaria escrevendo esse boilerplate à mão.
 - Mostre a economia em valor absoluto.
 - Mostre a economia em percentual.
 
-## 4. Resumo final
+## 3. Resumo final
 
 Inclua:
 
@@ -61,7 +41,7 @@ Inclua:
 - proveniência resumida;
 - avisos e pendências.
 
-## 5. Saídas obrigatórias
+## 4. Saídas obrigatórias
 
 - Tabela de proveniência por flag.
 - Command line executada.
@@ -71,13 +51,13 @@ Inclua:
 - Compilação do módulo gerado.
 - Relatório final com classificação, tokens e economia.
 
-## 6. Relatorio do dominio-filho
+## 5. Relatório do domínio-filho
 
-Quando o tipo for `domain-child`, o relatorio final inclui:
+Quando o tipo for `domain-child`, o relatório final inclui:
 
-- alvos copiados: dominio, `src/test/java`, `src/test/resources` e contrato;
-- numero de arquivos copiados;
+- alvos copiados: domínio, `src/test/java`, `src/test/resources` e contrato;
+- número de arquivos copiados;
 - caminho do contrato namespaced: `contracts/<dominio>/contract.json`;
 - caminho do sandbox removido;
 - lock e journal removidos pelo dono;
-- passos manuais: classe de inicializacao do root, pom do pai, rotas e beans, schema do banco, `mvn test` no pai e regeneracao de raizes antigas sem o marcador.
+- passos manuais: classe de inicialização do root, pom do pai, rotas e beans, schema do banco, `mvn test` no pai e regeneração de raízes antigas sem o marcador.

@@ -1,5 +1,5 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md` → `03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md` → `03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md`
-**Entradas**: `flags_serializadas`; `chaves_classificadas`; `entidade_resolvida`
+**Sequência**: `03-regras-de-formacao-do-contrato/13-serializar-imports-em-flags.md` → `03-regras-de-formacao-do-contrato/14-selecionar-valor-final-por-precedencia.md` → `03-regras-de-formacao-do-contrato/15-validar-flags-contra-regras-do-catalogo.md`
+**Entradas**: `flags_serializadas`; `chaves_classificadas`; `nome_da_entidade`; `pacote_da_entidade`
 **Entrega**: `flags_selecionadas`
 **Paradas**: `STOP-DER-03`
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
@@ -10,11 +10,11 @@
 
 Da maior para a menor:
 
-1. `CONTRACT` — valor literal do contrato.
-2. `CONTRACT_DERIVED` — valor derivado do contrato pelo processo.
-3. Semântica da entidade — nome, pacote e atributos derivados.
-4. `INFERENCE` — valor proposto a partir do use-case.
-5. `DEFAULT` — default do catálogo.
+1. `CONTRACT` - valor literal do contrato.
+2. `CONTRACT_DERIVED` - valor derivado do contrato pelo processo.
+3. Semântica da entidade - nome, pacote e atributos derivados.
+4. `INFERENCE` - valor proposto a partir do use-case.
+5. `DEFAULT` - default do catálogo.
 
 A semântica da entidade pode carregar fontes diferentes:
 
@@ -36,7 +36,7 @@ A semântica da entidade pode carregar fontes diferentes:
 
 - A inferência só pode propor valores para flags elegíveis.
 - `entity_name` é a única flag elegível por allowlist.
-- Uma flag que **não** está na allowlist nunca recebe valor inferido. Se o contrato trouxer a chave dela literalmente, a fonte é `CONTRACT` — o valor literal do contrato, não uma inferência.
+- Uma flag que **não** está na allowlist nunca recebe valor inferido. Se o contrato trouxer a chave dela literalmente, a fonte é `CONTRACT` - o valor literal do contrato, não uma inferência.
 - Nenhuma flag fora da allowlist pode ser preenchida a partir do use-case. Se a chave existir no contrato, trate-a como literal do contrato (`CONTRACT`). O valor do contrato vence.
 - Proposta descartada entra na seção de descartadas do relatório.
 
@@ -51,10 +51,10 @@ Se duas fontes de mesma prioridade divergirem e não houver regra que decida:
 
 Nunca adivinhe.
 
-## 5. Tipo de modulo na precedencia
+## 5. Tipo de módulo na precedência
 
-- `moduleType` explicito no contrato -> `CONTRACT`.
-- `moduleType` inferido pelo contexto do destino (FR-015) -> `INFERENCE`.
-- Sem valor explicito nem contexto de pai -> `DEFAULT` (`domain-root`).
+- `moduleType` explícito no contrato → `CONTRACT`.
+- `moduleType` inferido pelo contexto do destino → `INFERENCE`.
+- Sem valor explícito nem contexto de pai → `DEFAULT` (`domain-root`).
 
-`entity_name` e `moduleType` sao as flags elegiveis por allowlist de inferencia.
+`entity_name` e `moduleType` são as flags elegíveis por allowlist de inferência.

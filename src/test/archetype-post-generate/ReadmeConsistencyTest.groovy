@@ -65,10 +65,10 @@ def procedureDistribution = ["01-inicializacao", "02-procedimento-do-agente",
     new File(procedureDir, dir).eachFileRecurse { File f -> if (f.isFile()) n++ }
     n
 }
-check("2.3 the procedure tree publishes 30 files, 24 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
-        procedureCount == 30 && procedureMd == 24 && procedureJson == 6)
-check("2.3.1 the procedure tree publishes the 2 / 8 / 10 / 6 / 4 distribution: ${procedureDistribution}",
-        procedureDistribution == [2, 8, 10, 6, 4])
+check("2.3 the procedure tree publishes 52 files, 46 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
+        procedureCount == 52 && procedureMd == 46 && procedureJson == 6)
+check("2.3.1 the procedure tree publishes the 7 / 16 / 19 / 6 / 4 distribution: ${procedureDistribution}",
+        procedureDistribution == [7, 16, 19, 6, 4])
 check("2.4 the README publishes the size of the post-processor: ${fragmentCount} fragmentos",
         text.contains("${fragmentCount} fragmentos"))
 check("2.5 the README publishes the composition of the post-processor",
@@ -143,27 +143,20 @@ def specSectionEnd = specSectionStart < 0 ? -1 : text.indexOf("### Onde estão a
 def specSection = (specSectionStart >= 0 && specSectionEnd > specSectionStart)
         ? text.substring(specSectionStart, specSectionEnd) : ""
 
-def scenarioAStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-a-contrato-plano-3-atributos" name=')
-def scenarioBStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-b-array-enum-contrato-aninhado-filho-neto" name=')
-def scenarioCStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-c-contrato-com-array-puro" name=')
-def scenarioDStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-d-contrato-com-objeto-aninhado-filho-neto-bisneto" name=')
+def promptStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios" name=')
+def scenarioEAnchorStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name=')
 def flagsStart = text.indexOf('<a id="flags-do-mvn-archetype-generate" name=')
-def scenarioA = (scenarioAStart >= 0 && scenarioBStart > scenarioAStart)
-        ? text.substring(scenarioAStart, scenarioBStart) : ""
-def scenarioB = (scenarioBStart >= 0 && scenarioCStart > scenarioBStart)
-        ? text.substring(scenarioBStart, scenarioCStart) : ""
-def scenarioC = (scenarioCStart >= 0 && scenarioDStart > scenarioCStart)
-        ? text.substring(scenarioCStart, scenarioDStart) : ""
-def scenarioD = (scenarioDStart >= 0 && flagsStart > scenarioDStart)
-        ? text.substring(scenarioDStart, flagsStart) : ""
+def singlePromptEnd = (scenarioEAnchorStart > promptStart) ? scenarioEAnchorStart : flagsStart
+def singlePrompt = (promptStart >= 0 && singlePromptEnd > promptStart)
+        ? text.substring(promptStart, singlePromptEnd) : ""
 
 check("3.4 the operator spec section exists", !specSection.isEmpty())
 check("3.4.1 the operator spec section documents PASTA DE DESTINO",
         specSection.contains("PASTA DE DESTINO"))
 check("3.4.2 the operator spec section names Gate D", specSection.contains("Gate D"))
-check("3.4.3 the operator spec section links to the detailed examples and scenario A carries the destination section",
+check("3.4.3 the operator spec section links to the detailed example and the single prompt carries the destination section",
         specSection.contains("#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios") &&
-                scenarioA.contains("6. PASTA DE DESTINO:"))
+                singlePrompt.contains("6. PASTA DE DESTINO:"))
 
 // ---------------------------------------------------------------------------
 // 3.5 The operator spec is portable: preamble, six entries and no module
@@ -175,8 +168,7 @@ def pomText = pom.isFile() ? pom.getText("UTF-8") : ""
 def versionMatcher = pomText =~ /(?s)<artifactId>eda-archetype<\/artifactId>\s*<version>([^<]+)<\/version>/
 def archetypeVersion = versionMatcher.find() ? versionMatcher.group(1).trim() : ""
 
-def specSections = [scenarioA: scenarioA, scenarioB: scenarioB,
-                    scenarioC: scenarioC, scenarioD: scenarioD]
+def specSections = [promptUnico: singlePrompt]
 
 def missingPreamble = []
 specSections.each { String name, String body ->
@@ -185,7 +177,7 @@ specSections.each { String name, String body ->
 check("3.5.1 every spec template carries the 0. PROCEDIMENTO preamble: ${missingPreamble}",
         missingPreamble.isEmpty())
 
-def prompt00Path = "llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md"
+def prompt00Path = "llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md"
 def missingPromptPath = []
 specSections.each { String name, String body ->
     if (!body.contains(prompt00Path)) missingPromptPath << name
@@ -221,11 +213,8 @@ check("3.5.4 every spec template carries the six canonical entries: ${missingEnt
 check("3.5.5 the canonical template carries the package-base examples",
         specSection.contains("`-Dpackage=br.com.petshopfeliz`") &&
                 specSection.contains("`-Dpackage=br.com.petshopfeliz.veterinario`"))
-check("3.5.6 scenario A, B, C and D use distinct destinations",
-        scenarioA.contains("C:\\Temp\\eda-005-destino-a") &&
-                scenarioB.contains("C:\\Temp\\eda-005-destino-b") &&
-                scenarioC.contains("C:\\Temp\\eda-005-destino-c") &&
-                scenarioD.contains("C:\\Temp\\eda-005-destino-d"))
+check("3.5.6 the single prompt uses the consolidated destination B",
+        singlePrompt.contains("C:\\Temp\\eda-005-destino-b"))
 
 def forbiddenIdentity = ["ARTIFACT ID", "MODULE VERSION", "-DartifactId", "-Dversion"]
 def identityLeaks = []
@@ -247,19 +236,19 @@ def missingMarkers = entryMarkers.findAll { String marker -> !whatEntersLower.co
 check("3.5.8 the spec entry table lists the six entries: ${missingMarkers}",
         missingMarkers.isEmpty())
 
-check("3.5.9 scenario C publishes the top-level enum and the String fallback",
-        scenarioC.contains("contract_enum_definitions=Status:ATIVO|CANCELADO") &&
-                !scenarioC.contains("String:status") &&
-                scenarioC.contains("Status:status,String:etiquetas,String:variacoes"))
+check("3.5.9 the single prompt publishes the top-level enum",
+        singlePrompt.contains('"status": ["ATIVO", "CANCELADO"]'))
 
-check("3.5.10 scenario D publishes the three-level nested chain",
-        scenarioD.contains("DadosEntrega|rua:String,numero:Integer,transportadora:Transportadora;" +
-                "Transportadora|nomeFantasia:String,contatoOperacional:ContatoOperacional;" +
-                "ContatoOperacional|nomeResponsavel:String,telefone:String,email:String"))
+check("3.5.10 the single prompt publishes the three-level nested chain",
+        singlePrompt.contains('"detalhes_categoria"') &&
+                singlePrompt.contains('"fabricante_origem"') &&
+                singlePrompt.contains('"tipo_origem"'))
 
-check("3.5.11 scenario A publishes the four attributes and the top-level enum",
-        scenarioA.contains("custom_entity_attributes_list=String:nome_produto,Double:preco,Integer:quantidade_estoque,Status:status") &&
-                scenarioA.contains("contract_enum_definitions=Status:ATIVO|CANCELADO"))
+check("3.5.11 the single prompt publishes the four top-level attributes",
+        singlePrompt.contains('"nome_produto"') &&
+                singlePrompt.contains('"preco"') &&
+                singlePrompt.contains('"quantidade_estoque"') &&
+                singlePrompt.contains('"status"'))
 
 // ---------------------------------------------------------------------------
 // 3.6 Reproducibility: the generation command pins the archetype plugin
@@ -270,17 +259,17 @@ check("3.5.11 scenario A publishes the four attributes and the top-level enum",
 def pluginVersionMatcher = pomText =~ /(?s)<artifactId>maven-archetype-plugin<\/artifactId>\s*<version>([^<]+)<\/version>/
 def pluginVersion = pluginVersionMatcher.find() ? pluginVersionMatcher.group(1).trim() : ""
 def pluginCoordinate = "maven-archetype-plugin:${pluginVersion}"
-def prompt04 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md")
+def prompt04 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/10-montar-template-do-comando-maven.md")
 def prompt04Text = prompt04.isFile() ? prompt04.getText("UTF-8") : ""
-def prompt05 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md")
+def prompt05 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/12-executar-geracao-do-modulo-com-maven.md")
 def prompt05Text = prompt05.isFile() ? prompt05.getText("UTF-8") : ""
 check("3.6.1 the pom pins the archetype plugin: ${pluginVersion}",
         pluginVersion.length() > 0)
 check("3.6.2 the README generation example pins the archetype plugin: ${pluginCoordinate}",
         text.contains(pluginCoordinate))
-check("3.6.3 the packaged procedure pins the archetype plugin in 02/04: ${pluginCoordinate}",
+check("3.6.3 the packaged procedure pins the archetype plugin in 02/10: ${pluginCoordinate}",
         prompt04Text.contains(pluginCoordinate))
-check("3.6.4 02/05 keeps the requiresProject=false note",
+check("3.6.4 02/12 keeps the requiresProject=false note",
         prompt05Text.contains("requiresProject=false") && prompt05Text.contains("standalone-pom"))
 
 // ---------------------------------------------------------------------------
@@ -309,19 +298,23 @@ check("3.7.6 the section documents STOP-IN-05", modular.contains("STOP-IN-05"))
 check("3.7.7 the section states artifactId = application name",
         modular.contains("`artifactId` = application name"))
 
-def prompt00 = new File("src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md")
+def prompt00 = new File("src/main/resources/llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md")
 def prompt00Text = prompt00.isFile() ? prompt00.getText("UTF-8") : ""
-def prompt03 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md")
+def promptIdentity = new File("src/main/resources/llm-maven-flags-inference/01-inicializacao/07-resolver-pacote-base.md")
+def promptIdentityText = promptIdentity.isFile() ? promptIdentity.getText("UTF-8") : ""
+def prompt03 = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-emitir-coordenadas-do-pacote-base.md")
 def prompt03Text = prompt03.isFile() ? prompt03.getText("UTF-8") : ""
-check("3.7.8 01/00 requires APPLICATION NAME and declares ORG_DOMAIN",
-        prompt00Text.contains("APPLICATION NAME") && prompt00Text.contains("ORG_DOMAIN"))
-check("3.7.9 02/03 stops when package base duplicates entity_package_name",
+def promptArtifact = new File("src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/08-emitir-coordenadas-do-application-name.md")
+def promptArtifactText = promptArtifact.isFile() ? promptArtifact.getText("UTF-8") : ""
+check("3.7.8 01/01 requires APPLICATION NAME and 01/07 declares ORG_DOMAIN",
+        prompt00Text.contains("APPLICATION NAME") && promptIdentityText.contains("ORG_DOMAIN"))
+check("3.7.9 02/07 stops when package base duplicates entity_package_name",
         prompt03Text.contains("entity_package_name") && prompt03Text.contains("STOP-IN-05") &&
                 prompt03Text.contains("terminar com"))
-check("3.7.10 02/04 carries the application name in the command line",
+check("3.7.10 02/10 carries the application name in the command line",
         prompt04Text.contains("'-DartifactId=<application-name>'"))
-check("3.7.11 02/03 states artifactId = application name",
-        prompt03Text.contains("`artifactId` = application name"))
+check("3.7.11 02/08 states artifactId = application name",
+        promptArtifactText.contains("`artifactId` = application name"))
 
 // ---------------------------------------------------------------------------
 // 3.8 Domain modulation: the public contract of moduleType
@@ -340,7 +333,7 @@ check("3.8.3 the section names the marker, the sandbox, the contract, the lock, 
          "Rollback"].every { modulation.contains(it) })
 check("3.8.4 the section publishes the public counts",
         ["29 flags", "42 entidades", "72 fragmentos", "13 filesets", "87 templates",
-         "30 arquivos"].every { modulation.contains(it) })
+         "52 arquivos"].every { modulation.contains(it) })
 def scenarioEStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name=')
 def scenarioFStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-f-cinco-abortos" name=')
 check("3.8.5 scenario E exists and mentions the parent test command",

@@ -1,4 +1,4 @@
-**Sequência**: `02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md` → `03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md` → `03-regras-de-formacao-do-contrato/02-resolver-nome-e-pacote-da-entidade.md`
+**Sequência**: `02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md` → `03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md` → `03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md`
 **Entradas**: `contrato_validado`; `catalogo`
 **Entrega**: `chaves_classificadas`
 **Paradas**: Nenhuma

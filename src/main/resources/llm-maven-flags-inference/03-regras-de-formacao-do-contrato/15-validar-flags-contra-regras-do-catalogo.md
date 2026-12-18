@@ -1,7 +1,7 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md` → `03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md` → `03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/14-selecionar-valor-final-por-precedencia.md` → `03-regras-de-formacao-do-contrato/15-validar-flags-contra-regras-do-catalogo.md` → `03-regras-de-formacao-do-contrato/16-materializar-contrato.md`
 **Entradas**: `flags_selecionadas`; `catalogo`
 **Entrega**: `flags_validadas`
-**Paradas**: `STOP-DER-02`
+**Paradas**: `STOP-IN-02`, `STOP-DER-02`
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Validar os valores selecionados das flags contra as regras do catálogo
@@ -16,7 +16,7 @@ Toda flag precisa satisfazer a `validationRegex` do catálogo.
 - Valor inválido → usa o `defaultValue` do catálogo, com nota e aviso.
 - A nota registra a rejeição: `valor '...' rejeitado pela regex; default aplicado (FR-006)`.
 - O erro é barulhento; nunca há fallback silencioso.
-- Exceção: a lista de atributos derivada inválida não usa o default; pare com STOP-DER-02 (ver `03/03` §3).
+- Exceção: a lista de atributos derivada inválida não usa o default; pare com STOP-DER-02 (ver `03/06` §1).
 
 ### 1.1 Flags críticas
 
@@ -42,4 +42,4 @@ O catálogo é a autoridade final. As regex acima são um resumo; em caso de div
 - `custom_entity_attribute_imports`, `contract_enum_definitions` e `contract_nested_type_definitions` são derivados apenas quando há atributos.
 - `entity_contract_file_path` só produz cópia com `enable_folder_src_test_java=true`.
 - `entity_contract_file_path` usa barras normais.
-- `entity_contract_file_path` é sempre um caminho `.json`: sem contrato, pare com STOP-IN-02 pelo Gate B de `01/00` §0.
+- `entity_contract_file_path` é sempre um caminho `.json`: sem contrato, pare com STOP-IN-02 pelo Gate B de `01/01` §2.
