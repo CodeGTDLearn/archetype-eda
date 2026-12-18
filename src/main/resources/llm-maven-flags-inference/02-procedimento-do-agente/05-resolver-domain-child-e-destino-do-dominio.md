@@ -36,4 +36,4 @@ Nunca presuma o pai: não use o diretório corrente, a raiz do repositório nem 
 ## 5. Consumidores
 
 - `02-procedimento-do-agente/06-verificar-sandbox.md` registra o sandbox e a verificação do filho.
-- `02-procedimento-do-agente/10-montar-comando-maven-com-flags-validadas.md` consome `output_directory`.
+- `02-procedimento-do-agente/10-montar-template-do-comando-maven.md` consome `output_directory`.

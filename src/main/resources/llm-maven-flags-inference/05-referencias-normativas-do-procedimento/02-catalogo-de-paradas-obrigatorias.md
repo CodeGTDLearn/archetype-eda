@@ -2,7 +2,7 @@
 
 **Referência normativa**: A2
 **Assunto**: `paradas`
-**Consumidores**: todos os prompts executáveis (inventário em `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`)
+**Consumidores**: todos os prompts executáveis (inventário em `01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md`)
 
 ## Uso
 
@@ -14,21 +14,21 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 
 | Código | Gatilho | Site principal |
 |---|---|---|
-| `STOP-IN-01` | use-case ausente, em branco ou sem marcador | `01/00` Gate A |
-| `STOP-IN-02` | contrato ausente, em branco, vazio ou não-objeto | `01/00` Gate B |
-| `STOP-IN-03` | contrato antes do use-case | `01/00` Gate C |
-| `STOP-IN-04` | destino ausente, relativo, com `~`, com fim de arquivo ou dentro do archetype | `01/00` Gate D |
-| `STOP-IN-05` | application name ausente/inválido ou package base explícito inválido | `01/02`; `01/03` |
+| `STOP-IN-01` | use-case ausente, em branco ou sem marcador | `01/01` Gate A; `01/03` |
+| `STOP-IN-02` | contrato ausente, em branco, vazio ou não-objeto | `01/01` Gate B; `01/04` |
+| `STOP-IN-03` | contrato antes do use-case | `01/01` Gate C; `01/04` |
+| `STOP-IN-04` | destino ausente, relativo, com `~`, com fim de arquivo ou dentro do archetype | `01/01` Gate D; `01/05` |
+| `STOP-IN-05` | application name ausente/inválido ou package base explícito inválido | `01/06`; `01/07` |
 | `STOP-ENV-01` | JAR instalado não encontrado | `02/02` |
-| `STOP-ENV-02` | arquivo ou árvore obrigatória ausente | `01/01`; `02/02`; A3 |
-| `STOP-ENV-03` | catálogo ausente ou ilegível | `01/00`; `02/02` |
-| `STOP-ENV-04` | pós-processador ausente | `01/00`; `02/02` |
+| `STOP-ENV-02` | arquivo ou árvore obrigatória ausente | `01/02`; `02/02`; A3 |
+| `STOP-ENV-03` | catálogo ausente ou ilegível | `02/02` |
+| `STOP-ENV-04` | pós-processador ausente | `02/02` |
 | `STOP-ENV-05` | várias versões e o spec não declara qual usar | `02/02` |
 | `STOP-DER-01` | nome de entidade ambíguo | `03/02` |
-| `STOP-DER-02` | lista de atributos derivada inválida | `03/03`; `03/08` |
-| `STOP-DER-03` | duas fontes de mesma prioridade divergem | `03/07` |
-| `STOP-DER-04` | caminho do contrato não absoluto ou falha ao gravar | `03/09` |
-| `STOP-EXEC-01` | falha de catálogo ou pós-processador na geração | `02/10`; `02/11` |
+| `STOP-DER-02` | lista de atributos derivada inválida | `03/06`; `03/15` |
+| `STOP-DER-03` | duas fontes de mesma prioridade divergem | `03/14` |
+| `STOP-DER-04` | caminho do contrato não absoluto ou falha ao gravar | `03/16`; `03/17` |
+| `STOP-EXEC-01` | falha de catálogo ou pós-processador na geração | `02/12`; `02/14` |
 | `STOP-RULE-01` | o procedimento não cobre um caso | A4 |
 | `STOP-CONF-01` | pasta de destino ainda não existe | `02/09` |
 | `STOP-CONF-02` | já existe módulo com o mesmo nome | `02/09` |
@@ -50,7 +50,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > 3. Use o template de spec completo. Exemplo: copie as seis entradas do template.
 >
 > **Sugestão:** use a opção 1 se você tem o texto; use a opção 3 se quer garantir a estrutura.
-> **Como retomar:** salve o spec e recomece pelo Gate A do prompt de entrada (`01/00`).
+> **Como retomar:** salve o spec e recomece pelo Gate A do prompt de entrada (`01/01`).
 > **O que não fazer:** não infira o nome pelo contrato; não invente um use-case.
 > **Segurança:** não coloque segredos ou credenciais no use-case.
 > **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
@@ -74,7 +74,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > 3. Use um exemplo do template de contrato. Exemplo: `02-contrato-plano.json`.
 >
 > **Sugestão:** use a opção 1 para um contrato mínimo; use a opção 3 para um exemplo completo.
-> **Como retomar:** salve o spec e recomece pelo Gate B do prompt de entrada (`01/00`).
+> **Como retomar:** salve o spec e recomece pelo Gate B do prompt de entrada (`01/01`).
 > **O que não fazer:** não use `{}`; não use array ou texto no lugar do objeto; não infira o nome.
 > **Segurança:** não inclua segredos no contrato.
 > **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
@@ -98,7 +98,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > 3. Refaga o spec na ordem do template. Exemplo: use as seis entradas na ordem.
 >
 > **Sugestão:** use a opção 1; é a menor mudança.
-> **Como retomar:** salve o spec e recomece pelo Gate C do prompt de entrada (`01/00`).
+> **Como retomar:** salve o spec e recomece pelo Gate C do prompt de entrada (`01/01`).
 > **O que não fazer:** não reordene apenas os marcadores; não prossiga.
 > **Segurança:** não mova segredos para o use-case.
 > **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
@@ -122,7 +122,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > 3. Corrija o caminho inválido. Exemplo: remova `~` e use barras normais.
 >
 > **Sugestão:** use a opção 1; um caminho absoluto simples evita ambiguidade.
-> **Como retomar:** salve o spec e recomece pelo Gate D do prompt de entrada (`01/00`).
+> **Como retomar:** salve o spec e recomece pelo Gate D do prompt de entrada (`01/01`).
 > **O que não fazer:** não use a pasta do archetype; não use `src/` nem `target/`; não presuma o diretório atual.
 > **Segurança:** não exponha caminhos de usuário em relatórios.
 > **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
@@ -190,7 +190,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 >
 > **Opções de correção:**
 > 1. Reinstale o JAR. Exemplo: rode `mvn clean install` na raiz.
-> 2. Confira os 19 arquivos. Exemplo: use o índice para listar os arquivos.
+> 2. Confira os arquivos listados no mapa. Exemplo: use o índice para listar os arquivos.
 > 3. Use um JAR completo. Exemplo: copie o artefato de uma build verde.
 >
 > **Sugestão:** use a opção 1; a reinstalação recoloca os arquivos.
@@ -215,7 +215,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > **Opções de correção:**
 > 1. Reinstale o JAR. Exemplo: rode `mvn clean install`.
 > 2. Reconstrua o catálogo. Exemplo: rode `mvn generate-resources`.
-> 3. Confira 35 propriedades e 18 filesets. Exemplo: conte os fragmentos.
+> 3. Confira 29 propriedades e 13 filesets. Exemplo: conte os fragmentos.
 >
 > **Sugestão:** use a opção 1; o JAR completo traz o catálogo.
 > **Como retomar:** volte ao início e leia o catálogo.

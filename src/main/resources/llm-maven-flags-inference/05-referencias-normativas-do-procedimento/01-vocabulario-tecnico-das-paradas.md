@@ -2,7 +2,7 @@
 
 **Referência normativa**: A1
 **Assunto**: `vocabulario`
-**Consumidores**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `01-inicializacao/00-validacao-da-entrada-e-destino.md`
+**Consumidores**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `01-inicializacao/01-validar-a-entrada.md`
 
 ## Uso
 

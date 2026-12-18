@@ -1,4 +1,4 @@
-**Sequência**: `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` → `01-inicializacao/02-resolver-application-name.md` → `01-inicializacao/03-resolver-pacote-base.md`
+**Sequência**: `01-inicializacao/05-resolver-o-destino-da-entrada.md` → `01-inicializacao/06-resolver-application-name.md` → `01-inicializacao/07-resolver-pacote-base.md`
 **Entradas**: `spec_validada`
 **Entrega**: `application_name`
 **Paradas**: `STOP-IN-05`
@@ -30,5 +30,5 @@ Nenhum outro prompt deriva esse valor: quem precisa consome a entrega.
 
 ## 4. Consumidores
 
-- `01-inicializacao/03-resolver-pacote-base.md` usa o valor na convenção do pacote.
+- `01-inicializacao/07-resolver-pacote-base.md` usa o valor na convenção do pacote.
 - `02-procedimento-do-agente/08-emitir-coordenadas-do-application-name.md` usa o valor como `artifactId`.

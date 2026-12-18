@@ -30,4 +30,4 @@ O spec declara o tipo em `RAIZ` ou `SECUNDARIO`. Converta:
 - `02-procedimento-do-agente/04-resolver-domain-root.md` atende o `domain-root`.
 - `02-procedimento-do-agente/05-resolver-domain-child-e-destino-do-dominio.md` atende o `domain-child`.
 - `02-procedimento-do-agente/06-verificar-sandbox.md` entrega o sandbox e a verificação do tipo.
-- `02-procedimento-do-agente/10-montar-comando-maven-com-flags-validadas.md` emite `-DmoduleType`.
+- `02-procedimento-do-agente/10-montar-template-do-comando-maven.md` emite `-DmoduleType`.

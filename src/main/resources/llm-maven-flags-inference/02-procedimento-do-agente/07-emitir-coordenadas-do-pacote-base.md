@@ -19,15 +19,14 @@ Portanto:
 - `-Dpackage` é o **pacote-base**.
 - O archetype concatena `entity_package_name` automaticamente.
 - Nunca inclua o nome da entidade em `-Dpackage`.
-- O `pacote_base` vem de `01-inicializacao/03-resolver-pacote-base.md`; não derive de novo.
+- O `pacote_base` vem de `01-inicializacao/07-resolver-pacote-base.md`; não derive de novo.
 - Se a identidade não estiver resolvida, pare com `STOP-IN-05`.
 
 ## 2. Coordenadas do pacote
 
 - `groupId` = `pacote_base`.
 - `package` = `pacote_base`.
-- `entity_package_name` segue `03-regras-de-formacao-do-contrato/03-resolver-pacote-da-entidade.md`: o valor explícito no contrato vence; sem valor explícito, deriva de `entity_name` em minúsculas, sem separadores.
-- `entity_package_name` não leva separador: `PedidoItem` → `pedidoitem`.
+- `entity_package_name` vem de `03-regras-de-formacao-do-contrato/03-resolver-pacote-da-entidade.md`; não derive aqui.
 
 ## 3. Coerência do pacote
 
@@ -64,4 +63,4 @@ package br.com.petshopfeliz.veterinario.veterinario;
 ## 5. Consumidores
 
 - `02-procedimento-do-agente/08-emitir-coordenadas-do-application-name.md` acrescenta `artifactId` e `version` ao mesmo estado.
-- `02-procedimento-do-agente/10-montar-comando-maven-com-flags-validadas.md` emite `-DgroupId` e `-Dpackage`.
+- `02-procedimento-do-agente/10-montar-template-do-comando-maven.md` emite `-DgroupId` e `-Dpackage`.

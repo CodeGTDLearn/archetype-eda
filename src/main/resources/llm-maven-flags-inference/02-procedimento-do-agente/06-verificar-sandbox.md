@@ -26,6 +26,6 @@
 
 ## 4. Consumidores
 
-- `02-procedimento-do-agente/10-montar-comando-maven-com-flags-validadas.md` consome o sandbox e a verificação.
-- `02-procedimento-do-agente/12-verificar-diretorio-pacote-contrato-e-build.md` consome a verificação.
-- `02-procedimento-do-agente/13-classificar-entregaveis-e-emitir-relatorio.md` relata o sandbox.
+- `02-procedimento-do-agente/10-montar-template-do-comando-maven.md` consome o sandbox e a verificação.
+- `02-procedimento-do-agente/13-verificar-modulo-gerado.md` consome a verificação.
+- `02-procedimento-do-agente/16-emitir-relatorio-final.md` relata o sandbox.

@@ -8,7 +8,7 @@
 
 ## 1. Entradas
 
-- Spec: tipo de módulo, application name em `01/02`, package base em `01/03`, use-case, contrato JSON e pasta de destino da geração, na marcação `PASTA DE DESTINO`.
+- Spec: tipo de módulo, application name em `01/06`, package base em `01/07`, use-case, contrato JSON e pasta de destino da geração, na marcação `PASTA DE DESTINO`.
 - Catálogo de flags do JAR: usado para separar flags de campos de negócio.
 - Contrato JSON: pode declarar `attributes`, `fields` ou campos de negócio no topo.
 
@@ -18,7 +18,7 @@ O package base nunca vem do contrato. O contrato pode ter uma chave `package`, m
 
 Antes de resolver o nome, confirme que o contrato existe e é objeto JSON.
 
-Se não for, pare com STOP-IN-02 pelo Gate B de `01/00` §0. Não infira o nome pelo use-case e não use default.
+Se não for, pare com STOP-IN-02 pelo Gate B de `01/01` §2. Não infira o nome pelo use-case e não use default.
 
 Resolva o nome nesta ordem:
 

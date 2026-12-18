@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/16-materializar-contrato.md` → `03-regras-de-formacao-do-contrato/17-emitir-caminho-do-contrato.md` → `02-procedimento-do-agente/10-montar-comando-maven-com-flags-validadas.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/16-materializar-contrato.md` → `03-regras-de-formacao-do-contrato/17-emitir-caminho-do-contrato.md` → `02-procedimento-do-agente/10-montar-template-do-comando-maven.md`
 **Entradas**: `contrato_materializado`; `destino_validado`
 **Entrega**: `caminho_do_contrato`
 **Paradas**: `STOP-DER-04`
@@ -51,7 +51,7 @@ Se o arquivo de origem não existir:
 - Caminho do arquivo `.json`.
 - Use barras normais (`/`), nunca barras invertidas.
 - O caminho precisa ser absoluto; se não for ou a gravação falhar, pare com STOP-DER-04.
-- Nunca use `none`: sem contrato, pare com STOP-IN-02 pelo Gate B de `01/00` §0.
+- Nunca use `none`: sem contrato, pare com STOP-IN-02 pelo Gate B de `01/01` §2.
 - O pós-processador copia o arquivo apenas quando `enable_folder_src_test_java=true`.
 
 ### 4.2 `enable_folder_src_test_java`

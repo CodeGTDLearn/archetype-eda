@@ -40,10 +40,13 @@ def categories = [
 ]
 
 def procedureFiles = [
-        "01-inicializacao/00-validacao-da-entrada-e-destino.md",
-        "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md",
-        "01-inicializacao/02-resolver-application-name.md",
-        "01-inicializacao/03-resolver-pacote-base.md",
+        "01-inicializacao/01-validar-a-entrada.md",
+        "01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md",
+        "01-inicializacao/03-resolver-o-use-case.md",
+        "01-inicializacao/04-validar-o-contrato-de-entrada.md",
+        "01-inicializacao/05-resolver-o-destino-da-entrada.md",
+        "01-inicializacao/06-resolver-application-name.md",
+        "01-inicializacao/07-resolver-pacote-base.md",
         "02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md",
         "02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md",
         "02-procedimento-do-agente/03-resolver-tipo-de-modulo.md",
@@ -53,10 +56,13 @@ def procedureFiles = [
         "02-procedimento-do-agente/07-emitir-coordenadas-do-pacote-base.md",
         "02-procedimento-do-agente/08-emitir-coordenadas-do-application-name.md",
         "02-procedimento-do-agente/09-emitir-destino-da-geracao.md",
-        "02-procedimento-do-agente/10-montar-comando-maven-com-flags-validadas.md",
-        "02-procedimento-do-agente/11-executar-geracao-do-modulo-com-maven.md",
-        "02-procedimento-do-agente/12-verificar-diretorio-pacote-contrato-e-build.md",
-        "02-procedimento-do-agente/13-classificar-entregaveis-e-emitir-relatorio.md",
+        "02-procedimento-do-agente/10-montar-template-do-comando-maven.md",
+        "02-procedimento-do-agente/11-verificar-checklist-do-comando-maven.md",
+        "02-procedimento-do-agente/12-executar-geracao-do-modulo-com-maven.md",
+        "02-procedimento-do-agente/13-verificar-modulo-gerado.md",
+        "02-procedimento-do-agente/14-tratar-falha-do-modulo.md",
+        "02-procedimento-do-agente/15-classificar-entregaveis.md",
+        "02-procedimento-do-agente/16-emitir-relatorio-final.md",
         "03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md",
         "03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md",
         "03-regras-de-formacao-do-contrato/03-resolver-pacote-da-entidade.md",
@@ -88,9 +94,9 @@ def procedureFiles = [
         "05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md"
 ]
 
-def canonical = "llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md"
-def entryRelative = "01-inicializacao/00-validacao-da-entrada-e-destino.md"
-def mapRelative = "01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md"
+def canonical = "llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md"
+def entryRelative = "01-inicializacao/01-validar-a-entrada.md"
+def mapRelative = "01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md"
 
 // ---------------------------------------------------------------------------
 // A. the new root keeps the five subfolders and the 29 locked files
@@ -105,10 +111,10 @@ def distribution = categories.collect { String category ->
 
 check("1.1 the procedure root exists", procedure.isDirectory())
 check("1.2 the five subfolders keep their names: ${sourceDirs}", sourceDirs == categories.sort())
-check("1.3 the procedure root carries exactly 46 files: ${sourceFiles.size()}", sourceFiles.size() == 46)
+check("1.3 the procedure root carries exactly 52 files: ${sourceFiles.size()}", sourceFiles.size() == 52)
 check("1.4 the 30 relative paths are the locked ones", sourceFiles == procedureFiles.sort())
 check("1.5 the new entry exists in the source tree", new File(procedure, entryRelative).isFile())
-check("1.6 the distribution is 4 / 13 / 19 / 6 / 4: ${distribution}", distribution == [4, 13, 19, 6, 4])
+check("1.6 the distribution is 7 / 16 / 19 / 6 / 4: ${distribution}", distribution == [7, 16, 19, 6, 4])
 
 def packagedFiles = filesOf(packaged)
 check("1.7 target/classes carries the same 30 files: ${packagedFiles.size()}",
@@ -127,10 +133,10 @@ def mapText = map.isFile() ? map.getText("UTF-8") : ""
 check("2.1 the map exists at the new path", map.isFile())
 check("2.2 the map has one subsection per category",
         categories.every { mapText.contains("### ${it} ") })
-check("2.3 the map declares 46 files, 40 Markdown and 6 JSON",
-        mapText.contains("46 arquivos") && mapText.contains("40 Markdown") && mapText.contains("6 JSON"))
-check("2.4 the map declares the 4 / 13 / 19 / 6 / 4 distribution",
-        mapText.contains("4 / 13 / 19 / 6 / 4"))
+check("2.3 the map declares 52 files, 46 Markdown and 6 JSON",
+        mapText.contains("52 arquivos") && mapText.contains("46 Markdown") && mapText.contains("6 JSON"))
+check("2.4 the map declares the 7 / 16 / 19 / 6 / 4 distribution",
+        mapText.contains("7 / 16 / 19 / 6 / 4"))
 check("2.5 the map lists every procedure file",
         procedureFiles.every { mapText.contains(it) })
 check("2.6 the first prompt starts at the beginning",
@@ -150,10 +156,10 @@ if (System.getProperty("eda.verify.installed.jar") == "true") {
         def entry = zip.getEntry(canonical)
         def installedEntry = entry == null ? "" : zip.getInputStream(entry).getText("UTF-8")
         zip.close()
-        check("3.2 the installed artifact carries the 46 procedure files: ${installedFiles.size()}",
-                installedFiles.size() == 46)
+        check("3.2 the installed artifact carries the 52 procedure files: ${installedFiles.size()}",
+                installedFiles.size() == 52)
         check("3.3 the installed entry is the new procedure",
-                installedEntry.contains("Validar o spec de entrada"))
+                installedEntry.contains("Validar a entrada e autorizar"))
         check("3.4 the installed artifact carries the five categories",
                 categories.every { String category -> entries.any { String e -> e.startsWith("llm-maven-flags-inference/${category}/") } })
     }
