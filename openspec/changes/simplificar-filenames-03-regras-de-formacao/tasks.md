@@ -5,8 +5,8 @@
 - [x] 1.1 Renomear com `git mv` `03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md` para `01-classificar-chaves-em-flags-e-atributos.md` (81 → 45); verificar que a pasta contém o nome novo e não o antigo.
 - [x] 1.2 Renomear `02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md` para `02-resolver-nome-e-pacote-da-entidade.md` (75 → 40).
 - [x] 1.3 Renomear `03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md` para `03-extrair-normalizar-e-serializar-atributos.md` (73 → 47).
-- [x] 1.4 Renomear `04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md` para `04-resolver-tipos-enums-e-imports.md` (63 → 37).
-- [x] 1.5 Renomear `05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md` para `05-derivar-pojos-de-objetos-aninhados.md` (71 → 41).
+- [x] 1.4 Renomear `04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md` para `04-resolver-tipos-enums-e-imports.md` (63 → 36).
+- [x] 1.5 Renomear `05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md` para `05-derivar-pojos-de-objetos-aninhados.md` (71 → 40).
 - [x] 1.6 Renomear `06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md` para `06-serializar-tipos-enums-e-imports-em-flags.md` (74 → 47).
 - [x] 1.7 Renomear `07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md` para `07-selecionar-valor-final-por-precedencia.md` (71 → 44).
 - [x] 1.8 Renomear `08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md` para `08-validar-flags-contra-regras-do-catalogo.md` (76 → 45).

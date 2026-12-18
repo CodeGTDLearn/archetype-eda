@@ -30,12 +30,12 @@
 
 ## Decisions
 
-**D1 — Forma do nome: verbo no infinitivo + 2 ou 3 substantivos-chave, 37 a 47 caracteres (incluindo `.md`).**
+**D1 — Forma do nome: verbo no infinitivo + 2 ou 3 substantivos-chave, 36 a 47 caracteres (incluindo `.md`).**
 
 - A subpasta `03` é uma sequência de passos executáveis; o verbo preserva a natureza de ação que o cabeçalho `**Sequência**` já usa ("classificar", "resolver", "extrair", "derivar", "serializar", "selecionar", "validar", "materializar", "relatar").
-- Faixa 37-47 em vez de 42-49 de `02`: `04` perde precisão se for forçado a 42 (`04-resolver-sistema-de-tipos-enums-e-imports.md`, 47, repete "sistema de tipos" sem ganho); 37 mantém "tipos", "enums" e "imports", que são os três assuntos do arquivo.
+- Faixa 36-47 em vez de 42-49 de `02`: `04` perde precisão se for forçado a 42 (`04-resolver-sistema-de-tipos-enums-e-imports.md`, 47, repete "sistema de tipos" sem ganho); 36 mantém "tipos", "enums" e "imports", que são os três assuntos do arquivo.
 - Alternativa descartada: nomes nominais no estilo de `01/00` (`00-validacao-da-entrada-e-destino.md`). Perde a leitura de passo a passo em dez arquivos encadeados.
-- Alternativa descartada: cortar para menos de 37. Em `03` e `06` obrigaria a remover "normalizar", "enums" ou "imports", que são donos de seções inteiras.
+- Alternativa descartada: cortar para menos de 36. Em `03` e `06` obrigaria a remover "normalizar", "enums" ou "imports", que são donos de seções inteiras.
 
 **D2 — Renomear primeiro, substituir depois, sempre por token de caminho completo.**
 

@@ -15,8 +15,8 @@
 | 01 | `01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md` | 81 | `01-classificar-chaves-em-flags-e-atributos.md` | 45 | 44% |
 | 02 | `02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md` | 75 | `02-resolver-nome-e-pacote-da-entidade.md` | 40 | 47% |
 | 03 | `03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md` | 73 | `03-extrair-normalizar-e-serializar-atributos.md` | 47 | 36% |
-| 04 | `04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md` | 63 | `04-resolver-tipos-enums-e-imports.md` | 37 | 41% |
-| 05 | `05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md` | 71 | `05-derivar-pojos-de-objetos-aninhados.md` | 41 | 42% |
+| 04 | `04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md` | 63 | `04-resolver-tipos-enums-e-imports.md` | 36 | 43% |
+| 05 | `05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md` | 71 | `05-derivar-pojos-de-objetos-aninhados.md` | 40 | 44% |
 | 06 | `06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md` | 74 | `06-serializar-tipos-enums-e-imports-em-flags.md` | 47 | 36% |
 | 07 | `07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md` | 71 | `07-selecionar-valor-final-por-precedencia.md` | 44 | 38% |
 | 08 | `08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md` | 76 | `08-validar-flags-contra-regras-do-catalogo.md` | 45 | 41% |
