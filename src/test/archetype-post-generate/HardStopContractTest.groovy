@@ -2,7 +2,7 @@
  * Contract test for the HARD-STOP CONTRACT (feature 017).
  *
  * The entry point keeps the Gates and the canonical template. The 20-term
- * dictionary lives in A1 and the 18 messages live in A2. This suite proves the
+ * dictionary lives in A1 and the 19 messages live in A2. This suite proves the
  * registry and messages, the 10 fields, the 20-word rule, the per-option
  * examples, the exact confirmation options, the dictionary, the prohibition,
  * the site scan and the file counts.
@@ -24,7 +24,7 @@ def mdFiles = []
 if (procedure.isDirectory()) procedure.eachFileRecurse { File f -> if (f.isFile() && f.name.endsWith(".md")) mdFiles << f }
 def corpus = mdFiles.collect { it.getText("UTF-8") }.join("\n")
 
-def codePattern = /STOP-(?:IN|ENV|DER|EXEC|RULE|CONF)-\d{2}/
+def codePattern = /STOP-(?:IN|ENV|DER|EXEC|RULE|CONF|OPT)-\d{2}/
 
 // ---------------------------------------------------------------------------
 // 1. Gates in the entry point
@@ -53,18 +53,18 @@ def registryEnd = registryStart < 0 ? -1 : a2Lines.findIndexOf(registryStart + 1
 if (registryStart >= 0 && registryEnd < 0) registryEnd = a2Lines.size()
 if (registryStart >= 0 && registryEnd > registryStart) {
     a2Lines.subList(registryStart, registryEnd).each { line ->
-        def m = line =~ /^\| `(STOP-(?:IN|ENV|DER|EXEC|RULE|CONF)-\d{2})` \|/
+        def m = line =~ /^\| `(STOP-(?:IN|ENV|DER|EXEC|RULE|CONF|OPT)-\d{2})` \|/
         if (m.find()) registry << m.group(1)
     }
 }
 registry = registry.unique().sort()
-check("2.1 A2 declares 18 unique stop codes: ${registry.size()}", registry.size() == 18)
+check("2.1 A2 declares 19 unique stop codes: ${registry.size()}", registry.size() == 19)
 
-def blockPattern = ~/(?s)```text\r?\n---\r?\n> ## PARADA DURA — (STOP-(?:IN|ENV|DER|EXEC|RULE|CONF)-\d{2})\r?\n(.*?)\r?\n---\r?\n```/
+def blockPattern = ~/(?s)```text\r?\n---\r?\n> ## PARADA DURA — (STOP-(?:IN|ENV|DER|EXEC|RULE|CONF|OPT)-\d{2})\r?\n(.*?)\r?\n---\r?\n```/
 def blocks = [:]
 def bm = blockPattern.matcher(a2Text)
 while (bm.find()) blocks[bm.group(1)] = bm.group(2)
-check("2.2 A2 carries 18 hard-stop messages: ${blocks.size()}", blocks.size() == 18)
+check("2.2 A2 carries 19 hard-stop messages: ${blocks.size()}", blocks.size() == 19)
 check("2.3 every registered code has exactly one message: ${registry - blocks.keySet()}",
         (registry - blocks.keySet()).isEmpty() && blocks.keySet() == registry.toSet())
 
@@ -160,9 +160,9 @@ check("4.4 the procedure carries no secret pattern: ${secretHits}", secretHits.i
 
 def files = []
 if (procedure.isDirectory()) procedure.eachFileRecurse { if (it.isFile()) files << it }
-check("4.5 the procedure carries 52 files: ${files.size()}", files.size() == 52)
-check("4.6 the procedure carries 46 Markdown and 6 JSON",
-        files.count { it.name.endsWith(".md") } == 46 && files.count { it.name.endsWith(".json") } == 6)
+check("4.5 the procedure carries 54 files: ${files.size()}", files.size() == 54)
+check("4.6 the procedure carries 48 Markdown and 6 JSON",
+        files.count { it.name.endsWith(".md") } == 48 && files.count { it.name.endsWith(".json") } == 6)
 
 def categories = [
         "01-inicializacao",
@@ -175,8 +175,8 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("4.7 the distribution is 7 / 16 / 19 / 6 / 4: ${distribution}",
-        distribution == [7, 16, 19, 6, 4])
+check("4.7 the distribution is 8 / 16 / 19 / 6 / 5: ${distribution}",
+        distribution == [8, 16, 19, 6, 5])
 
 // ---------------------------------------------------------------------------
 // 5. Opt-in: the installed artifact carries the contract
@@ -195,8 +195,8 @@ if (System.getProperty("eda.verify.installed.jar") == "true") {
         def installedA2 = a2Zip == null ? "" : zip.getInputStream(a2Zip).getText("UTF-8")
         zip.close()
         check("5.2 the installed entry carries the Gates", installedEntry.contains("Gate D"))
-        check("5.3 the installed A2 carries 18 stop codes",
-                (installedA2 =~ codePattern).collect { it }.unique().size() == 18)
+        check("5.3 the installed A2 carries 19 stop codes",
+                (installedA2 =~ codePattern).collect { it }.unique().size() == 19)
         check("5.4 the installed A2 carries STOP-DER-02", installedA2.contains("STOP-DER-02"))
         check("5.5 the installed A1 carries the dictionary",
                 installedA1.contains("command line") && installedA1.contains("# A1"))

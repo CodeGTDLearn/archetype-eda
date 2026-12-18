@@ -176,7 +176,7 @@ def nonFlagTerms = ["CONTRACT_DERIVED", "DEPENDS_ON", "XDG_CACHE_HOME",
                     "sandbox_e_verificacao", "spec_validada", "target_domain_dir",
                     "tipo_de_modulo", "tipos_resolvidos", "template_do_comando",
                     "use_case_validado", "diagnostico_de_falha",
-                    "classificacao_do_modulo", "versao_do_archetype"]
+                    "classificacao_do_modulo", "versao_do_archetype", "opcoes_de_flags"]
 def unknownTerms = []
 mdFiles.each { File f ->
     (f.getText("UTF-8") =~ /`([^`]+)`/).each { m ->
@@ -296,8 +296,8 @@ def badHeaders = prompts.findAll { File f ->
     def lines = f.readLines()
     !(0..4).every { int i -> lines[i] != null && lines[i].startsWith(headerFields[i]) }
 }
-check("1.14 the procedure carries exactly 40 prompts: ${prompts.size()}", prompts.size() == 40)
-check("1.15 the 40 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
+check("1.14 the procedure carries exactly 41 prompts: ${prompts.size()}", prompts.size() == 41)
+check("1.15 the 41 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
 
 def templateHits = containing("maven-archetype-plugin:3.4.1:generate")
 check("1.16 the complete command line lives only in 02/10: ${templateHits}",
@@ -341,7 +341,7 @@ check("1.24 the provenance lives only in 03/10: ${provenanceHits}",
         provenanceHits == ["03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md"])
 
 // ---------------------------------------------------------------------------
-// I. the procedure keeps the 7 / 16 / 19 / 6 / 4 distribution
+// I. the procedure keeps the 8 / 16 / 19 / 6 / 5 distribution
 // ---------------------------------------------------------------------------
 def categories = [
         "01-inicializacao",
@@ -354,8 +354,8 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("1.25 the procedure distribution is 7 / 16 / 19 / 6 / 4: ${distribution}",
-        distribution == [7, 16, 19, 6, 4])
+check("1.25 the procedure distribution is 8 / 16 / 19 / 6 / 5: ${distribution}",
+        distribution == [8, 16, 19, 6, 5])
 
 def verifyFile = new File(procedure, "02-procedimento-do-agente/13-verificar-modulo-gerado.md")
 String verifyText = verifyFile.getText("UTF-8")

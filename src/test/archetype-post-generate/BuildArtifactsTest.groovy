@@ -94,6 +94,7 @@ def procedureFiles = [
         "01-inicializacao/05-resolver-o-destino-da-entrada.md",
         "01-inicializacao/06-resolver-application-name.md",
         "01-inicializacao/07-resolver-pacote-base.md",
+        "01-inicializacao/08-resolver-as-opcoes-de-flags.md",
         "02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md",
         "02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md",
         "02-procedimento-do-agente/03-resolver-tipo-de-modulo.md",
@@ -138,7 +139,8 @@ def procedureFiles = [
         "05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md",
         "05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md",
         "05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md",
-        "05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md"
+        "05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md",
+        "05-referencias-normativas-do-procedimento/05-grafo-de-dependencias-das-flags.md"
 ]
 
 def procedureIndexText = procedureIndex.isFile() ? procedureIndex.getText("UTF-8") : ""
@@ -157,20 +159,20 @@ def distribution = procedureCategories.collect { String category ->
 
 check("5.1 the five procedure categories exist in the source tree",
         procedureCategories.every { new File(procedureSource, it).isDirectory() })
-check("5.2 the procedure tree carries the 52 procedure files",
-        procedureFiles.size() == 52 && procedureFiles.every { new File(procedureSource, it).isFile() })
-check("5.3 the procedure tree carries 46 Markdown and 6 JSON",
-        sourceProcedure.size() == 52 &&
-                sourceProcedure.count { it.name.endsWith(".md") } == 46 &&
+check("5.2 the procedure tree carries the 54 procedure files",
+        procedureFiles.size() == 54 && procedureFiles.every { new File(procedureSource, it).isFile() })
+check("5.3 the procedure tree carries 48 Markdown and 6 JSON",
+        sourceProcedure.size() == 54 &&
+                sourceProcedure.count { it.name.endsWith(".md") } == 48 &&
                 sourceProcedure.count { it.name.endsWith(".json") } == 6)
 check("5.4 the index lists every procedure file",
         procedureIndexText.length() > 0 && procedureFiles.every { procedureIndexText.contains(it) })
-check("5.5 target/classes carries the 52 procedure files",
-        packagedProcedure.size() == 52 &&
-                packagedProcedure.count { it.name.endsWith(".md") } == 46 &&
+check("5.5 target/classes carries the 54 procedure files",
+        packagedProcedure.size() == 54 &&
+                packagedProcedure.count { it.name.endsWith(".md") } == 48 &&
                 packagedProcedure.count { it.name.endsWith(".json") } == 6)
-check("5.6 the five categories follow the 7 / 16 / 19 / 6 / 4 distribution: ${distribution}",
-        distribution == [7, 16, 19, 6, 4])
+check("5.6 the five categories follow the 8 / 16 / 19 / 6 / 5 distribution: ${distribution}",
+        distribution == [8, 16, 19, 6, 5])
 check("5.7 the archetype-resources tree carries no procedure folder",
         !new File("src/main/resources/archetype-resources/utils").exists() &&
                 !new File("target/classes/archetype-resources/utils").exists() &&

@@ -10,7 +10,7 @@ Este catálogo é a única fonte dos códigos de parada e das mensagens completa
 
 ## Registro de paradas
 
-O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem completa abaixo.
+O registro tem 17 paradas e 2 confirmações. Cada código tem uma mensagem completa abaixo.
 
 | Código | Gatilho | Site principal |
 |---|---|---|
@@ -28,6 +28,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 | `STOP-DER-02` | lista de atributos derivada inválida | `03/06`; `03/15` |
 | `STOP-DER-03` | duas fontes de mesma prioridade divergem | `03/14` |
 | `STOP-DER-04` | caminho do contrato não absoluto ou falha ao gravar | `03/16`; `03/17` |
+| `STOP-OPT-01` | opção do spec inválida ou combinação de opções impossível | `01/08`; `03/15` |
 | `STOP-EXEC-01` | falha de catálogo ou pós-processador na geração | `02/12`; `02/14` |
 | `STOP-RULE-01` | o procedimento não cobre um caso | A4 |
 | `STOP-CONF-01` | pasta de destino ainda não existe | `02/09` |
@@ -112,7 +113,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > ## PARADA DURA — STOP-IN-04
 >
 > **O que aconteceu:** a pasta de destino está ausente ou é relativa. Ela tem `~`, marca de fim de arquivo ou fica dentro do archetype.
-> **Onde está:** na seção "6. PASTA DE DESTINO" do spec.
+> **Onde está:** na seção "7. PASTA DE DESTINO" do spec.
 > **Por que parou:** o procedimento não pode presumir destino. Gate D.
 > **O que não foi executado:** nada foi gerado; nenhum comando do Maven foi rodado.
 >
@@ -369,6 +370,30 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 ---
 ```
 
+**STOP-OPT-01 — opção do spec inválida**
+
+```text
+---
+> ## PARADA DURA — STOP-OPT-01
+>
+> **O que aconteceu:** uma linha do tópico de opções trouxe valor inválido ou combinação impossível.
+> **Onde está:** no item 6 do spec, na linha citada pela mensagem.
+> **Por que parou:** a opção foi escolhida pelo operador e não pode virar default em silêncio.
+> **O que não foi executado:** nada foi derivado; nenhum comando do Maven foi rodado.
+>
+> **Opções de correção:**
+> 1. Corrija o valor. Exemplo: troque a porta por `9090`.
+> 2. Deixe uma só mutabilidade. Exemplo: marque apenas "Somente imutável".
+> 3. Remova a linha inválida. Exemplo: apague a linha e siga com o default.
+>
+> **Sugestão:** use a opção 1; mantém a intenção declarada no spec.
+> **Como retomar:** salve o spec e recomece pela leitura das opções em `01/08`.
+> **O que não fazer:** não aplique default por conta própria; não rode o Maven.
+> **Segurança:** não coloque segredos, chaves ou credenciais nas opções.
+> **Dicionário:** `A1` (`05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
+---
+```
+
 **STOP-EXEC-01 — falha de catálogo ou pós-processador**
 
 ```text
@@ -424,7 +449,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 > ## PARADA DURA — STOP-CONF-01
 >
 > **O que aconteceu:** a pasta de destino ainda não existe.
-> **Onde está:** no caminho absoluto da seção "6. PASTA DE DESTINO".
+> **Onde está:** no caminho absoluto da seção "7. PASTA DE DESTINO".
 > **Por que parou:** o procedimento precisa da sua confirmação para criar a pasta.
 > **O que não foi executado:** nada foi gerado até você confirmar.
 >

@@ -43,11 +43,11 @@ def r10 = read("03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md")
 // ---------------------------------------------------------------------------
 def sourceFiles = []
 if (procedure.isDirectory()) procedure.eachFileRecurse { if (it.isFile()) sourceFiles << it }
-check("1.1 the procedure carries exactly 52 procedure files: ${sourceFiles.size()}", sourceFiles.size() == 52)
+check("1.1 the procedure carries exactly 54 procedure files: ${sourceFiles.size()}", sourceFiles.size() == 54)
 
 def packagedFiles = []
 if (packaged.isDirectory()) packaged.eachFileRecurse { if (it.isFile()) packagedFiles << it }
-check("1.2 target/classes/llm-maven-flags-inference carries the same 52 files: ${packagedFiles.size()}", packagedFiles.size() == 52)
+check("1.2 target/classes/llm-maven-flags-inference carries the same 54 files: ${packagedFiles.size()}", packagedFiles.size() == 54)
 
 def categories = [
         "01-inicializacao",
@@ -60,8 +60,8 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("1.3 the distribution is 7 / 16 / 19 / 6 / 4: ${distribution}",
-        distribution == [7, 16, 19, 6, 4])
+check("1.3 the distribution is 8 / 16 / 19 / 6 / 5: ${distribution}",
+        distribution == [8, 16, 19, 6, 5])
 
 // ---------------------------------------------------------------------------
 // B. the marker is declared where the rule lives
@@ -107,7 +107,7 @@ check("4.4 03/10 keeps the destination out of the provenance table",
 // E. the procedure carries no user path and no post-generation move
 // ---------------------------------------------------------------------------
 def corpus = packagedFiles.collect { it.getText("UTF-8") }.join("\n")
-check("5.0 the packaged procedure is readable: ${packagedFiles.size()} files", packagedFiles.size() == 52)
+check("5.0 the packaged procedure is readable: ${packagedFiles.size()} files", packagedFiles.size() == 54)
 check("5.1 the procedure carries no absolute user path",
         !corpus.contains("C:\\Users\\") && !corpus.contains("/Users/") && !corpus.contains("/home/"))
 check("5.2 the procedure carries no robocopy", !corpus.toLowerCase().contains("robocopy"))

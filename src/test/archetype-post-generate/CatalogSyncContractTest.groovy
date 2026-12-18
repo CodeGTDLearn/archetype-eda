@@ -192,8 +192,8 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("5.1 the packaged procedure distribution is 7 / 16 / 19 / 6 / 4: ${distribution}",
-        distribution == [7, 16, 19, 6, 4])
+check("5.1 the packaged procedure distribution is 8 / 16 / 19 / 6 / 5: ${distribution}",
+        distribution == [8, 16, 19, 6, 5])
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

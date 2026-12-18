@@ -162,6 +162,7 @@ O spec é o único arquivo externo que você deve consumir. Ele contém:
 - package base, no marcador `PACKAGE BASE` (opcional), resolvido em `01-inicializacao/07-resolver-pacote-base.md`;
 - use-case, resolvido em `01-inicializacao/03-resolver-o-use-case.md`;
 - contrato JSON, validado em `01-inicializacao/04-validar-o-contrato-de-entrada.md`;
+- tópico de opções do archetype, na marcação `OPÇÕES` (opcional), resolvido em `01-inicializacao/08-resolver-as-opcoes-de-flags.md`;
 - pasta de destino da geração, na marcação `PASTA DE DESTINO`, resolvida em `01-inicializacao/05-resolver-o-destino-da-entrada.md`.
 
 Nada disso é regra do archetype. São dados da geração. A pasta de destino pertence ao spec e **nunca** ao contrato.
