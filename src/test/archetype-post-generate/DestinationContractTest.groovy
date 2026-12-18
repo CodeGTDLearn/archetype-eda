@@ -30,10 +30,10 @@ def read = { String relative ->
 }
 
 def p00 = read("01-inicializacao/00-validacao-da-entrada-e-destino.md")
-def p03 = read("02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md")
-def p04 = read("02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md")
-def p05 = read("02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md")
-def p07 = read("02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md")
+def p03 = read("02-procedimento-do-agente/09-emitir-destino-da-geracao.md")
+def p04 = read("02-procedimento-do-agente/10-montar-comando-maven-com-flags-validadas.md")
+def p05 = read("02-procedimento-do-agente/11-executar-geracao-do-modulo-com-maven.md")
+def p07 = read("02-procedimento-do-agente/13-classificar-entregaveis-e-emitir-relatorio.md")
 def r01 = read("03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md")
 def r10 = read("03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md")
 
@@ -42,11 +42,11 @@ def r10 = read("03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md")
 // ---------------------------------------------------------------------------
 def sourceFiles = []
 if (procedure.isDirectory()) procedure.eachFileRecurse { if (it.isFile()) sourceFiles << it }
-check("1.1 the procedure carries exactly 30 procedure files: ${sourceFiles.size()}", sourceFiles.size() == 39)
+check("1.1 the procedure carries exactly 46 procedure files: ${sourceFiles.size()}", sourceFiles.size() == 46)
 
 def packagedFiles = []
 if (packaged.isDirectory()) packaged.eachFileRecurse { if (it.isFile()) packagedFiles << it }
-check("1.2 target/classes/llm-maven-flags-inference carries the same 30 files: ${packagedFiles.size()}", packagedFiles.size() == 39)
+check("1.2 target/classes/llm-maven-flags-inference carries the same 46 files: ${packagedFiles.size()}", packagedFiles.size() == 46)
 
 def categories = [
         "01-inicializacao",
@@ -59,8 +59,8 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("1.3 the distribution is 2 / 8 / 19 / 6 / 4: ${distribution}",
-        distribution == [2, 8, 19, 6, 4])
+check("1.3 the distribution is 4 / 13 / 19 / 6 / 4: ${distribution}",
+        distribution == [4, 13, 19, 6, 4])
 
 // ---------------------------------------------------------------------------
 // B. the marker is declared where the rule lives
@@ -77,15 +77,15 @@ check("2.6 01/00 forbids a destination inside the archetype tree",
 // ---------------------------------------------------------------------------
 // C. the native property is emitted in the command line
 // ---------------------------------------------------------------------------
-check("3.1 02/04 command line carries -DoutputDirectory", p04.contains("-DoutputDirectory"))
-check("3.2 02/03 declares the outputDirectory property", p03.contains("outputDirectory"))
-check("3.3 02/07 final report carries the destination path",
+check("3.1 02/10 command line carries -DoutputDirectory", p04.contains("-DoutputDirectory"))
+check("3.2 02/09 declares the outputDirectory property", p03.contains("outputDirectory"))
+check("3.3 02/13 final report carries the destination path",
         p07.contains("destino de geração: caminho absoluto"))
-check("3.4 02/03 declares the property as native, not a catalog flag",
+check("3.4 02/09 declares the property as native, not a catalog flag",
         p03.contains("nativa do plugin"))
-check("3.5 02/05 distinguishes the output destination from the execution directory",
+check("3.5 02/11 distinguishes the output destination from the execution directory",
         p05.contains("não onde o Maven roda"))
-check("3.6 02/03 instructs displaying the destination before executing",
+check("3.6 02/09 instructs displaying the destination before executing",
         p03.contains("antes de executar"))
 
 // ---------------------------------------------------------------------------
@@ -106,7 +106,7 @@ check("4.4 03/10 keeps the destination out of the provenance table",
 // E. the procedure carries no user path and no post-generation move
 // ---------------------------------------------------------------------------
 def corpus = packagedFiles.collect { it.getText("UTF-8") }.join("\n")
-check("5.0 the packaged procedure is readable: ${packagedFiles.size()} files", packagedFiles.size() == 39)
+check("5.0 the packaged procedure is readable: ${packagedFiles.size()} files", packagedFiles.size() == 46)
 check("5.1 the procedure carries no absolute user path",
         !corpus.contains("C:\\Users\\") && !corpus.contains("/Users/") && !corpus.contains("/home/"))
 check("5.2 the procedure carries no robocopy", !corpus.toLowerCase().contains("robocopy"))

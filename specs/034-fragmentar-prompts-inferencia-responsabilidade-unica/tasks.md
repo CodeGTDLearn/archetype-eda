@@ -120,14 +120,16 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Independent Test**: alterar apenas o pacote base numa spec de teste e conferir que tipo de módulo e application name não mudam.
 
-- [ ] T017 [P] [US2] Dividir `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md` em quatro prompts: pacote base, application name, destino da geração e tipo de módulo
-- [ ] T018 [P] [US2] Dividir `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md` em domain-root, domain-child com destino e verificação de sandbox
-- [ ] T019 [US2] Extrair de `src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md` os prompts de application name e de pacote base
-- [ ] T020 [US2] Atualizar as mensagens de parada e as referências cruzadas dos prompts novos em `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md` (depende de T017–T019)
-- [ ] T021 [US2] Atualizar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` e as três suítes em `src/test/archetype-post-generate/` (depende de T020)
-- [ ] T022 [US2] Executar a geração alterando só o pacote base em `src/test/resources/projects/scenario-a` e registrar que tipo de módulo e application name ficaram iguais (depende de T021)
+- [X] T017 [P] [US2] Dividir `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md` em quatro prompts: pacote base, application name, destino da geração e tipo de módulo
+- [X] T018 [P] [US2] Dividir `src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md` em domain-root, domain-child com destino e verificação de sandbox
+- [X] T019 [US2] Extrair de `src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md` os prompts de application name e de pacote base
+- [X] T020 [US2] Atualizar as mensagens de parada e as referências cruzadas dos prompts novos em `src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md` (depende de T017–T019)
+- [X] T021 [US2] Atualizar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` e as três suítes em `src/test/archetype-post-generate/` (depende de T020)
+- [X] T022 [US2] Executar a geração alterando só o pacote base em `src/test/resources/projects/scenario-a` e registrar que tipo de módulo e application name ficaram iguais (depende de T021)
 
 **Checkpoint**: cada decisão de identidade tem um único prompt dono.
+
+**Registro T022**: geração de `scenario-a` com apenas o pacote base trocado (`it.pkg` → `br.com.fase2check`) gerou `artifactId=scenario-a` e `<edaModuleType>domain-root</edaModuleType>`; tipo de módulo e application name permaneceram iguais.
 
 ---
 

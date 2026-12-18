@@ -161,14 +161,11 @@ Nada disso é regra do archetype. São dados da geração. A pasta de destino pe
 
 ### 2.1 Identidade da aplicação
 
-- `APPLICATION NAME` é obrigatório e vem do spec.
-- `APPLICATION NAME` nunca é derivado de `entity_name`.
-- `PACKAGE BASE` explícito vence a convenção.
-- Sem `PACKAGE BASE`, derive `ORG_DOMAIN + "." + application name sem hífens`.
-- `ORG_DOMAIN` é a configuração fixa do produto: `br.com`.
-- Application name válido: `^[a-z][a-z0-9]*(-[a-z0-9]+)*$`.
-- Package base válido: `^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+$`.
-- Application name ausente ou inválido: pare com `STOP-IN-05`.
-- `PACKAGE BASE` explícito inválido: pare com `STOP-IN-05`.
-- `PACKAGE BASE` explícito inválido nunca cai na convenção.
-- `spec_validada` entrega o package base resolvido.
+A identidade tem dois donos únicos, e este prompt não repete as regras deles:
+
+- application name: `01-inicializacao/02-resolver-application-name.md`;
+- package base: `01-inicializacao/03-resolver-pacote-base.md`.
+
+Application name ausente ou inválido e `PACKAGE BASE` explícito inválido param com `STOP-IN-05` no prompt dono.
+
+`spec_validada` apenas confirma que o spec tem as duas entradas; não entrega o package base resolvido.

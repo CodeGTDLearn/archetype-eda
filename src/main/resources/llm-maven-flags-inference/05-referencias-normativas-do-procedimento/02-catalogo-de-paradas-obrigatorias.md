@@ -2,7 +2,7 @@
 
 **Referência normativa**: A2
 **Assunto**: `paradas`
-**Consumidores**: todos os 17 prompts executáveis (inventário em `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`)
+**Consumidores**: todos os prompts executáveis (inventário em `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`)
 
 ## Uso
 
@@ -18,7 +18,7 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 | `STOP-IN-02` | contrato ausente, em branco, vazio ou não-objeto | `01/00` Gate B |
 | `STOP-IN-03` | contrato antes do use-case | `01/00` Gate C |
 | `STOP-IN-04` | destino ausente, relativo, com `~`, com fim de arquivo ou dentro do archetype | `01/00` Gate D |
-| `STOP-IN-05` | application name ausente/inválido ou package base explícito inválido | `01/00` |
+| `STOP-IN-05` | application name ausente/inválido ou package base explícito inválido | `01/02`; `01/03` |
 | `STOP-ENV-01` | JAR instalado não encontrado | `02/02` |
 | `STOP-ENV-02` | arquivo ou árvore obrigatória ausente | `01/01`; `02/02`; A3 |
 | `STOP-ENV-03` | catálogo ausente ou ilegível | `01/00`; `02/02` |
@@ -28,10 +28,10 @@ O registro tem 16 paradas e 2 confirmações. Cada código tem uma mensagem comp
 | `STOP-DER-02` | lista de atributos derivada inválida | `03/03`; `03/08` |
 | `STOP-DER-03` | duas fontes de mesma prioridade divergem | `03/07` |
 | `STOP-DER-04` | caminho do contrato não absoluto ou falha ao gravar | `03/09` |
-| `STOP-EXEC-01` | falha de catálogo ou pós-processador na geração | `02/05`; `02/06` |
+| `STOP-EXEC-01` | falha de catálogo ou pós-processador na geração | `02/10`; `02/11` |
 | `STOP-RULE-01` | o procedimento não cobre um caso | A4 |
-| `STOP-CONF-01` | pasta de destino ainda não existe | `02/03` |
-| `STOP-CONF-02` | já existe módulo com o mesmo nome | `02/03` |
+| `STOP-CONF-01` | pasta de destino ainda não existe | `02/09` |
+| `STOP-CONF-02` | já existe módulo com o mesmo nome | `02/09` |
 
 **STOP-IN-01 — use-case ausente**
 

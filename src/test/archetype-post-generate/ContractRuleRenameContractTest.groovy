@@ -87,16 +87,16 @@ def distribution = ["01-inicializacao", "02-procedimento-do-agente", folderName,
     filesOf(new File(procedure, it)).size()
 }
 
-check("1.1 source procedure carries 30 files: ${source.size()}", source.size() == 39)
-check("1.2 source procedure carries 33 Markdown and 6 JSON",
-        source.count { it.name.endsWith(".md") } == 33 && source.count { it.name.endsWith(".json") } == 6)
+check("1.1 source procedure carries 46 files: ${source.size()}", source.size() == 46)
+check("1.2 source procedure carries 40 Markdown and 6 JSON",
+        source.count { it.name.endsWith(".md") } == 40 && source.count { it.name.endsWith(".json") } == 6)
 check("1.3 source procedure has 5 top-level subfolders",
         procedure.listFiles().findAll { it.isDirectory() }.size() == 5)
-check("1.4 the distribution is 2 / 8 / 19 / 6 / 4: ${distribution}", distribution == [2, 8, 19, 6, 4])
-check("1.5 subfolder 03 carries 10 files: ${filesOf(folder).size()}", filesOf(folder).size() == 19)
-check("1.6 target/classes carries 30 files: ${target.size()}", target.size() == 39)
-check("1.7 target/classes carries 33 Markdown and 6 JSON",
-        target.count { it.name.endsWith(".md") } == 33 && target.count { it.name.endsWith(".json") } == 6)
+check("1.4 the distribution is 4 / 13 / 19 / 6 / 4: ${distribution}", distribution == [4, 13, 19, 6, 4])
+check("1.5 subfolder 03 carries 19 files: ${filesOf(folder).size()}", filesOf(folder).size() == 19)
+check("1.6 target/classes carries 46 files: ${target.size()}", target.size() == 46)
+check("1.7 target/classes carries 40 Markdown and 6 JSON",
+        target.count { it.name.endsWith(".md") } == 40 && target.count { it.name.endsWith(".json") } == 6)
 
 // ---------------------------------------------------------------------------
 // 2. Files and roles
@@ -117,16 +117,16 @@ check("2.4 every file carries its updated role in the H1",
 // 3. Index: rows 10-19, order and categories
 // ---------------------------------------------------------------------------
 def tableRows = indexText.readLines().findAll { it ==~ /^\| \d+ \|.*/ }
-check("3.1 index carries 30 rows: ${tableRows.size()}", tableRows.size() == 39)
-check("3.2 rows 11-29 carry the expected paths",
-        tableRows.size() == 39 && (0..18).every { int i ->
-            tableRows[10 + i].startsWith("| ${11 + i} |") && tableRows[10 + i].contains(expectedPaths[i])
+check("3.1 index carries 46 rows: ${tableRows.size()}", tableRows.size() == 46)
+check("3.2 rows 18-36 carry the expected paths",
+        tableRows.size() == 46 && (0..18).every { int i ->
+            tableRows[17 + i].startsWith("| ${18 + i} |") && tableRows[17 + i].contains(expectedPaths[i])
         })
-check("3.3 rows 11-29 carry the prompt-executável category",
-        tableRows.size() == 39 && (0..18).every { int i -> tableRows[10 + i].contains("prompt executável") })
+check("3.3 rows 18-36 carry the prompt-executável category",
+        tableRows.size() == 46 && (0..18).every { int i -> tableRows[17 + i].contains("prompt executável") })
 check("3.4 index is the single source of the global order",
         indexText.contains("única fonte da ordem global"))
-check("3.5 index declares the 30 files count", indexText.contains("39 arquivos"))
+check("3.5 index declares the 46 files count", indexText.contains("46 arquivos"))
 
 // ---------------------------------------------------------------------------
 // 4. Fixtures

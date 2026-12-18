@@ -13,11 +13,12 @@
  *   E. the nested-type rules agree with what the entity template renders;
  *   F. the flags the procedure does NOT cite are an explicit allowlist;
  *   G. the destination is native, not a catalog flag;
- *   H. each rule has a single owner: five fields in the 17 prompts, the
- *      command line only in 02/04, classification only in 03/01, the nested
- *      model only in 03/05, the three serialized formats only in 03/06, the
- *      precedence only in 03/07, the critical table only in 03/08, the
- *      materialization only in 03/09 and the provenance only in 03/10.
+ *   H. each rule has a single owner: five fields in the 34 prompts, the
+ *      command line only in 02/10, classification only in 03/01, the nested
+ *      model only in 03/10, the three serialized formats only in 03/11, 03/12
+ *      and 03/13, the precedence only in 03/14, the critical table only in
+ *      03/15, the materialization only in 03/16 and the provenance only in
+ *      03/18.
  */
 import groovy.json.JsonSlurper
 
@@ -161,16 +162,20 @@ def relPath = { File f ->
 // terms that look like a flag but are not one (metadata keywords, env vars,
 // pipeline state and source categories)
 def nonFlagTerms = ["CONTRACT_DERIVED", "DEPENDS_ON", "XDG_CACHE_HOME",
-                    "atributos_derivados", "atributos_extraidos", "atributos_normalizados",
+                    "application_name", "atributos_derivados", "atributos_extraidos",
+                    "atributos_normalizados", "caminhos_do_modulo",
                     "caminho_do_contrato", "chaves_classificadas", "comando_maven",
                     "contrato_materializado", "contrato_validado", "coordenadas_modulo",
-                    "destino_validado", "entidade_resolvida", "enum_definitions",
-                    "enums_resolvidos", "flags_selecionadas", "flags_serializadas",
-                    "flags_validadas", "fontes_descartadas", "imports_resolvidos",
-                    "modelo_aninhado", "modulo_gerado", "modulo_resolvido",
-                    "modulo_verificado", "nested_type_definitions", "nome_da_entidade",
-                    "pacote_da_entidade", "relatorio_final", "spec_validada",
-                    "tipos_resolvidos", "versao_do_archetype"]
+                    "destino_do_dominio", "destino_validado", "entidade_resolvida",
+                    "enum_definitions", "enums_resolvidos", "flags_selecionadas",
+                    "flags_serializadas", "flags_validadas", "fontes_descartadas",
+                    "imports_resolvidos", "modelo_aninhado", "modulo_gerado",
+                    "modulo_resolvido", "modulo_verificado", "nested_type_definitions",
+                    "nome_da_entidade", "output_directory", "pacote_base",
+                    "pacote_da_entidade", "projeto_pai", "relatorio_final",
+                    "sandbox_e_verificacao", "spec_validada", "target_domain_dir",
+                    "tipo_de_modulo", "tipos_resolvidos",
+                    "versao_do_archetype"]
 def unknownTerms = []
 mdFiles.each { File f ->
     (f.getText("UTF-8") =~ /`([^`]+)`/).each { m ->
@@ -290,15 +295,15 @@ def badHeaders = prompts.findAll { File f ->
     def lines = f.readLines()
     !(0..4).every { int i -> lines[i] != null && lines[i].startsWith(headerFields[i]) }
 }
-check("1.14 the procedure carries exactly 27 prompts: ${prompts.size()}", prompts.size() == 27)
-check("1.15 the 27 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
+check("1.14 the procedure carries exactly 34 prompts: ${prompts.size()}", prompts.size() == 34)
+check("1.15 the 34 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
 
 def templateHits = containing("maven-archetype-plugin:3.4.1:generate")
-check("1.16 the complete command line lives only in 02/05: ${templateHits}",
-        templateHits == ["02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md"])
-check("1.17 02/06 consumes comando_maven and does not reproduce the template",
-        texts["02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md"].contains("comando_maven") &&
-                !texts["02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md"].contains("maven-archetype-plugin:3.4.1:generate"))
+check("1.16 the complete command line lives only in 02/10: ${templateHits}",
+        templateHits == ["02-procedimento-do-agente/10-montar-comando-maven-com-flags-validadas.md"])
+check("1.17 02/11 consumes comando_maven and does not reproduce the template",
+        texts["02-procedimento-do-agente/11-executar-geracao-do-modulo-com-maven.md"].contains("comando_maven") &&
+                !texts["02-procedimento-do-agente/11-executar-geracao-do-modulo-com-maven.md"].contains("maven-archetype-plugin:3.4.1:generate"))
 
 def classificationHits = containing("`entityName`, `entity`, `package`, `description`, `attributes`, `fields`")
 check("1.18 the classification lives only in 03/01: ${classificationHits}",
@@ -335,7 +340,7 @@ check("1.24 the provenance lives only in 03/10: ${provenanceHits}",
         provenanceHits == ["03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md"])
 
 // ---------------------------------------------------------------------------
-// I. the procedure keeps the 2 / 8 / 19 / 6 / 4 distribution
+// I. the procedure keeps the 4 / 13 / 19 / 6 / 4 distribution
 // ---------------------------------------------------------------------------
 def categories = [
         "01-inicializacao",
@@ -348,10 +353,10 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("1.25 the procedure distribution is 2 / 8 / 19 / 6 / 4: ${distribution}",
-        distribution == [2, 8, 19, 6, 4])
+check("1.25 the procedure distribution is 4 / 13 / 19 / 6 / 4: ${distribution}",
+        distribution == [4, 13, 19, 6, 4])
 
-def verifyFile = new File(procedure, "02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md")
+def verifyFile = new File(procedure, "02-procedimento-do-agente/12-verificar-diretorio-pacote-contrato-e-build.md")
 String verifyText = verifyFile.getText("UTF-8")
 check("1.26 the domain-child verification no longer excludes config/**",
         verifyText.contains("ApiStarter.java") &&

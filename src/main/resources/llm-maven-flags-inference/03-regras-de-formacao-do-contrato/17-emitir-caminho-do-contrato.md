@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/16-materializar-contrato.md` → `03-regras-de-formacao-do-contrato/17-emitir-caminho-do-contrato.md` → `02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/16-materializar-contrato.md` → `03-regras-de-formacao-do-contrato/17-emitir-caminho-do-contrato.md` → `02-procedimento-do-agente/10-montar-comando-maven-com-flags-validadas.md`
 **Entradas**: `contrato_materializado`; `destino_validado`
 **Entrega**: `caminho_do_contrato`
 **Paradas**: `STOP-DER-04`

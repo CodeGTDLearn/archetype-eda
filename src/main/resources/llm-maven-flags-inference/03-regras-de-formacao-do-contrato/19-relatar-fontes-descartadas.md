@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md` → `03-regras-de-formacao-do-contrato/19-relatar-fontes-descartadas.md` → `02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md` → `03-regras-de-formacao-do-contrato/19-relatar-fontes-descartadas.md` → `02-procedimento-do-agente/11-executar-geracao-do-modulo-com-maven.md`
 **Entradas**: `flags_selecionadas`; `chaves_classificadas`
 **Entrega**: `fontes_descartadas`
 **Paradas**: Nenhuma

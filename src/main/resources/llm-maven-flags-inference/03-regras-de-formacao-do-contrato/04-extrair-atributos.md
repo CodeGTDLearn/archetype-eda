@@ -1,4 +1,4 @@
-**Sequência**: `02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md` → `03-regras-de-formacao-do-contrato/04-extrair-atributos.md` → `03-regras-de-formacao-do-contrato/05-normalizar-atributos.md`
+**Sequência**: `02-procedimento-do-agente/09-emitir-destino-da-geracao.md` → `03-regras-de-formacao-do-contrato/04-extrair-atributos.md` → `03-regras-de-formacao-do-contrato/05-normalizar-atributos.md`
 **Entradas**: `entidade_resolvida`; `contrato_validado`; `chaves_classificadas`
 **Entrega**: `atributos_extraidos`
 **Paradas**: Nenhuma

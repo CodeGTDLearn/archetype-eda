@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md` → `03-regras-de-formacao-do-contrato/03-resolver-pacote-da-entidade.md` → `02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md` → `03-regras-de-formacao-do-contrato/03-resolver-pacote-da-entidade.md` → `02-procedimento-do-agente/03-resolver-tipo-de-modulo.md`
 **Entradas**: `nome_da_entidade`; `spec_validada`
 **Entrega**: `pacote_da_entidade`
 **Paradas**: Nenhuma
@@ -20,7 +20,7 @@ Exemplos:
 | `Cliente` | `cliente` |
 | `PedidoItem` | `pedidoitem` |
 
-O package base já foi resolvido em `01/00` §2.1. Não derive novamente.
+O package base já foi resolvido em `01/03`. Não derive novamente.
 
 O valor explícito de `entity_package_name` no contrato vence a derivação de `entity_name`.
 
