@@ -51,15 +51,15 @@ def procedureFiles = [
         "02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md",
         "02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md",
         "03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md",
-        "03-regras-de-formacao-do-contrato/02-resolver-nome-e-pacote-da-entidade.md",
-        "03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-atributos.md",
-        "03-regras-de-formacao-do-contrato/04-resolver-tipos-enums-e-imports.md",
-        "03-regras-de-formacao-do-contrato/05-derivar-pojos-de-objetos-aninhados.md",
-        "03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md",
-        "03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md",
-        "03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md",
-        "03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md",
-        "03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md",
+        "03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md",
+        "03-regras-de-formacao-do-contrato/06-serializar-atributos.md",
+        "03-regras-de-formacao-do-contrato/07-resolver-tipos.md",
+        "03-regras-de-formacao-do-contrato/10-derivar-pojos-de-objetos-aninhados.md",
+        "03-regras-de-formacao-do-contrato/11-serializar-tipos-em-flags.md",
+        "03-regras-de-formacao-do-contrato/14-selecionar-valor-final-por-precedencia.md",
+        "03-regras-de-formacao-do-contrato/15-validar-flags-contra-regras-do-catalogo.md",
+        "03-regras-de-formacao-do-contrato/16-materializar-contrato.md",
+        "03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md",
         "04-templates-de-contrato/01-schema-contrato.json",
         "04-templates-de-contrato/02-contrato-plano.json",
         "04-templates-de-contrato/03-contrato-objetos-aninhados.json",
@@ -89,10 +89,10 @@ def distribution = categories.collect { String category ->
 
 check("1.1 the procedure root exists", procedure.isDirectory())
 check("1.2 the five subfolders keep their names: ${sourceDirs}", sourceDirs == categories.sort())
-check("1.3 the procedure root carries exactly 30 files: ${sourceFiles.size()}", sourceFiles.size() == 30)
+check("1.3 the procedure root carries exactly 30 files: ${sourceFiles.size()}", sourceFiles.size() == 39)
 check("1.4 the 30 relative paths are the locked ones", sourceFiles == procedureFiles.sort())
 check("1.5 the new entry exists in the source tree", new File(procedure, entryRelative).isFile())
-check("1.6 the distribution is 2 / 8 / 10 / 6 / 4: ${distribution}", distribution == [2, 8, 10, 6, 4])
+check("1.6 the distribution is 2 / 8 / 19 / 6 / 4: ${distribution}", distribution == [2, 8, 19, 6, 4])
 
 def packagedFiles = filesOf(packaged)
 check("1.7 target/classes carries the same 30 files: ${packagedFiles.size()}",
@@ -111,10 +111,10 @@ def mapText = map.isFile() ? map.getText("UTF-8") : ""
 check("2.1 the map exists at the new path", map.isFile())
 check("2.2 the map has one subsection per category",
         categories.every { mapText.contains("### ${it} ") })
-check("2.3 the map declares 30 files, 24 Markdown and 6 JSON",
-        mapText.contains("30 arquivos") && mapText.contains("24 Markdown") && mapText.contains("6 JSON"))
-check("2.4 the map declares the 2 / 8 / 10 / 6 / 4 distribution",
-        mapText.contains("2 / 8 / 10 / 6 / 4"))
+check("2.3 the map declares 30 files, 33 Markdown and 6 JSON",
+        mapText.contains("39 arquivos") && mapText.contains("33 Markdown") && mapText.contains("6 JSON"))
+check("2.4 the map declares the 2 / 8 / 19 / 6 / 4 distribution",
+        mapText.contains("2 / 8 / 19 / 6 / 4"))
 check("2.5 the map lists every procedure file",
         procedureFiles.every { mapText.contains(it) })
 check("2.6 the first prompt starts at the beginning",
@@ -135,7 +135,7 @@ if (System.getProperty("eda.verify.installed.jar") == "true") {
         def installedEntry = entry == null ? "" : zip.getInputStream(entry).getText("UTF-8")
         zip.close()
         check("3.2 the installed artifact carries the 30 procedure files: ${installedFiles.size()}",
-                installedFiles.size() == 30)
+                installedFiles.size() == 39)
         check("3.3 the installed entry is the new procedure",
                 installedEntry.contains("Validar o spec de entrada"))
         check("3.4 the installed artifact carries the five categories",

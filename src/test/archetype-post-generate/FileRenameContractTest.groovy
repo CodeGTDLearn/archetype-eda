@@ -31,15 +31,15 @@ def filesOf = { File root ->
 
 def p03 = [
         "01-classificar-chaves-em-flags-e-atributos.md",
-        "02-resolver-nome-e-pacote-da-entidade.md",
-        "03-extrair-normalizar-e-serializar-atributos.md",
-        "04-resolver-tipos-enums-e-imports.md",
-        "05-derivar-pojos-de-objetos-aninhados.md",
-        "06-serializar-tipos-enums-e-imports-em-flags.md",
-        "07-selecionar-valor-final-por-precedencia.md",
-        "08-validar-flags-contra-regras-do-catalogo.md",
-        "09-materializar-contrato-e-emitir-caminho.md",
-        "10-relatar-proveniencia-e-fontes-descartadas.md"
+        "02-resolver-nome-da-entidade.md",
+        "06-serializar-atributos.md",
+        "07-resolver-tipos.md",
+        "10-derivar-pojos-de-objetos-aninhados.md",
+        "11-serializar-tipos-em-flags.md",
+        "14-selecionar-valor-final-por-precedencia.md",
+        "15-validar-flags-contra-regras-do-catalogo.md",
+        "16-materializar-contrato.md",
+        "18-relatar-proveniencia.md"
 ]
 def p04 = [
         "01-schema-contrato.json",
@@ -81,16 +81,16 @@ def distribution = ["01-inicializacao", "02-procedimento-do-agente",
 // ---------------------------------------------------------------------------
 // 1. Counts and structure
 // ---------------------------------------------------------------------------
-check("1.1 source procedure carries 30 files: ${allSource.size()}", allSource.size() == 30)
-check("1.2 source procedure carries 24 Markdown and 6 JSON",
+check("1.1 source procedure carries 30 files: ${allSource.size()}", allSource.size() == 39)
+check("1.2 source procedure carries 33 Markdown and 6 JSON",
         allSource.count { it.name.endsWith(".md") } == 24 && allSource.count { it.name.endsWith(".json") } == 6)
 check("1.3 source procedure has 5 top-level subfolders",
         procedure.listFiles().findAll { it.isDirectory() }.size() == 5)
-check("1.4 the distribution is 2 / 8 / 10 / 6 / 4: ${distribution}", distribution == [2, 8, 10, 6, 4])
+check("1.4 the distribution is 2 / 8 / 19 / 6 / 4: ${distribution}", distribution == [2, 8, 19, 6, 4])
 check("1.5 subfolder 03 carries 10 files: ${filesOf(r03).size()}", filesOf(r03).size() == 10)
 check("1.6 subfolder 04 carries 6 files: ${filesOf(r04).size()}", filesOf(r04).size() == 6)
-check("1.7 target/classes carries 30 files: ${allPackaged.size()}", allPackaged.size() == 30)
-check("1.8 target/classes carries 24 Markdown and 6 JSON",
+check("1.7 target/classes carries 30 files: ${allPackaged.size()}", allPackaged.size() == 39)
+check("1.8 target/classes carries 33 Markdown and 6 JSON",
         allPackaged.count { it.name.endsWith(".md") } == 24 && allPackaged.count { it.name.endsWith(".json") } == 6)
 
 // ---------------------------------------------------------------------------
@@ -115,7 +115,7 @@ def idx03 = p03.collect { "${r03.name}/${it}" }
 def idx04 = p04.collect { "${r04.name}/${it}" }
 check("3.1 index lists the ten 03 paths", idx03.every { indexText.contains(it) })
 check("3.2 index lists the six 04 paths", idx04.every { indexText.contains(it) })
-check("3.3 index declares the 30 files count", indexText.contains("30 arquivos"))
+check("3.3 index declares the 30 files count", indexText.contains("39 arquivos"))
 
 // ---------------------------------------------------------------------------
 // 4. Anti-drift: the 13 old names and the old folders

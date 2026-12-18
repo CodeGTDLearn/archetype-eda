@@ -98,15 +98,24 @@ def procedureFiles = [
         "02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md",
         "02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md",
         "03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md",
-        "03-regras-de-formacao-do-contrato/02-resolver-nome-e-pacote-da-entidade.md",
-        "03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-atributos.md",
-        "03-regras-de-formacao-do-contrato/04-resolver-tipos-enums-e-imports.md",
-        "03-regras-de-formacao-do-contrato/05-derivar-pojos-de-objetos-aninhados.md",
-        "03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md",
-        "03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md",
-        "03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md",
-        "03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md",
-        "03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md",
+        "03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md",
+        "03-regras-de-formacao-do-contrato/03-resolver-pacote-da-entidade.md",
+        "03-regras-de-formacao-do-contrato/04-extrair-atributos.md",
+        "03-regras-de-formacao-do-contrato/05-normalizar-atributos.md",
+        "03-regras-de-formacao-do-contrato/06-serializar-atributos.md",
+        "03-regras-de-formacao-do-contrato/07-resolver-tipos.md",
+        "03-regras-de-formacao-do-contrato/08-resolver-enums.md",
+        "03-regras-de-formacao-do-contrato/09-resolver-imports.md",
+        "03-regras-de-formacao-do-contrato/10-derivar-pojos-de-objetos-aninhados.md",
+        "03-regras-de-formacao-do-contrato/11-serializar-tipos-em-flags.md",
+        "03-regras-de-formacao-do-contrato/12-serializar-enums-em-flags.md",
+        "03-regras-de-formacao-do-contrato/13-serializar-imports-em-flags.md",
+        "03-regras-de-formacao-do-contrato/14-selecionar-valor-final-por-precedencia.md",
+        "03-regras-de-formacao-do-contrato/15-validar-flags-contra-regras-do-catalogo.md",
+        "03-regras-de-formacao-do-contrato/16-materializar-contrato.md",
+        "03-regras-de-formacao-do-contrato/17-emitir-caminho-do-contrato.md",
+        "03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md",
+        "03-regras-de-formacao-do-contrato/19-relatar-fontes-descartadas.md",
         "04-templates-de-contrato/01-schema-contrato.json",
         "04-templates-de-contrato/02-contrato-plano.json",
         "04-templates-de-contrato/03-contrato-objetos-aninhados.json",
@@ -135,20 +144,20 @@ def distribution = procedureCategories.collect { String category ->
 
 check("5.1 the five procedure categories exist in the source tree",
         procedureCategories.every { new File(procedureSource, it).isDirectory() })
-check("5.2 the procedure tree carries the 30 procedure files",
-        procedureFiles.size() == 30 && procedureFiles.every { new File(procedureSource, it).isFile() })
-check("5.3 the procedure tree carries 24 Markdown and 6 JSON",
-        sourceProcedure.size() == 30 &&
-                sourceProcedure.count { it.name.endsWith(".md") } == 24 &&
+check("5.2 the procedure tree carries the 39 procedure files",
+        procedureFiles.size() == 39 && procedureFiles.every { new File(procedureSource, it).isFile() })
+check("5.3 the procedure tree carries 33 Markdown and 6 JSON",
+        sourceProcedure.size() == 39 &&
+                sourceProcedure.count { it.name.endsWith(".md") } == 33 &&
                 sourceProcedure.count { it.name.endsWith(".json") } == 6)
 check("5.4 the index lists every procedure file",
         procedureIndexText.length() > 0 && procedureFiles.every { procedureIndexText.contains(it) })
-check("5.5 target/classes carries the 30 procedure files",
-        packagedProcedure.size() == 30 &&
-                packagedProcedure.count { it.name.endsWith(".md") } == 24 &&
+check("5.5 target/classes carries the 39 procedure files",
+        packagedProcedure.size() == 39 &&
+                packagedProcedure.count { it.name.endsWith(".md") } == 33 &&
                 packagedProcedure.count { it.name.endsWith(".json") } == 6)
-check("5.6 the five categories follow the 2 / 8 / 10 / 6 / 4 distribution: ${distribution}",
-        distribution == [2, 8, 10, 6, 4])
+check("5.6 the five categories follow the 2 / 8 / 19 / 6 / 4 distribution: ${distribution}",
+        distribution == [2, 8, 19, 6, 4])
 check("5.7 the archetype-resources tree carries no procedure folder",
         !new File("src/main/resources/archetype-resources/utils").exists() &&
                 !new File("target/classes/archetype-resources/utils").exists() &&

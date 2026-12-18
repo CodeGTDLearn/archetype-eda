@@ -35,18 +35,18 @@ def p04 = read("02-procedimento-do-agente/05-montar-comando-maven-com-flags-vali
 def p05 = read("02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md")
 def p07 = read("02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md")
 def r01 = read("03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md")
-def r10 = read("03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md")
+def r10 = read("03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md")
 
 // ---------------------------------------------------------------------------
 // A. the procedure tree keeps the locked count
 // ---------------------------------------------------------------------------
 def sourceFiles = []
 if (procedure.isDirectory()) procedure.eachFileRecurse { if (it.isFile()) sourceFiles << it }
-check("1.1 the procedure carries exactly 30 procedure files: ${sourceFiles.size()}", sourceFiles.size() == 30)
+check("1.1 the procedure carries exactly 30 procedure files: ${sourceFiles.size()}", sourceFiles.size() == 39)
 
 def packagedFiles = []
 if (packaged.isDirectory()) packaged.eachFileRecurse { if (it.isFile()) packagedFiles << it }
-check("1.2 target/classes/llm-maven-flags-inference carries the same 30 files: ${packagedFiles.size()}", packagedFiles.size() == 30)
+check("1.2 target/classes/llm-maven-flags-inference carries the same 30 files: ${packagedFiles.size()}", packagedFiles.size() == 39)
 
 def categories = [
         "01-inicializacao",
@@ -59,8 +59,8 @@ def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("1.3 the distribution is 2 / 8 / 10 / 6 / 4: ${distribution}",
-        distribution == [2, 8, 10, 6, 4])
+check("1.3 the distribution is 2 / 8 / 19 / 6 / 4: ${distribution}",
+        distribution == [2, 8, 19, 6, 4])
 
 // ---------------------------------------------------------------------------
 // B. the marker is declared where the rule lives
@@ -106,7 +106,7 @@ check("4.4 03/10 keeps the destination out of the provenance table",
 // E. the procedure carries no user path and no post-generation move
 // ---------------------------------------------------------------------------
 def corpus = packagedFiles.collect { it.getText("UTF-8") }.join("\n")
-check("5.0 the packaged procedure is readable: ${packagedFiles.size()} files", packagedFiles.size() == 30)
+check("5.0 the packaged procedure is readable: ${packagedFiles.size()} files", packagedFiles.size() == 39)
 check("5.1 the procedure carries no absolute user path",
         !corpus.contains("C:\\Users\\") && !corpus.contains("/Users/") && !corpus.contains("/home/"))
 check("5.2 the procedure carries no robocopy", !corpus.toLowerCase().contains("robocopy"))

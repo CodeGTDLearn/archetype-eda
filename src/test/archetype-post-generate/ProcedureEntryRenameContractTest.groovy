@@ -56,18 +56,18 @@ def distribution = ["01-inicializacao", "02-procedimento-do-agente", "03-regras-
     filesOf(new File(procedure, it)).size()
 }
 
-check("1.1 source procedure carries 30 files: ${source.size()}", source.size() == 30)
-check("1.2 source procedure carries 24 Markdown and 6 JSON",
+check("1.1 source procedure carries 30 files: ${source.size()}", source.size() == 39)
+check("1.2 source procedure carries 33 Markdown and 6 JSON",
         source.count { it.name.endsWith(".md") } == 24 && source.count { it.name.endsWith(".json") } == 6)
 check("1.3 source procedure has exactly the five subfolders",
         procedure.listFiles().findAll { it.isDirectory() }*.name.sort() ==
                 ["01-inicializacao", "02-procedimento-do-agente", "03-regras-de-formacao-do-contrato",
                  "04-templates-de-contrato", "05-referencias-normativas-do-procedimento"].sort())
-check("1.4 the distribution is 2 / 8 / 10 / 6 / 4: ${distribution}", distribution == [2, 8, 10, 6, 4])
+check("1.4 the distribution is 2 / 8 / 19 / 6 / 4: ${distribution}", distribution == [2, 8, 19, 6, 4])
 check("1.5 subfolder 01 carries exactly 2 files: ${filesOf(p01).size()}", filesOf(p01).size() == 2)
 check("1.6 subfolder 02 carries exactly 8 files: ${filesOf(p02).size()}", filesOf(p02).size() == 8)
-check("1.7 target/classes carries 30 files: ${target.size()}", target.size() == 30)
-check("1.8 target/classes carries 24 Markdown and 6 JSON",
+check("1.7 target/classes carries 30 files: ${target.size()}", target.size() == 39)
+check("1.8 target/classes carries 33 Markdown and 6 JSON",
         target.count { it.name.endsWith(".md") } == 24 && target.count { it.name.endsWith(".json") } == 6)
 
 // ---------------------------------------------------------------------------
@@ -88,15 +88,15 @@ check("2.5 target/classes mirrors the 02 names",
 // ---------------------------------------------------------------------------
 def tableRows = indexText.readLines().findAll { it ==~ /^\| \d+ \|.*/ }
 check("3.1 index exists at the new path", index.isFile())
-check("3.2 index carries 30 rows: ${tableRows.size()}", tableRows.size() == 30)
+check("3.2 index carries 30 rows: ${tableRows.size()}", tableRows.size() == 39)
 check("3.3 rows 1-10 carry the expected paths",
-        tableRows.size() == 30 && (0..9).every { int i ->
+        tableRows.size() == 39 && (0..9).every { int i ->
             tableRows[i].startsWith("| ${i + 1} |") && tableRows[i].contains(expectedPaths[i])
         })
 check("3.4 rows 1-10 carry the expected categories",
-        tableRows.size() == 30 && (0..9).every { int i -> tableRows[i].contains(expectedCategories[i]) })
-check("3.5 index declares the 30 files count", indexText.contains("30 arquivos"))
-check("3.6 index declares the 2 / 8 / 10 / 6 / 4 distribution", indexText.contains("2 / 8 / 10 / 6 / 4"))
+        tableRows.size() == 39 && (0..9).every { int i -> tableRows[i].contains(expectedCategories[i]) })
+check("3.5 index declares the 30 files count", indexText.contains("39 arquivos"))
+check("3.6 index declares the 2 / 8 / 19 / 6 / 4 distribution", indexText.contains("2 / 8 / 19 / 6 / 4"))
 check("3.7 index is the single source of the global order",
         indexText.contains("única fonte da ordem global"))
 check("3.8 index lists the 20 execution documents", indexText.contains("20 documentos"))

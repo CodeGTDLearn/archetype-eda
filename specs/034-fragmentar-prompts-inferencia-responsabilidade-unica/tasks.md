@@ -267,3 +267,11 @@ Phase 8 Polish
 ## Phase 9: Convergence
 
 - [ ] T045 Estender a atualização de contagem e caminho a todas as suítes de `src/test/archetype-post-generate/` que fixam 30 arquivos e os caminhos antigos de `03-regras-de-formacao-do-contrato/` (FR-013, partial)
+---
+
+## Phase 10: Convergence
+
+- [ ] T046 Reescrever as expectativas de contagem e caminho de `PathRenameContractTest`, `FileRenameContractTest`, `ProcedureEntryRenameContractTest`, `HardStopContractTest` e `ContractTemplateRenameContractTest` para 39 arquivos, 33 Markdown, 19 prompts em `03-regras-de-formacao-do-contrato/` e 29 documentos de execução (FR-013, partial; CRITICAL de build)
+- [ ] T047 Ajustar `ProcedureContractTest` em `src/test/archetype-post-generate/ProcedureContractTest.groovy` para 27 prompts e para os três formatos serializados em `11-serializar-tipos-em-flags.md`, `12-serializar-enums-em-flags.md` e `13-serializar-imports-em-flags.md` (FR-001, partial)
+- [ ] T048 Ajustar `ContractRuleRenameContractTest` em `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy` para não tratar as constantes `Entradas` e `Entrega` como flags do catálogo (FR-016, partial)
+- [ ] T049 Ajustar `ReadmeConsistencyTest` em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` para o novo desenho do procedimento e dos cenários A a D (FR-011, partial)

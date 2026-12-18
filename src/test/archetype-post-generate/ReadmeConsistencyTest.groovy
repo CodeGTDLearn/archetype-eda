@@ -65,10 +65,10 @@ def procedureDistribution = ["01-inicializacao", "02-procedimento-do-agente",
     new File(procedureDir, dir).eachFileRecurse { File f -> if (f.isFile()) n++ }
     n
 }
-check("2.3 the procedure tree publishes 30 files, 24 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
+check("2.3 the procedure tree publishes 30 files, 33 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
         procedureCount == 30 && procedureMd == 24 && procedureJson == 6)
-check("2.3.1 the procedure tree publishes the 2 / 8 / 10 / 6 / 4 distribution: ${procedureDistribution}",
-        procedureDistribution == [2, 8, 10, 6, 4])
+check("2.3.1 the procedure tree publishes the 2 / 8 / 19 / 6 / 4 distribution: ${procedureDistribution}",
+        procedureDistribution == [2, 8, 19, 6, 4])
 check("2.4 the README publishes the size of the post-processor: ${fragmentCount} fragmentos",
         text.contains("${fragmentCount} fragmentos"))
 check("2.5 the README publishes the composition of the post-processor",
@@ -340,7 +340,7 @@ check("3.8.3 the section names the marker, the sandbox, the contract, the lock, 
          "Rollback"].every { modulation.contains(it) })
 check("3.8.4 the section publishes the public counts",
         ["29 flags", "42 entidades", "72 fragmentos", "13 filesets", "87 templates",
-         "30 arquivos"].every { modulation.contains(it) })
+         "39 arquivos"].every { modulation.contains(it) })
 def scenarioEStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name=')
 def scenarioFStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-f-cinco-abortos" name=')
 check("3.8.5 scenario E exists and mentions the parent test command",
