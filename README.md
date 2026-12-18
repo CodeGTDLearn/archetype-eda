@@ -471,7 +471,7 @@
 ┌──────────────────────────────────────────────┐
 │ PRÉ-PROCESSAMENTO (INFERÊNCIA)               │
 │ pasta llm-maven-flags-inference/             │
-│ spec → Gates A–D → 42 documentos → contrato    │
+│ spec → Gates A–D → 43 documentos → contrato    │
 │ → flags → comando                            │
 └──────────────────────┬───────────────────────┘
                        ▼
@@ -527,10 +527,10 @@
 │    03-regras-de-formacao-do-contrato/ (19)       │
 │    04-templates-de-contrato/ (6)                 │
 │    05-referencias-normativas-do-procedimento/ (4)│
-│    52 arquivos: 46 Markdown + 6 JSON             │
-│    distribuição: 7 / 16 / 19 / 6 / 4             │
+│    54 arquivos: 48 Markdown + 6 JSON             │
+│    distribuição: 8 / 16 / 19 / 6 / 5             │
 │                                                  │
-│    42 documentos, nesta ordem:                   │
+│    43 documentos, nesta ordem:                   │
 │    1  01/01 validar a entrada                    │
 │    2  01/02 mapear os arquivos                   │
 │    3  01/03 resolver o use case                  │
@@ -762,7 +762,7 @@
 | Processamento | Maven Archetype Generate: metadata + resources. |
 | Pós-processamento | Groovy: modularização e manejo de pastas/arquivos. |
 | Verificação | Execução de testes para confirmação do módulo gerado. |
-| Cadeia de prompts | 5 subpastas e 42 documentos ordenados dentro de `llm-maven-flags-inference/`. |
+| Cadeia de prompts | 5 subpastas e 43 documentos ordenados dentro de `llm-maven-flags-inference/`. |
 | Inferência | Derivação do contrato, flags e proveniência. |
 | Comando | Montagem e execução do `mvn archetype:generate`. |
 | Geração | Metadata + resources + post-generate. |
@@ -874,7 +874,7 @@
     - 23 `snippets/`
   - 13 filesets
   - 87 templates
-  - 52 arquivos de procedimento.
+  - 54 arquivos de procedimento.
 
 - **Exemplo de 'Menção/Invocação no Agente'**:
   - [7) PROMPTS P/ TESTE DE HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪](#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios)
@@ -1082,7 +1082,8 @@ Erros comuns:
 >
 > 1. **use-case** (texto) — seção `4. USE-CASE` ou marcador `USE CASE`;
 > 2. **contrato JSON** (objeto não vazio) — seção `5. CONTRATO JSON` ou marcador `CONTRATO`;
-> 3. **pasta de destino** (caminho absoluto) — seção `6. PASTA DE DESTINO`.
+> 3. **opções do archetype** (opcional) — seção `6. OPÇÕES DO ARCHETYPE`;
+> 4. **pasta de destino** (caminho absoluto) — seção `7. PASTA DE DESTINO`.
 >
 > O procedimento Para e Reporta quando:
 >
@@ -1233,7 +1234,7 @@ Traz o schema e os exemplos de contrato. É a referência consultada para materi
 <a id="llm-maven-flags-inference-05-referencias-normativas-do-procedimento" name="llm-maven-flags-inference-05-referencias-normativas-do-procedimento"></a>
 ### 05-referencias-normativas-do-procedimento <a href="#indice">↑ topo</a>
 
-Reúne as quatro referências normativas consultadas pelos prompts: A1 fixa o vocabulário controlado das mensagens de parada; A2 cataloga as 18 paradas e suas mensagens completas; A3 declara os arquivos exigidos para a integridade do procedimento; A4 estabelece as políticas de fontes da verdade, proibições, determinismo e segurança. Os prompts citam essas referências em vez de repetir o conteúdo.
+Reúne as cinco referências normativas consultadas pelos prompts: A1 fixa o vocabulário controlado das mensagens de parada; A2 cataloga as 19 paradas e suas mensagens completas; A3 declara os arquivos exigidos para a integridade do procedimento; A4 estabelece as políticas de fontes da verdade, proibições, determinismo e segurança; A5 declara as arestas pai/filho das flags. Os prompts citam essas referências em vez de repetir o conteúdo.
 
 <a id="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli" name="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli"></a>
 ## Inferência de Contrato e Use-Case: do 'Prompt no Agente' ao 'Maven Archetype Generate' 🧠 <a href="#indice">↑ topo</a>
@@ -1262,10 +1263,11 @@ Reúne as quatro referências normativas consultadas pelos prompts: A1 fixa o vo
 | **Package base** | `br.com.petshopfeliz` — opcional; prefixo; o archetype concatena `entity_package_name` |
 | **Use case** | *"Cadastro de veterinários de um pet shop. API REST na porta 8080."* |
 | **Contrato JSON** | objeto JSON completo — corpo abaixo |
+| **Opções do archetype** | item 6 do spec: `[X]` marca o desvio do default; vazio aplica o catálogo |
 | **PASTA DE DESTINO** | `C:\Temp\eda-sandbox` — caminho absoluto, fora da árvore do archetype |
 
 > Não são entradas da SPEC: `groupId` (= package base), `artifactId` (= application name), `version` do
-> módulo, flags e defaults. O procedimento resolve.
+> módulo. Flags que o corpo do spec não determina entram pelo item 6; as demais o procedimento resolve.
 
 **Exemplo de Contrato JSON:**
 
@@ -1536,7 +1538,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 * **Regras estruturais:**
   * **Fonte da verdade = fragmentos** (A1, A2, A5); `target/classes/` é gerado a cada build.
-  * **Procedimento empacotado:** `llm-maven-flags-inference/` (52 arquivos - 46 Markdown e 6 JSON - em 5 categorias) vive no JAR; o agente lê dali.
+  * **Procedimento empacotado:** `llm-maven-flags-inference/` (54 arquivos - 48 Markdown e 6 JSON - em 5 categorias) vive no JAR; o agente lê dali.
   * **Catálogo lido do JAR:** `archetype-metadata.xml` + `archetype_metadata_required_properties/*.xml`; flag nova = 1 property + 1..N filesets + DOCTYPE; `defaultValue` nunca vazio; `validationRegex` na command line.
 
 <a id="instalacao" name="instalacao"></a>
@@ -2339,7 +2341,7 @@ if (keep_binding_properties == 'false') {
     Faca um sanity check completo do projeto archetype-v2-eda, na ordem:
     (1) Confirme os pre-requisitos: JDK 21 e Maven 3.9.x instalados. A fixture `java21` gera um projeto com `<java.version>21</java.version>`; com JDK 17 o `mvn clean verify` dela falha.
     (2) Rode `mvn -B clean install` — um unico comando que executa, nesta ordem, as suites unitarias Groovy (fase `test`), as fixtures de `src/test/resources/projects/` (incluindo os cenarios `scenario-a`..`scenario-d`) e o `verify.groovy` das que o possuem, e instala o JAR no repositorio local. O `clean` ja recria `target/classes/META-INF/maven/archetype-metadata.xml`.
-    (3) Rode `mvn -B test "-Deda.verify.installed.jar=true"` - valida o JAR INSTALADO: os 52 arquivos do procedimento, os Gates, os 18 codigos de parada e a regra de destino. O modo opt-in vive na fase `test`, entao as suites unitarias rodam de novo.
+    (3) Rode `mvn -B test "-Deda.verify.installed.jar=true"` - valida o JAR INSTALADO: os 54 arquivos do procedimento, os Gates, os 19 codigos de parada e a regra de destino. O modo opt-in vive na fase `test`, entao as suites unitarias rodam de novo.
     (4) Me entregue um sumario final tabelado, com TRES blocos:
     (4.1) UNITARIOS — todas as suites, todos os checks, quantas passaram e a lista de checks por suite;
     (4.2) INTEGRACAO — todas as fixtures, incluindo `scenario-a`..`scenario-d`, quantas passaram e qualquer `verify.groovy` que tenha falhado;
@@ -2362,10 +2364,11 @@ if (keep_binding_properties == 'false') {
 ### 7) PROMPT PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode) 🧪 <a href="#indice">↑ topo</a>
 
   * Estes prompts **simulam o spec** que o operador entrega:
-    * tipo de módulo, application name, package base, use case, contrato JSON e pasta de destino;
+    * tipo de módulo, application name, package base, use case, contrato JSON, opções do archetype e pasta de destino;
     * continuam **manuais** para homologar a inferência do **agente**, mas cada um tem **espelho automatizado** nas fixtures `scenario-a`..`scenario-d`, executadas pelo Sanity Check (§6).
   * São portáveis: o procedimento vem do JAR, não do repositório do EDA.
   * O destino é sempre a `PASTA DE DESTINO`; a identidade Maven (`groupId`, `artifactId`, `version`) continua fora do spec — o procedimento resolve.
+  * O item **6. OPÇÕES DO ARCHETYPE** é o canal das flags que o corpo do prompt não determina: `[X]` marca o desvio e vazio aplica o default do catálogo.
   * Servem para validar o **alinhamento da inferência**: 
     * se o agente derivar as flags erradas, 
     * o projeto gerado sai torto e você percebe antes de rodar `mvn archetype:generate`.
@@ -2412,21 +2415,55 @@ br.com.loja
   }
 }
 
-6. PASTA DE DESTINO:
+6. OPÇÕES DO ARCHETYPE (marque X só no que quiser tirar do padrão;
+   vazio aplica o default do catálogo):
+
+6.1 TESTABILIDADE
+[X] Manter a pasta src/test/java e os testes do projeto (Default: False)
+    └ [ ] Manter os testes de binding (Default: False)
+
+6.2 EXTERNALIZAÇÃO DE PROPERTIES
+[ ] Habilitar Externalização de Properties (Default: False)
+    ├ [ ] Binding default - simples (Default: False)
+    │   └ [ ] Validação jakarta (Default: False)
+    ├ [ ] Binding de lista (Default: False)
+    ├ [ ] Binding de mapa (Default: False)
+    ├ [ ] Somente imutável - record/final (Default: none - sem filtro)
+    └ [ ] Somente mutável - setters (Default: none - sem filtro)
+
+6.3 BUILD E FORMATO
+[ ] Usar Java 17 em vez de 21 (Default: 21)
+[ ] Usar .yml em vez de .properties (Default: 1 - .properties)
+[ ] Adicionar Lombok (Default: False)
+[ ] Mostrar log do pós-processador (Default: False)
+Dependências extras (groupId:artifactId:version[:scope], separadas por vírgula):
+  ______________________________________________ (Default: false - nenhuma)
+
+6.4 GIT
+[ ] Habilitar suporte a Git (Default: False)
+    URL do remoto: ______________________________ (Default: https://github.com/your-git-user/your-repo.git)
+    Branch: _____________________________________ (Default: master)
+
+6.5 METADADOS
+Porta da API: ______ (Default: 8080)
+Descrição do projeto: __________________________ (Default: "This is my Archetype")
+
+7. PASTA DE DESTINO:
 C:\Temp\eda-005-destino-b
 
-7. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
+8. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
 - O destino de geração vem da marcação PASTA DE DESTINO acima; não presuma destino.
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de
   atributos quebra o argumento).
 - Depois de gerar, rode "mvn clean compile" na pasta do projeto gerado.
 - Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente: "idea64 <pasta_do_projeto_gerado>".
-- A API gerada deve ter amplo suporte a testabilidade.
 - Caso necessario, use o sistema de 'input de questionamentos' default deste Agente.
 - O PACKAGE BASE e obrigatorio, e nao pode ser o proprio nome da Entidade
 ```
 
   * **O que esperar:**
+    * o exemplo marca `[X]` só em "Manter a pasta src/test/java"; as demais opções ficam no default do catálogo;
+    * a opção marcada resolve `enable_folder_src_test_java=true`, e o schema test entidade-contrato nasce com o contrato persistido;
     * os mesmos 4 atributos do Cenário A **mais** o objeto aninhado e o enum aninhado;
       * `application name=loja-virtual`;
       * `artifactId=loja-virtual`;

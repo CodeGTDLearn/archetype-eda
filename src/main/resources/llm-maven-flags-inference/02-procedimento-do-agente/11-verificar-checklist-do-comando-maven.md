@@ -18,6 +18,8 @@ Antes de executar, confira o `template_do_comando`:
 - [ ] package base não termina com o entity_package_name.
 - [ ] `entity_contract_file_path` usa barras normais.
 - [ ] `enable_custom_entity_attributes` está coerente com os atributos.
+- [ ] toda flag de `opcoes_de_flags` aparece com o valor final de `03/14`.
+- [ ] a flag ligada por fechamento tem fonte `SPEC_OPTION_DERIVED` na proveniência.
 - [ ] `outputDirectory` está presente, é absoluto e usa barras normais.
 
 ## 2. Regra de falha

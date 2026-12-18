@@ -7,7 +7,7 @@
  *
  * This suite proves:
  *
- *   A. the new root keeps the five subfolders and the 29 locked files, in the
+ *   A. the new root keeps the five subfolders and the 54 locked files, in the
  *      source tree and in target/classes;
  *   B. the map declares the five categories and the 29-file inventory;
  *   C. (opt-in) the installed JAR carries the 29 procedure files.
@@ -47,6 +47,7 @@ def procedureFiles = [
         "01-inicializacao/05-resolver-o-destino-da-entrada.md",
         "01-inicializacao/06-resolver-application-name.md",
         "01-inicializacao/07-resolver-pacote-base.md",
+        "01-inicializacao/08-resolver-as-opcoes-de-flags.md",
         "02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md",
         "02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md",
         "02-procedimento-do-agente/03-resolver-tipo-de-modulo.md",
@@ -91,7 +92,8 @@ def procedureFiles = [
         "05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md",
         "05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md",
         "05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md",
-        "05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md"
+        "05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md",
+        "05-referencias-normativas-do-procedimento/05-grafo-de-dependencias-das-flags.md"
 ]
 
 def canonical = "llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md"
@@ -99,7 +101,7 @@ def entryRelative = "01-inicializacao/01-validar-a-entrada.md"
 def mapRelative = "01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md"
 
 // ---------------------------------------------------------------------------
-// A. the new root keeps the five subfolders and the 29 locked files
+// A. the new root keeps the five subfolders and the 54 locked files
 // ---------------------------------------------------------------------------
 def sourceFiles = filesOf(procedure)
 def sourceDirs = procedure.isDirectory()
@@ -111,13 +113,13 @@ def distribution = categories.collect { String category ->
 
 check("1.1 the procedure root exists", procedure.isDirectory())
 check("1.2 the five subfolders keep their names: ${sourceDirs}", sourceDirs == categories.sort())
-check("1.3 the procedure root carries exactly 52 files: ${sourceFiles.size()}", sourceFiles.size() == 52)
-check("1.4 the 30 relative paths are the locked ones", sourceFiles == procedureFiles.sort())
+check("1.3 the procedure root carries exactly 54 files: ${sourceFiles.size()}", sourceFiles.size() == 54)
+check("1.4 the 54 relative paths are the locked ones", sourceFiles == procedureFiles.sort())
 check("1.5 the new entry exists in the source tree", new File(procedure, entryRelative).isFile())
-check("1.6 the distribution is 7 / 16 / 19 / 6 / 4: ${distribution}", distribution == [7, 16, 19, 6, 4])
+check("1.6 the distribution is 8 / 16 / 19 / 6 / 5: ${distribution}", distribution == [8, 16, 19, 6, 5])
 
 def packagedFiles = filesOf(packaged)
-check("1.7 target/classes carries the same 30 files: ${packagedFiles.size()}",
+check("1.7 target/classes carries the same 54 files: ${packagedFiles.size()}",
         packagedFiles == procedureFiles.sort())
 check("1.8 the new entry exists in target/classes", new File(packaged, entryRelative).isFile())
 check("1.9 the archetype-resources tree carries no procedure folder",
@@ -133,10 +135,10 @@ def mapText = map.isFile() ? map.getText("UTF-8") : ""
 check("2.1 the map exists at the new path", map.isFile())
 check("2.2 the map has one subsection per category",
         categories.every { mapText.contains("### ${it} ") })
-check("2.3 the map declares 52 files, 46 Markdown and 6 JSON",
-        mapText.contains("52 arquivos") && mapText.contains("46 Markdown") && mapText.contains("6 JSON"))
-check("2.4 the map declares the 7 / 16 / 19 / 6 / 4 distribution",
-        mapText.contains("7 / 16 / 19 / 6 / 4"))
+check("2.3 the map declares 54 files, 48 Markdown and 6 JSON",
+        mapText.contains("54 arquivos") && mapText.contains("48 Markdown") && mapText.contains("6 JSON"))
+check("2.4 the map declares the 8 / 16 / 19 / 6 / 5 distribution",
+        mapText.contains("8 / 16 / 19 / 6 / 5"))
 check("2.5 the map lists every procedure file",
         procedureFiles.every { mapText.contains(it) })
 check("2.6 the first prompt starts at the beginning",
@@ -156,8 +158,8 @@ if (System.getProperty("eda.verify.installed.jar") == "true") {
         def entry = zip.getEntry(canonical)
         def installedEntry = entry == null ? "" : zip.getInputStream(entry).getText("UTF-8")
         zip.close()
-        check("3.2 the installed artifact carries the 52 procedure files: ${installedFiles.size()}",
-                installedFiles.size() == 52)
+        check("3.2 the installed artifact carries the 54 procedure files: ${installedFiles.size()}",
+                installedFiles.size() == 54)
         check("3.3 the installed entry is the new procedure",
                 installedEntry.contains("Validar a entrada e autorizar"))
         check("3.4 the installed artifact carries the five categories",

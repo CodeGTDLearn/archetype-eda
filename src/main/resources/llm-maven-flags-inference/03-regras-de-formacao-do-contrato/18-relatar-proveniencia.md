@@ -21,7 +21,8 @@ Liste:
 
 1. todas as flags que entram na command line;
 2. todas as flags derivadas do contrato;
-3. todas as flags rejeitadas pela regex.
+3. todas as flags rejeitadas pela regex;
+4. todas as flags ligadas por fechamento transitivo.
 
 Não é necessário listar todas as 35 flags do catálogo. Flags que ficaram no default e não afetam a geração podem ficar de fora da tabela principal.
 
@@ -37,7 +38,7 @@ Não omita `contract_nested_type_definitions` quando o valor for `none`: registr
 |---|---|
 | `flag` | nome da flag |
 | `valor final` | valor que será usado |
-| `fonte` | `CONTRACT`, `CONTRACT_DERIVED`, `INFERENCE` ou `DEFAULT` |
+| `fonte` | `CONTRACT`, `CONTRACT_DERIVED`, `SPEC_OPTION`, `SPEC_OPTION_DERIVED`, `INFERENCE` ou `DEFAULT` |
 | `notas` | rejeição, derivação, aviso ou justificativa curta |
 
 ## 4. Fontes
@@ -46,6 +47,8 @@ Não omita `contract_nested_type_definitions` quando o valor for `none`: registr
 |---|---|
 | `CONTRACT` | valor literal do contrato |
 | `CONTRACT_DERIVED` | valor derivado do contrato pelo processo |
+| `SPEC_OPTION` | valor marcado ou preenchido no tópico de opções do spec |
+| `SPEC_OPTION_DERIVED` | valor ligado pelo fechamento transitivo de `A5` |
 | `INFERENCE` | valor inferido a partir do use-case |
 | `DEFAULT` | valor do catálogo |
 
@@ -56,6 +59,7 @@ Uma flag derivada que violou a regex e caiu no default aparece como `DEFAULT`, c
 Inclua nota quando:
 
 - o valor foi derivado;
+- a flag foi ligada por fechamento transitivo;
 - o valor foi rejeitado pela regex;
 - o valor foi inferido;
 - o valor explícito venceu uma derivação;
@@ -72,13 +76,13 @@ Notas devem ser curtas e factuais.
 Termine com a linha exata:
 
 ```text
-**Resumo**: <c> CONTRACT / <d> CONTRACT_DERIVED / <i> INFERENCE / <x> DEFAULT / <n> descartada(s)
+**Resumo**: <c> CONTRACT / <d> CONTRACT_DERIVED / <s> SPEC_OPTION / <sd> SPEC_OPTION_DERIVED / <i> INFERENCE / <x> DEFAULT / <n> descartada(s)
 ```
 
 Exemplo:
 
 ```text
-**Resumo**: 8 CONTRACT / 4 CONTRACT_DERIVED / 1 INFERENCE / 22 DEFAULT / 2 descartada(s)
+**Resumo**: 8 CONTRACT / 4 CONTRACT_DERIVED / 3 SPEC_OPTION / 2 SPEC_OPTION_DERIVED / 1 INFERENCE / 22 DEFAULT / 2 descartada(s)
 ```
 
 ## 7. O que não fazer

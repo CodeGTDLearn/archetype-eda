@@ -58,3 +58,18 @@ Nunca adivinhe.
 - Sem valor explícito nem contexto de pai → `DEFAULT` (`domain-root`).
 
 `entity_name` e `moduleType` são as flags elegíveis por allowlist de inferência.
+
+## 6. Opções do spec
+
+As opções do tópico do spec chegam em `opcoes_de_flags` de `01/08` e usam duas fontes:
+
+| Fonte | Significado |
+|---|---|
+| `SPEC_OPTION` | linha marcada ou campo preenchido no tópico |
+| `SPEC_OPTION_DERIVED` | flag ligada pelo fechamento transitivo de `A5` (`05/05`) |
+
+- O conjunto das opções é disjunto da allowlist de inferência: nenhuma flag do tópico recebe `INFERENCE`.
+- Para essas flags, a ordem efetiva é `CONTRACT` > `SPEC_OPTION` / `SPEC_OPTION_DERIVED` > `DEFAULT`.
+- Se o contrato expressar a chave, o valor do contrato vence e a opção é descartada em `03/19`.
+- O fechamento já foi aplicado em `01/08`; aqui não se reabre o grafo.
+- Sem contrato e sem opção, entra o default do catálogo com fonte `DEFAULT`.

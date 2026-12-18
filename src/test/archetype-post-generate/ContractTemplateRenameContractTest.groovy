@@ -49,13 +49,13 @@ def distribution = ["01-inicializacao", "02-procedimento-do-agente",
 // ---------------------------------------------------------------------------
 // 1. Structure and counts
 // ---------------------------------------------------------------------------
-check("1.1 source procedure carries 52 files: ${allSource.size()}", allSource.size() == 52)
-check("1.2 source carries 46 Markdown and 6 JSON",
-        allSource.count { it.name.endsWith(".md") } == 46 && allSource.count { it.name.endsWith(".json") } == 6)
+check("1.1 source procedure carries 54 files: ${allSource.size()}", allSource.size() == 54)
+check("1.2 source carries 48 Markdown and 6 JSON",
+        allSource.count { it.name.endsWith(".md") } == 48 && allSource.count { it.name.endsWith(".json") } == 6)
 check("1.3 the fifth subfolder is ${folderName}", folder.isDirectory())
-check("1.4 the distribution is 7 / 16 / 19 / 6 / 4: ${distribution}", distribution == [7, 16, 19, 6, 4])
+check("1.4 the distribution is 8 / 16 / 19 / 6 / 5: ${distribution}", distribution == [8, 16, 19, 6, 5])
 check("1.5 folder 04 carries 6 files: ${filesOf(folder).size()}", filesOf(folder).size() == 6)
-check("1.6 target/classes mirrors 52 files: ${allPackaged.size()}", allPackaged.size() == 52)
+check("1.6 target/classes mirrors 54 files: ${allPackaged.size()}", allPackaged.size() == 54)
 check("1.7 target/classes mirrors folder 04",
         filesOf(new File(packaged, folderName)).collect { it.name }.sort() == expected.sort())
 
@@ -73,13 +73,13 @@ check("2.3 the schema keeps its name", new File(folder, expected[0]).isFile())
 // ---------------------------------------------------------------------------
 def rows = indexText.readLines().findAll { it ==~ /^\| \d+ \|.*/ }
 def expectedPaths = expected.collect { "${folderName}/${it}" }
-check("3.1 index carries 52 rows: ${rows.size()}", rows.size() == 52)
-check("3.2 rows 43-48 carry the expected paths",
-        rows.size() == 52 && (0..5).every { int i ->
-            rows[42 + i].startsWith("| ${43 + i} |") && rows[42 + i].contains(expectedPaths[i])
+check("3.1 index carries 54 rows: ${rows.size()}", rows.size() == 54)
+check("3.2 rows 44-49 carry the expected paths",
+        rows.size() == 54 && (0..5).every { int i ->
+            rows[43 + i].startsWith("| ${44 + i} |") && rows[43 + i].contains(expectedPaths[i])
         })
-check("3.3 rows 43-48 carry the template-de-contrato category",
-        rows.size() == 52 && (0..5).every { int i -> rows[42 + i].contains("template de contrato") })
+check("3.3 rows 44-49 carry the template-de-contrato category",
+        rows.size() == 54 && (0..5).every { int i -> rows[43 + i].contains("template de contrato") })
 check("3.4 index is the single source of the global order",
         indexText.contains("única fonte da ordem global"))
 

@@ -8,6 +8,8 @@
 
 Antes de derivar, confirme que o JAR contém todos os arquivos listados no mapa do procedimento. O mapa é a única fonte do inventário e da ordem; este documento não repete os caminhos.
 
+Arquivo novo do procedimento entra no mapa e no teste de integridade do build. Este documento não mantém uma segunda lista: se o arquivo está no mapa, ele é exigido; se não está, o build acusa.
+
 O JAR também precisa conter, obrigatoriamente:
 
 - `META-INF/maven/archetype-metadata.xml`;

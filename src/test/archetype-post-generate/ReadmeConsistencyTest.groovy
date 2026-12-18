@@ -65,10 +65,10 @@ def procedureDistribution = ["01-inicializacao", "02-procedimento-do-agente",
     new File(procedureDir, dir).eachFileRecurse { File f -> if (f.isFile()) n++ }
     n
 }
-check("2.3 the procedure tree publishes 52 files, 46 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
-        procedureCount == 52 && procedureMd == 46 && procedureJson == 6)
-check("2.3.1 the procedure tree publishes the 7 / 16 / 19 / 6 / 4 distribution: ${procedureDistribution}",
-        procedureDistribution == [7, 16, 19, 6, 4])
+check("2.3 the procedure tree publishes 54 files, 48 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
+        procedureCount == 54 && procedureMd == 48 && procedureJson == 6)
+check("2.3.1 the procedure tree publishes the 8 / 16 / 19 / 6 / 5 distribution: ${procedureDistribution}",
+        procedureDistribution == [8, 16, 19, 6, 5])
 check("2.4 the README publishes the size of the post-processor: ${fragmentCount} fragmentos",
         text.contains("${fragmentCount} fragmentos"))
 check("2.5 the README publishes the composition of the post-processor",
@@ -156,10 +156,10 @@ check("3.4.1 the operator spec section documents PASTA DE DESTINO",
 check("3.4.2 the operator spec section names Gate D", specSection.contains("Gate D"))
 check("3.4.3 the operator spec section links to the detailed example and the single prompt carries the destination section",
         specSection.contains("#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios") &&
-                singlePrompt.contains("6. PASTA DE DESTINO:"))
+                singlePrompt.contains("7. PASTA DE DESTINO:"))
 
 // ---------------------------------------------------------------------------
-// 3.5 The operator spec is portable: preamble, six entries and no module
+// 3.5 The operator spec is portable: preamble, seven entries and no module
 //     identity. The canonical section is an index; the four §7 scenarios A-D
 //     are the templates, one exclusive slice per scenario anchor.
 // ---------------------------------------------------------------------------
@@ -199,7 +199,8 @@ def requiredEntries = [
         "3. PACKAGE BASE",
         "4. USE-CASE",
         "5. CONTRATO JSON",
-        "6. PASTA DE DESTINO"
+        "6. OPÇÕES DO ARCHETYPE",
+        "7. PASTA DE DESTINO"
 ]
 def missingEntries = []
 specSections.each { String name, String body ->
@@ -207,8 +208,25 @@ specSections.each { String name, String body ->
         if (!body.contains(entry)) missingEntries << "${name}:${entry}"
     }
 }
-check("3.5.4 every spec template carries the six canonical entries: ${missingEntries}",
+check("3.5.4 every spec template carries the seven canonical entries: ${missingEntries}",
         missingEntries.isEmpty())
+
+// ---------------------------------------------------------------------------
+// 3.5.7-3.5.9 The spec publishes the options section (item 6)
+// ---------------------------------------------------------------------------
+def optionsStart = singlePrompt.indexOf("6. OPÇÕES DO ARCHETYPE")
+def optionsEnd = singlePrompt.indexOf("7. PASTA DE DESTINO")
+def optionsSection = (optionsStart >= 0 && optionsEnd > optionsStart)
+        ? singlePrompt.substring(optionsStart, optionsEnd) : ""
+def optionLines = optionsSection.readLines().findAll {
+    it.contains("(Default: ") && (it.contains("[ ]") || it.contains("[X]") || it.contains("_"))
+}
+check("3.5.13 the spec carries the options section before the destination",
+        !optionsSection.isEmpty() && optionsStart < optionsEnd)
+check("3.5.14 the options section carries 18 flags in 19 lines: ${optionLines.size()}",
+        optionLines.size() == 19)
+check("3.5.15 every option line declares the default",
+        optionLines.every { it.contains("(Default: ") })
 
 check("3.5.5 the canonical template carries the package-base examples",
         specSection.contains("`-Dpackage=br.com.petshopfeliz`") &&
@@ -231,9 +249,9 @@ def whatEntersEnd = text.indexOf('<a id="inferencia-de-contrato-e-use-case-do-pr
 def whatEnters = (whatEntersStart >= 0 && whatEntersEnd > whatEntersStart)
         ? text.substring(whatEntersStart, whatEntersEnd) : ""
 def whatEntersLower = whatEnters.toLowerCase()
-def entryMarkers = ["tipo de módulo", "application name", "package base", "use case", "contrato json", "pasta de destino"]
+def entryMarkers = ["tipo de módulo", "application name", "package base", "use case", "contrato json", "opções do archetype", "pasta de destino"]
 def missingMarkers = entryMarkers.findAll { String marker -> !whatEntersLower.contains(marker) }
-check("3.5.8 the spec entry table lists the six entries: ${missingMarkers}",
+check("3.5.8 the spec entry table lists the seven entries: ${missingMarkers}",
         missingMarkers.isEmpty())
 
 check("3.5.9 the single prompt publishes the top-level enum",
@@ -333,7 +351,7 @@ check("3.8.3 the section names the marker, the sandbox, the contract, the lock, 
          "Rollback"].every { modulation.contains(it) })
 check("3.8.4 the section publishes the public counts",
         ["29 flags", "42 entidades", "72 fragmentos", "13 filesets", "87 templates",
-         "52 arquivos"].every { modulation.contains(it) })
+         "54 arquivos"].every { modulation.contains(it) })
 def scenarioEStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name=')
 def scenarioFStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-f-cinco-abortos" name=')
 check("3.8.5 scenario E exists and mentions the parent test command",

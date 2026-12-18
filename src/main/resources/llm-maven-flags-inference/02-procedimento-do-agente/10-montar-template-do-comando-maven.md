@@ -1,5 +1,5 @@
 **Sequência**: `03-regras-de-formacao-do-contrato/17-emitir-caminho-do-contrato.md` → `02-procedimento-do-agente/10-montar-template-do-comando-maven.md` → `02-procedimento-do-agente/11-verificar-checklist-do-comando-maven.md`
-**Entradas**: `flags_validadas`; `coordenadas_modulo`; `contrato_materializado`; `destino_validado`; `modulo_resolvido`
+**Entradas**: `flags_validadas`; `opcoes_de_flags`; `coordenadas_modulo`; `contrato_materializado`; `destino_validado`; `modulo_resolvido`
 **Entrega**: `template_do_comando`
 **Paradas**: Nenhuma
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
@@ -20,6 +20,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
   '-Dentity_name=<Entidade>' `
   '-Dentity_package_name=<pacote-da-entidade>' `
   '-DmoduleType=<domain-root|domain-child>' `
+  '-D<flag-opcional>=<valor-final>' `
   '-DoutputDirectory=<destino-absoluto>'
 ```
 
@@ -30,7 +31,11 @@ Cada valor tem um dono único:
 - `moduleType` vem de `02/03`;
 - `groupId` e `package` vêm de `02/07`;
 - `artifactId` e `version` vêm de `02/08`;
-- `outputDirectory` vem de `02/09`.
+- `outputDirectory` vem de `02/09`;
+- as flags opcionais vêm de `opcoes_de_flags` (`01/08`), já com o valor final de `03/14`.
+
+Cada flag de `opcoes_de_flags` entra como um `-D` próprio. Flag ausente do conjunto não é
+emitida: o default do catálogo se aplica sem `-D`.
 
 ## 2. Regras de PowerShell
 
