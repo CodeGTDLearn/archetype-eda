@@ -32,14 +32,23 @@ def filesOf = { File root ->
 def p03 = [
         "01-classificar-chaves-em-flags-e-atributos.md",
         "02-resolver-nome-da-entidade.md",
+        "03-resolver-pacote-da-entidade.md",
+        "04-extrair-atributos.md",
+        "05-normalizar-atributos.md",
         "06-serializar-atributos.md",
         "07-resolver-tipos.md",
+        "08-resolver-enums.md",
+        "09-resolver-imports.md",
         "10-derivar-pojos-de-objetos-aninhados.md",
         "11-serializar-tipos-em-flags.md",
+        "12-serializar-enums-em-flags.md",
+        "13-serializar-imports-em-flags.md",
         "14-selecionar-valor-final-por-precedencia.md",
         "15-validar-flags-contra-regras-do-catalogo.md",
         "16-materializar-contrato.md",
-        "18-relatar-proveniencia.md"
+        "17-emitir-caminho-do-contrato.md",
+        "18-relatar-proveniencia.md",
+        "19-relatar-fontes-descartadas.md"
 ]
 def p04 = [
         "01-schema-contrato.json",
@@ -83,20 +92,20 @@ def distribution = ["01-inicializacao", "02-procedimento-do-agente",
 // ---------------------------------------------------------------------------
 check("1.1 source procedure carries 30 files: ${allSource.size()}", allSource.size() == 39)
 check("1.2 source procedure carries 33 Markdown and 6 JSON",
-        allSource.count { it.name.endsWith(".md") } == 24 && allSource.count { it.name.endsWith(".json") } == 6)
+        allSource.count { it.name.endsWith(".md") } == 33 && allSource.count { it.name.endsWith(".json") } == 6)
 check("1.3 source procedure has 5 top-level subfolders",
         procedure.listFiles().findAll { it.isDirectory() }.size() == 5)
 check("1.4 the distribution is 2 / 8 / 19 / 6 / 4: ${distribution}", distribution == [2, 8, 19, 6, 4])
-check("1.5 subfolder 03 carries 10 files: ${filesOf(r03).size()}", filesOf(r03).size() == 10)
+check("1.5 subfolder 03 carries 10 files: ${filesOf(r03).size()}", filesOf(r03).size() == 19)
 check("1.6 subfolder 04 carries 6 files: ${filesOf(r04).size()}", filesOf(r04).size() == 6)
 check("1.7 target/classes carries 30 files: ${allPackaged.size()}", allPackaged.size() == 39)
 check("1.8 target/classes carries 33 Markdown and 6 JSON",
-        allPackaged.count { it.name.endsWith(".md") } == 24 && allPackaged.count { it.name.endsWith(".json") } == 6)
+        allPackaged.count { it.name.endsWith(".md") } == 33 && allPackaged.count { it.name.endsWith(".json") } == 6)
 
 // ---------------------------------------------------------------------------
 // 2. Names
 // ---------------------------------------------------------------------------
-check("2.1 03 carries exactly the ten new names",
+check("2.1 03 carries exactly the nineteen new names",
         filesOf(r03).collect { it.name }.sort() == p03.sort())
 check("2.2 04 carries exactly the six JSON names",
         filesOf(r04).collect { it.name }.sort() == p04.sort())

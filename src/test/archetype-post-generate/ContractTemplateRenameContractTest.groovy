@@ -51,7 +51,7 @@ def distribution = ["01-inicializacao", "02-procedimento-do-agente",
 // ---------------------------------------------------------------------------
 check("1.1 source procedure carries 30 files: ${allSource.size()}", allSource.size() == 39)
 check("1.2 source carries 33 Markdown and 6 JSON",
-        allSource.count { it.name.endsWith(".md") } == 24 && allSource.count { it.name.endsWith(".json") } == 6)
+        allSource.count { it.name.endsWith(".md") } == 33 && allSource.count { it.name.endsWith(".json") } == 6)
 check("1.3 the fifth subfolder is ${folderName}", folder.isDirectory())
 check("1.4 the distribution is 2 / 8 / 19 / 6 / 4: ${distribution}", distribution == [2, 8, 19, 6, 4])
 check("1.5 folder 04 carries 6 files: ${filesOf(folder).size()}", filesOf(folder).size() == 6)

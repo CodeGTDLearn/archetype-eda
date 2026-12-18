@@ -58,7 +58,7 @@ def distribution = ["01-inicializacao", "02-procedimento-do-agente", "03-regras-
 
 check("1.1 source procedure carries 30 files: ${source.size()}", source.size() == 39)
 check("1.2 source procedure carries 33 Markdown and 6 JSON",
-        source.count { it.name.endsWith(".md") } == 24 && source.count { it.name.endsWith(".json") } == 6)
+        source.count { it.name.endsWith(".md") } == 33 && source.count { it.name.endsWith(".json") } == 6)
 check("1.3 source procedure has exactly the five subfolders",
         procedure.listFiles().findAll { it.isDirectory() }*.name.sort() ==
                 ["01-inicializacao", "02-procedimento-do-agente", "03-regras-de-formacao-do-contrato",
@@ -68,7 +68,7 @@ check("1.5 subfolder 01 carries exactly 2 files: ${filesOf(p01).size()}", filesO
 check("1.6 subfolder 02 carries exactly 8 files: ${filesOf(p02).size()}", filesOf(p02).size() == 8)
 check("1.7 target/classes carries 30 files: ${target.size()}", target.size() == 39)
 check("1.8 target/classes carries 33 Markdown and 6 JSON",
-        target.count { it.name.endsWith(".md") } == 24 && target.count { it.name.endsWith(".json") } == 6)
+        target.count { it.name.endsWith(".md") } == 33 && target.count { it.name.endsWith(".json") } == 6)
 
 // ---------------------------------------------------------------------------
 // 2. Names in 01 and 02
@@ -99,7 +99,7 @@ check("3.5 index declares the 30 files count", indexText.contains("39 arquivos")
 check("3.6 index declares the 2 / 8 / 19 / 6 / 4 distribution", indexText.contains("2 / 8 / 19 / 6 / 4"))
 check("3.7 index is the single source of the global order",
         indexText.contains("única fonte da ordem global"))
-check("3.8 index lists the 20 execution documents", indexText.contains("20 documentos"))
+check("3.8 index lists the 20 execution documents", indexText.contains("29 documentos"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

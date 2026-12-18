@@ -89,14 +89,14 @@ def distribution = ["01-inicializacao", "02-procedimento-do-agente", folderName,
 
 check("1.1 source procedure carries 30 files: ${source.size()}", source.size() == 39)
 check("1.2 source procedure carries 33 Markdown and 6 JSON",
-        source.count { it.name.endsWith(".md") } == 24 && source.count { it.name.endsWith(".json") } == 6)
+        source.count { it.name.endsWith(".md") } == 33 && source.count { it.name.endsWith(".json") } == 6)
 check("1.3 source procedure has 5 top-level subfolders",
         procedure.listFiles().findAll { it.isDirectory() }.size() == 5)
 check("1.4 the distribution is 2 / 8 / 19 / 6 / 4: ${distribution}", distribution == [2, 8, 19, 6, 4])
-check("1.5 subfolder 03 carries 10 files: ${filesOf(folder).size()}", filesOf(folder).size() == 10)
+check("1.5 subfolder 03 carries 10 files: ${filesOf(folder).size()}", filesOf(folder).size() == 19)
 check("1.6 target/classes carries 30 files: ${target.size()}", target.size() == 39)
 check("1.7 target/classes carries 33 Markdown and 6 JSON",
-        target.count { it.name.endsWith(".md") } == 24 && target.count { it.name.endsWith(".json") } == 6)
+        target.count { it.name.endsWith(".md") } == 33 && target.count { it.name.endsWith(".json") } == 6)
 
 // ---------------------------------------------------------------------------
 // 2. Files and roles

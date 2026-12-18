@@ -161,12 +161,16 @@ def relPath = { File f ->
 // terms that look like a flag but are not one (metadata keywords, env vars,
 // pipeline state and source categories)
 def nonFlagTerms = ["CONTRACT_DERIVED", "DEPENDS_ON", "XDG_CACHE_HOME",
-                    "atributos_derivados", "chaves_classificadas", "comando_maven",
+                    "atributos_derivados", "atributos_extraidos", "atributos_normalizados",
+                    "caminho_do_contrato", "chaves_classificadas", "comando_maven",
                     "contrato_materializado", "contrato_validado", "coordenadas_modulo",
-                    "destino_validado", "entidade_resolvida", "flags_selecionadas",
-                    "flags_serializadas", "flags_validadas", "modelo_aninhado",
-                    "modulo_gerado", "modulo_resolvido", "modulo_verificado", "relatorio_final",
-                    "spec_validada", "tipos_resolvidos", "versao_do_archetype"]
+                    "destino_validado", "entidade_resolvida", "enum_definitions",
+                    "enums_resolvidos", "flags_selecionadas", "flags_serializadas",
+                    "flags_validadas", "fontes_descartadas", "imports_resolvidos",
+                    "modelo_aninhado", "modulo_gerado", "modulo_resolvido",
+                    "modulo_verificado", "nested_type_definitions", "nome_da_entidade",
+                    "pacote_da_entidade", "relatorio_final", "spec_validada",
+                    "tipos_resolvidos", "versao_do_archetype"]
 def unknownTerms = []
 mdFiles.each { File f ->
     (f.getText("UTF-8") =~ /`([^`]+)`/).each { m ->
@@ -286,8 +290,8 @@ def badHeaders = prompts.findAll { File f ->
     def lines = f.readLines()
     !(0..4).every { int i -> lines[i] != null && lines[i].startsWith(headerFields[i]) }
 }
-check("1.14 the procedure carries exactly 18 prompts: ${prompts.size()}", prompts.size() == 18)
-check("1.15 the 18 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
+check("1.14 the procedure carries exactly 27 prompts: ${prompts.size()}", prompts.size() == 27)
+check("1.15 the 27 prompts carry the five header fields: ${badHeaders*.name}", badHeaders.isEmpty())
 
 def templateHits = containing("maven-archetype-plugin:3.4.1:generate")
 check("1.16 the complete command line lives only in 02/05: ${templateHits}",
@@ -308,8 +312,11 @@ def formatHits = containing("## 1. `contract_nested_type_definitions`").findAll 
     texts[it].contains("## 2. `custom_entity_attribute_imports`") &&
             texts[it].contains("## 3. `contract_enum_definitions`")
 }
-check("1.20 the three serialized formats live only in 03/06: ${formatHits}",
-        formatHits == ["03-regras-de-formacao-do-contrato/11-serializar-tipos-em-flags.md"])
+check("1.20 the three serialized formats live in separate files and only 03/11, 03/12 and 03/13 carry them: ${formatHits}",
+        formatHits.isEmpty() &&
+                texts["03-regras-de-formacao-do-contrato/11-serializar-tipos-em-flags.md"].contains("## 1. `contract_nested_type_definitions`") &&
+                texts["03-regras-de-formacao-do-contrato/12-serializar-enums-em-flags.md"].contains("## 1. `contract_enum_definitions`") &&
+                texts["03-regras-de-formacao-do-contrato/13-serializar-imports-em-flags.md"].contains("## 1. `custom_entity_attribute_imports`"))
 
 def precedenceHits = containing("## 1. Precedência")
 check("1.21 the precedence lives only in 03/07: ${precedenceHits}",

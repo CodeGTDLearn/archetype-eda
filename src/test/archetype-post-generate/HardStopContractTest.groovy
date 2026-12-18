@@ -162,7 +162,7 @@ def files = []
 if (procedure.isDirectory()) procedure.eachFileRecurse { if (it.isFile()) files << it }
 check("4.5 the procedure carries 30 files: ${files.size()}", files.size() == 39)
 check("4.6 the procedure carries 33 Markdown and 6 JSON",
-        files.count { it.name.endsWith(".md") } == 24 && files.count { it.name.endsWith(".json") } == 6)
+        files.count { it.name.endsWith(".md") } == 33 && files.count { it.name.endsWith(".json") } == 6)
 
 def categories = [
         "01-inicializacao",

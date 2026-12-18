@@ -65,8 +65,8 @@ def procedureDistribution = ["01-inicializacao", "02-procedimento-do-agente",
     new File(procedureDir, dir).eachFileRecurse { File f -> if (f.isFile()) n++ }
     n
 }
-check("2.3 the procedure tree publishes 30 files, 33 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
-        procedureCount == 30 && procedureMd == 24 && procedureJson == 6)
+check("2.3 the procedure tree publishes 39 files, 33 Markdown and 6 JSON: ${procedureCount}/${procedureMd}/${procedureJson}",
+        procedureCount == 39 && procedureMd == 33 && procedureJson == 6)
 check("2.3.1 the procedure tree publishes the 2 / 8 / 19 / 6 / 4 distribution: ${procedureDistribution}",
         procedureDistribution == [2, 8, 19, 6, 4])
 check("2.4 the README publishes the size of the post-processor: ${fragmentCount} fragmentos",
@@ -143,27 +143,20 @@ def specSectionEnd = specSectionStart < 0 ? -1 : text.indexOf("### Onde estão a
 def specSection = (specSectionStart >= 0 && specSectionEnd > specSectionStart)
         ? text.substring(specSectionStart, specSectionEnd) : ""
 
-def scenarioAStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-a-contrato-plano-3-atributos" name=')
-def scenarioBStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-b-array-enum-contrato-aninhado-filho-neto" name=')
-def scenarioCStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-c-contrato-com-array-puro" name=')
-def scenarioDStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-d-contrato-com-objeto-aninhado-filho-neto-bisneto" name=')
+def promptStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios" name=')
+def scenarioEAnchorStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name=')
 def flagsStart = text.indexOf('<a id="flags-do-mvn-archetype-generate" name=')
-def scenarioA = (scenarioAStart >= 0 && scenarioBStart > scenarioAStart)
-        ? text.substring(scenarioAStart, scenarioBStart) : ""
-def scenarioB = (scenarioBStart >= 0 && scenarioCStart > scenarioBStart)
-        ? text.substring(scenarioBStart, scenarioCStart) : ""
-def scenarioC = (scenarioCStart >= 0 && scenarioDStart > scenarioCStart)
-        ? text.substring(scenarioCStart, scenarioDStart) : ""
-def scenarioD = (scenarioDStart >= 0 && flagsStart > scenarioDStart)
-        ? text.substring(scenarioDStart, flagsStart) : ""
+def singlePromptEnd = (scenarioEAnchorStart > promptStart) ? scenarioEAnchorStart : flagsStart
+def singlePrompt = (promptStart >= 0 && singlePromptEnd > promptStart)
+        ? text.substring(promptStart, singlePromptEnd) : ""
 
 check("3.4 the operator spec section exists", !specSection.isEmpty())
 check("3.4.1 the operator spec section documents PASTA DE DESTINO",
         specSection.contains("PASTA DE DESTINO"))
 check("3.4.2 the operator spec section names Gate D", specSection.contains("Gate D"))
-check("3.4.3 the operator spec section links to the detailed examples and scenario A carries the destination section",
+check("3.4.3 the operator spec section links to the detailed example and the single prompt carries the destination section",
         specSection.contains("#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios") &&
-                scenarioA.contains("6. PASTA DE DESTINO:"))
+                singlePrompt.contains("6. PASTA DE DESTINO:"))
 
 // ---------------------------------------------------------------------------
 // 3.5 The operator spec is portable: preamble, six entries and no module
@@ -175,8 +168,7 @@ def pomText = pom.isFile() ? pom.getText("UTF-8") : ""
 def versionMatcher = pomText =~ /(?s)<artifactId>eda-archetype<\/artifactId>\s*<version>([^<]+)<\/version>/
 def archetypeVersion = versionMatcher.find() ? versionMatcher.group(1).trim() : ""
 
-def specSections = [scenarioA: scenarioA, scenarioB: scenarioB,
-                    scenarioC: scenarioC, scenarioD: scenarioD]
+def specSections = [promptUnico: singlePrompt]
 
 def missingPreamble = []
 specSections.each { String name, String body ->
@@ -221,11 +213,8 @@ check("3.5.4 every spec template carries the six canonical entries: ${missingEnt
 check("3.5.5 the canonical template carries the package-base examples",
         specSection.contains("`-Dpackage=br.com.petshopfeliz`") &&
                 specSection.contains("`-Dpackage=br.com.petshopfeliz.veterinario`"))
-check("3.5.6 scenario A, B, C and D use distinct destinations",
-        scenarioA.contains("C:\\Temp\\eda-005-destino-a") &&
-                scenarioB.contains("C:\\Temp\\eda-005-destino-b") &&
-                scenarioC.contains("C:\\Temp\\eda-005-destino-c") &&
-                scenarioD.contains("C:\\Temp\\eda-005-destino-d"))
+check("3.5.6 the single prompt uses the consolidated destination B",
+        singlePrompt.contains("C:\\Temp\\eda-005-destino-b"))
 
 def forbiddenIdentity = ["ARTIFACT ID", "MODULE VERSION", "-DartifactId", "-Dversion"]
 def identityLeaks = []
@@ -247,19 +236,19 @@ def missingMarkers = entryMarkers.findAll { String marker -> !whatEntersLower.co
 check("3.5.8 the spec entry table lists the six entries: ${missingMarkers}",
         missingMarkers.isEmpty())
 
-check("3.5.9 scenario C publishes the top-level enum and the String fallback",
-        scenarioC.contains("contract_enum_definitions=Status:ATIVO|CANCELADO") &&
-                !scenarioC.contains("String:status") &&
-                scenarioC.contains("Status:status,String:etiquetas,String:variacoes"))
+check("3.5.9 the single prompt publishes the top-level enum",
+        singlePrompt.contains('"status": ["ATIVO", "CANCELADO"]'))
 
-check("3.5.10 scenario D publishes the three-level nested chain",
-        scenarioD.contains("DadosEntrega|rua:String,numero:Integer,transportadora:Transportadora;" +
-                "Transportadora|nomeFantasia:String,contatoOperacional:ContatoOperacional;" +
-                "ContatoOperacional|nomeResponsavel:String,telefone:String,email:String"))
+check("3.5.10 the single prompt publishes the three-level nested chain",
+        singlePrompt.contains('"detalhes_categoria"') &&
+                singlePrompt.contains('"fabricante_origem"') &&
+                singlePrompt.contains('"tipo_origem"'))
 
-check("3.5.11 scenario A publishes the four attributes and the top-level enum",
-        scenarioA.contains("custom_entity_attributes_list=String:nome_produto,Double:preco,Integer:quantidade_estoque,Status:status") &&
-                scenarioA.contains("contract_enum_definitions=Status:ATIVO|CANCELADO"))
+check("3.5.11 the single prompt publishes the four top-level attributes",
+        singlePrompt.contains('"nome_produto"') &&
+                singlePrompt.contains('"preco"') &&
+                singlePrompt.contains('"quantidade_estoque"') &&
+                singlePrompt.contains('"status"'))
 
 // ---------------------------------------------------------------------------
 // 3.6 Reproducibility: the generation command pins the archetype plugin

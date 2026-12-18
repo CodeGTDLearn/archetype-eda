@@ -85,9 +85,9 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **⚠️ CRITICAL**: nenhuma user story começa antes desta fase.
 
-- [ ] T004 Revisar e aceitar o critério de corte em `specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/contracts/fragmentation-contract.md`
-- [ ] T005 Revisar o formato obrigatório de prompt em `specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/contracts/prompt-file-contract.md`
-- [ ] T006 Confirmar em `specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/research.md` as divisões planejadas (R2) e a ordem real de uso (R4)
+- [X] T004 Revisar e aceitar o critério de corte em `specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/contracts/fragmentation-contract.md`
+- [X] T005 Revisar o formato obrigatório de prompt em `specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/contracts/prompt-file-contract.md`
+- [X] T006 Confirmar em `specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/research.md` as divisões planejadas (R2) e a ordem real de uso (R4)
 
 **Checkpoint**: critérios fechados; as fases de user story podem começar.
 
@@ -107,8 +107,8 @@ Os prompts abaixo são o fallback manual de uma fase.
 - [X] T012 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md` em proveniência e fontes descartadas
 - [X] T013 [US1] Renumerar os prompts de `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/` em `01..19` e atualizar o campo `Sequência` de cada um (depende de T007–T012)
 - [X] T014 [US1] Atualizar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` com os caminhos novos da subpasta de contrato (depende de T013)
-- [ ] T015 [US1] Atualizar contagem e caminhos da subpasta de contrato em `src/test/archetype-post-generate/` nas suítes `BuildArtifactsTest`, `PathRenameContractTest` e `HardStopContractTest` (depende de T014)
-- [ ] T016 [US1] Rodar `mvn -B clean test` e os cenários de referência de `src/test/resources/projects/`; comparar com T003 (depende de T015)
+- [X] T015 [US1] Atualizar contagem e caminhos da subpasta de contrato em `src/test/archetype-post-generate/` nas suítes `BuildArtifactsTest`, `PathRenameContractTest` e `HardStopContractTest` (depende de T014)
+- [X] T016 [US1] Rodar `mvn -B clean test` e os cenários de referência de `src/test/resources/projects/`; comparar com T003 (depende de T015)
 
 **Checkpoint**: subpasta de contrato com um assunto por prompt, mapa e suítes coerentes.
 
@@ -266,12 +266,12 @@ Phase 8 Polish
 
 ## Phase 9: Convergence
 
-- [ ] T045 Estender a atualização de contagem e caminho a todas as suítes de `src/test/archetype-post-generate/` que fixam 30 arquivos e os caminhos antigos de `03-regras-de-formacao-do-contrato/` (FR-013, partial)
+- [X] T045 Estender a atualização de contagem e caminho a todas as suítes de `src/test/archetype-post-generate/` que fixam 30 arquivos e os caminhos antigos de `03-regras-de-formacao-do-contrato/` (FR-013, partial)
 ---
 
 ## Phase 10: Convergence
 
-- [ ] T046 Reescrever as expectativas de contagem e caminho de `PathRenameContractTest`, `FileRenameContractTest`, `ProcedureEntryRenameContractTest`, `HardStopContractTest` e `ContractTemplateRenameContractTest` para 39 arquivos, 33 Markdown, 19 prompts em `03-regras-de-formacao-do-contrato/` e 29 documentos de execução (FR-013, partial; CRITICAL de build)
-- [ ] T047 Ajustar `ProcedureContractTest` em `src/test/archetype-post-generate/ProcedureContractTest.groovy` para 27 prompts e para os três formatos serializados em `11-serializar-tipos-em-flags.md`, `12-serializar-enums-em-flags.md` e `13-serializar-imports-em-flags.md` (FR-001, partial)
-- [ ] T048 Ajustar `ContractRuleRenameContractTest` em `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy` para não tratar as constantes `Entradas` e `Entrega` como flags do catálogo (FR-016, partial)
-- [ ] T049 Ajustar `ReadmeConsistencyTest` em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` para o novo desenho do procedimento e dos cenários A a D (FR-011, partial)
+- [X] T046 Reescrever as expectativas de contagem e caminho de `PathRenameContractTest`, `FileRenameContractTest`, `ProcedureEntryRenameContractTest`, `HardStopContractTest` e `ContractTemplateRenameContractTest` para 39 arquivos, 33 Markdown, 19 prompts em `03-regras-de-formacao-do-contrato/` e 29 documentos de execução (FR-013, partial; CRITICAL de build)
+- [X] T047 Ajustar `ProcedureContractTest` em `src/test/archetype-post-generate/ProcedureContractTest.groovy` para 27 prompts e para os três formatos serializados em `11-serializar-tipos-em-flags.md`, `12-serializar-enums-em-flags.md` e `13-serializar-imports-em-flags.md` (FR-001, partial)
+- [X] T048 Ajustar `ContractRuleRenameContractTest` em `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy` para não tratar as constantes `Entradas` e `Entrega` como flags do catálogo (FR-016, partial)
+- [X] T049 Ajustar `ReadmeConsistencyTest` em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` para o novo desenho do procedimento e dos cenários A a D (FR-011, partial)

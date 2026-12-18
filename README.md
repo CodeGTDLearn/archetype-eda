@@ -471,7 +471,7 @@
 ┌──────────────────────────────────────────────┐
 │ PRÉ-PROCESSAMENTO (INFERÊNCIA)               │
 │ pasta llm-maven-flags-inference/             │
-│ spec → Gates A–D → 20 documentos → contrato    │
+│ spec → Gates A–D → 29 documentos → contrato    │
 │ → flags → comando                            │
 └──────────────────────┬───────────────────────┘
                        ▼
@@ -527,10 +527,10 @@
 │    03-regras-de-formacao-do-contrato/ (10)       │
 │    04-templates-de-contrato/ (6)                 │
 │    05-referencias-normativas-do-procedimento/ (4)│
-│    30 arquivos: 24 Markdown + 6 JSON             │
-│    distribuição: 2 / 8 / 10 / 6 / 4              │
+│    39 arquivos: 33 Markdown + 6 JSON             │
+│    distribuição: 2 / 8 / 19 / 6 / 4              │
 │                                                  │
-│    20 documentos, nesta ordem:                   │
+│    29 documentos, nesta ordem:                   │
 │    1  01/00 validar a entrada                    │
 │    2  01/01 mapear os arquivos                   │
 │    3  02/01 definir o papel do agente            │
@@ -740,7 +740,7 @@
 | Processamento | Maven Archetype Generate: metadata + resources. |
 | Pós-processamento | Groovy: modularização e manejo de pastas/arquivos. |
 | Verificação | Execução de testes para confirmação do módulo gerado. |
-| Cadeia de prompts | 5 subpastas e 20 documentos ordenados dentro de `llm-maven-flags-inference/`. |
+| Cadeia de prompts | 5 subpastas e 29 documentos ordenados dentro de `llm-maven-flags-inference/`. |
 | Inferência | Derivação do contrato, flags e proveniência. |
 | Comando | Montagem e execução do `mvn archetype:generate`. |
 | Geração | Metadata + resources + post-generate. |
@@ -852,7 +852,7 @@
     - 23 `snippets/`
   - 13 filesets
   - 87 templates
-  - 30 arquivos de procedimento.
+  - 39 arquivos de procedimento.
 
 - **Exemplo de 'Menção/Invocação no Agente'**:
   - [7) PROMPTS P/ TESTE DE HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪](#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios)
@@ -1514,7 +1514,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 * **Regras estruturais:**
   * **Fonte da verdade = fragmentos** (A1, A2, A5); `target/classes/` é gerado a cada build.
-  * **Procedimento empacotado:** `llm-maven-flags-inference/` (30 arquivos - 24 Markdown e 6 JSON - em 5 categorias) vive no JAR; o agente lê dali.
+  * **Procedimento empacotado:** `llm-maven-flags-inference/` (39 arquivos - 33 Markdown e 6 JSON - em 5 categorias) vive no JAR; o agente lê dali.
   * **Catálogo lido do JAR:** `archetype-metadata.xml` + `archetype_metadata_required_properties/*.xml`; flag nova = 1 property + 1..N filesets + DOCTYPE; `defaultValue` nunca vazio; `validationRegex` na command line.
 
 <a id="instalacao" name="instalacao"></a>
@@ -2317,7 +2317,7 @@ if (keep_binding_properties == 'false') {
     Faca um sanity check completo do projeto archetype-v2-eda, na ordem:
     (1) Confirme os pre-requisitos: JDK 21 e Maven 3.9.x instalados. A fixture `java21` gera um projeto com `<java.version>21</java.version>`; com JDK 17 o `mvn clean verify` dela falha.
     (2) Rode `mvn -B clean install` — um unico comando que executa, nesta ordem, as suites unitarias Groovy (fase `test`), as fixtures de `src/test/resources/projects/` (incluindo os cenarios `scenario-a`..`scenario-d`) e o `verify.groovy` das que o possuem, e instala o JAR no repositorio local. O `clean` ja recria `target/classes/META-INF/maven/archetype-metadata.xml`.
-    (3) Rode `mvn -B test "-Deda.verify.installed.jar=true"` - valida o JAR INSTALADO: os 30 arquivos do procedimento, os Gates, os 18 codigos de parada e a regra de destino. O modo opt-in vive na fase `test`, entao as suites unitarias rodam de novo.
+    (3) Rode `mvn -B test "-Deda.verify.installed.jar=true"` - valida o JAR INSTALADO: os 39 arquivos do procedimento, os Gates, os 18 codigos de parada e a regra de destino. O modo opt-in vive na fase `test`, entao as suites unitarias rodam de novo.
     (4) Me entregue um sumario final tabelado, com TRES blocos:
     (4.1) UNITARIOS — todas as suites, todos os checks, quantas passaram e a lista de checks por suite;
     (4.2) INTEGRACAO — todas as fixtures, incluindo `scenario-a`..`scenario-d`, quantas passaram e qualquer `verify.groovy` que tenha falhado;
