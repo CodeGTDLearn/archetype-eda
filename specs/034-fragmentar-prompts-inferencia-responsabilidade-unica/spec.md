@@ -17,6 +17,16 @@
 - O valor: com um assunto por arquivo e o assunto no nome, o mantenedor localiza e corrige um assunto sem ler arquivos vizinhos, e o agente executa instruções curtas e previsíveis.
 - Fora desta entrega: a redistribuição dos arquivos em pastas por núcleo (subpasta exclusiva para application name e pacote base, subpasta exclusiva para o use case e subpasta exclusiva para o contrato) fica para a próxima spec.
 
+## Clarifications
+
+### Session 2026-12-18
+
+- Q: Quando um arquivo hoje trata de várias flags, a fragmentação deve criar um arquivo para cada flag individual ou manter juntas as flags de um mesmo assunto? → A: Um arquivo por assunto coeso; flags do mesmo tema permanecem juntas no mesmo arquivo.
+- Q: Os seis modelos de contrato em JSON entram na fragmentação ou ficam fora por serem exemplos de dados? → A: Ficam fora; são exemplos de dados e cada um já trata de uma única forma de contrato.
+- Q: Os arquivos devem ser renumerados para refletir a ordem real de uso, ou a numeração atual fica como está e só o mapa mostra a ordem? → A: Renumerar todos os prompts pela ordem real de uso.
+- Q: Nas referências normativas, o catálogo com 18 códigos e 18 mensagens de parada deve continuar em um único arquivo ou ser dividido item por item? → A: Uma referência por regra; o catálogo de paradas permanece inteiro em um único arquivo.
+- Q: Como provar que a inferência ficou igual ou melhor depois da fragmentação? → A: Reexecutar os cenários de geração já existentes e comparar o resultado antes e depois.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Fase 1 — Contrato fragmentado (Priority: P1)
@@ -152,6 +162,7 @@ Como mantenedor do archetype, quero o inventário, a ordem de uso e as verifica�
 - Fragmentação que produz arquivos muito pequenos, com uma única regra: aceitável, desde que o nome anuncie a regra e o mapa mantenha a ordem.
 - Assunto que hoje não tem arquivo próprio, mas aparece espalhado em vários arquivos: deve existir um único dono para o assunto, e os demais arquivos passam a apontar para ele.
 - Colisão de nome após fragmentação: o nome precisa continuar único e descritivo, mesmo quando dois assuntos têm nomes parecidos.
+- Catálogo ou lista com muitos itens (por exemplo, 18 códigos de parada): continua sendo um único assunto; dividir item por item não é fragmentação.
 - Aumento da contagem de arquivos: o inventário e as verificações que fixam a contagem precisam refletir o número novo, sem sobra nem falta.
 
 ## Requirements *(mandatory)*
@@ -167,15 +178,18 @@ Como mantenedor do archetype, quero o inventário, a ordem de uso e as verifica�
 - **FR-007**: A inferência MUST continuar determinística: a mesma spec produz o mesmo resultado antes e depois da fragmentação.
 - **FR-008**: O resultado da inferência MUST ser igual ou melhor do que o atual; nenhuma regressão de resultado é aceitável.
 - **FR-009**: O mapa MUST listar todos os arquivos do procedimento, cada um uma única vez.
-- **FR-010**: O inventário MUST registrar a contagem final de arquivos por subpasta.
+- **FR-010**: O inventário MUST registrar a contagem final de arquivos por subpasta, distinguindo os prompts fragmentados dos modelos de contrato não alterados.
 - **FR-011**: Toda referência cruzada entre arquivos MUST apontar para caminho existente após a fragmentação.
 - **FR-012**: As mensagens de parada MUST continuar apontando para o arquivo que contém a regra que gerou a parada.
 - **FR-013**: As verificações automatizadas que fixam contagem ou caminho MUST ser atualizadas no mesmo movimento da fragmentação.
 - **FR-014**: As cinco subpastas MUST permanecer; criar subpastas por núcleo é proibido nesta entrega.
 - **FR-015**: Um arquivo que apenas cita outro assunto MUST NOT ser considerado como tendo duas responsabilidades.
 - **FR-016**: Cada arquivo MUST declarar, de forma explícita, o que recebe e o que entrega, para que o encadeamento seja verificável.
-- **FR-017**: A fragmentação MUST cobrir todos os arquivos do procedimento, inclusive as referências normativas e os modelos de contrato.
+- **FR-017**: A fragmentação MUST cobrir todos os prompts do procedimento, inclusive as referências normativas; os modelos de contrato em JSON MUST ficar fora da fragmentação, por já tratarem de uma única forma de contrato.
 - **FR-018**: O agente MUST conseguir executar o procedimento do início ao fim sem instrução fora dos arquivos do procedimento.
+- **FR-019**: A unidade de fragmentação MUST ser o assunto coeso: flags do mesmo tema permanecem juntas no mesmo arquivo, e uma flag isolada MUST NOT gerar arquivo próprio.
+- **FR-020**: A numeração de cada prompt MUST ser recalculada para refletir a ordem real de uso; nenhum prompt mantém numeral que contradiga essa ordem.
+- **FR-021**: A prova de não regressão MUST usar os cenários de geração já existentes, comparando o resultado obtido antes e depois da fragmentação.
 
 ### Key Entities
 
@@ -193,7 +207,7 @@ Como mantenedor do archetype, quero o inventário, a ordem de uso e as verifica�
 - **SC-002**: 100% dos nomes de arquivo permitem a um mantenedor identificar o assunto sem abrir o arquivo, em um teste com pelo menos cinco assuntos escolhidos ao acaso.
 - **SC-003**: 100% dos arquivos aparecem no mapa, cada um uma única vez, na ordem real de uso.
 - **SC-004**: 0 referências cruzadas apontam para caminho inexistente ao final da entrega.
-- **SC-005**: A geração de um módulo com a mesma spec produz o mesmo resultado antes e depois da fragmentação, em 100% dos casos de teste existentes.
+- **SC-005**: A geração de um módulo com a mesma spec produz o mesmo resultado antes e depois da fragmentação, em 100% dos cenários de geração já existentes.
 - **SC-006**: O tempo de localização de um assunto cai de vários arquivos para um único arquivo em 100% dos assuntos citados na demanda.
 - **SC-007**: 100% das verificações automatizadas do projeto passam ao final da entrega.
 
@@ -202,7 +216,7 @@ Como mantenedor do archetype, quero o inventário, a ordem de uso e as verifica�
 - As cinco subpastas atuais permanecem; a redistribuição em pastas por núcleo será tratada em uma spec seguinte.
 - A contagem de arquivos pode crescer; o inventário e as verificações passam a refletir o número novo.
 - O resultado da inferência pode melhorar, mas não pode piorar.
-- O padrão de nome atual (numeral de dois dígitos, hífen e nome descritivo) é mantido, com a numeração ajustada à ordem real de uso.
+- O padrão de nome atual (numeral de dois dígitos, hífen e nome descritivo) é mantido, e todos os prompts são renumerados conforme a ordem real de uso.
 - A citação de outro assunto em um arquivo não configura segunda responsabilidade; o critério é o assunto que o arquivo decide.
 - O procedimento continua sendo lido integralmente pelo agente, arquivo por arquivo, sem atalhos.
 - Nenhum conteúdo normativo se perde: o texto de cada regra migra para o arquivo dono do assunto.
