@@ -187,6 +187,9 @@ Os prompts abaixo são o fallback manual de uma fase.
 - [ ] T039 [P] Revisar `README.md` e ajustar qualquer menção à contagem ou aos caminhos do procedimento
 - [ ] T040 [P] Revisar a consistência dos termos nos prompts de `src/main/resources/llm-maven-flags-inference/` (prompt, assunto, núcleo, mapa)
 - [ ] T041 Consolidar a contagem final e registrá-la em `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` (depende de T038)
+- [ ] T042 [P] Conferir que `src/main/resources/llm-maven-flags-inference/04-templates-de-contrato/` mantém os 6 JSON inalterados e que a pasta do procedimento continua com as cinco subpastas (FR-014, FR-017)
+- [ ] T043 Conferir que todo prompt novo em `src/main/resources/llm-maven-flags-inference/` traz `Entradas`, `Entrega`, `Paradas` e `Referências`, conforme `specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/contracts/prompt-file-contract.md` (FR-016)
+- [ ] T044 [P] Amostrar cinco assuntos em `src/main/resources/llm-maven-flags-inference/` e confirmar que o nome do arquivo basta para localizá-los (FR-004, SC-002, SC-006)
 
 ---
 
@@ -220,6 +223,7 @@ Phase 8 Polish
 - T026–T031 independentes; T032 depende delas; T033 de T032.
 - T034 depende de T033; T035 e T036 de T034; T037 de T035 e T036; T038 de T037.
 - T039 e T040 independentes; T041 depende de T038.
+- T042 e T044 independentes; T043 depende de T026–T029 e T023.
 
 ### Exemplos de paralelismo
 
@@ -227,7 +231,7 @@ Phase 8 Polish
 - Fase 3: T007 a T012 em paralelo; uma pessoa por arquivo de origem.
 - Fase 4: T017, T018 e T019 em paralelo, com um arquivo de origem cada.
 - Fase 6: T026, T027 e T028 em paralelo.
-- Polish: T039 e T040 em paralelo.
+- Polish: T039, T040, T042 e T044 em paralelo.
 
 ### Critério de teste independente por story
 

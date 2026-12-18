@@ -210,7 +210,7 @@ Como mantenedor do archetype, quero o inventário, a ordem de uso e as verifica�
 - **SC-003**: 100% dos arquivos aparecem no mapa, cada um uma única vez, na ordem real de uso.
 - **SC-004**: 0 referências cruzadas apontam para caminho inexistente ao final da entrega.
 - **SC-005**: A geração de um módulo com a mesma spec produz o mesmo resultado antes e depois da fragmentação, em 100% dos cenários de geração já existentes.
-- **SC-006**: O tempo de localização de um assunto cai de vários arquivos para um único arquivo em 100% dos assuntos citados na demanda.
+- **SC-006**: Em uma amostra de cinco assuntos, 100% deles são localizados abrindo um único arquivo, contra vários arquivos antes da mudança.
 - **SC-007**: 100% das verificações automatizadas do projeto passam ao final da entrega.
 
 ## Assumptions
