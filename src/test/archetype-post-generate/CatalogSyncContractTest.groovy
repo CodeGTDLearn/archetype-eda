@@ -6,7 +6,7 @@
  * 6 descriptive examples, the 29 properties / 13 filesets and the pinned
  * catalog values that T038 must not change.
  */
-def rules = new File("target/classes/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md")
+def rules = new File("target/classes/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md")
 def catalog = new File("target/classes/META-INF/maven/archetype-metadata.xml")
 def text = rules.isFile() ? rules.getText("UTF-8") : ""
 def catalogText = catalog.isFile() ? catalog.getText("UTF-8") : ""
@@ -163,7 +163,7 @@ def descriptiveExampleMismatch = descriptiveExamples.findAll { flag, value ->
 check("3.5 every descriptive example matches its catalog regex: ${descriptiveExampleMismatch}",
         descriptiveExampleMismatch.isEmpty())
 
-def regras06 = new File("target/classes/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md").getText("UTF-8")
+def regras06 = new File("target/classes/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md").getText("UTF-8")
 def prompt03 = new File("target/classes/llm-maven-flags-inference/02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md").getText("UTF-8")
 def pathRegex = catalogRegex("entity_contract_file_path") == null ? null : java.util.regex.Pattern.compile(catalogRegex("entity_contract_file_path"))
 

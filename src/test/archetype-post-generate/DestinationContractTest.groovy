@@ -34,8 +34,8 @@ def p03 = read("02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-n
 def p04 = read("02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md")
 def p05 = read("02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md")
 def p07 = read("02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md")
-def r01 = read("03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md")
-def r10 = read("03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md")
+def r01 = read("03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md")
+def r10 = read("03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md")
 
 // ---------------------------------------------------------------------------
 // A. the procedure tree keeps the locked count

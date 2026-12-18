@@ -147,7 +147,7 @@ mdFiles.each { File f ->
 check("4.1 every line with pare cites a registered code: ${badPare}", badPare.isEmpty())
 check("4.2 every PARADA DURA block cites a code: ${badParada}", badParada.isEmpty())
 
-def regras03 = new File(procedure, "03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md").getText("UTF-8")
+def regras03 = new File(procedure, "03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-atributos.md").getText("UTF-8")
 check("4.3 the invalid list stops with STOP-DER-02 and has no fallback",
         regras03.contains("pare com STOP-DER-02") && !regras03.contains("O desfecho é o de"))
 

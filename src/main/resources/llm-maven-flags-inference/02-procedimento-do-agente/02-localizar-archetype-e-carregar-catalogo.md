@@ -1,4 +1,4 @@
-**Sequência**: `02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md` → `02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md` → `03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md`
+**Sequência**: `02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md` → `02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md` → `03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md`
 **Entradas**: `spec_validada`; `versao_do_archetype`
 **Entrega**: `catalogo`; `versao_do_archetype`
 **Paradas**: `STOP-ENV-01`, `STOP-ENV-02`, `STOP-ENV-03`, `STOP-ENV-04`, `STOP-ENV-05`

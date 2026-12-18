@@ -30,16 +30,16 @@ def filesOf = { File root ->
 }
 
 def p03 = [
-        "01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md",
-        "02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md",
-        "03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md",
-        "04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md",
-        "05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md",
-        "06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md",
-        "07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md",
-        "08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md",
-        "09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md",
-        "10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md"
+        "01-classificar-chaves-em-flags-e-atributos.md",
+        "02-resolver-nome-e-pacote-da-entidade.md",
+        "03-extrair-normalizar-e-serializar-atributos.md",
+        "04-resolver-tipos-enums-e-imports.md",
+        "05-derivar-pojos-de-objetos-aninhados.md",
+        "06-serializar-tipos-enums-e-imports-em-flags.md",
+        "07-selecionar-valor-final-por-precedencia.md",
+        "08-validar-flags-contra-regras-do-catalogo.md",
+        "09-materializar-contrato-e-emitir-caminho.md",
+        "10-relatar-proveniencia-e-fontes-descartadas.md"
 ]
 def p04 = [
         "01-schema-contrato.json",

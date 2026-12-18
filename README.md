@@ -1115,16 +1115,16 @@ Erros comuns:
 
 | Arquivo | Papel |
 |---|---|
-| `01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md` | classificação das chaves em flags, metadados e atributos de negócio |
-| `02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md` | nome e pacote da entidade derivados do contrato e do spec |
-| `03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md` | extração, normalização e serialização dos atributos |
-| `04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md` | sistema de tipos, enums e imports |
-| `05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md` | modelo de objetos aninhados e definições de POJOs |
-| `06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md` | serialização dos tipos aninhados, enums e imports em flags |
-| `07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md` | valor final de cada flag pela precedência das fontes |
-| `08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md` | validação dos valores contra as regras do catálogo |
-| `09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` | materialização do contrato, caminho emitido e cópia para o módulo |
-| `10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md` | proveniência dos valores e fontes descartadas |
+| `01-classificar-chaves-em-flags-e-atributos.md` | classificação das chaves em flags, metadados e atributos de negócio |
+| `02-resolver-nome-e-pacote-da-entidade.md` | nome e pacote da entidade derivados do contrato e do spec |
+| `03-extrair-normalizar-e-serializar-atributos.md` | extração, normalização e serialização dos atributos |
+| `04-resolver-tipos-enums-e-imports.md` | sistema de tipos, enums e imports |
+| `05-derivar-pojos-de-objetos-aninhados.md` | modelo de objetos aninhados e definições de POJOs |
+| `06-serializar-tipos-enums-e-imports-em-flags.md` | serialização dos tipos aninhados, enums e imports em flags |
+| `07-selecionar-valor-final-por-precedencia.md` | valor final de cada flag pela precedência das fontes |
+| `08-validar-flags-contra-regras-do-catalogo.md` | validação dos valores contra as regras do catálogo |
+| `09-materializar-contrato-e-emitir-caminho.md` | materialização do contrato, caminho emitido e cópia para o módulo |
+| `10-relatar-proveniencia-e-fontes-descartadas.md` | proveniência dos valores e fontes descartadas |
 
 **Templates de contrato** (`llm-maven-flags-inference/04-templates-de-contrato/`):
 

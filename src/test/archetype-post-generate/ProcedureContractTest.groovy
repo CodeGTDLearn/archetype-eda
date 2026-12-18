@@ -205,7 +205,7 @@ check("1.5 every path the procedure points at exists in the JAR layout: ${broken
 def entityTemplate = new File(resources,
         "archetype-resources/src/main/java/__entity_package_name__/__entity_name__.java")
 def rulesFile = new File(procedure,
-        "03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md")
+        "03-regras-de-formacao-do-contrato/05-derivar-pojos-de-objetos-aninhados.md")
 def exampleFile = new File(contractTemplates, "03-contrato-objetos-aninhados.json")
 
 def templateUsesFqn = entityTemplate.getText("UTF-8").contains("\${nested_package_full}.\${attrib.type}")
@@ -252,7 +252,7 @@ check("1.10 every flag NOT cited by the procedure is an explicit allowlist entry
 // G. the destination of generation is native, not a catalog flag
 // ---------------------------------------------------------------------------
 def regras01 = new File(procedure,
-        "03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md")
+        "03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md")
         .getText("UTF-8")
 
 check("1.11 the destination property outputDirectory is NOT a catalog flag",
@@ -298,34 +298,34 @@ check("1.17 02/06 consumes comando_maven and does not reproduce the template",
 
 def classificationHits = containing("`entityName`, `entity`, `package`, `description`, `attributes`, `fields`")
 check("1.18 the classification lives only in 03/01: ${classificationHits}",
-        classificationHits == ["03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md"])
+        classificationHits == ["03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md"])
 
 def nestedHits = containing("### 1.2 Campos do POJO")
 check("1.19 the nested model lives only in 03/05: ${nestedHits}",
-        nestedHits == ["03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md"])
+        nestedHits == ["03-regras-de-formacao-do-contrato/05-derivar-pojos-de-objetos-aninhados.md"])
 
 def formatHits = containing("## 1. `contract_nested_type_definitions`").findAll {
     texts[it].contains("## 2. `custom_entity_attribute_imports`") &&
             texts[it].contains("## 3. `contract_enum_definitions`")
 }
 check("1.20 the three serialized formats live only in 03/06: ${formatHits}",
-        formatHits == ["03-regras-de-formacao-do-contrato/06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md"])
+        formatHits == ["03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md"])
 
 def precedenceHits = containing("## 1. Precedência")
 check("1.21 the precedence lives only in 03/07: ${precedenceHits}",
-        precedenceHits == ["03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md"])
+        precedenceHits == ["03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md"])
 
 def criticalHits = containing("### 1.1 Flags críticas")
 check("1.22 the critical table lives only in 03/08: ${criticalHits}",
-        criticalHits == ["03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md"])
+        criticalHits == ["03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md"])
 
 def materializeHits = containing("## 1. Forma canônica")
 check("1.23 the materialization lives only in 03/09: ${materializeHits}",
-        materializeHits == ["03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md"])
+        materializeHits == ["03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md"])
 
 def provenanceHits = containing("## 1. Quando mostrar")
 check("1.24 the provenance lives only in 03/10: ${provenanceHits}",
-        provenanceHits == ["03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md"])
+        provenanceHits == ["03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md"])
 
 // ---------------------------------------------------------------------------
 // I. the procedure keeps the 2 / 8 / 10 / 6 / 4 distribution

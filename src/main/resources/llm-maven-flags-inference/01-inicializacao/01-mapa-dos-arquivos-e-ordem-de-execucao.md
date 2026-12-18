@@ -28,16 +28,16 @@ Este mapa é o inventário único dos 30 arquivos e a única fonte da ordem glob
 
 | # | Caminho | Formato | Categoria |
 |---|---|---|---|
-| 11 | `03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md` | Markdown | prompt executável |
-| 12 | `03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md` | Markdown | prompt executável |
-| 13 | `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md` | Markdown | prompt executável |
-| 14 | `03-regras-de-formacao-do-contrato/04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md` | Markdown | prompt executável |
-| 15 | `03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md` | Markdown | prompt executável |
-| 16 | `03-regras-de-formacao-do-contrato/06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md` | Markdown | prompt executável |
-| 17 | `03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md` | Markdown | prompt executável |
-| 18 | `03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md` | Markdown | prompt executável |
-| 19 | `03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` | Markdown | prompt executável |
-| 20 | `03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md` | Markdown | prompt executável |
+| 11 | `03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md` | Markdown | prompt executável |
+| 12 | `03-regras-de-formacao-do-contrato/02-resolver-nome-e-pacote-da-entidade.md` | Markdown | prompt executável |
+| 13 | `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-atributos.md` | Markdown | prompt executável |
+| 14 | `03-regras-de-formacao-do-contrato/04-resolver-tipos-enums-e-imports.md` | Markdown | prompt executável |
+| 15 | `03-regras-de-formacao-do-contrato/05-derivar-pojos-de-objetos-aninhados.md` | Markdown | prompt executável |
+| 16 | `03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md` | Markdown | prompt executável |
+| 17 | `03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md` | Markdown | prompt executável |
+| 18 | `03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md` | Markdown | prompt executável |
+| 19 | `03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md` | Markdown | prompt executável |
+| 20 | `03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md` | Markdown | prompt executável |
 
 ### 04-templates-de-contrato (6 arquivos)
 
@@ -67,19 +67,19 @@ A sequência abaixo é a única ordem aceita. Cada item usa o caminho completo d
 2. `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md`
 3. `02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md`
 4. `02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md`
-5. `03-regras-de-formacao-do-contrato/01-classificar-as-chaves-do-contrato-em-flags-metadados-e-atributos-de-negocio.md`
-6. `03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md`
+5. `03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md`
+6. `03-regras-de-formacao-do-contrato/02-resolver-nome-e-pacote-da-entidade.md`
 7. `02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md`
 8. `02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md`
-9. `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`
-10. `03-regras-de-formacao-do-contrato/04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md`
-11. `03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md`
-12. `03-regras-de-formacao-do-contrato/06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md`
-13. `03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md`
-14. `03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md`
-15. `03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md`
+9. `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-atributos.md`
+10. `03-regras-de-formacao-do-contrato/04-resolver-tipos-enums-e-imports.md`
+11. `03-regras-de-formacao-do-contrato/05-derivar-pojos-de-objetos-aninhados.md`
+12. `03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md`
+13. `03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md`
+14. `03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md`
+15. `03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md`
 16. `02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md`
-17. `03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md`
+17. `03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md`
 18. `02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md`
 19. `02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md`
 20. `02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md`

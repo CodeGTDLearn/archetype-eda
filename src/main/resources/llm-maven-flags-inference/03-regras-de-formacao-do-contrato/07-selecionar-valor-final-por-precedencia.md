@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md` → `03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md` → `03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md` → `03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md` → `03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md`
 **Entradas**: `flags_serializadas`; `chaves_classificadas`; `entidade_resolvida`
 **Entrega**: `flags_selecionadas`
 **Paradas**: `STOP-DER-03`
