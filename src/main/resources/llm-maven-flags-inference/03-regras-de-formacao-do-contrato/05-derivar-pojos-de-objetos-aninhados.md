@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/04-resolver-o-sistema-de-tipos-dos-atributos-enums-e-imports.md` → `03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md` → `03-regras-de-formacao-do-contrato/06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/04-resolver-tipos-enums-e-imports.md` → `03-regras-de-formacao-do-contrato/05-derivar-pojos-de-objetos-aninhados.md` → `03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md`
 **Entradas**: `tipos_resolvidos`; `atributos_derivados`
 **Entrega**: `modelo_aninhado`
 **Paradas**: Nenhuma

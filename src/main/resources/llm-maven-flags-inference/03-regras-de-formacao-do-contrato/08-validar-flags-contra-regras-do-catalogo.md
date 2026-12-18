@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md` → `03-regras-de-formacao-do-contrato/08-validar-os-valores-selecionados-das-flags-contra-as-regras-do-catalogo.md` → `03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md` → `03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md` → `03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md`
 **Entradas**: `flags_selecionadas`; `catalogo`
 **Entrega**: `flags_validadas`
 **Paradas**: `STOP-DER-02`

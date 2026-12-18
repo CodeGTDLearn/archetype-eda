@@ -1,4 +1,4 @@
-**Sequência**: `02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md` → `03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md` → `02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md`
+**Sequência**: `02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md` → `03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md` → `02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md`
 **Entradas**: `flags_validadas`; `flags_selecionadas`; `contrato_materializado`
 **Entrega**: `proveniencia`
 **Paradas**: Nenhuma

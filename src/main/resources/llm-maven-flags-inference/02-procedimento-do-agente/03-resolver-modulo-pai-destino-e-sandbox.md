@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/02-resolver-o-nome-e-o-pacote-da-entidade-a-partir-do-contrato-e-do-spec.md` → `02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md` → `02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/02-resolver-nome-e-pacote-da-entidade.md` → `02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md` → `02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md`
 **Entradas**: `spec_validada`; `destino_validado`
 **Entrega**: `modulo_resolvido`
 **Paradas**: `STOP-IN-04`, `STOP-RULE-01`

@@ -1,4 +1,4 @@
-**Sequência**: `02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md` → `02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md` → `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-os-atributos-de-negocio-da-entidade.md`
+**Sequência**: `02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md` → `02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md` → `03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-atributos.md`
 **Entradas**: `spec_validada`; `destino_validado`; `modulo_resolvido`; `entidade_resolvida`; `catalogo`
 **Entrega**: `coordenadas_modulo`
 **Paradas**: `STOP-IN-04`, `STOP-IN-05`, `STOP-CONF-01`, `STOP-CONF-02`

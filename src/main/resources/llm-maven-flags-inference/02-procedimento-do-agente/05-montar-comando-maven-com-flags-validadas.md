@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` → `02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md` → `03-regras-de-formacao-do-contrato/10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md` → `02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md` → `03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md`
 **Entradas**: `flags_validadas`; `coordenadas_modulo`; `contrato_materializado`; `destino_validado`; `modulo_resolvido`
 **Entrega**: `comando_maven`
 **Paradas**: Nenhuma

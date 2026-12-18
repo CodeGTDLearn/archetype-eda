@@ -23,11 +23,11 @@
 | 09 | `09-materializar-o-contrato-emitir-seu-caminho-e-decidir-sua-copia-para-o-modulo.md` | 82 | `09-materializar-contrato-e-emitir-caminho.md` | 44 | 46% |
 | 10 | `10-relatar-a-proveniencia-dos-valores-selecionados-e-as-fontes-descartadas.md` | 77 | `10-relatar-proveniencia-e-fontes-descartadas.md` | 47 | 39% |
 
-- Atualizar as 115 ocorrências dos nomes, por par exato de caminho completo:
+- Atualizar as 114 ocorrências dos nomes, por par exato de caminho completo:
   - mapa `01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` — 20 linhas (inventário 31-40 e ordem global 70, 71, 74-80, 82).
   - `README.md` — 10 linhas da tabela (1118-1127).
   - prompts de `02` — 5 arquivos, 6 ocorrências no cabeçalho `**Sequência**`.
-  - prompts de `03` — 10 arquivos, 25 ocorrências no cabeçalho `**Sequência**`.
+  - prompts de `03` — 10 arquivos, 24 ocorrências no cabeçalho `**Sequência**`.
   - suítes de contrato — 8 arquivos, 54 ocorrências.
 - Realinhar as listas fixas de `ContractRuleRenameContractTest`, `FileRenameContractTest`, `PathRenameContractTest` e `BuildArtifactsTest`, e os caminhos lidos por `ProcedureContractTest`, `DestinationContractTest`, `HardStopContractTest` e `CatalogSyncContractTest`.
 - **BREAKING**: prompt, spec ou documento externo ao repositório que cite os caminhos antigos de `03` passa a apontar para arquivos inexistentes. Não haverá redirect nem cópia de compatibilidade.

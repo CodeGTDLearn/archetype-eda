@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/05-derivar-o-modelo-dos-objetos-aninhados-e-suas-definicoes-de-pojos.md` → `03-regras-de-formacao-do-contrato/06-serializar-as-definicoes-de-tipos-aninhados-enums-e-imports-em-flags.md` → `03-regras-de-formacao-do-contrato/07-selecionar-o-valor-final-de-cada-flag-pela-precedencia-das-fontes.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/05-derivar-pojos-de-objetos-aninhados.md` → `03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md` → `03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md`
 **Entradas**: `modelo_aninhado`; `tipos_resolvidos`
 **Entrega**: `flags_serializadas`
 **Paradas**: Nenhuma
