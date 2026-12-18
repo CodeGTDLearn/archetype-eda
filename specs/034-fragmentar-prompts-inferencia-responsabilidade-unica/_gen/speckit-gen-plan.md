@@ -7,7 +7,7 @@ STATUS DO ARTEFATO: CRIAÇÃO
 1. Contexto da feature
 Feature: Fragmentação dos Prompts de Inferência em Arquivos de Responsabilidade Única
 Spec: specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/spec.md
-Objetivo: fragmentar os prompts do procedimento de inferência para que cada arquivo trate de um único assunto, com o nome anunciando esse assunto e a numeração refletindo a ordem real de uso.
+Objetivo: fragmentar os prompts do procedimento de inferência para que cada prompt trate de um único assunto, com o nome anunciando o assunto e a numeração refletindo a ordem real de uso.
 
 2. Contexto técnico do projeto (detectado)
 - Linguagem/versão: Java 17 no build; JDK 21 no CI; Groovy 4.0.28 nos scripts; JUnit 4.13.2 nos testes. Fonte: `pom.xml`, `.github/workflows/ci.yml`, `.specify/memory/constitution.md`.
@@ -16,18 +16,18 @@ Objetivo: fragmentar os prompts do procedimento de inferência para que cada arq
 - Testes: suítes Groovy na fase `test` via `run-archetype-post-generate-tests.groovy`; fixtures de integração na fase `integration-test`; três suítes de contrato fixam contagem e caminhos do procedimento (`BuildArtifactsTest`, `PathRenameContractTest`, `HardStopContractTest`). Fonte: `pom.xml`, `README.md`, `specs/030-simplificar-filenames-em-llm-maven-flags/plan.md`.
 - Plataforma-alvo: Windows, Linux e macOS; CI em `windows-latest` com JDK 21. Fonte: `.github/workflows/ci.yml`.
 - Tipo de projeto: Maven Archetype (`packaging=maven-archetype`) que gera módulos de API Spring Boot. Fonte: `pom.xml`, `README.md`.
-- Metas de performance: sem meta específica de latência ou throughput; a fragmentação é uma reorganização de arquivos, com custo linear no número de arquivos afetados. Fonte: `spec.md`.
-- Restrições: manter as cinco subpastas; não criar subpastas por núcleo nesta entrega; preservar catálogo de flags, catálogo de paradas, vocabulário controlado, políticas, determinismo e proibições; não adicionar dependências; atualizar as verificações que fixam contagem e caminhos; os modelos de contrato em JSON ficam fora da fragmentação. Fonte: `spec.md`, `.specify/memory/constitution.md`.
+- Metas de performance: sem meta específica de latência ou throughput; a fragmentação é uma reorganização de prompts, com custo linear no número de arquivos afetados. Fonte: `spec.md`.
+- Restrições: manter as cinco subpastas; não criar subpastas por núcleo nesta entrega; um assunto por prompt, com as flags do mesmo tema juntas; renumerar todos os prompts pela ordem real de uso; preservar catálogo de flags, catálogo de paradas, vocabulário controlado, políticas, determinismo e proibições; não adicionar dependências; atualizar as verificações que fixam contagem e caminhos; provar não regressão pelos cenários de geração existentes; os modelos de contrato em JSON ficam fora da fragmentação. Fonte: `spec.md` (FR-001 a FR-021, SC-001 a SC-007), `.specify/memory/constitution.md`.
 - Escala/escopo: hoje são trinta arquivos em cinco subpastas, distribuídos em 2/8/10/6/4 (24 Markdown e 6 JSON); a fragmentação aumenta a quantidade de Markdown e mantém os 6 JSON; cinco fases. Fonte: `spec.md`, inventário de `src/main/resources/llm-maven-flags-inference/`, `specs/030-simplificar-filenames-em-llm-maven-flags/spec.md`.
-- Arquitetura e convenções: o procedimento é lido em sequência pelo agente; cada arquivo abre com a sequência, as entradas, a entrega, as paradas e as referências normativas; o mapa é a fonte única do inventário e da ordem; as referências normativas A1 a A4 fixam vocabulário, paradas, integridade e políticas. Fonte: `src/main/resources/llm-maven-flags-inference/`, `README.md`, `specs/030-simplificar-filenames-em-llm-maven-flags/spec.md`.
+- Arquitetura e convenções: o procedimento é lido em sequência pelo agente; cada prompt abre com a sequência, as entradas, a entrega, as paradas e as referências normativas; o mapa é a fonte única do inventário e da ordem; as referências normativas A1 a A4 fixam vocabulário, paradas, integridade e políticas. Fonte: `src/main/resources/llm-maven-flags-inference/`, `README.md`, `specs/030-simplificar-filenames-em-llm-maven-flags/spec.md`.
 - Paradigma: PROCEDURAL. Fonte: `src/main/groovy/ArchetypePostGenerateComposer.groovy`, `src/test/groovy/run-archetype-post-generate-tests.groovy`, `pom.xml`.
 
 3. Decisões e restrições adicionais
-Nenhuma informada.
+- Design de código: SoC — separação de responsabilidades.
 
 4. Lacunas
-- [NEEDS CLARIFICATION]: mapeamento definitivo de cada núcleo (use case, application name, pacote base) para os arquivos atuais; a spec cita exemplos, não uma tabela fechada.
-- [NEEDS CLARIFICATION]: contagem final de arquivos do procedimento após a fragmentação; depende das decisões de fragmentação de cada fase.
+- [NEEDS CLARIFICATION]: mapeamento definitivo de cada núcleo (use case, application name, pacote base) para os prompts atuais; a spec cita exemplos, não uma tabela fechada.
+- [NEEDS CLARIFICATION]: contagem final de prompts do procedimento após a fragmentação; depende das decisões de fragmentação de cada fase.
 
 5. Faseamento
 FASEAMENTO: DETECTADO (5 fases, via título)
@@ -71,14 +71,15 @@ Glossário
 |---|---|---|
 | Prompt | Texto de instrução que o agente lê e executa. | Seções 1 e 2 |
 | Procedimento empacotado | Conjunto de instruções guardado dentro do JAR e lido pelo agente. | Seção 2 |
-| Núcleo | Assunto central da inferência, como contrato ou tipo de módulo. | Seções 1 e 2 |
+| JAR | Arquivo compactado que reúne o artefato e seus recursos. | Seção 2 |
+| Núcleo | Assunto central da inferência, como contrato ou tipo de módulo. | Seções 1, 2 e 4 |
 | Mapa | Documento que lista os arquivos do procedimento e fixa a ordem de execução. | Seção 2 |
 | Archetype | Molde que gera um projeto a partir de um comando. | Seção 2 |
 | Fixture | Projeto de teste gerado para provar o molde. | Seção 2 |
 | Suíte de contrato | Verificação automática que fixa um caminho ou uma contagem esperada. | Seção 2 |
 | Determinismo | Propriedade em que a mesma entrada produz a mesma saída. | Seção 2 |
-| JAR | Arquivo compactado que reúne o artefato e seus recursos. | Seção 2 |
-| Assunto coeso | Tema único de um arquivo, com as flags do mesmo tema juntas. | Seções 3 e 5 |
+| Assunto coeso | Tema único de um arquivo, com as flags do mesmo tema juntas. | Seções 2 e 5 |
+| SoC | Separação de responsabilidades: cada parte cuida de um assunto só. | Seção 3 |
 | Fase | Fatia da feature que pode ser entregue sozinha. | Seção 5 |
 | User story | História de usuário que descreve a fase em linguagem de uso. | Seção 5 |
 
