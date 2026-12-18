@@ -8,6 +8,8 @@
 
 **Organization**: as tarefas são agrupadas por user story, para que cada fase seja implementável e testável sozinha.
 
+**Termos usados aqui**: **suíte** (script de verificação que falha o build quando uma regra é violada), **fixture** (projeto de teste gerado para provar o molde do archetype) e **build** (processo que compila, testa e empacota o projeto).
+
 ## Format: `[ID] [P?] [Story] Descrição com caminho`
 
 - **[P]**: pode rodar em paralelo (arquivos diferentes, sem dependência de tarefa incompleta).
@@ -15,6 +17,8 @@
 - Todo caminho é relativo à raiz do projeto.
 
 ## Mapa de fases
+
+O bloco abaixo é o **PHASE-MAP** (tabela que liga cada fase da feature à fase de tarefas do Spec Kit) e é o contrato deste arquivo.
 
 PHASE-MAP v1
 MODE: PHASED
@@ -238,3 +242,19 @@ Phase 8 Polish
 - **MVP**: Phase 3 (US1). Entrega a fragmentação do maior núcleo e prova o padrão de nome e de mapa com o menor risco.
 - **Entrega incremental**: US2, US3 e US4 acrescentam núcleos; US5 fecha o inventário.
 - **Parada por fase**: cada fase termina com build, suítes e comparação de cenário antes da próxima.
+
+## Glossário
+
+| Termo | Explicação simples | Onde aparece |
+|---|---|---|
+| Prompt | Texto de instrução que o agente lê e executa. | Cabeçalho e fases |
+| Fixture | Projeto de teste gerado para provar o molde do archetype. | Termos usados aqui |
+| Suíte | Script de verificação que falha o build quando uma regra é violada. | Termos usados aqui |
+| Build | Processo que compila, testa e empacota o projeto. | Termos usados aqui |
+| CI | Integração contínua: robô que roda build e testes a cada mudança. | Convenções |
+| Lint | Ferramenta que checa estilo e erros simples. | Convenções (não identificado) |
+| Fase | Fatia da feature que pode ser entregue sozinha. | Mapa de fases |
+| User story | História de usuário que descreve a fase em linguagem de uso. | Mapa de fases |
+| MVP | Menor fatia que já entrega valor de ponta a ponta. | Estratégia de implementação |
+| PHASE-MAP | Tabela que liga cada fase da feature à fase de tarefas do Spec Kit. | Mapa de fases |
+| Phase | Fase de tarefas do template do Spec Kit; não é fase do produto. | Mapa de fases |
