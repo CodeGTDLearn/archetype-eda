@@ -277,3 +277,14 @@ Phase 8 Polish
 - [X] T047 Ajustar `ProcedureContractTest` em `src/test/archetype-post-generate/ProcedureContractTest.groovy` para 27 prompts e para os três formatos serializados em `11-serializar-tipos-em-flags.md`, `12-serializar-enums-em-flags.md` e `13-serializar-imports-em-flags.md` (FR-001, partial)
 - [X] T048 Ajustar `ContractRuleRenameContractTest` em `src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy` para não tratar as constantes `Entradas` e `Entrega` como flags do catálogo (FR-016, partial)
 - [X] T049 Ajustar `ReadmeConsistencyTest` em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` para o novo desenho do procedimento e dos cenários A a D (FR-011, partial)
+
+---
+
+## Phase 11: Convergence
+
+- [ ] T050 Corrigir os sites de `STOP-DER-02`, `STOP-DER-03` e `STOP-DER-04` no catálogo A2 para `03/06`+`03/15`, `03/14` e `03/16`+`03/17`, respectivamente (FR-012, partial; HIGH)
+- [ ] T051 Registrar a saída de referência dos cenários A–D a partir do estado anterior à fragmentação e comparar com a geração atual, documentando as diferenças (FR-021, SC-005, partial; HIGH)
+- [ ] T052 Corrigir a opção 3 de `STOP-ENV-03` no A2 para 29 propriedades e 13 filesets, coerente com o catálogo (FR-012, contradicts; MEDIUM)
+- [ ] T053 Substituir a contagem fixa "19 arquivos" da opção 2 de `STOP-ENV-02` por instrução baseada no mapa (FR-012, partial; MEDIUM)
+- [ ] T054 Remover a contagem fixa "30 caminhos" do A3 e citar o mapa como única fonte do inventário (FR-010, partial; MEDIUM)
+- [ ] T055 Trocar, em `02/07` e `02/08`, a reimplementação da derivação de `entity_package_name` por citação a `03/03` (RC-06 do contrato de prompt, partial; MEDIUM)
