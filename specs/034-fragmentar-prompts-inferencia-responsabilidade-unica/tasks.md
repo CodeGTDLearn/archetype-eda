@@ -99,14 +99,14 @@ Os prompts abaixo são o fallback manual de uma fase.
 
 **Independent Test**: ler título e `Entrega` de cada prompt da subpasta e conferir um assunto por arquivo; rodar a geração com um contrato conhecido e comparar com a referência.
 
-- [ ] T007 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/02-resolver-nome-e-pacote-da-entidade.md` em dois prompts: nome da entidade e pacote da entidade
-- [ ] T008 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-atributos.md` em extrair, normalizar e serializar atributos
-- [ ] T009 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/04-resolver-tipos-enums-e-imports.md` em tipos, enums e imports
-- [ ] T010 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md` em tipos, enums e imports em flags
-- [ ] T011 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md` em materializar contrato e emitir caminho
-- [ ] T012 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md` em proveniência e fontes descartadas
-- [ ] T013 [US1] Renumerar os prompts de `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/` em `01..19` e atualizar o campo `Sequência` de cada um (depende de T007–T012)
-- [ ] T014 [US1] Atualizar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` com os caminhos novos da subpasta de contrato (depende de T013)
+- [X] T007 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/02-resolver-nome-e-pacote-da-entidade.md` em dois prompts: nome da entidade e pacote da entidade
+- [X] T008 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-atributos.md` em extrair, normalizar e serializar atributos
+- [X] T009 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/04-resolver-tipos-enums-e-imports.md` em tipos, enums e imports
+- [X] T010 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md` em tipos, enums e imports em flags
+- [X] T011 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md` em materializar contrato e emitir caminho
+- [X] T012 [P] [US1] Dividir `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md` em proveniência e fontes descartadas
+- [X] T013 [US1] Renumerar os prompts de `src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/` em `01..19` e atualizar o campo `Sequência` de cada um (depende de T007–T012)
+- [X] T014 [US1] Atualizar `src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md` com os caminhos novos da subpasta de contrato (depende de T013)
 - [ ] T015 [US1] Atualizar contagem e caminhos da subpasta de contrato em `src/test/archetype-post-generate/` nas suítes `BuildArtifactsTest`, `PathRenameContractTest` e `HardStopContractTest` (depende de T014)
 - [ ] T016 [US1] Rodar `mvn -B clean test` e os cenários de referência de `src/test/resources/projects/`; comparar com T003 (depende de T015)
 
@@ -262,3 +262,8 @@ Phase 8 Polish
 | MVP | Menor fatia que já entrega valor de ponta a ponta. | Estratégia de implementação |
 | PHASE-MAP | Tabela que liga cada fase da feature à fase de tarefas do Spec Kit. | Mapa de fases |
 | Phase | Fase de tarefas do template do Spec Kit; não é fase do produto. | Mapa de fases |
+---
+
+## Phase 9: Convergence
+
+- [ ] T045 Estender a atualização de contagem e caminho a todas as suítes de `src/test/archetype-post-generate/` que fixam 30 arquivos e os caminhos antigos de `03-regras-de-formacao-do-contrato/` (FR-013, partial)

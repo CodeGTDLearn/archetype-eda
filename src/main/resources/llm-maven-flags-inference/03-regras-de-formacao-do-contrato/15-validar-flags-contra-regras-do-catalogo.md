@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md` → `03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md` → `03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/14-selecionar-valor-final-por-precedencia.md` → `03-regras-de-formacao-do-contrato/15-validar-flags-contra-regras-do-catalogo.md` → `03-regras-de-formacao-do-contrato/16-materializar-contrato.md`
 **Entradas**: `flags_selecionadas`; `catalogo`
 **Entrega**: `flags_validadas`
 **Paradas**: `STOP-DER-02`
@@ -16,7 +16,7 @@ Toda flag precisa satisfazer a `validationRegex` do catálogo.
 - Valor inválido → usa o `defaultValue` do catálogo, com nota e aviso.
 - A nota registra a rejeição: `valor '...' rejeitado pela regex; default aplicado (FR-006)`.
 - O erro é barulhento; nunca há fallback silencioso.
-- Exceção: a lista de atributos derivada inválida não usa o default; pare com STOP-DER-02 (ver `03/03` §3).
+- Exceção: a lista de atributos derivada inválida não usa o default; pare com STOP-DER-02 (ver `03/06` §1).
 
 ### 1.1 Flags críticas
 

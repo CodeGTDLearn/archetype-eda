@@ -1,4 +1,4 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md` → `02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md` → `02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/19-relatar-fontes-descartadas.md` → `02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md` → `02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md`
 **Entradas**: `comando_maven`; `destino_validado`; `modulo_resolvido`
 **Entrega**: `modulo_gerado`
 **Paradas**: `STOP-EXEC-01`

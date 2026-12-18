@@ -1,10 +1,10 @@
-**Sequência**: `03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md` → `03-regras-de-formacao-do-contrato/02-resolver-nome-e-pacote-da-entidade.md` → `02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md`
+**Sequência**: `03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md` → `03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md` → `03-regras-de-formacao-do-contrato/03-resolver-pacote-da-entidade.md`
 **Entradas**: `chaves_classificadas`; `spec_validada`
-**Entrega**: `entidade_resolvida`
+**Entrega**: `nome_da_entidade`
 **Paradas**: `STOP-DER-01`
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
-# Resolver o nome e o pacote da entidade a partir do contrato e do spec
+# Resolver o nome da entidade a partir do contrato e do spec
 
 ## 1. Entradas
 
@@ -39,43 +39,11 @@ Regras:
 
 Se o contrato não trouxer o nome e o use-case for ambíguo, pare com STOP-DER-01 e pergunte.
 
-## 3. Pacote da entidade
+## 3. Propriedade obrigatória
 
-1. Se o contrato declarar `entity_package_name`, use o valor explícito.
-2. Caso contrário, derive de `entity_name` em minúsculas.
-3. O valor final deve satisfazer `^[a-z][a-z0-9_.]+$`.
-4. Nunca use `myentity` silenciosamente.
-
-Exemplos:
-
-| Entidade | `entity_package_name` |
-|---|---|
-| `Cliente` | `cliente` |
-| `PedidoItem` | `pedidoitem` |
-
-O package base já foi resolvido em `01/00` §2.1. Não derive novamente.
-
-O valor explícito de `entity_package_name` no contrato vence a derivação de `entity_name`.
-
-O pacote completo da entidade é:
-
-```text
-<package base resolvido>.<entity_package_name>
-```
-
-## 4. Propriedades obrigatórias
-
-### 4.1 `entity_name`
+### 3.1 `entity_name`
 
 - PascalCase.
 - Deve satisfazer a regex do catálogo.
 - Não use `MyEntity` silenciosamente.
 - Se o contrato não trouxer o nome e o use-case for ambíguo, pergunte.
-
-### 4.2 `entity_package_name`
-
-- Minúsculas.
-- Derivado de `entity_name`, salvo valor explícito no contrato.
-- Deve satisfazer a regex do catálogo.
-- Não use `myentity` silenciosamente.
-- Passe explicitamente, inclusive ao operar o archetype direto.
