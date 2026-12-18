@@ -6,7 +6,7 @@
 
 ## Summary
 
-Fragmentar os 24 prompts Markdown do procedimento empacotado em prompts de responsabilidade única, com o nome anunciando o assunto e a numeração seguindo a ordem real de uso. A abordagem é nominal e estrutural: cada prompt que hoje decide dois ou mais assuntos é dividido em prompts menores, o mapa é reescrito com o inventário e a ordem novos, e as três suítes de contrato que fixam contagem e caminhos são atualizadas no mesmo movimento. As cinco subpastas permanecem, os seis modelos de contrato em JSON ficam intactos e a geração continua determinística: a prova de não regressão são os cenários de geração já existentes. A estimativa de destino é 46 prompts (de 24) e 52 arquivos no procedimento (de 30); a contagem final é confirmada na Fase 5.
+Fragmentar os 24 prompts (textos de instrução que o agente lê e executa) do procedimento empacotado em prompts de responsabilidade única, com o nome anunciando o assunto e a numeração seguindo a ordem real de uso. A abordagem é nominal e estrutural: cada prompt que hoje decide dois ou mais assuntos é dividido em prompts menores, o mapa é reescrito com o inventário e a ordem novos, e as três suítes de contrato que fixam contagem e caminhos são atualizadas no mesmo movimento. As cinco subpastas permanecem, os seis modelos de contrato em JSON ficam intactos e a geração continua determinística: a prova de não regressão são os cenários de geração já existentes. A estimativa de destino é 46 prompts (de 24) e 52 arquivos no procedimento (de 30); a contagem final é confirmada na Fase 5.
 
 ## Technical Context
 
@@ -24,7 +24,7 @@ Fragmentar os 24 prompts Markdown do procedimento empacotado em prompts de respo
 
 **Performance Goals**: sem meta própria; a fragmentação é linear no número de prompts afetados.
 
-**Constraints**: manter as cinco subpastas; não criar subpastas por núcleo; um assunto por prompt, com as flags do mesmo tema juntas; renumerar todos os prompts pela ordem real de uso; preservar catálogo de flags, catálogo de paradas, vocabulário controlado, políticas, determinismo e proibições; não adicionar dependências; atualizar as verificações de contagem e caminho; provar não regressão pelos cenários de geração existentes; modelos de contrato em JSON fora da fragmentação.
+**Constraints**: manter as cinco subpastas; não criar subpastas por núcleo; aplicar SoC (separação de responsabilidades: cada parte cuida de um assunto só), com um assunto por prompt e as flags do mesmo tema juntas; renumerar todos os prompts pela ordem real de uso; preservar catálogo de flags, catálogo de paradas, vocabulário controlado, políticas, determinismo e proibições; não adicionar dependências; atualizar as verificações de contagem e caminho; provar não regressão pelos cenários de geração existentes; modelos de contrato em JSON fora da fragmentação.
 
 **Scale/Scope**: 30 arquivos hoje (24 Markdown e 6 JSON) em cinco subpastas, distribuição 2/8/10/6/4; destino estimado 46 prompts e 52 arquivos; cinco fases.
 
@@ -176,3 +176,22 @@ src/test/
 ## Complexity Tracking
 
 Nenhuma violação da constitution; nada a justificar.
+
+## Glossário
+
+| Termo | Explicação simples | Onde aparece |
+|---|---|---|
+| Prompt | Texto de instrução que o agente lê e executa. | Summary |
+| Procedimento empacotado | Conjunto de instruções guardado dentro do JAR e lido pelo agente. | Summary |
+| JAR | Arquivo compactado que reúne o artefato e seus recursos. | Validação |
+| Núcleo | Assunto central da inferência, como contrato ou tipo de módulo. | Plano técnico por fase |
+| Mapa | Documento que lista os arquivos do procedimento e fixa a ordem de execução. | Fase 5 |
+| Archetype | Molde que gera um projeto a partir de um comando. | Technical Context |
+| Fixture | Projeto de teste gerado para provar o molde. | Technical Context |
+| Suíte de contrato | Verificação automática que fixa um caminho ou uma contagem esperada. | Validação |
+| Determinismo | Propriedade em que a mesma entrada produz a mesma saída. | Summary |
+| Assunto coeso | Tema único de um prompt, com as flags do mesmo tema juntas. | Constraints |
+| SoC | Separação de responsabilidades: cada parte cuida de um assunto só. | Constraints |
+| Fase | Fatia da feature que pode ser entregue sozinha. | Faseamento |
+| User story | História de usuário que descreve a fase em linguagem de uso. | Faseamento |
+| MVP | Menor fatia que já entrega valor de ponta a ponta. | Plano técnico por fase |
