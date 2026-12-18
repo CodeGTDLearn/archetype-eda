@@ -290,3 +290,12 @@ Phase 8 Polish
 - [X] T053 Substituir a contagem fixa "19 arquivos" da opção 2 de `STOP-ENV-02` por instrução baseada no mapa (FR-012, partial; MEDIUM)
 - [X] T054 Remover a contagem fixa "30 caminhos" do A3 e citar o mapa como única fonte do inventário (FR-010, partial; MEDIUM)
 - [X] T055 Trocar, em `02/07` e `02/08`, a reimplementação da derivação de `entity_package_name` por citação a `03/03` (RC-06 do contrato de prompt, partial; MEDIUM)
+
+---
+
+## Phase 12: Convergence
+
+- [ ] T056 Declarar `STOP-IN-02` no campo `Paradas` de `03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md`, `15-validar-flags-contra-regras-do-catalogo.md` e `17-emitir-caminho-do-contrato.md`, que já o disparam no corpo (FR-016, RC-04, partial; MEDIUM)
+- [ ] T057 Acrescentar ao corpo de `02-procedimento-do-agente/08-emitir-coordenadas-do-application-name.md` a guarda de `STOP-IN-05` já declarada no `Paradas` (RC-04, partial; LOW)
+- [ ] T058 Ajustar `02-procedimento-do-agente/13-verificar-modulo-gerado.md`: remover `STOP-EXEC-01` do `Paradas` e trocar a reexecução do zero pela citação a `02/14` (RC-04, RC-06, partial; LOW)
+- [ ] T059 Trocar a cláusula de emissão de `01-inicializacao/05-resolver-o-destino-da-entrada.md` por citação a `02/09`, dono do formato de `outputDirectory` (RC-06, partial; LOW)
