@@ -10,6 +10,7 @@
 
 - `artifactId` = application name.
 - O `application_name` vem de `01-inicializacao/06-resolver-application-name.md`; não derive de novo.
+- Se o application name não estiver resolvido, pare com `STOP-IN-05` e recomece em `01/06`.
 - `artifactId` nunca usa o nome da entidade em kebab-case: `PedidoItem` não vira `pedido-item`.
 - O sufixo do pacote (`PedidoItem` → `pedidoitem`) é decidido em `03-regras-de-formacao-do-contrato/03-resolver-pacote-da-entidade.md`; não o repita aqui.
 - `version` = `1.0.0-SNAPSHOT`.

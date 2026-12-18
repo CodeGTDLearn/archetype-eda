@@ -1,7 +1,7 @@
 **Sequência**: `03-regras-de-formacao-do-contrato/16-materializar-contrato.md` → `03-regras-de-formacao-do-contrato/17-emitir-caminho-do-contrato.md` → `02-procedimento-do-agente/10-montar-template-do-comando-maven.md`
 **Entradas**: `contrato_materializado`; `destino_validado`
 **Entrega**: `caminho_do_contrato`
-**Paradas**: `STOP-DER-04`
+**Paradas**: `STOP-IN-02`, `STOP-DER-04`
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Emitir o caminho do contrato e decidir sua cópia para o módulo

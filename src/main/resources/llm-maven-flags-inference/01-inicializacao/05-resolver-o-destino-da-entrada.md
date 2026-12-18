@@ -20,7 +20,7 @@ Nenhum outro prompt decide o destino: quem precisa consome `destino_validado`.
 - Destino dentro da árvore do archetype é proibido de forma **absoluta**: não existe confirmação do operador que o autorize. Ao recusar, avise e pergunte onde fica o destino. Se o operador insistir que o destino é a própria pasta do archetype, finalize com `STOP-IN-04`. Se continuar sem informar um destino, faça o mesmo.
 - Nunca presuma destino. Não use o diretório de trabalho corrente, a raiz do archetype, `src/`, `target/` ou pasta do próprio archetype.
 - Uma sugestão de pasta temporária, fora da árvore do archetype, só pode ser aplicada após confirmação explícita do operador.
-- Normalize espaços, barra final e barras invertidas antes de comparar e de emitir: o valor sai com barras normais (`/`).
+- Normalize espaços, barra final e barras invertidas antes de comparar; o formato de emissão do caminho é decidido em `02-procedimento-do-agente/09-emitir-destino-da-geracao.md`.
 
 ## 3. Consumidores
 

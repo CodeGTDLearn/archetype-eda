@@ -295,7 +295,7 @@ Phase 8 Polish
 
 ## Phase 12: Convergence
 
-- [ ] T056 Declarar `STOP-IN-02` no campo `Paradas` de `03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md`, `15-validar-flags-contra-regras-do-catalogo.md` e `17-emitir-caminho-do-contrato.md`, que já o disparam no corpo (FR-016, RC-04, partial; MEDIUM)
-- [ ] T057 Acrescentar ao corpo de `02-procedimento-do-agente/08-emitir-coordenadas-do-application-name.md` a guarda de `STOP-IN-05` já declarada no `Paradas` (RC-04, partial; LOW)
-- [ ] T058 Ajustar `02-procedimento-do-agente/13-verificar-modulo-gerado.md`: remover `STOP-EXEC-01` do `Paradas` e trocar a reexecução do zero pela citação a `02/14` (RC-04, RC-06, partial; LOW)
-- [ ] T059 Trocar a cláusula de emissão de `01-inicializacao/05-resolver-o-destino-da-entrada.md` por citação a `02/09`, dono do formato de `outputDirectory` (RC-06, partial; LOW)
+- [X] T056 Declarar `STOP-IN-02` no campo `Paradas` de `03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md`, `15-validar-flags-contra-regras-do-catalogo.md` e `17-emitir-caminho-do-contrato.md`, que já o disparam no corpo (FR-016, RC-04, partial; MEDIUM)
+- [X] T057 Acrescentar ao corpo de `02-procedimento-do-agente/08-emitir-coordenadas-do-application-name.md` a guarda de `STOP-IN-05` já declarada no `Paradas` (RC-04, partial; LOW)
+- [X] T058 Ajustar `02-procedimento-do-agente/13-verificar-modulo-gerado.md`: remover `STOP-EXEC-01` do `Paradas` e trocar a reexecução do zero pela citação a `02/14` (RC-04, RC-06, partial; LOW)
+- [X] T059 Trocar a cláusula de emissão de `01-inicializacao/05-resolver-o-destino-da-entrada.md` por citação a `02/09`, dono do formato de `outputDirectory` (RC-06, partial; LOW)

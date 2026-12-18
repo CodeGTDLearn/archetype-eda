@@ -1,7 +1,7 @@
 **Sequência**: `03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md` → `03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md` → `03-regras-de-formacao-do-contrato/03-resolver-pacote-da-entidade.md`
 **Entradas**: `chaves_classificadas`; `spec_validada`
 **Entrega**: `nome_da_entidade`
-**Paradas**: `STOP-DER-01`
+**Paradas**: `STOP-IN-02`, `STOP-DER-01`
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Resolver o nome da entidade a partir do contrato e do spec

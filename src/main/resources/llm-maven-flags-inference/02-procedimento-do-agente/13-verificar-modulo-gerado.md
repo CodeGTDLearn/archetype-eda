@@ -1,7 +1,7 @@
 **Sequência**: `02-procedimento-do-agente/12-executar-geracao-do-modulo-com-maven.md` → `02-procedimento-do-agente/13-verificar-modulo-gerado.md` → `02-procedimento-do-agente/14-tratar-falha-do-modulo.md`
 **Entradas**: `modulo_gerado`; `contrato_materializado`; `coordenadas_modulo`; `modulo_resolvido`
 **Entrega**: `modulo_verificado`
-**Paradas**: `STOP-EXEC-01`
+**Paradas**: Nenhuma
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Verificar o módulo gerado
@@ -40,9 +40,7 @@ Se o nome da entidade estiver duplicado, por exemplo:
 package org.clinica.cliente.cliente;
 ```
 
-reexecute o archetype do zero com o `-Dpackage` corrigido.
-
-Nunca edite o arquivo.
+siga para `02-procedimento-do-agente/14-tratar-falha-do-modulo.md`; não edite o arquivo.
 
 ### 1.3 Validar o contrato copiado
 

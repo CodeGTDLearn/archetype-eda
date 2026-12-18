@@ -1,7 +1,7 @@
 **Sequência**: `03-regras-de-formacao-do-contrato/14-selecionar-valor-final-por-precedencia.md` → `03-regras-de-formacao-do-contrato/15-validar-flags-contra-regras-do-catalogo.md` → `03-regras-de-formacao-do-contrato/16-materializar-contrato.md`
 **Entradas**: `flags_selecionadas`; `catalogo`
 **Entrega**: `flags_validadas`
-**Paradas**: `STOP-DER-02`
+**Paradas**: `STOP-IN-02`, `STOP-DER-02`
 **Referências normativas**: `05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
 
 # Validar os valores selecionados das flags contra as regras do catálogo
