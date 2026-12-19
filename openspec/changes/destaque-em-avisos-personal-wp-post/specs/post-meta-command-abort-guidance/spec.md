@@ -22,7 +22,7 @@ O comando MUST abortar antes das manobras se faltar `<?php`, qualquer uma das fu
 - **THEN** o comando aborta na ETAPA 2 com `MANOBRA: 01, 02, 03 e 04` e motivo `declare( encontrado`
 
 ### Requirement: Busca estrutural de função, trecho e âncora
-O comando MUST delimitar o corpo da função por casamento de chaves a partir do `{`, ignorando chaves em strings, heredoc/nowdoc e comentários `//`, `#` e `/* */`. O trecho MUST ser procurado só dentro do corpo da função; a âncora MUST ser procurada no arquivo inteiro, linha a linha. Zero ocorrências e duas ou mais ocorrências de função, trecho ou âncora MUSTM abortar; número de linha nunca é referência.
+O comando MUST delimitar o corpo da função por casamento de chaves a partir do `{`, ignorando chaves em strings, heredoc/nowdoc e comentários `//`, `#` e `/* */`. O trecho MUST ser procurado só dentro do corpo da função; a âncora MUST ser procurada no arquivo inteiro, linha a linha. Zero ocorrências e duas ou mais ocorrências de função, trecho ou âncora MUST abortar; número de linha nunca é referência.
 
 #### Scenario: Chave em string ou comentário
 - **WHEN** o corpo da função contém `{` ou `}` dentro de string, heredoc/nowdoc ou comentário
@@ -63,7 +63,7 @@ Todo aborto MUST entregar exatamente o bloco fixo `ABORTO · <MOTIVO>` com os ca
 - **THEN** o campo `O QUE FAZER` traz a sugestão correspondente ao motivo e nenhum arquivo é entregue
 
 ### Requirement: Idempotência completa das manobras 02 a 04
-Antes de alterar, o comando MUST classificar as manobras 02–04 conforme a tabela de seis estados: aplica quando há exatamente um "antes", nenhum "depois" e nenhum marcador; ignora quando há exatamente um "depois" e nenhum "antes"; aborta como `Ambíguo` quando há "antes" e marcador, "antes" e "depois", ou duas ou mais ocorrências de "antes" ou "depois"; aborta como `Não encontrado` quando não há "antes" nem "depois". Nunca MUST duplicar linha ou marcador.
+Antes de alterar, o comando MUST classificar as manobras 02–04 conforme a tabela de seis estados: aplica quando há exatamente um "antes", nenhum "depois" e nenhum marcador; ignora quando há exatamente um "depois" e nenhum "antes"; aborta como `Ambíguo` quando há "antes" e marcador, "antes" e "depois", ou duas ou mais ocorrências de "antes" ou "depois"; aborta como `Não encontrado` quando não há "antes" nem "depois". O comando MUST nunca duplicar linha ou marcador.
 
 #### Scenario: Aplica a manobra
 - **WHEN** há exatamente uma linha "antes", nenhuma linha "depois" e nenhum marcador

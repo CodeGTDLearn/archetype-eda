@@ -37,7 +37,7 @@ Restrições do plano aprovado na exploração:
 - **Âncora sem indentação** → se o `post-meta.php` real indentar `add_filter`, o comando aborta com aviso claro; mitigação: o aborto orienta conferir o arquivo e o texto não finge sucesso.
 - **Arquivo alvo fora do repositório** → sem diff/rollback versionado por este repo; mitigação: conferir o arquivo inteiro após editar e manter o plano como referência de rollback manual.
 - **Texto-modelo longo dentro do comando** → risco de duplicar regras; mitigação: manter uma única definição de cada regra e só referenciar nas demais etapas.
-- **Deriva de redação entre A2 e A3** → mitigação: replaicar literalmente a mesma frase de âncora nos quatro pontos (ETAPA 2, ETAPA 3, MANOBRA 01 e ABORTOS).
+- **Deriva de redação entre ETAPA 2, ETAPA 3 e MANOBRA 01** → mitigação: replicar literalmente a mesma frase de âncora nos quatro pontos (ETAPA 2, ETAPA 3, MANOBRA 01 e ABORTOS).
 
 ## Migration Plan
 
