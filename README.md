@@ -1606,6 +1606,36 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
   * **Procedimento empacotado:** `llm-maven-flags-inference/` (54 arquivos - 48 Markdown e 6 JSON - em 13 categorias) vive no JAR; o agente lê dali.
   * **Catálogo lido do JAR:** `archetype-metadata.xml` + `archetype_metadata_required_properties/*.xml`; flag nova = 1 property + 1..N filesets + DOCTYPE; `defaultValue` nunca vazio; `validationRegex` na command line.
 
+<a id="montagem-dos-arquivos-de-archetype-auditoria-de-selos-e-etapas" name="montagem-dos-arquivos-de-archetype-auditoria-de-selos-e-etapas"></a>
+### 3) Auditoria de selos e etapas 🔍 <a href="#indice">↑ topo</a>
+
+* **SCRIPT DE BUILD** — [`ArchetypePromptAuditStamper.groovy`](src/main/groovy/ArchetypePromptAuditStamper.groovy)
+  * Executado pelo `groovy-maven-plugin` na fase `process-resources`.
+  * Copia os 54 arquivos de `llm-maven-flags-inference/` para `target/classes/llm-maven-flags-inference/`:
+    * os 48 arquivos Markdown recebem na última linha o selo `<!-- EDA-PROMPT-SEAL: <8 hex> -->`;
+    * os 6 arquivos JSON são copiados byte a byte, sem linha de selo.
+  * Os arquivos-fonte de `llm-maven-flags-inference/` não são alterados.
+  * Gera o manifesto em `target/classes/META-INF/archetype_prompt_audit/prompt-audit-manifest.tsv`, fora de `llm-maven-flags-inference/`, com 54 entradas `order`, `path`, `seal`, `policy` (`sempre`, `condicional` ou `sob-demanda`) e `condition`.
+* **INSTRUÇÃO DO SWITCH** — [`audit-instruction.md`](src/main/resources/META-INF/archetype_prompt_audit/audit-instruction.md)
+  * É injetada somente na cópia empacotada do prompt de entrada `01-entrada-e-mapa-do-procedimento/01-validar-a-entrada.md`, antes da linha de selo.
+  * O switch `relatorio_etapas` tem padrão desligado; desligado, o fluxo atual não muda.
+  * Valores que ligam: `true`, `on` ou `sim`.
+  * Trecho-modelo do prompt inicial (fornecido pelo operador; o prompt inicial é externo ao repositório):
+```text
+relatorio_etapas: false
+```
+  * Com o switch ligado, o agente exibe `SELO <seal>` em cada prompt lido, grava o registro do último ciclo em `~/.eda-archetype/prompt-audit/last-run.txt` (arquivo único, sobrescrito no início de cada ciclo, sem histórico), liga `-Dshow_archetype_post_generate_log=true` no comando Maven, executa o verificador e mostra a tabela única.
+  * Com o switch ligado, o registro guarda o comando Maven completo e o código de saída; a tabela exibida mascara os valores das flags (`-Dnome=***`).
+  * O fluxo funciona em OpenCode, Spec Kit ou outro harness usando apenas instrução e script, sem depender de log de ferramenta do harness.
+  * Limite da prova: prova que cada prompt foi aberto até o fim e percorrido; não prova que o modelo de linguagem pensou em cada regra.
+* **VERIFICADOR** — [`PromptAuditVerifier.java`](src/main/resources/META-INF/archetype_prompt_audit/PromptAuditVerifier.java)
+  * Arquivo Java único executado em modo source-file, sem biblioteca externa:
+```text
+java PromptAuditVerifier.java --manifest <manifesto> --record <registro>
+```
+  * Compara o registro com o manifesto, classifica os 54 itens (`lido`, `nao_aplicavel`, `faltando`, `fora_de_ordem`, `invalido`), imprime a tabela única e sai com código `0` para `bate`, `1` para `nao_bate` e `2` para uso ou manifesto inválido.
+  * Quando falta selo obrigatório, imprime `DECISAO_NECESSARIA: falta selo obrigatorio <path-ou-order>`; o agente mostra a falha e pergunta ao usuário se ele quer parar ou continuar, registrando a decisão em `decision|choice=<parar|continuar>|missing=...`.
+
 <a id="instalacao" name="instalacao"></a>
 ## Instalação do Archetype no M2 📦 <a href="#indice">↑ topo</a>
 
