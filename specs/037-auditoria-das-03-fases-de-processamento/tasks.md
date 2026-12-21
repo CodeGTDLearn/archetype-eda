@@ -446,3 +446,11 @@ Com mais de uma pessoa:
 | UTF-8 | Codificação de texto que representa acentos e caracteres especiais. | Convenções do projeto |
 | BOM | Marca opcional no início de um arquivo de texto. | Tarefa T012 |
 | Modelo de linguagem | Programa que interpreta texto e gera respostas. | Convenções do projeto e Tarefa T033 |
+
+## Phase 9: Convergence
+
+- [ ] T040 Emitir no relatório de `PromptAuditVerifier.java` a declaração do limite da prova antes da linha final de resumo e adicionar verificação em `PromptAuditVerifierTest.groovy` per SC-011/FR-020 (partial)
+- [ ] T041 Forçar saída UTF-8 no verificador `PromptAuditVerifier.java` e adicionar teste com texto acentuado no relatório em `PromptAuditVerifierTest.groovy` per plan: R5 (partial)
+- [ ] T042 Explicitar em `audit-instruction.md` que arquivo obrigatório ou acionado sem selo grava `status=sem_selo` com `seal=-` e adicionar verificação em `PromptAuditProcedureContractTest.groovy` per FR-014 (partial)
+- [ ] T043 Validar em `PromptAuditVerifier.java` os campos obrigatórios e a correspondência de `path`/`order` das linhas `prompt` do registro, sem aceitar linha inconsistente como `lido`/`BATE`, e cobrir com teste em `PromptAuditVerifierTest.groovy` per FR-011 (partial)
+- [ ] T044 Revisar e justificar ou remover a propriedade de teste `eda.promptAudit.testForceSeal` e os overrides de caminho do script de produção `ArchetypePromptAuditStamper.groovy`, isolando a costura de fixture em teste ou documentando-a per tasks T016 (unrequested)
