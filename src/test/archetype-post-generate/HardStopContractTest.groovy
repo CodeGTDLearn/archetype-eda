@@ -8,9 +8,9 @@
  * the site scan and the file counts.
  */
 def procedure = new File("target/classes/llm-maven-flags-inference")
-def entry = new File(procedure, "01-inicializacao/01-validar-a-entrada.md")
-def a1 = new File(procedure, "05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md")
-def a2 = new File(procedure, "05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md")
+def entry = new File(procedure, "01-entrada-e-mapa-do-procedimento/01-validar-a-entrada.md")
+def a1 = new File(procedure, "13-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md")
+def a2 = new File(procedure, "13-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md")
 def entryText = entry.isFile() ? entry.getText("UTF-8") : ""
 def a1Text = a1.isFile() ? a1.getText("UTF-8") : ""
 def a2Text = a2.isFile() ? a2.getText("UTF-8") : ""
@@ -147,7 +147,7 @@ mdFiles.each { File f ->
 check("4.1 every line with pare cites a registered code: ${badPare}", badPare.isEmpty())
 check("4.2 every PARADA DURA block cites a code: ${badParada}", badParada.isEmpty())
 
-def regras03 = new File(procedure, "03-regras-de-formacao-do-contrato/06-serializar-atributos.md").getText("UTF-8")
+def regras03 = new File(procedure, "07-atributos-e-tipos-do-contrato/03-serializar-atributos.md").getText("UTF-8")
 check("4.3 the invalid list stops with STOP-DER-02 and has no fallback",
         regras03.contains("pare com STOP-DER-02") && !regras03.contains("O desfecho é o de"))
 
@@ -164,19 +164,13 @@ check("4.5 the procedure carries 54 files: ${files.size()}", files.size() == 54)
 check("4.6 the procedure carries 48 Markdown and 6 JSON",
         files.count { it.name.endsWith(".md") } == 48 && files.count { it.name.endsWith(".json") } == 6)
 
-def categories = [
-        "01-inicializacao",
-        "02-procedimento-do-agente",
-        "03-regras-de-formacao-do-contrato",
-        "04-templates-de-contrato",
-        "05-referencias-normativas-do-procedimento"
-]
+def categories = ["01-entrada-e-mapa-do-procedimento", "02-resolucao-das-entradas-do-spec", "03-preparacao-do-agente", "04-classificacao-e-identidade-do-contrato", "05-gerenciamento-de-modulos", "06-coordenadas-e-destino-da-geracao", "07-atributos-e-tipos-do-contrato", "08-decisao-e-materializacao-do-contrato", "09-montagem-do-comando-maven", "10-relato-do-contrato", "11-execucao-e-relatorio-final", "12-templates-de-contrato", "13-referencias-normativas-do-procedimento"]
 def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("4.7 the distribution is 8 / 16 / 19 / 6 / 5: ${distribution}",
-        distribution == [8, 16, 19, 6, 5])
+check("4.7 the distribution is 2 / 6 / 2 / 3 / 4 / 3 / 10 / 4 / 2 / 2 / 5 / 6 / 5: ${distribution}",
+        distribution == [2, 6, 2, 3, 4, 3, 10, 4, 2, 2, 5, 6, 5])
 
 // ---------------------------------------------------------------------------
 // 5. Opt-in: the installed artifact carries the contract
@@ -187,9 +181,9 @@ if (System.getProperty("eda.verify.installed.jar") == "true") {
     check("5.1 the installed artifact exists", jar.isFile())
     if (jar.isFile()) {
         def zip = new java.util.zip.ZipFile(jar)
-        def entryZip = zip.getEntry("llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md")
-        def a1Zip = zip.getEntry("llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md")
-        def a2Zip = zip.getEntry("llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md")
+        def entryZip = zip.getEntry("llm-maven-flags-inference/01-entrada-e-mapa-do-procedimento/01-validar-a-entrada.md")
+        def a1Zip = zip.getEntry("llm-maven-flags-inference/13-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md")
+        def a2Zip = zip.getEntry("llm-maven-flags-inference/13-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md")
         def installedEntry = entryZip == null ? "" : zip.getInputStream(entryZip).getText("UTF-8")
         def installedA1 = a1Zip == null ? "" : zip.getInputStream(a1Zip).getText("UTF-8")
         def installedA2 = a2Zip == null ? "" : zip.getInputStream(a2Zip).getText("UTF-8")

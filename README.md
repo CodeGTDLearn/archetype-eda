@@ -73,11 +73,19 @@
   - <a href="#inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-as-tres-regras-que-mais-surpreendem">4) As três regras que mais surpreendem</a>
   - <a href="#inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-o-portao-final-e-o-resultado">5) A Validação final 🚪</a>
   - <a href="#llm-maven-flags-inference">6) Pasta  de Prompts de Inferência: llm-maven-flags-inference</a>
-    - <a href="#llm-maven-flags-inference-01-inicializacao">01-inicializacao</a>
-    - <a href="#llm-maven-flags-inference-02-procedimento-do-agente">02-procedimento-do-agente</a>
-    - <a href="#llm-maven-flags-inference-03-regras-de-formacao-do-contrato">03-regras-de-formacao-do-contrato</a>
-    - <a href="#llm-maven-flags-inference-04-templates-de-contrato">04-templates-de-contrato</a>
-    - <a href="#llm-maven-flags-inference-05-referencias-normativas-do-procedimento">05-referencias-normativas-do-procedimento</a>
+    - <a href="#llm-maven-flags-inference-01-entrada-e-mapa-do-procedimento">01-entrada-e-mapa-do-procedimento</a>
+    - <a href="#llm-maven-flags-inference-02-resolucao-das-entradas-do-spec">02-resolucao-das-entradas-do-spec</a>
+    - <a href="#llm-maven-flags-inference-03-preparacao-do-agente">03-preparacao-do-agente</a>
+    - <a href="#llm-maven-flags-inference-04-classificacao-e-identidade-do-contrato">04-classificacao-e-identidade-do-contrato</a>
+    - <a href="#llm-maven-flags-inference-05-gerenciamento-de-modulos">05-gerenciamento-de-modulos</a>
+    - <a href="#llm-maven-flags-inference-06-coordenadas-e-destino-da-geracao">06-coordenadas-e-destino-da-geracao</a>
+    - <a href="#llm-maven-flags-inference-07-atributos-e-tipos-do-contrato">07-atributos-e-tipos-do-contrato</a>
+    - <a href="#llm-maven-flags-inference-08-decisao-e-materializacao-do-contrato">08-decisao-e-materializacao-do-contrato</a>
+    - <a href="#llm-maven-flags-inference-09-montagem-do-comando-maven">09-montagem-do-comando-maven</a>
+    - <a href="#llm-maven-flags-inference-10-relato-do-contrato">10-relato-do-contrato</a>
+    - <a href="#llm-maven-flags-inference-11-execucao-e-relatorio-final">11-execucao-e-relatorio-final</a>
+    - <a href="#llm-maven-flags-inference-12-templates-de-contrato">12-templates-de-contrato</a>
+    - <a href="#llm-maven-flags-inference-13-referencias-normativas-do-procedimento">13-referencias-normativas-do-procedimento</a>
 
 
 - <a href="#montagem-dos-arquivos-de-archetype">Montagem do Artefato (Build) 🏗️</a>
@@ -518,62 +526,72 @@
 │    (use-case, contrato, ordem, destino)      │
 └──────────────────────┬───────────────────────┘
                        ▼
-┌──────────────────────────────────────────────────┐
-│ 2. CADEIA DE PROMPTS                             │
-│    pasta llm-maven-flags-inference/              │
-│                                                  │
-│    01-inicializacao/ (7)                         │
-│    02-procedimento-do-agente/ (16)               │
-│    03-regras-de-formacao-do-contrato/ (19)       │
-│    04-templates-de-contrato/ (6)                 │
-│    05-referencias-normativas-do-procedimento/ (4)│
-│    54 arquivos: 48 Markdown + 6 JSON             │
-│    distribuição: 8 / 16 / 19 / 6 / 5             │
-│                                                  │
-│    43 documentos, nesta ordem:                   │
-│    1  01/01 validar a entrada                    │
-│    2  01/02 mapear os arquivos                   │
-│    3  01/03 resolver o use case                  │
-│    4  01/04 validar o contrato                   │
-│    5  01/05 resolver o destino                   │
-│    6  01/06 resolver o application name          │
-│    7  01/07 resolver o pacote base               │
-│    8  02/01 definir o papel do agente            │
-│    9  02/02 localizar o archetype                │
-│    10 03/01 classificar as chaves                │
-│    11 03/02 resolver o nome da entidade          │
-│    12 03/03 resolver o pacote da entidade        │
-│    13 02/03 resolver o tipo de módulo            │
-│    14 02/04 resolver o módulo raiz               │
-│    15 02/05 resolver o pai e o domínio           │
-│    16 02/06 registrar o sandbox                  │
-│    17 02/07 emitir o pacote base                 │
-│    18 02/08 emitir o application name            │
-│    19 02/09 emitir o destino                     │
-│    20 03/04 extrair os atributos                 │
-│    21 03/05 normalizar os atributos              │
-│    22 03/06 serializar os atributos              │
-│    23 03/07 resolver os tipos                    │
-│    24 03/08 resolver os enums                    │
-│    25 03/09 resolver os imports                  │
-│    26 03/10 derivar o modelo aninhado            │
-│    27 03/11 serializar os tipos                  │
-│    28 03/12 serializar os enums                  │
-│    29 03/13 serializar os imports                │
-│    30 03/14 selecionar os valores                │
-│    31 03/15 validar contra o catálogo            │
-│    32 03/16 materializar o contrato              │
-│    33 03/17 emitir o caminho                     │
-│    34 02/10 montar o template do comando         │
-│    35 02/11 verificar o checklist                │
-│    36 03/18 relatar a proveniência               │
-│    37 03/19 relatar as fontes                    │
-│    38 02/12 executar a geração                   │
-│    39 02/13 verificar o módulo                   │
-│    40 02/14 tratar a falha                       │
-│    41 02/15 classificar os entregáveis           │
-│    42 02/16 emitir o relatório                   │
-└──────────────────────┬───────────────────────────┘
+┌────────────────────────────────────────────────────────────────┐
+│ 2. CADEIA DE PROMPTS                                           │
+│ pasta llm-maven-flags-inference/                               │
+│                                                                │
+│ 01-entrada-e-mapa-do-procedimento/ (2)                         │
+│ 02-resolucao-das-entradas-do-spec/ (6)                         │
+│ 03-preparacao-do-agente/ (2)                                   │
+│ 04-classificacao-e-identidade-do-contrato/ (3)                 │
+│ 05-gerenciamento-de-modulos/ (4)                               │
+│ 06-coordenadas-e-destino-da-geracao/ (3)                       │
+│ 07-atributos-e-tipos-do-contrato/ (10)                         │
+│ 08-decisao-e-materializacao-do-contrato/ (4)                   │
+│ 09-montagem-do-comando-maven/ (2)                              │
+│ 10-relato-do-contrato/ (2)                                     │
+│ 11-execucao-e-relatorio-final/ (5)                             │
+│ 12-templates-de-contrato/ (6)                                  │
+│ 13-referencias-normativas-do-procedimento/ (5)                 │
+│                                                                │
+│ 54 arquivos: 48 Markdown + 6 JSON                              │
+│ distribuição: 2 / 6 / 2 / 3 / 4 / 3 / 10 / 4 / 2 / 2 / 5 / 6 / 5 │
+│                                                                │
+│ 43 documentos, nesta ordem:                                    │
+│  1 01/01 validar a entrada                                     │
+│  2 01/02 mapear os arquivos                                    │
+│  3 02/01 resolver o use case                                   │
+│  4 02/02 validar o contrato                                    │
+│  5 02/03 resolver o destino                                    │
+│  6 02/04 resolver o application name                           │
+│  7 02/05 resolver o pacote base                                │
+│  8 02/06 resolver as opções                                    │
+│  9 03/01 definir o papel do agente                             │
+│ 10 03/02 localizar o archetype                                 │
+│ 11 04/01 classificar as chaves                                 │
+│ 12 04/02 resolver o nome da entidade                           │
+│ 13 04/03 resolver o pacote da entidade                         │
+│ 14 05/01 resolver o tipo de módulo                             │
+│ 15 05/02 resolver o módulo raiz                                │
+│ 16 05/03 resolver o pai e o domínio                            │
+│ 17 05/04 registrar o sandbox                                   │
+│ 18 06/01 emitir o pacote base                                  │
+│ 19 06/02 emitir o application name                             │
+│ 20 06/03 emitir o destino                                      │
+│ 21 07/01 extrair os atributos                                  │
+│ 22 07/02 normalizar os atributos                               │
+│ 23 07/03 serializar os atributos                               │
+│ 24 07/04 resolver os tipos                                     │
+│ 25 07/05 resolver os enums                                     │
+│ 26 07/06 resolver os imports                                   │
+│ 27 07/07 derivar o modelo aninhado                             │
+│ 28 07/08 serializar os tipos                                   │
+│ 29 07/09 serializar os enums                                   │
+│ 30 07/10 serializar os imports                                 │
+│ 31 08/01 selecionar os valores                                 │
+│ 32 08/02 validar contra o catálogo                             │
+│ 33 08/03 materializar o contrato                               │
+│ 34 08/04 emitir o caminho                                      │
+│ 35 09/01 montar o template do comando                          │
+│ 36 09/02 verificar o checklist                                 │
+│ 37 10/01 relatar a proveniência                                │
+│ 38 10/02 relatar as fontes                                     │
+│ 39 11/01 executar a geração                                    │
+│ 40 11/02 verificar o módulo                                    │
+│ 41 11/03 tratar a falha                                        │
+│ 42 11/04 classificar os entregáveis                            │
+│ 43 11/05 emitir o relatório                                    │
+└──────────────────────────────┬─────────────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────┐
 │ 3. INFERÊNCIA (LLM)                          │
@@ -762,7 +780,7 @@
 | Processamento | Maven Archetype Generate: metadata + resources. |
 | Pós-processamento | Groovy: modularização e manejo de pastas/arquivos. |
 | Verificação | Execução de testes para confirmação do módulo gerado. |
-| Cadeia de prompts | 5 subpastas e 43 documentos ordenados dentro de `llm-maven-flags-inference/`. |
+| Cadeia de prompts | 13 subpastas e 43 documentos ordenados dentro de `llm-maven-flags-inference/`. |
 | Inferência | Derivação do contrato, flags e proveniência. |
 | Comando | Montagem e execução do `mvn archetype:generate`. |
 | Geração | Metadata + resources + post-generate. |
@@ -795,9 +813,9 @@
     - `microservice-root`
     - `microservice-child`
 
-- **Quem resolve a modulação:** os prompts `02-procedimento-do-agente/03-resolver-tipo-de-modulo.md` (tipo), `04-resolver-domain-root.md` (caminhos da raiz), `05-resolver-domain-child-e-destino-do-dominio.md` (projeto pai e pasta do domínio) e `06-verificar-sandbox.md` (sandbox e verificação). Eles leem o tipo, descobrem e validam o projeto pai, distinguem o `targetDomainDir` (a pasta do domínio no pai) do `outputDirectory` e registram o sandbox. A saída é o estado `modulo_resolvido`, consumido pelos prompts seguintes: nenhum outro prompt repete a regra.
+- **Quem resolve a modulação:** os prompts de `05-gerenciamento-de-modulos/`: `01-resolver-tipo-de-modulo.md` (tipo), `02-resolver-domain-root.md` (caminhos da raiz), `03-resolver-domain-child-e-destino-do-dominio.md` (projeto pai e pasta do domínio) e `04-verificar-sandbox.md` (sandbox e verificação). Eles leem o tipo, descobrem e validam o projeto pai, distinguem o `targetDomainDir` (a pasta do domínio no pai) do `outputDirectory` e registram o sandbox. A saída é o estado `modulo_resolvido`, consumido pelos prompts seguintes: nenhum outro prompt repete a regra.
 - `targetDomainDir` e `outputDirectory` nunca são o mesmo caminho; o sandbox é temporário e nunca vira destino final.
-- A modulação não forma contrato: as regras de contrato ficam em `03-regras-de-formacao-do-contrato/`; aqui só se resolve o módulo.
+- A modulação não forma contrato: as regras de contrato ficam nas categorias `04-classificacao-e-identidade-do-contrato/`, `07-atributos-e-tipos-do-contrato/`, `08-decisao-e-materializacao-do-contrato/` e `10-relato-do-contrato/`; aqui só se resolve o módulo.
 
 - Implementados até o momento:
   - `domain-root`
@@ -1062,7 +1080,7 @@ Erros comuns:
 * O procedimento completo **está empacotado no JAR** do archetype.
 * O operador entrega a **spec**(usando, por ex.: 'GitHub Spec Kit') ao agente(por ex.: OpenCode)
   * A Spec devera obrigatoriamente conter (ORDEM OBRIGATORIA):
-    * Preambulo `0. PROCEDIMENTO` — ponteiro para o `01/00` (validar o spec de entrada) dentro do JAR; nao e entrada de derivacao
+    * Preambulo `0. PROCEDIMENTO` — ponteiro para o `01/01` (validar o spec de entrada) dentro do JAR; nao e entrada de derivacao
     * Tipo de Modulo (Root/Principal ou Branch/Secundario)
     * Application Name (obrigatorio; identidade estavel do app)
     * PACKAGE BASE (opcional; sem o nome da entidade)
@@ -1096,7 +1114,7 @@ Erros comuns:
 > As 6 entradas continuam previstas; 5 são obrigatórias e PACKAGE BASE é opcional. Os Gates A–D permanecem inalterados.
 >
 > Não reordene as seções, não omita o contrato, não use `none` como substituto e não presuma destino.
-> A fonte normativa é `01/00` §0, dentro do JAR.
+> A fonte normativa é `01/01` §0, dentro do JAR.
 
 
 <a id="exemplo-de-prompt-para-spec" name="exemplo-de-prompt-para-spec"></a>
@@ -1112,8 +1130,8 @@ Erros comuns:
   * Sem qualquer uma delas
     * com o contrato antes do use-case
     * ou com destino dentro da árvore do archetype
-    * o procedimento para (Gates A, B, C e D de `01/00` §0).
-* O agente começa por `llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md`
+    * o procedimento para (Gates A, B, C e D de `01/01` §0).
+* O agente começa por `llm-maven-flags-inference/01-entrada-e-mapa-do-procedimento/01-validar-a-entrada.md`
   * dentro do JAR empacotado/instalado (`com.eda-archetype:eda-archetype`).
 * O `-Dpackage` é sempre o **pacote-base**: o archetype concatena `entity_package_name` automaticamente.
   - ✅ `-Dpackage=br.com.petshopfeliz` → `package br.com.petshopfeliz.veterinario;`
@@ -1129,22 +1147,30 @@ Erros comuns:
 * O detalhamento do procedimento não vive mais no README. 
 * Ele está empacotado no JAR, em `llm-maven-flags-inference/`, e é lido pelo Agente(ex.: Opencode) antes de qualquer derivação.
 
-**Regras de formação do contrato** (`llm-maven-flags-inference/03-regras-de-formacao-do-contrato/`):
+**Regras de formação do contrato** (`04-classificacao-e-identidade-do-contrato/`, `07-atributos-e-tipos-do-contrato/`, `08-decisao-e-materializacao-do-contrato/` e `10-relato-do-contrato/`):
 
-| Arquivo | Papel |
-|---|---|
-| `01-classificar-chaves-em-flags-e-atributos.md` | classificação das chaves em flags, metadados e atributos de negócio |
-| `02-resolver-nome-e-pacote-da-entidade.md` | nome e pacote da entidade derivados do contrato e do spec |
-| `03-extrair-normalizar-e-serializar-atributos.md` | extração, normalização e serialização dos atributos |
-| `04-resolver-tipos-enums-e-imports.md` | sistema de tipos, enums e imports |
-| `05-derivar-pojos-de-objetos-aninhados.md` | modelo de objetos aninhados e definições de POJOs |
-| `06-serializar-tipos-enums-e-imports-em-flags.md` | serialização dos tipos aninhados, enums e imports em flags |
-| `07-selecionar-valor-final-por-precedencia.md` | valor final de cada flag pela precedência das fontes |
-| `08-validar-flags-contra-regras-do-catalogo.md` | validação dos valores contra as regras do catálogo |
-| `09-materializar-contrato-e-emitir-caminho.md` | materialização do contrato, caminho emitido e cópia para o módulo |
-| `10-relatar-proveniencia-e-fontes-descartadas.md` | proveniência dos valores e fontes descartadas |
-
-**Templates de contrato** (`llm-maven-flags-inference/04-templates-de-contrato/`):
+| Categoria | Arquivo | Papel |
+|---|---|---|
+| `04-classificacao-e-identidade-do-contrato/` | `01-classificar-chaves-em-flags-e-atributos.md` | classificação das chaves em flags, metadados e atributos de negócio |
+| `04-classificacao-e-identidade-do-contrato/` | `02-resolver-nome-da-entidade.md` | nome da entidade derivado do contrato e do spec |
+| `04-classificacao-e-identidade-do-contrato/` | `03-resolver-pacote-da-entidade.md` | pacote da entidade derivado do contrato e do pacote base |
+| `07-atributos-e-tipos-do-contrato/` | `01-extrair-atributos.md` | extração dos atributos de negócio |
+| `07-atributos-e-tipos-do-contrato/` | `02-normalizar-atributos.md` | normalização dos nomes dos atributos |
+| `07-atributos-e-tipos-do-contrato/` | `03-serializar-atributos.md` | serialização da lista de atributos e flag de ativação |
+| `07-atributos-e-tipos-do-contrato/` | `04-resolver-tipos.md` | sistema de tipos dos atributos |
+| `07-atributos-e-tipos-do-contrato/` | `05-resolver-enums.md` | enums dos atributos |
+| `07-atributos-e-tipos-do-contrato/` | `06-resolver-imports.md` | imports e FQNs dos tipos do projeto |
+| `07-atributos-e-tipos-do-contrato/` | `07-derivar-pojos-de-objetos-aninhados.md` | modelo de objetos aninhados e definições de POJOs |
+| `07-atributos-e-tipos-do-contrato/` | `08-serializar-tipos-em-flags.md` | serialização dos tipos aninhados em flag |
+| `07-atributos-e-tipos-do-contrato/` | `09-serializar-enums-em-flags.md` | serialização dos enums em flag |
+| `07-atributos-e-tipos-do-contrato/` | `10-serializar-imports-em-flags.md` | serialização dos imports em flag |
+| `08-decisao-e-materializacao-do-contrato/` | `01-selecionar-valor-final-por-precedencia.md` | valor final de cada flag pela precedência das fontes |
+| `08-decisao-e-materializacao-do-contrato/` | `02-validar-flags-contra-regras-do-catalogo.md` | validação dos valores contra as regras do catálogo |
+| `08-decisao-e-materializacao-do-contrato/` | `03-materializar-contrato.md` | materialização do contrato no disco |
+| `08-decisao-e-materializacao-do-contrato/` | `04-emitir-caminho-do-contrato.md` | caminho emitido e cópia do contrato para o módulo |
+| `10-relato-do-contrato/` | `01-relatar-proveniencia.md` | proveniência dos valores selecionados |
+| `10-relato-do-contrato/` | `02-relatar-fontes-descartadas.md` | fontes descartadas |
+**Templates de contrato** (`llm-maven-flags-inference/12-templates-de-contrato/`):
 
 | Arquivo | Papel |
 |---|---|
@@ -1172,9 +1198,9 @@ Erros comuns:
 
 **Em ambos os casos**, o seu modelo mental é o mesmo: descrição em cima,
 JSON indentado embaixo. A parte técnica (`stdin`, flags, `-D` na saída)
-fica a cargo do procedimento empacotado no JAR —
-`llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md` e as regras em
-`llm-maven-flags-inference/03-regras-de-formacao-do-contrato/`.
+fica a cargo do procedimento empacotado no JAR -
+`llm-maven-flags-inference/01-entrada-e-mapa-do-procedimento/01-validar-a-entrada.md` e as regras nas categorias
+`llm-maven-flags-inference/04-classificacao-e-identidade-do-contrato/`, `llm-maven-flags-inference/07-atributos-e-tipos-do-contrato/`, `llm-maven-flags-inference/08-decisao-e-materializacao-do-contrato/` e `llm-maven-flags-inference/10-relato-do-contrato/`.
 
 
 
@@ -1209,33 +1235,72 @@ fica a cargo do procedimento empacotado no JAR —
   3. O agente lê a entrada e o índice.
   4. O agente aplica as regras e materializa o contrato.
   5. O resultado é a linha `mvn archetype:generate`.
-* **Fronteira:** o **pré-processamento** termina nessa linha. A geração Maven **começa depois** dela - e a mesma pasta governa o que vem depois: executar, validar o `package`, conferir o contrato copiado, compilar e reportar (`02/12`, `02/13` e `02/14`).
+* **Fronteira:** o **pré-processamento** termina nessa linha. A geração Maven **começa depois** dela - e a mesma pasta governa o que vem depois: executar, validar o `package`, conferir o contrato copiado, compilar e reportar (`11/01`, `11/02` e `11/03`).
 
-<a id="llm-maven-flags-inference-01-inicializacao" name="llm-maven-flags-inference-01-inicializacao"></a>
-### 01-inicializacao <a href="#indice">↑ topo</a>
+<a id="llm-maven-flags-inference-01-entrada-e-mapa-do-procedimento" name="llm-maven-flags-inference-01-entrada-e-mapa-do-procedimento"></a>
+### 01-entrada-e-mapa-do-procedimento <a href="#indice">↑ topo</a>
 
-É a porta de entrada: reúne o arquivo que abre o procedimento e o índice que fixa a ordem de leitura. É o primeiro momento depois do prompt.
+É a porta de entrada: valida a estrutura do spec (Gates A–D) e fixa o inventário e a ordem global de leitura no mapa.
 
-<a id="llm-maven-flags-inference-02-procedimento-do-agente" name="llm-maven-flags-inference-02-procedimento-do-agente"></a>
-### 02-procedimento-do-agente <a href="#indice">↑ topo</a>
+<a id="llm-maven-flags-inference-02-resolucao-das-entradas-do-spec" name="llm-maven-flags-inference-02-resolucao-das-entradas-do-spec"></a>
+### 02-resolucao-das-entradas-do-spec <a href="#indice">↑ topo</a>
 
-Concentra o papel do agente, a leitura do JAR, as regras obrigatórias, a execução e os entregáveis. São 8 arquivos: o primeiro define o papel; o segundo localiza o archetype; o terceiro resolve o sistema de módulo, o projeto pai, o `targetDomainDir` e o sandbox; os demais preparam as coordenadas, montam a linha, executam, verificam e reportam. É o momento em que o procedimento vira ação: produz a linha de geração e, depois dela, executa, verifica e reporta.
+Resolve as entradas declaradas no spec: use-case, contrato JSON de entrada, destino, application name, pacote base e opções de flags.
 
-<a id="llm-maven-flags-inference-03-regras-de-formacao-do-contrato" name="llm-maven-flags-inference-03-regras-de-formacao-do-contrato"></a>
-### 03-regras-de-formacao-do-contrato <a href="#indice">↑ topo</a>
+<a id="llm-maven-flags-inference-03-preparacao-do-agente" name="llm-maven-flags-inference-03-preparacao-do-agente"></a>
+### 03-preparacao-do-agente <a href="#indice">↑ topo</a>
 
-Reúne as regras normativas de derivação. É o momento em que o use-case e o JSON de entrada se transformam no contrato.
+Define o papel e as restrições do agente e prepara a leitura do JAR: localiza o archetype, verifica a integridade e carrega o catálogo de flags.
 
-<a id="llm-maven-flags-inference-04-templates-de-contrato" name="llm-maven-flags-inference-04-templates-de-contrato"></a>
-### 04-templates-de-contrato <a href="#indice">↑ topo</a>
+<a id="llm-maven-flags-inference-04-classificacao-e-identidade-do-contrato" name="llm-maven-flags-inference-04-classificacao-e-identidade-do-contrato"></a>
+### 04-classificacao-e-identidade-do-contrato <a href="#indice">↑ topo</a>
 
-Traz o schema e os exemplos de contrato. É a referência consultada para materializar o contrato no formato esperado.
+Classifica as chaves do contrato e resolve o nome e o pacote da entidade.
 
-<a id="llm-maven-flags-inference-05-referencias-normativas-do-procedimento" name="llm-maven-flags-inference-05-referencias-normativas-do-procedimento"></a>
-### 05-referencias-normativas-do-procedimento <a href="#indice">↑ topo</a>
+<a id="llm-maven-flags-inference-05-gerenciamento-de-modulos" name="llm-maven-flags-inference-05-gerenciamento-de-modulos"></a>
+### 05-gerenciamento-de-modulos <a href="#indice">↑ topo</a>
 
-Reúne as cinco referências normativas consultadas pelos prompts: A1 fixa o vocabulário controlado das mensagens de parada; A2 cataloga as 19 paradas e suas mensagens completas; A3 declara os arquivos exigidos para a integridade do procedimento; A4 estabelece as políticas de fontes da verdade, proibições, determinismo e segurança; A5 declara as arestas pai/filho das flags. Os prompts citam essas referências em vez de repetir o conteúdo.
+Resolve a modulação e os módulos: tipo de módulo, `domain-root`, `domain-child`/destino do domínio e sandbox.
 
+<a id="llm-maven-flags-inference-06-coordenadas-e-destino-da-geracao" name="llm-maven-flags-inference-06-coordenadas-e-destino-da-geracao"></a>
+### 06-coordenadas-e-destino-da-geracao <a href="#indice">↑ topo</a>
+
+Emite as coordenadas nativas do pacote base e do application name e o destino da geração (`outputDirectory`).
+
+<a id="llm-maven-flags-inference-07-atributos-e-tipos-do-contrato" name="llm-maven-flags-inference-07-atributos-e-tipos-do-contrato"></a>
+### 07-atributos-e-tipos-do-contrato <a href="#indice">↑ topo</a>
+
+Deriva os atributos e o sistema de tipos do contrato: extração, normalização, tipos, enums, imports, objetos aninhados e serialização em flags.
+
+<a id="llm-maven-flags-inference-08-decisao-e-materializacao-do-contrato" name="llm-maven-flags-inference-08-decisao-e-materializacao-do-contrato"></a>
+### 08-decisao-e-materializacao-do-contrato <a href="#indice">↑ topo</a>
+
+Seleciona o valor final das flags pela precedência, valida contra o catálogo, materializa o contrato e emite seu caminho.
+
+<a id="llm-maven-flags-inference-09-montagem-do-comando-maven" name="llm-maven-flags-inference-09-montagem-do-comando-maven"></a>
+### 09-montagem-do-comando-maven <a href="#indice">↑ topo</a>
+
+Monta o template da linha de comando Maven e verifica o checklist antes da execução.
+
+<a id="llm-maven-flags-inference-10-relato-do-contrato" name="llm-maven-flags-inference-10-relato-do-contrato"></a>
+### 10-relato-do-contrato <a href="#indice">↑ topo</a>
+
+Relata a proveniência dos valores selecionados e as fontes descartadas.
+
+<a id="llm-maven-flags-inference-11-execucao-e-relatorio-final" name="llm-maven-flags-inference-11-execucao-e-relatorio-final"></a>
+### 11-execucao-e-relatorio-final <a href="#indice">↑ topo</a>
+
+Executa a geração, verifica o módulo gerado, trata falhas, classifica os entregáveis e emite o relatório final.
+
+<a id="llm-maven-flags-inference-12-templates-de-contrato" name="llm-maven-flags-inference-12-templates-de-contrato"></a>
+### 12-templates-de-contrato <a href="#indice">↑ topo</a>
+
+Traz o schema e os cinco exemplos de contrato em JSON; o conteúdo é intacto e não são prompts.
+
+<a id="llm-maven-flags-inference-13-referencias-normativas-do-procedimento" name="llm-maven-flags-inference-13-referencias-normativas-do-procedimento"></a>
+### 13-referencias-normativas-do-procedimento <a href="#indice">↑ topo</a>
+
+Reúne as cinco referências normativas compartilhadas: A1 (vocabulário das paradas), A2 (catálogo das 19 paradas), A3 (arquivos exigidos de integridade), A4 (políticas, proibições, determinismo e segurança) e A5 (grafo de dependências das flags).
 <a id="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli" name="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli"></a>
 ## Inferência de Contrato e Use-Case: do 'Prompt no Agente' ao 'Maven Archetype Generate' 🧠 <a href="#indice">↑ topo</a>
 
@@ -1257,7 +1322,7 @@ Reúne as cinco referências normativas consultadas pelos prompts: A1 fixa o voc
 
 | Entrada | Exemplo |
 |---|---|
-| **PROCEDIMENTO** (preâmbulo, não é entrada) | `0. PROCEDIMENTO` — ponteiro para o `01/00` dentro do JAR |
+| **PROCEDIMENTO** (preâmbulo, não é entrada) | `0. PROCEDIMENTO` — ponteiro para o `01/01` dentro do JAR |
 | **Tipo de módulo** | `RAIZ` ou `SECUNDARIO` |
 | **Application Name** | `petshop-feliz` — identidade estável; vira `artifactId` |
 | **Package base** | `br.com.petshopfeliz` — opcional; prefixo; o archetype concatena `entity_package_name` |
@@ -1332,14 +1397,14 @@ SPEC: APPLICATION NAME + PACKAGE BASE + USE CASE + CONTRATO
 > O `id` do contrato é uma exceção: ele **não** entra em `custom_entity_attributes_list`.
 > O archetype gera sempre o campo técnico `<entidade>Id` (`Long`) e o template descarta
 > qualquer atributo chamado `id` — o `id` do contrato corresponde a esse campo técnico
-> (`03/03` §1.3).
+> (`04/03` §1.3).
 
 <a id="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-as-tres-regras-que-mais-surpreendem" name="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-as-tres-regras-que-mais-surpreendem"></a>
 ### 4) As três regras que mais surpreendem <a href="#indice">↑ topo</a>
 
 | Regra | Efeito |
 |---|---|
-| **O tipo vem do valor** | ·`true`→`Boolean`<br>· inteiro que cabe em `int`→`Integer`<br>·inteiro maior→`Long`<br>·decimal→`Double`<br>·string→`String`<br>·`null`→`String`<br>·objeto→POJO em `<package>.<entity_package_name>.nested`<br>·array→`String` (mas array não vazio de strings **MAIÚSCULAS**→enum, ver `03/04` §4) |
+| **O tipo vem do valor** | ·`true`→`Boolean`<br>· inteiro que cabe em `int`→`Integer`<br>·inteiro maior→`Long`<br>·decimal→`Double`<br>·string→`String`<br>·`null`→`String`<br>·objeto→POJO em `<package>.<entity_package_name>.nested`<br>·array→`String` (mas array não vazio de strings **MAIÚSCULAS**→enum, ver `07/01` §4) |
 | **Valor explícito vence** | ·um `type` declarado no contrato tem precedência **se** for `java.lang` ou um **tipo do projeto** (ex:`br.com.clinica.convenio.Convenio`)<br>·tipos de fora desse conjunto (ex:`java.time.Instant`, `java.util.List`, `List<String>`) são **rejeitados com aviso** e o tipo volta a ser estimado pelo valor |
 | **Flag derivada em cascata** | ·`entity_package_name` vem de `entity_name`<br>·`enable_custom_entity_attributes` é forçado a `true` quando há atributos<br>·`entity_contract_file_path` só é emitido depois de gravar o contrato |
 
@@ -1355,7 +1420,7 @@ CONTRACT  >  CONTRACT_DERIVED  >  semântica da entidade  >  INFERENCE (use case
 
 **O que é cada fase** (tabela de apoio):
 
-| Nível | O que é numa frase | Exemplo canônico | Reporta como (03/10) |
+| Nível | O que é numa frase | Exemplo canônico | Reporta como (07/07) |
 |---|---|---|---|
 | ① CONTRACT | Valor escrito **literalmente** no JSON pelo operador | `"entityName": "Cliente"` | `CONTRACT` |
 | ② CONTRACT_DERIVED | Valor **calculado do contrato** por regra mecânica | `entity_package_name` ← `entity_name` em minúsculas | `CONTRACT_DERIVED` |
@@ -1363,7 +1428,7 @@ CONTRACT  >  CONTRACT_DERIVED  >  semântica da entidade  >  INFERENCE (use case
 | ④ INFERENCE (use case) | Proposta lida do **texto narrativo** — só para flags elegíveis: `entity_name` e `moduleType` estão na allowlist | contrato silencia + use-case menciona "clientes" → `Cliente` | `INFERENCE` (fora da allowlist vai para "descartadas") |
 | ⑤ DEFAULT (catálogo) | Valor de fábrica da flag no catálogo | `api_port=8080`, `java_version=21`, `entity_name=MyEntity` | `DEFAULT` |
 
-> **O `id` é campo técnico, não atributo.** O archetype gera sempre o campo `<entidade>Id` (`Long`); o template descarta qualquer atributo chamado `id` ou `<entidade>Id`. O `id` do contrato corresponde a esse campo técnico — ele **não** entra em `custom_entity_attributes_list` nem é listado como atributo derivado (`03/03` §1.3; a mesma regra está na descrição de `custom_entity_attributes_list` no catálogo).
+> **O `id` é campo técnico, não atributo.** O archetype gera sempre o campo `<entidade>Id` (`Long`); o template descarta qualquer atributo chamado `id` ou `<entidade>Id`. O `id` do contrato corresponde a esse campo técnico — ele **não** entra em `custom_entity_attributes_list` nem é listado como atributo derivado (`04/03` §1.3; a mesma regra está na descrição de `custom_entity_attributes_list` no catálogo).
 
 <a id="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-o-portao-final-e-o-resultado" name="inferencia-de-contrato-e-use-case-do-prompt-ao-maven-cli-o-portao-final-e-o-resultado"></a>
 ### 5) A Validação final 🚪 <a href="#indice">↑ topo</a>
@@ -1413,11 +1478,11 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 > ⚠️ **Três notas de ambiente** (revalidadas em 2026-11-23, Maven 3.9.16 + Windows):
 > 1. O goal `generate` do `maven-archetype-plugin` **3.4.1** (versão fixa na linha de comando e no `pluginManagement` deste `pom.xml`) declara `executePhase` (`generate-sources`) e `requiresProject=false`: rodar de uma pasta sem `pom.xml` funciona — o Maven usa o "Maven Stub Project (No POM)" (`standalone-pom`). O destino continua vindo de `-DoutputDirectory`.
 > 2. No **PowerShell**, coloque **cada `-D` entre aspas**. Sem isso, a vírgula de `custom_entity_attributes_list` é tratada como separador de array e o valor chega truncado (`com.eda-archetype` vira `com`, por exemplo).
-> 3. O `-DoutputDirectory` é emitido com **barras normais** (`C:/Temp/eda-sandbox`), mesmo no Windows: é a forma que a regra normativa exige (`02/09` §1).
+> 3. O `-DoutputDirectory` é emitido com **barras normais** (`C:/Temp/eda-sandbox`), mesmo no Windows: é a forma que a regra normativa exige (`06/03` §1).
 
 > O `-DoutputDirectory` mantém o projeto gerado **fora** da árvore do archetype — sem arquivos `untracked` no Git e sem o IDE indexar dois `pom.xml` aninhados. A propriedade é **nativa do plugin de geração de archetype** (não é uma flag do catálogo) e o valor vem da marcação **PASTA DE DESTINO** do spec. O exemplo acima é ilustração; a regra normativa está em `llm-maven-flags-inference/`.
 
-> **Onde está o detalhe de cada coluna?** Em [`src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/`](src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/): `01` (classificação), `02` (nome da entidade), `03` (pacote da entidade), `04` (atributos), `05` (normalização), `06` (serialização), `07` (tipos), `08` (enums), `09` (imports), `10` (aninhados), `11` (tipos em flags), `12` (enums em flags), `13` (imports em flags), `14` (precedência), `15` (validação), `16` (materialização), `17` (caminho), `18` (proveniência) e `19` (fontes descartadas). O ponto de entrada é `llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md`.
+> **Onde está o detalhe de cada coluna?** Em [`src/main/resources/llm-maven-flags-inference/04-classificacao-e-identidade-do-contrato/`](src/main/resources/llm-maven-flags-inference/04-classificacao-e-identidade-do-contrato/) (classificação, nome e pacote da entidade), [`src/main/resources/llm-maven-flags-inference/07-atributos-e-tipos-do-contrato/`](src/main/resources/llm-maven-flags-inference/07-atributos-e-tipos-do-contrato/) (atributos, tipos, enums, imports, aninhados e serialização em flags), [`src/main/resources/llm-maven-flags-inference/08-decisao-e-materializacao-do-contrato/`](src/main/resources/llm-maven-flags-inference/08-decisao-e-materializacao-do-contrato/) (precedência, validação, materialização e caminho) e [`src/main/resources/llm-maven-flags-inference/10-relato-do-contrato/`](src/main/resources/llm-maven-flags-inference/10-relato-do-contrato/) (proveniência e fontes descartadas). O ponto de entrada é `llm-maven-flags-inference/01-entrada-e-mapa-do-procedimento/01-validar-a-entrada.md`.
 
 
 <a id="montagem-dos-arquivos-de-archetype" name="montagem-dos-arquivos-de-archetype"></a>
@@ -1538,7 +1603,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
 
 * **Regras estruturais:**
   * **Fonte da verdade = fragmentos** (A1, A2, A5); `target/classes/` é gerado a cada build.
-  * **Procedimento empacotado:** `llm-maven-flags-inference/` (54 arquivos - 48 Markdown e 6 JSON - em 5 categorias) vive no JAR; o agente lê dali.
+  * **Procedimento empacotado:** `llm-maven-flags-inference/` (54 arquivos - 48 Markdown e 6 JSON - em 13 categorias) vive no JAR; o agente lê dali.
   * **Catálogo lido do JAR:** `archetype-metadata.xml` + `archetype_metadata_required_properties/*.xml`; flag nova = 1 property + 1..N filesets + DOCTYPE; `defaultValue` nunca vazio; `validationRegex` na command line.
 
 <a id="instalacao" name="instalacao"></a>
@@ -2254,7 +2319,7 @@ if (keep_binding_properties == 'false') {
   * **Ativacao derivada** (sem flag nova): o pacote `src/test/java/<entity_package>/contract/` so existe quando `enable_folder_src_test_java=true` **e** `src/test/resources/contracts/contract.json` foi persistido. Caso contrario, `snippet-20-contract_schema_test.groovy` remove o pacote.
   * **Conteudo**: um arquivo de teste por sujeito - campos simples, cada tipo aninhado e cada enum - mais os arquivos das regras transversais (id tecnico, campos excedentes, round-trip, contrato salvo, contrato malformado, normalizacao de chaves, mapeamento de tipos e reconciliacao de aninhados/enums). Apoio: classes pequenas de leitura de campos, do contrato, de normalizacao de chaves e de navegacao.
   * **Execucao**: pelo ciclo de testes da propria aplicacao (`mvnw test`), para sempre. Cada divergencia produz uma falha propria, agrupada no arquivo de regra, em ordem deterministica, com atributo, tipo esperado/encontrado, direcao (contrato->entidade ou entidade->contrato) e caminho hierarquico.
-  * **Regras espelhadas**: `llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03` (atributos, precedência `attributes` > `fields` > topo), `04` (sistema de tipos e enums) e `05` (modelo aninhado até 25 níveis) — e a regra do `id` em `03` §1.3, que espelha a descrição de `custom_entity_attributes_list` no catálogo (`id` → `<entidade>Id`, campo técnico, fora de `custom_entity_attributes_list`).
+  * **Regras espelhadas**: `llm-maven-flags-inference/07-atributos-e-tipos-do-contrato/01-extrair-atributos.md` (atributos, precedência `attributes` > `fields` > topo), `04-resolver-tipos.md` e `05-resolver-enums.md` (sistema de tipos e enums) e `07-derivar-pojos-de-objetos-aninhados.md` (modelo aninhado até 25 níveis) — e a regra do `id` em `07-atributos-e-tipos-do-contrato/01-extrair-atributos.md` §1.3, que espelha a descrição de `custom_entity_attributes_list` no catálogo (`id` → `<entidade>Id`, campo técnico, fora de `custom_entity_attributes_list`).
   * **JSON**: Spring Boot 4 usa Jackson 3 (`tools.jackson.databind`), disponivel via `spring-boot-starter-web`; nenhuma dependencia nova entra no `pom.xml` gerado.
   * **Prova no archetype (Frente 02)**: as fixtures `entity-contract`, `custom-nested-objects` e `custom-enums-from-payload` verificam a presenca do pacote, o relatorio surefire verde da aplicacao e a matriz de sabotagem da Frente 02.
   * **Sabotagem coberta**: contrato (chave removida, folha mais profunda renomeada, JSON corrompido), entidade (campo renomeado, campos clandestinos, tipo alterado), enums de topo e aninhado, e multiplas divergencias reportadas uma por falha, em ordem deterministica - mais a paridade Lombok on/off com o mesmo veredito. O contrato da fixture cobre 6 POJOs aninhados em cadeia (7 niveis), enums de topo/aninhado, tipo de projeto sobre array e dois campos do mesmo enum.
@@ -2378,7 +2443,7 @@ if (keep_binding_properties == 'false') {
 
 0. PROCEDIMENTO:
 - Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no repositório local, 
-- leia llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md
+- leia llm-maven-flags-inference/01-entrada-e-mapa-do-procedimento/01-validar-a-entrada.md
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
@@ -2620,10 +2685,10 @@ C:\Temp\eda-005-destino-b
   * Padrão: `MyEntity`
   * Efeito: nomeia as **classes** da entidade em `src/main/java/<package>/<entity_package_name>/` — `<entity_name>.java`, `<entity_name>Controller.java`, `<entity_name>Service.java` e `<entity_name>Repository.java`. A **pasta** é `entity_package_name`, **não** `entity_name`. Validação `^[A-Z][a-zA-Z0-9_]+$`.
   * Sem dependência.
-  * *Derivação:* o agente (`llm-maven-flags-inference/03-regras-de-formacao-do-contrato/02` §2) resolve o nome
+  * *Derivação:* o agente (`llm-maven-flags-inference/04-classificacao-e-identidade-do-contrato/02-resolver-nome-da-entidade.md` §2) resolve o nome
     **a partir do contrato** (campo `entityName`/`entity_name`/`entity`) e, na ausência dele,
     aceita a inferência do use-case — `entity_name` e `moduleType` são as flags da *allowlist* de
-    inferência (`03/07` §3). O default do catálogo só entra como último recurso:
+    inferência (`07/04` §3). O default do catálogo só entra como último recurso:
     quando o use-case **não trouxer nenhum nome** de entidade. Se trouxer mais de um
     candidato, o agente **para e pergunta** — nunca adota `MyEntity` em silêncio.
 
@@ -2634,7 +2699,7 @@ C:\Temp\eda-005-destino-b
     pacote acompanhar o nome da entidade.
   * *Derivação:* quando o contrato não traz `entity_package_name`, o agente o deriva do nome
     resolvido da entidade (em minúsculas) — fonte `CONTRACT_DERIVED` no relatório de
-    proveniência (`03/02` §3).
+    proveniência (`04/02` §3).
   * **Depende de:** `entity_name`
 
 * **`enable_custom_entity_attributes`**
@@ -2642,7 +2707,7 @@ C:\Temp\eda-005-destino-b
   * Efeito: habilita a inclusão de campos extras na entidade.
   * Sem dependência.
   * *Derivação:* o agente o **força** a `true` sempre que o contrato traz atributos — sem
-    isso o template nem renderiza os campos (`03/03` §4).
+    isso o template nem renderiza os campos (`04/03` §4).
 
 * **`custom_entity_attributes_list`**
   * Padrão: `String:name`
@@ -2694,7 +2759,7 @@ C:\Temp\eda-005-destino-b
   * **Depende de:** `enable_custom_entity_attributes = true`
   * *Derivação:* preenchida pelo agente a partir do contrato: cada objeto aninhado vira
     um POJO; a entidade o referencia pelo nome totalmente qualificado e marca o campo com
-    `@Transient`. O **agente** só emite a definição de um tipo que aparece em `custom_entity_attributes_list` (`03/01` §1 e `03/10`) — o `generator-02` não faz essa checagem: o gate dele é apenas `contract_nested_type_definitions != none`.
+    `@Transient`. O **agente** só emite a definição de um tipo que aparece em `custom_entity_attributes_list` (`04/01` §1 e `07/07`) — o `generator-02` não faz essa checagem: o gate dele é apenas `contract_nested_type_definitions != none`.
   * Objeto vazio, nome inválido, nenhum campo válido ou profundidade acima de **25 gerações**
     → `String` com aviso. POJO já existente **não é sobrescrito**.
   * Validação: `none` ou uma lista de definições no formato acima.
@@ -2702,11 +2767,11 @@ C:\Temp\eda-005-destino-b
 * **`entity_contract_file_path`**
   * Padrão: `none`
   * Efeito: caminho do arquivo JSON do contrato do módulo — **absoluto** (é o que o agente
-    emite, `03/09` §5) **ou relativo** (aceito pelo catálogo e resolvido pelo
+    emite, `07/06` §5) **ou relativo** (aceito pelo catálogo e resolvido pelo
     `generator-03` via `resolveExistingFileWalkingUp`). É preenchido pelo
     agente, que grava o contrato com nome determinístico (SHA-256 da forma canônica) em
     `%LOCALAPPDATA%\eda-archetype\contracts\<sha256>.json` (no POSIX: `$XDG_CACHE_HOME` ou
-    `~/.cache`) e emite o caminho aqui (`03/09` §2-§5).
+    `~/.cache`) e emite o caminho aqui (`07/06` §2-§5).
     Quando o arquivo existe **E** `enable_folder_src_test_java = true`, o pós-processador
     copia o contrato para `src/test/resources/contracts/contract.json` no projeto gerado —
     o contrato passa a ser a **base do módulo** e a referência dos testes de esquema futuros.
@@ -2856,7 +2921,7 @@ enable_folder_src_test_java = true
   └─→ entity_contract_file_path (contrato copiado para src/test/resources/contracts/)
 
 moduleType = domain-child
-  ├─→ dono: prompts 02/03 a 02/06 (tipo, pai, targetDomainDir, sandbox e verificação)
+  ├─→ dono: prompts 05/01 a 05/04 (tipo, pai, targetDomainDir, sandbox e verificação)
   ├─→ pai: primeiro pom.xml com <edaModuleType>domain-root</edaModuleType>
   ├─→ targetDomainDir: src/main/java/<groupId do pai>/<dominio>
   ├─→ sandbox: pasta temporária archetype-sandbox-* (nunca o destino final)

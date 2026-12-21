@@ -10,12 +10,12 @@
 def procedure = new File("src/main/resources/llm-maven-flags-inference")
 def read = { String rel -> def f = new File(procedure, rel); f.isFile() ? f.getText("UTF-8") : "" }
 
-def entry = read("01-inicializacao/08-resolver-as-opcoes-de-flags.md")
-def graph = read("05-referencias-normativas-do-procedimento/05-grafo-de-dependencias-das-flags.md")
-def precedence = read("03-regras-de-formacao-do-contrato/14-selecionar-valor-final-por-precedencia.md")
-def validation = read("03-regras-de-formacao-do-contrato/15-validar-flags-contra-regras-do-catalogo.md")
-def discarded = read("03-regras-de-formacao-do-contrato/19-relatar-fontes-descartadas.md")
-def command = read("02-procedimento-do-agente/10-montar-template-do-comando-maven.md")
+def entry = read("02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md")
+def graph = read("13-referencias-normativas-do-procedimento/05-grafo-de-dependencias-das-flags.md")
+def precedence = read("08-decisao-e-materializacao-do-contrato/01-selecionar-valor-final-por-precedencia.md")
+def validation = read("08-decisao-e-materializacao-do-contrato/02-validar-flags-contra-regras-do-catalogo.md")
+def discarded = read("10-relato-do-contrato/02-relatar-fontes-descartadas.md")
+def command = read("09-montagem-do-comando-maven/01-montar-template-do-comando-maven.md")
 def readme = new File("README.md")
 def readmeText = readme.isFile() ? readme.getText("UTF-8") : ""
 
@@ -57,10 +57,10 @@ check("1.4 the entry prompt wires STOP-OPT-01", entry.contains("STOP-OPT-01"))
 check("1.5 the entry prompt owns the transitive closure",
         entry.toLowerCase().contains("fechamento transitivo"))
 check("1.6 the entry prompt quotes the graph reference",
-        entry.contains("05-referencias-normativas-do-procedimento/05-grafo-de-dependencias-das-flags.md"))
-check("1.7 the entry prompt keeps the sequence 01/07 -> 01/08 -> 02/01",
-        entry.contains("01-inicializacao/07-resolver-pacote-base.md") &&
-                entry.contains("02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md"))
+        entry.contains("13-referencias-normativas-do-procedimento/05-grafo-de-dependencias-das-flags.md"))
+check("1.7 the entry prompt keeps the sequence 02/05 -> 02/06 -> 03/01",
+        entry.contains("02-resolucao-das-entradas-do-spec/05-resolver-pacote-base.md") &&
+                entry.contains("03-preparacao-do-agente/01-definir-papel-e-restricoes-do-agente.md"))
 check("1.8 the entry prompt does not repeat the stop message",
         !entry.contains("PARADA DURA"))
 
@@ -96,7 +96,7 @@ check("3.1 the precedence declares the option sources",
 check("3.2 the precedence keeps the contract winning",
         precedence.contains("o valor do contrato vence") && precedence.contains("CONTRACT"))
 check("3.3 the precedence points at the entry prompt and the graph",
-        precedence.contains("01/08") && precedence.contains("05/05"))
+        precedence.contains("02/06") && precedence.contains("13/05"))
 check("3.4 the validation blocks invalid options with the stop",
         validation.contains("STOP-OPT-01"))
 check("3.5 the discarded report carries the contract-wins reason",

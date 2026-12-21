@@ -76,71 +76,65 @@ check("4.5 surefire is restricted to **/*Test.java", pomText.contains("**/*Test.
 def procedureSource = new File("src/main/resources/llm-maven-flags-inference")
 def procedureClasses = new File("target/classes/llm-maven-flags-inference")
 def procedureIndex = new File(procedureSource,
-        "01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md")
+        "01-entrada-e-mapa-do-procedimento/02-mapa-dos-arquivos-e-ordem-de-execucao.md")
 
-def procedureCategories = [
-        "01-inicializacao",
-        "02-procedimento-do-agente",
-        "03-regras-de-formacao-do-contrato",
-        "04-templates-de-contrato",
-        "05-referencias-normativas-do-procedimento"
-]
+def procedureCategories = ["01-entrada-e-mapa-do-procedimento", "02-resolucao-das-entradas-do-spec", "03-preparacao-do-agente", "04-classificacao-e-identidade-do-contrato", "05-gerenciamento-de-modulos", "06-coordenadas-e-destino-da-geracao", "07-atributos-e-tipos-do-contrato", "08-decisao-e-materializacao-do-contrato", "09-montagem-do-comando-maven", "10-relato-do-contrato", "11-execucao-e-relatorio-final", "12-templates-de-contrato", "13-referencias-normativas-do-procedimento"]
 
 def procedureFiles = [
-        "01-inicializacao/01-validar-a-entrada.md",
-        "01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md",
-        "01-inicializacao/03-resolver-o-use-case.md",
-        "01-inicializacao/04-validar-o-contrato-de-entrada.md",
-        "01-inicializacao/05-resolver-o-destino-da-entrada.md",
-        "01-inicializacao/06-resolver-application-name.md",
-        "01-inicializacao/07-resolver-pacote-base.md",
-        "01-inicializacao/08-resolver-as-opcoes-de-flags.md",
-        "02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md",
-        "02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md",
-        "02-procedimento-do-agente/03-resolver-tipo-de-modulo.md",
-        "02-procedimento-do-agente/04-resolver-domain-root.md",
-        "02-procedimento-do-agente/05-resolver-domain-child-e-destino-do-dominio.md",
-        "02-procedimento-do-agente/06-verificar-sandbox.md",
-        "02-procedimento-do-agente/07-emitir-coordenadas-do-pacote-base.md",
-        "02-procedimento-do-agente/08-emitir-coordenadas-do-application-name.md",
-        "02-procedimento-do-agente/09-emitir-destino-da-geracao.md",
-        "02-procedimento-do-agente/10-montar-template-do-comando-maven.md",
-        "02-procedimento-do-agente/11-verificar-checklist-do-comando-maven.md",
-        "02-procedimento-do-agente/12-executar-geracao-do-modulo-com-maven.md",
-        "02-procedimento-do-agente/13-verificar-modulo-gerado.md",
-        "02-procedimento-do-agente/14-tratar-falha-do-modulo.md",
-        "02-procedimento-do-agente/15-classificar-entregaveis.md",
-        "02-procedimento-do-agente/16-emitir-relatorio-final.md",
-        "03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md",
-        "03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md",
-        "03-regras-de-formacao-do-contrato/03-resolver-pacote-da-entidade.md",
-        "03-regras-de-formacao-do-contrato/04-extrair-atributos.md",
-        "03-regras-de-formacao-do-contrato/05-normalizar-atributos.md",
-        "03-regras-de-formacao-do-contrato/06-serializar-atributos.md",
-        "03-regras-de-formacao-do-contrato/07-resolver-tipos.md",
-        "03-regras-de-formacao-do-contrato/08-resolver-enums.md",
-        "03-regras-de-formacao-do-contrato/09-resolver-imports.md",
-        "03-regras-de-formacao-do-contrato/10-derivar-pojos-de-objetos-aninhados.md",
-        "03-regras-de-formacao-do-contrato/11-serializar-tipos-em-flags.md",
-        "03-regras-de-formacao-do-contrato/12-serializar-enums-em-flags.md",
-        "03-regras-de-formacao-do-contrato/13-serializar-imports-em-flags.md",
-        "03-regras-de-formacao-do-contrato/14-selecionar-valor-final-por-precedencia.md",
-        "03-regras-de-formacao-do-contrato/15-validar-flags-contra-regras-do-catalogo.md",
-        "03-regras-de-formacao-do-contrato/16-materializar-contrato.md",
-        "03-regras-de-formacao-do-contrato/17-emitir-caminho-do-contrato.md",
-        "03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md",
-        "03-regras-de-formacao-do-contrato/19-relatar-fontes-descartadas.md",
-        "04-templates-de-contrato/01-schema-contrato.json",
-        "04-templates-de-contrato/02-contrato-plano.json",
-        "04-templates-de-contrato/03-contrato-objetos-aninhados.json",
-        "04-templates-de-contrato/04-contrato-enums.json",
-        "04-templates-de-contrato/05-contrato-tipos-do-projeto.json",
-        "04-templates-de-contrato/06-contrato-attributes-explicito.json",
-        "05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md",
-        "05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md",
-        "05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md",
-        "05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md",
-        "05-referencias-normativas-do-procedimento/05-grafo-de-dependencias-das-flags.md"
+        "01-entrada-e-mapa-do-procedimento/01-validar-a-entrada.md",
+        "01-entrada-e-mapa-do-procedimento/02-mapa-dos-arquivos-e-ordem-de-execucao.md",
+        "02-resolucao-das-entradas-do-spec/01-resolver-o-use-case.md",
+        "02-resolucao-das-entradas-do-spec/02-validar-o-contrato-de-entrada.md",
+        "02-resolucao-das-entradas-do-spec/03-resolver-o-destino-da-entrada.md",
+        "02-resolucao-das-entradas-do-spec/04-resolver-application-name.md",
+        "02-resolucao-das-entradas-do-spec/05-resolver-pacote-base.md",
+        "02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md",
+        "03-preparacao-do-agente/01-definir-papel-e-restricoes-do-agente.md",
+        "03-preparacao-do-agente/02-localizar-archetype-e-carregar-catalogo.md",
+        "05-gerenciamento-de-modulos/01-resolver-tipo-de-modulo.md",
+        "05-gerenciamento-de-modulos/02-resolver-domain-root.md",
+        "05-gerenciamento-de-modulos/03-resolver-domain-child-e-destino-do-dominio.md",
+        "05-gerenciamento-de-modulos/04-verificar-sandbox.md",
+        "06-coordenadas-e-destino-da-geracao/01-emitir-coordenadas-do-pacote-base.md",
+        "06-coordenadas-e-destino-da-geracao/02-emitir-coordenadas-do-application-name.md",
+        "06-coordenadas-e-destino-da-geracao/03-emitir-destino-da-geracao.md",
+        "09-montagem-do-comando-maven/01-montar-template-do-comando-maven.md",
+        "09-montagem-do-comando-maven/02-verificar-checklist-do-comando-maven.md",
+        "11-execucao-e-relatorio-final/01-executar-geracao-do-modulo-com-maven.md",
+        "11-execucao-e-relatorio-final/02-verificar-modulo-gerado.md",
+        "11-execucao-e-relatorio-final/03-tratar-falha-do-modulo.md",
+        "11-execucao-e-relatorio-final/04-classificar-entregaveis.md",
+        "11-execucao-e-relatorio-final/05-emitir-relatorio-final.md",
+        "04-classificacao-e-identidade-do-contrato/01-classificar-chaves-em-flags-e-atributos.md",
+        "04-classificacao-e-identidade-do-contrato/02-resolver-nome-da-entidade.md",
+        "04-classificacao-e-identidade-do-contrato/03-resolver-pacote-da-entidade.md",
+        "07-atributos-e-tipos-do-contrato/01-extrair-atributos.md",
+        "07-atributos-e-tipos-do-contrato/02-normalizar-atributos.md",
+        "07-atributos-e-tipos-do-contrato/03-serializar-atributos.md",
+        "07-atributos-e-tipos-do-contrato/04-resolver-tipos.md",
+        "07-atributos-e-tipos-do-contrato/05-resolver-enums.md",
+        "07-atributos-e-tipos-do-contrato/06-resolver-imports.md",
+        "07-atributos-e-tipos-do-contrato/07-derivar-pojos-de-objetos-aninhados.md",
+        "07-atributos-e-tipos-do-contrato/08-serializar-tipos-em-flags.md",
+        "07-atributos-e-tipos-do-contrato/09-serializar-enums-em-flags.md",
+        "07-atributos-e-tipos-do-contrato/10-serializar-imports-em-flags.md",
+        "08-decisao-e-materializacao-do-contrato/01-selecionar-valor-final-por-precedencia.md",
+        "08-decisao-e-materializacao-do-contrato/02-validar-flags-contra-regras-do-catalogo.md",
+        "08-decisao-e-materializacao-do-contrato/03-materializar-contrato.md",
+        "08-decisao-e-materializacao-do-contrato/04-emitir-caminho-do-contrato.md",
+        "10-relato-do-contrato/01-relatar-proveniencia.md",
+        "10-relato-do-contrato/02-relatar-fontes-descartadas.md",
+        "12-templates-de-contrato/01-schema-contrato.json",
+        "12-templates-de-contrato/02-contrato-plano.json",
+        "12-templates-de-contrato/03-contrato-objetos-aninhados.json",
+        "12-templates-de-contrato/04-contrato-enums.json",
+        "12-templates-de-contrato/05-contrato-tipos-do-projeto.json",
+        "12-templates-de-contrato/06-contrato-attributes-explicito.json",
+        "13-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md",
+        "13-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md",
+        "13-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md",
+        "13-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md",
+        "13-referencias-normativas-do-procedimento/05-grafo-de-dependencias-das-flags.md"
 ]
 
 def procedureIndexText = procedureIndex.isFile() ? procedureIndex.getText("UTF-8") : ""
@@ -157,7 +151,7 @@ def distribution = procedureCategories.collect { String category ->
     filesOf(new File(procedureSource, category)).size()
 }
 
-check("5.1 the five procedure categories exist in the source tree",
+check("5.1 the thirteen procedure categories exist in the source tree",
         procedureCategories.every { new File(procedureSource, it).isDirectory() })
 check("5.2 the procedure tree carries the 54 procedure files",
         procedureFiles.size() == 54 && procedureFiles.every { new File(procedureSource, it).isFile() })
@@ -171,8 +165,8 @@ check("5.5 target/classes carries the 54 procedure files",
         packagedProcedure.size() == 54 &&
                 packagedProcedure.count { it.name.endsWith(".md") } == 48 &&
                 packagedProcedure.count { it.name.endsWith(".json") } == 6)
-check("5.6 the five categories follow the 8 / 16 / 19 / 6 / 5 distribution: ${distribution}",
-        distribution == [8, 16, 19, 6, 5])
+check("5.6 the thirteen categories follow the 2 / 6 / 2 / 3 / 4 / 3 / 10 / 4 / 2 / 2 / 5 / 6 / 5 distribution: ${distribution}",
+        distribution == [2, 6, 2, 3, 4, 3, 10, 4, 2, 2, 5, 6, 5])
 check("5.7 the archetype-resources tree carries no procedure folder",
         !new File("src/main/resources/archetype-resources/utils").exists() &&
                 !new File("target/classes/archetype-resources/utils").exists() &&

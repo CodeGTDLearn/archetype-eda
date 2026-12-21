@@ -1,0 +1,35 @@
+**Sequência**: `10-relato-do-contrato/01-relatar-proveniencia.md` → `10-relato-do-contrato/02-relatar-fontes-descartadas.md` → `11-execucao-e-relatorio-final/01-executar-geracao-do-modulo-com-maven.md`
+**Entradas**: `flags_selecionadas`; `chaves_classificadas`
+**Entrega**: `fontes_descartadas`
+**Paradas**: Nenhuma
+**Referências normativas**: `13-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md`; `13-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md`
+
+# Relatar as fontes descartadas
+
+## 1. Descartadas
+
+Liste separadamente as propostas descartadas:
+
+| flag | valor proposto |
+|---|---|
+| ... | ... |
+
+Uma proposta é descartada quando:
+
+- a flag não existe no catálogo;
+- a flag não é elegível para inferência;
+- o valor não veio do contrato nem da allowlist;
+- a opção do spec perdeu para o valor do contrato na mesma flag.
+
+Uma lista de atributos inválida não é uma proposta descartada: ela para com STOP-DER-02 e não entra nesta tabela.
+
+## 2. O que não fazer
+
+- Não esconder descartes.
+- Não inventar proposta para preencher a tabela.
+- Não misturar proposta descartada com valor rejeitado pela regex: rejeitado cai no default e é relatado em `10/01`; descartado não entra na geração.
+- Não mostrar segredos.
+
+## 3. Consumo pelo fluxo
+
+A tabela de descartadas acompanha a tabela de proveniência de `10/01`, antes da execução, e volta resumida no relatório final.
