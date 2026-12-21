@@ -1,5 +1,8 @@
 import java.io.ByteArrayOutputStream;
+import java.io.FileDescriptor;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -38,6 +41,8 @@ public class PromptAuditVerifier {
     }
 
     public static void main(String[] args) {
+        System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8));
+        System.setErr(new PrintStream(new FileOutputStream(FileDescriptor.err), true, StandardCharsets.UTF_8));
         System.exit(run(args));
     }
 
@@ -71,7 +76,44 @@ public class PromptAuditVerifier {
 
         List<String> manifestProblems = checkManifestIntegrity(entries);
         List<RecordLine> record = readRecord(Paths.get(recordArg));
-        return verifyAndPrint(entries, record, manifestProblems);
+        List<String> recordProblems = checkRecordIntegrity(entries, record);
+        return verifyAndPrint(entries, record, manifestProblems, recordProblems);
+    }
+
+    private static List<String> checkRecordIntegrity(List<ManifestEntry> entries, List<RecordLine> record) {
+        List<String> problems = new ArrayList<>();
+        Map<Integer, String> manifestPathByOrder = new LinkedHashMap<>();
+        for (ManifestEntry entry : entries) {
+            manifestPathByOrder.put(entry.order, entry.path);
+        }
+        for (RecordLine line : record) {
+            if (!"prompt".equals(line.type)) {
+                continue;
+            }
+            String orderRaw = line.fields.get("order");
+            String path = line.fields.get("path");
+            String status = line.fields.get("status");
+            if (orderRaw == null || orderRaw.isEmpty()
+                    || path == null || path.isEmpty()
+                    || status == null || status.isEmpty()) {
+                problems.add("linha prompt incompleta: campos obrigatorios order, path e status");
+                continue;
+            }
+            int order;
+            try {
+                order = Integer.parseInt(orderRaw);
+            } catch (NumberFormatException e) {
+                problems.add("linha prompt com order invalido: " + orderRaw);
+                continue;
+            }
+            if (!manifestPathByOrder.containsKey(order) || !manifestPathByOrder.get(order).equals(path)) {
+                problems.add("linha prompt diverge do manifesto: order " + orderRaw + " path " + path);
+            }
+            if (!("lido".equals(status) || "nao_aplicavel".equals(status) || "sem_selo".equals(status))) {
+                problems.add("linha prompt com status invalido: " + status);
+            }
+        }
+        return problems;
     }
 
     private static List<String> checkManifestIntegrity(List<ManifestEntry> entries) {
@@ -255,19 +297,17 @@ public class PromptAuditVerifier {
     private static RecordLine promptLineFor(List<RecordLine> record, ManifestEntry entry) {
         String order = String.valueOf(entry.order);
         for (RecordLine line : record) {
-            if ("prompt".equals(line.type) && order.equals(line.fields.get("order"))) {
-                return line;
-            }
-        }
-        for (RecordLine line : record) {
-            if ("prompt".equals(line.type) && entry.path.equals(line.fields.get("path"))) {
+            if ("prompt".equals(line.type)
+                    && order.equals(line.fields.get("order"))
+                    && entry.path.equals(line.fields.get("path"))) {
                 return line;
             }
         }
         return null;
     }
 
-    private static int verifyAndPrint(List<ManifestEntry> entries, List<RecordLine> record, List<String> manifestProblems) {
+    private static int verifyAndPrint(List<ManifestEntry> entries, List<RecordLine> record,
+                                      List<String> manifestProblems, List<String> recordProblems) {
         List<String> statuses = new ArrayList<>();
         List<Boolean> mandatory = new ArrayList<>();
         List<String> missingMandatory = new ArrayList<>();
@@ -317,7 +357,8 @@ public class PromptAuditVerifier {
             statuses.add(status);
         }
 
-        boolean bate = manifestProblems.isEmpty() && received == EXPECTED && triggeredMissing == 0;
+        boolean bate = manifestProblems.isEmpty() && recordProblems.isEmpty()
+                && received == EXPECTED && triggeredMissing == 0;
         String result = bate ? "BATE" : "NAO BATE";
 
         System.out.println("| Etapa | Caminho | Selo | Status | Recebidos/Esperados | Resultado |");
@@ -377,9 +418,14 @@ public class PromptAuditVerifier {
         for (String problem : manifestProblems) {
             System.out.println("DIVERGENCIA: " + problem);
         }
+        for (String problem : recordProblems) {
+            System.out.println("DIVERGENCIA: " + problem);
+        }
         for (String missingPath : missingMandatory) {
             System.out.println("DECISAO_NECESSARIA: falta selo obrigatorio " + missingPath);
         }
+        System.out.println("Limite da prova: prova que cada prompt foi aberto até o fim e percorrido; "
+                + "não prova que o modelo de linguagem pensou em cada regra.");
         if (bate) {
             System.out.println("RESULTADO: BATE");
         } else {

@@ -197,6 +197,7 @@ check("2.6 the manifest totals are 54/48/6/43/6/5",
                 entriesSorted.count { it.policy == "sob-demanda" } == 5)
 
 def fixtureProps = [
+        "eda.promptAudit.testFixture",
         "eda.promptAudit.sourceDir", "eda.promptAudit.targetDir",
         "eda.promptAudit.manifestPath", "eda.promptAudit.instructionPath",
         "eda.promptAudit.testForceSeal"
@@ -222,6 +223,7 @@ def runFixtureStamper = { File root, Map extraProps = [:] ->
     fixtureProps.each { previous[it] = System.getProperty(it) }
     try {
         fixtureProps.each { System.clearProperty(it) }
+        System.setProperty("eda.promptAudit.testFixture", "true")
         System.setProperty("eda.promptAudit.sourceDir", new File(root, "source").absolutePath)
         System.setProperty("eda.promptAudit.targetDir", new File(root, "target/classes/llm-maven-flags-inference").absolutePath)
         System.setProperty("eda.promptAudit.manifestPath", new File(root, "target/classes/META-INF/archetype_prompt_audit/prompt-audit-manifest.tsv").absolutePath)

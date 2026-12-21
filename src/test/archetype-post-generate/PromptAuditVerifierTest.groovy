@@ -308,6 +308,44 @@ if (verifier.isFile() && manifest.isFile() && mandatory.size() == 43) {
                         result.output.contains("| processamento | - | - | pendente | - | pendente |") &&
                         result.output.contains("| pos-processamento | - | - | pendente | - | pendente |"))
     }
+
+    // -----------------------------------------------------------------------
+    // 5. Convergence: proof limit, UTF-8 output and record line integrity
+    // -----------------------------------------------------------------------
+    String accentedPost = completeContent + "post|log=Relatório pós-processamento ção\n"
+    withRecord(accentedPost) { File record ->
+        def result = runVerifier(manifest, record)
+        check("5.1 the report declares the proof limit before the final summary",
+                result.code == 0 &&
+                        result.output.contains("Limite da prova: prova que cada prompt foi aberto até o fim e percorrido; não prova que o modelo de linguagem pensou em cada regra.") &&
+                        result.output.trim().endsWith("RESULTADO: BATE"))
+        check("5.2 the verifier writes UTF-8 and preserves accented report text",
+                result.output.contains("Relatório pós-processamento ção"))
+    }
+    String divergentPathContent = mandatory.collect { entry ->
+        entry.order == "10"
+                ? "prompt|order=10|path=99-outro/caminho.md|seal=${entry.seal}|status=lido|condition="
+                : recordLine(entry)
+    }.join("\n") + "\n"
+    withRecord(divergentPathContent) { File record ->
+        def result = runVerifier(manifest, record)
+        check("5.3 a prompt line with order/path divergent from the manifest is rejected without BATE",
+                result.code == 1 && result.output.contains("RESULTADO: NAO BATE") &&
+                        !result.output.contains("RESULTADO: BATE") &&
+                        result.output.contains("DIVERGENCIA: linha prompt diverge do manifesto"))
+    }
+    String incompletePromptContent = mandatory.collect { entry ->
+        entry.order == "10"
+                ? "prompt|order=10|seal=${entry.seal}|status=lido|condition="
+                : recordLine(entry)
+    }.join("\n") + "\n"
+    withRecord(incompletePromptContent) { File record ->
+        def result = runVerifier(manifest, record)
+        check("5.4 a prompt line missing required fields is rejected without BATE",
+                result.code == 1 && result.output.contains("RESULTADO: NAO BATE") &&
+                        !result.output.contains("RESULTADO: BATE") &&
+                        result.output.contains("DIVERGENCIA: linha prompt incompleta"))
+    }
 }
 
 println ""

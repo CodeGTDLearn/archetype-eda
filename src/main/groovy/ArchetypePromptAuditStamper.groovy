@@ -8,13 +8,26 @@
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 
-final String SOURCE_DIR = System.getProperty("eda.promptAudit.sourceDir", "src/main/resources/llm-maven-flags-inference")
-final String TARGET_DIR = System.getProperty("eda.promptAudit.targetDir", "target/classes/llm-maven-flags-inference")
-final String MANIFEST_PATH = System.getProperty("eda.promptAudit.manifestPath", "target/classes/META-INF/archetype_prompt_audit/prompt-audit-manifest.tsv")
-final String INSTRUCTION_PATH = System.getProperty("eda.promptAudit.instructionPath", "src/main/resources/META-INF/archetype_prompt_audit/audit-instruction.md")
+// Test seam: PromptAuditStamperContractTest sets eda.promptAudit.testFixture=true when
+// it evaluates this script against a temporary fixture, to exercise build-failure paths
+// without touching the real source/target trees or real seals. Normal builds ignore the
+// override properties below because testFixture is false/absent.
+final boolean TEST_FIXTURE = System.getProperty("eda.promptAudit.testFixture") == "true"
+final String SOURCE_DIR = TEST_FIXTURE
+        ? System.getProperty("eda.promptAudit.sourceDir", "src/main/resources/llm-maven-flags-inference")
+        : "src/main/resources/llm-maven-flags-inference"
+final String TARGET_DIR = TEST_FIXTURE
+        ? System.getProperty("eda.promptAudit.targetDir", "target/classes/llm-maven-flags-inference")
+        : "target/classes/llm-maven-flags-inference"
+final String MANIFEST_PATH = TEST_FIXTURE
+        ? System.getProperty("eda.promptAudit.manifestPath", "target/classes/META-INF/archetype_prompt_audit/prompt-audit-manifest.tsv")
+        : "target/classes/META-INF/archetype_prompt_audit/prompt-audit-manifest.tsv"
+final String INSTRUCTION_PATH = TEST_FIXTURE
+        ? System.getProperty("eda.promptAudit.instructionPath", "src/main/resources/META-INF/archetype_prompt_audit/audit-instruction.md")
+        : "src/main/resources/META-INF/archetype_prompt_audit/audit-instruction.md"
 final String ENTRY_PROMPT = "01-entrada-e-mapa-do-procedimento/01-validar-a-entrada.md"
 final String MAP_PATH = "01-entrada-e-mapa-do-procedimento/02-mapa-dos-arquivos-e-ordem-de-execucao.md"
-final String FORCE_SEAL = System.getProperty("eda.promptAudit.testForceSeal", "")
+final String FORCE_SEAL = TEST_FIXTURE ? System.getProperty("eda.promptAudit.testForceSeal", "") : ""
 final List<String> CATEGORIES = [
         "01-entrada-e-mapa-do-procedimento",
         "02-resolucao-das-entradas-do-spec",

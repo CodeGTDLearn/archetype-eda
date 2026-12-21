@@ -89,6 +89,9 @@ check("3.9 the instruction declares OpenCode, Spec Kit and instruction+script wi
         text.contains("OpenCode") && text.contains("Spec Kit") &&
                 text.contains("instrução e script") &&
                 text.contains("sem depender de log de ferramenta do harness"))
+check("4.1 the instruction requires sem_selo with seal=- for a mandatory or triggered item without seal",
+        text.contains("Para arquivo obrigatório ou item acionado sem selo") &&
+                text.contains("status=sem_selo") && text.contains("seal=-"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

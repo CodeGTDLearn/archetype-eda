@@ -23,7 +23,7 @@ Esta instrução acompanha o prompt de entrada empacotado.
 - Avalie a condição objetiva de cada item `condicional` ou `sob-demanda` declarada no manifesto.
 - Para item acionado e lido, grave `status=lido` com o selo do manifesto (para JSON, use o selo do manifesto) e `condition=<condição>`.
 - Para item não acionado, grave `prompt|order=<order>|path=<path>|seal=-|status=nao_aplicavel|condition=<condição>`.
-- Para item acionado sem selo, grave `prompt|order=<order>|path=<path>|seal=-|status=sem_selo|condition=<condição>`.
+- Para arquivo obrigatório ou item acionado sem selo, grave `prompt|order=<order>|path=<path>|seal=-|status=sem_selo|condition=<condição>`.
 - Liste todos os 54 itens na tabela única, incluindo os itens `nao_aplicavel`.
 
 ## Falha de selo obrigatório e decisão do usuário
