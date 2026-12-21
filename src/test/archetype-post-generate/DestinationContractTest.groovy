@@ -7,7 +7,7 @@
  *
  * This suite proves, by reading the PACKAGED procedure:
  *
- *   A. the procedure tree keeps the 29 files;
+ *   A. the procedure tree keeps the 54 files;
  *   B. the PASTA DE DESTINO marker is declared where the rule lives;
  *   C. the native property is emitted in the command line;
  *   D. the destination is kept OUT of the contract meta-keys and out of the
@@ -29,14 +29,14 @@ def read = { String relative ->
     new File(packaged, relative).getText("UTF-8")
 }
 
-def p00 = read("01-inicializacao/01-validar-a-entrada.md")
-def pDestino = read("01-inicializacao/05-resolver-o-destino-da-entrada.md")
-def p03 = read("02-procedimento-do-agente/09-emitir-destino-da-geracao.md")
-def p04 = read("02-procedimento-do-agente/10-montar-template-do-comando-maven.md")
-def p05 = read("02-procedimento-do-agente/12-executar-geracao-do-modulo-com-maven.md")
-def p07 = read("02-procedimento-do-agente/16-emitir-relatorio-final.md")
-def r01 = read("03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md")
-def r10 = read("03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md")
+def p00 = read("01-entrada-e-mapa-do-procedimento/01-validar-a-entrada.md")
+def pDestino = read("02-resolucao-das-entradas-do-spec/03-resolver-o-destino-da-entrada.md")
+def p03 = read("06-coordenadas-e-destino-da-geracao/03-emitir-destino-da-geracao.md")
+def p04 = read("09-montagem-do-comando-maven/01-montar-template-do-comando-maven.md")
+def p05 = read("11-execucao-e-relatorio-final/01-executar-geracao-do-modulo-com-maven.md")
+def p07 = read("11-execucao-e-relatorio-final/05-emitir-relatorio-final.md")
+def r01 = read("04-classificacao-e-identidade-do-contrato/01-classificar-chaves-em-flags-e-atributos.md")
+def r10 = read("10-relato-do-contrato/01-relatar-proveniencia.md")
 
 // ---------------------------------------------------------------------------
 // A. the procedure tree keeps the locked count
@@ -49,58 +49,52 @@ def packagedFiles = []
 if (packaged.isDirectory()) packaged.eachFileRecurse { if (it.isFile()) packagedFiles << it }
 check("1.2 target/classes/llm-maven-flags-inference carries the same 54 files: ${packagedFiles.size()}", packagedFiles.size() == 54)
 
-def categories = [
-        "01-inicializacao",
-        "02-procedimento-do-agente",
-        "03-regras-de-formacao-do-contrato",
-        "04-templates-de-contrato",
-        "05-referencias-normativas-do-procedimento"
-]
+def categories = ["01-entrada-e-mapa-do-procedimento", "02-resolucao-das-entradas-do-spec", "03-preparacao-do-agente", "04-classificacao-e-identidade-do-contrato", "05-gerenciamento-de-modulos", "06-coordenadas-e-destino-da-geracao", "07-atributos-e-tipos-do-contrato", "08-decisao-e-materializacao-do-contrato", "09-montagem-do-comando-maven", "10-relato-do-contrato", "11-execucao-e-relatorio-final", "12-templates-de-contrato", "13-referencias-normativas-do-procedimento"]
 def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("1.3 the distribution is 8 / 16 / 19 / 6 / 5: ${distribution}",
-        distribution == [8, 16, 19, 6, 5])
+check("1.3 the distribution is 2 / 6 / 2 / 3 / 4 / 3 / 10 / 4 / 2 / 2 / 5 / 6 / 5: ${distribution}",
+        distribution == [2, 6, 2, 3, 4, 3, 10, 4, 2, 2, 5, 6, 5])
 
 // ---------------------------------------------------------------------------
 // B. the marker is declared where the rule lives
 // ---------------------------------------------------------------------------
 check("2.1 01/01 declares the PASTA DE DESTINO marker", p00.contains("PASTA DE DESTINO"))
-check("2.2 03/01 declares the PASTA DE DESTINO marker", r01.contains("PASTA DE DESTINO"))
+check("2.2 04/01 declares the PASTA DE DESTINO marker", r01.contains("PASTA DE DESTINO"))
 check("2.3 01/01 lists the destination as the 6th spec entry",
         p00.contains("pasta de destino da geração"))
 check("2.4 01/01 declares the destination gate", p00.contains("Gate D"))
-check("2.5 01/05 forbids a presumed destination", pDestino.contains("Nunca presuma destino"))
-check("2.6 01/05 forbids a destination inside the archetype tree",
+check("2.5 02/03 forbids a presumed destination", pDestino.contains("Nunca presuma destino"))
+check("2.6 02/03 forbids a destination inside the archetype tree",
         pDestino.contains("proibido de forma **absoluta**"))
 
 // ---------------------------------------------------------------------------
 // C. the native property is emitted in the command line
 // ---------------------------------------------------------------------------
-check("3.1 02/10 command line carries -DoutputDirectory", p04.contains("-DoutputDirectory"))
-check("3.2 02/09 declares the outputDirectory property", p03.contains("outputDirectory"))
-check("3.3 02/16 final report carries the destination path",
+check("3.1 09/01 command line carries -DoutputDirectory", p04.contains("-DoutputDirectory"))
+check("3.2 06/03 declares the outputDirectory property", p03.contains("outputDirectory"))
+check("3.3 11/05 final report carries the destination path",
         p07.contains("destino de geração: caminho absoluto"))
-check("3.4 02/09 declares the property as native, not a catalog flag",
+check("3.4 06/03 declares the property as native, not a catalog flag",
         p03.contains("nativa do plugin"))
-check("3.5 02/12 distinguishes the output destination from the execution directory",
+check("3.5 11/01 distinguishes the output destination from the execution directory",
         p05.contains("não onde o Maven roda"))
-check("3.6 02/09 instructs displaying the destination before executing",
+check("3.6 06/03 instructs displaying the destination before executing",
         p03.contains("antes de executar"))
 
 // ---------------------------------------------------------------------------
 // D. the destination stays outside the contract and outside the provenance
 // ---------------------------------------------------------------------------
-check("4.1 03/01 keeps the marker out of the contract keys",
+check("4.1 04/01 keeps the marker out of the contract keys",
         r01.contains("não é chave de contrato"))
 def metaKeyLine = r01.readLines().find { it.contains("meta-chaves (`entityName`") }
 def originalMetaKeys = ["entityName", "entity", "package", "description", "attributes", "fields"]
-check("4.2 03/01 keeps exactly the six contract meta-keys",
+check("4.2 04/01 keeps exactly the six contract meta-keys",
         metaKeyLine != null && originalMetaKeys.every { metaKeyLine.contains(it) })
 check("4.3 the destination marker is not one of the contract meta-keys",
         metaKeyLine != null && !metaKeyLine.contains("PASTA DE DESTINO"))
-check("4.4 03/10 keeps the destination out of the provenance table",
+check("4.4 10/01 keeps the destination out of the provenance table",
         r10.contains("não é flag"))
 
 // ---------------------------------------------------------------------------
@@ -143,7 +137,7 @@ if (System.getProperty("eda.verify.installed.jar") == "true") {
     check("7.1 the installed artifact exists", jar.isFile())
     if (jar.isFile()) {
         def zip = new java.util.zip.ZipFile(jar)
-        def entry = zip.getEntry("llm-maven-flags-inference/01-inicializacao/05-resolver-o-destino-da-entrada.md")
+        def entry = zip.getEntry("llm-maven-flags-inference/02-resolucao-das-entradas-do-spec/03-resolver-o-destino-da-entrada.md")
         def installed = entry == null ? "" : zip.getInputStream(entry).getText("UTF-8")
         zip.close()
         check("7.2 the installed artifact carries the destination rule",

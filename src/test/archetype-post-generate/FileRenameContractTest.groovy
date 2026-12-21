@@ -1,20 +1,18 @@
 /**
- * Contract test for the RECOMPOSED PROCEDURE NAMES (feature 017).
+ * Contract test for the RECOMPOSED PROCEDURE NAMES.
  *
- * The procedure is now the 29-file tree in five subfolders. Folder 03 carries
- * the ten contract rules; folder 04 carries the six JSON templates.
- *
- * Proves names, counts, the 2 / 7 / 10 / 6 / 4 distribution, the index and the
- * anti-drift guard for the 13 old names. The README is updated in Phase 5 and
- * is validated by the feature checklist there, not by this suite.
- *
- * The catalog invariants (29 properties / 13 filesets) are also preserved.
+ * Proves names, counts, the 13-category distribution, the index coverage and
+ * the anti-drift guard for legacy names and folders. Also preserves the catalog
+ * invariants (29 properties / 13 filesets).
  */
 def procedure = new File("src/main/resources/llm-maven-flags-inference")
-def r03 = new File(procedure, "03-regras-de-formacao-do-contrato")
-def r04 = new File(procedure, "04-templates-de-contrato")
+def r04 = new File(procedure, "04-classificacao-e-identidade-do-contrato")
+def r07 = new File(procedure, "07-atributos-e-tipos-do-contrato")
+def r08 = new File(procedure, "08-decisao-e-materializacao-do-contrato")
+def r10 = new File(procedure, "10-relato-do-contrato")
+def r12 = new File(procedure, "12-templates-de-contrato")
 def packaged = new File("target/classes/llm-maven-flags-inference")
-def index = new File(procedure, "01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md")
+def index = new File(procedure, "01-entrada-e-mapa-do-procedimento/02-mapa-dos-arquivos-e-ordem-de-execucao.md")
 def catalog = new File("target/classes/META-INF/maven/archetype-metadata.xml")
 def suitesDir = new File("src/test/archetype-post-generate")
 def self = new File(suitesDir, "FileRenameContractTest.groovy")
@@ -29,28 +27,15 @@ def filesOf = { File root ->
     out
 }
 
-def p03 = [
-        "01-classificar-chaves-em-flags-e-atributos.md",
-        "02-resolver-nome-da-entidade.md",
-        "03-resolver-pacote-da-entidade.md",
-        "04-extrair-atributos.md",
-        "05-normalizar-atributos.md",
-        "06-serializar-atributos.md",
-        "07-resolver-tipos.md",
-        "08-resolver-enums.md",
-        "09-resolver-imports.md",
-        "10-derivar-pojos-de-objetos-aninhados.md",
-        "11-serializar-tipos-em-flags.md",
-        "12-serializar-enums-em-flags.md",
-        "13-serializar-imports-em-flags.md",
-        "14-selecionar-valor-final-por-precedencia.md",
-        "15-validar-flags-contra-regras-do-catalogo.md",
-        "16-materializar-contrato.md",
-        "17-emitir-caminho-do-contrato.md",
-        "18-relatar-proveniencia.md",
-        "19-relatar-fontes-descartadas.md"
+def categories = [
+        "01-entrada-e-mapa-do-procedimento", "02-resolucao-das-entradas-do-spec", "03-preparacao-do-agente",
+        "04-classificacao-e-identidade-do-contrato", "05-gerenciamento-de-modulos",
+        "06-coordenadas-e-destino-da-geracao", "07-atributos-e-tipos-do-contrato",
+        "08-decisao-e-materializacao-do-contrato", "09-montagem-do-comando-maven",
+        "10-relato-do-contrato", "11-execucao-e-relatorio-final", "12-templates-de-contrato",
+        "13-referencias-normativas-do-procedimento"
 ]
-def p04 = [
+def p12 = [
         "01-schema-contrato.json",
         "02-contrato-plano.json",
         "03-contrato-objetos-aninhados.json",
@@ -81,11 +66,7 @@ def oldFolders = [
 
 def allSource = filesOf(procedure)
 def allPackaged = filesOf(packaged)
-def distribution = ["01-inicializacao", "02-procedimento-do-agente",
-                    "03-regras-de-formacao-do-contrato", "04-templates-de-contrato",
-                    "05-referencias-normativas-do-procedimento"].collect {
-    filesOf(new File(procedure, it)).size()
-}
+def distribution = categories.collect { filesOf(new File(procedure, it)).size() }
 
 // ---------------------------------------------------------------------------
 // 1. Counts and structure
@@ -93,11 +74,13 @@ def distribution = ["01-inicializacao", "02-procedimento-do-agente",
 check("1.1 source procedure carries 54 files: ${allSource.size()}", allSource.size() == 54)
 check("1.2 source procedure carries 48 Markdown and 6 JSON",
         allSource.count { it.name.endsWith(".md") } == 48 && allSource.count { it.name.endsWith(".json") } == 6)
-check("1.3 source procedure has 5 top-level subfolders",
-        procedure.listFiles().findAll { it.isDirectory() }.size() == 5)
-check("1.4 the distribution is 8 / 16 / 19 / 6 / 5: ${distribution}", distribution == [8, 16, 19, 6, 5])
-check("1.5 subfolder 03 carries 19 files: ${filesOf(r03).size()}", filesOf(r03).size() == 19)
-check("1.6 subfolder 04 carries 6 files: ${filesOf(r04).size()}", filesOf(r04).size() == 6)
+check("1.3 source procedure has 13 top-level subfolders",
+        procedure.listFiles().findAll { it.isDirectory() }.size() == 13)
+check("1.4 the distribution is 2 / 6 / 2 / 3 / 4 / 3 / 10 / 4 / 2 / 2 / 5 / 6 / 5: ${distribution}",
+        distribution == [2, 6, 2, 3, 4, 3, 10, 4, 2, 2, 5, 6, 5])
+check("1.5 the contract rule categories carry 19 files: ${filesOf(r04).size() + filesOf(r07).size() + filesOf(r08).size() + filesOf(r10).size()}",
+        filesOf(r04).size() == 3 && filesOf(r07).size() == 10 && filesOf(r08).size() == 4 && filesOf(r10).size() == 2)
+check("1.6 folder 12 carries 6 files: ${filesOf(r12).size()}", filesOf(r12).size() == 6)
 check("1.7 target/classes carries 54 files: ${allPackaged.size()}", allPackaged.size() == 54)
 check("1.8 target/classes carries 48 Markdown and 6 JSON",
         allPackaged.count { it.name.endsWith(".md") } == 48 && allPackaged.count { it.name.endsWith(".json") } == 6)
@@ -105,34 +88,32 @@ check("1.8 target/classes carries 48 Markdown and 6 JSON",
 // ---------------------------------------------------------------------------
 // 2. Names
 // ---------------------------------------------------------------------------
-check("2.1 03 carries exactly the nineteen new names",
-        filesOf(r03).collect { it.name }.sort() == p03.sort())
-check("2.2 04 carries exactly the six JSON names",
-        filesOf(r04).collect { it.name }.sort() == p04.sort())
-check("2.3 every 04 name keeps the numeral and the .json extension",
-        filesOf(r04).every { it.name ==~ /^0[1-6]-[a-z0-9-]+\.json$/ })
-check("2.4 target/classes mirrors the 03 names",
-        filesOf(new File(packaged, r03.name)).collect { it.name }.sort() == p03.sort())
-check("2.5 target/classes mirrors the 04 names",
-        filesOf(new File(packaged, r04.name)).collect { it.name }.sort() == p04.sort())
+check("2.1 12 carries exactly the six JSON names",
+        filesOf(r12).collect { it.name }.sort() == p12.sort())
+check("2.2 every 12 name keeps the numeral and the .json extension",
+        filesOf(r12).every { it.name ==~ /^0[1-6]-[a-z0-9-]+\.json$/ })
+check("2.3 every procedure file has a NN-descriptive name",
+        allSource.every { it.name ==~ /^\d{2}-[a-z0-9-]+\.(md|json)$/ })
+check("2.4 target/classes mirrors folder 12",
+        filesOf(new File(packaged, "12-templates-de-contrato")).collect { it.name }.sort() == p12.sort())
 
 // ---------------------------------------------------------------------------
-// 3. Index
+// 3. Index coverage
 // ---------------------------------------------------------------------------
 def indexText = index.isFile() ? index.getText("UTF-8") : ""
-def idx03 = p03.collect { "${r03.name}/${it}" }
-def idx04 = p04.collect { "${r04.name}/${it}" }
-check("3.1 index lists the ten 03 paths", idx03.every { indexText.contains(it) })
-check("3.2 index lists the six 04 paths", idx04.every { indexText.contains(it) })
-check("3.3 index declares the 54 files count", indexText.contains("54 arquivos"))
+def allPaths = allSource.collect { it.absolutePath.substring(procedure.absolutePath.length() + 1).replace('\\', '/') }.sort()
+check("3.1 index lists every procedure path: ${allPaths.findAll { !indexText.contains(it) }}",
+        allPaths.every { indexText.contains(it) })
+check("3.2 index declares the 54 files count", indexText.contains("54 arquivos"))
+check("3.3 index declares the final distribution",
+        indexText.contains("2 / 6 / 2 / 3 / 4 / 3 / 10 / 4 / 2 / 2 / 5 / 6 / 5"))
 
 // ---------------------------------------------------------------------------
-// 4. Anti-drift: the 13 old names and the old folders
+// 4. Anti-drift: legacy names and folders
 // ---------------------------------------------------------------------------
 def corpus = []
 allSource.each { File f -> corpus << f }
-def indexFile = index
-if (indexFile.isFile()) corpus << indexFile
+if (index.isFile()) corpus << index
 suitesDir.eachFileRecurse { File f ->
     if (f.isFile() && f.name.endsWith(".groovy") && f.canonicalPath != self.canonicalPath) {
         corpus << f

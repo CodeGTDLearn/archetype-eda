@@ -6,7 +6,7 @@
  * 6 descriptive examples, the 29 properties / 13 filesets and the pinned
  * catalog values that T038 must not change.
  */
-def rules = new File("target/classes/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/15-validar-flags-contra-regras-do-catalogo.md")
+def rules = new File("target/classes/llm-maven-flags-inference/08-decisao-e-materializacao-do-contrato/02-validar-flags-contra-regras-do-catalogo.md")
 def catalog = new File("target/classes/META-INF/maven/archetype-metadata.xml")
 def text = rules.isFile() ? rules.getText("UTF-8") : ""
 def catalogText = catalog.isFile() ? catalog.getText("UTF-8") : ""
@@ -163,37 +163,31 @@ def descriptiveExampleMismatch = descriptiveExamples.findAll { flag, value ->
 check("3.5 every descriptive example matches its catalog regex: ${descriptiveExampleMismatch}",
         descriptiveExampleMismatch.isEmpty())
 
-def regras06 = new File("target/classes/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md").getText("UTF-8")
-def prompt03 = new File("target/classes/llm-maven-flags-inference/02-procedimento-do-agente/08-emitir-coordenadas-do-application-name.md").getText("UTF-8")
+def regras06 = new File("target/classes/llm-maven-flags-inference/10-relato-do-contrato/01-relatar-proveniencia.md").getText("UTF-8")
+def prompt03 = new File("target/classes/llm-maven-flags-inference/06-coordenadas-e-destino-da-geracao/02-emitir-coordenadas-do-application-name.md").getText("UTF-8")
 def pathRegex = catalogRegex("entity_contract_file_path") == null ? null : java.util.regex.Pattern.compile(catalogRegex("entity_contract_file_path"))
 
 check("4.1 the provenance exception cites contract_nested_type_definitions = none",
         regras06.contains("contract_nested_type_definitions") && regras06.contains("Não omita"))
 check("4.2 04 explains FR-006 in simple language",
         text.contains("FR-006") && text.contains("dicionário de 20 termos"))
-check("4.3 03-regras distinguishes the package from the artifact",
+check("4.3 the contract rules distinguish the package from the artifact",
         prompt03.contains("pedidoitem") && prompt03.contains("pedido-item") && prompt03.contains("kebab-case"))
 check("4.4 the catalog describes the absolute path", catalogText.contains("absoluto"))
 check("4.5 the catalog regex still accepts none and a relative .json",
         pathRegex != null && pathRegex.matcher("none").matches() && pathRegex.matcher("./contracts/contract.json").matches())
 
 // ---------------------------------------------------------------------------
-// 5. the packaged procedure keeps the 2 / 7 / 10 / 6 / 4 distribution
+// 5. the packaged procedure keeps the 13-category distribution
 // ---------------------------------------------------------------------------
 def procedure = new File("target/classes/llm-maven-flags-inference")
-def categories = [
-        "01-inicializacao",
-        "02-procedimento-do-agente",
-        "03-regras-de-formacao-do-contrato",
-        "04-templates-de-contrato",
-        "05-referencias-normativas-do-procedimento"
-]
+def categories = ["01-entrada-e-mapa-do-procedimento", "02-resolucao-das-entradas-do-spec", "03-preparacao-do-agente", "04-classificacao-e-identidade-do-contrato", "05-gerenciamento-de-modulos", "06-coordenadas-e-destino-da-geracao", "07-atributos-e-tipos-do-contrato", "08-decisao-e-materializacao-do-contrato", "09-montagem-do-comando-maven", "10-relato-do-contrato", "11-execucao-e-relatorio-final", "12-templates-de-contrato", "13-referencias-normativas-do-procedimento"]
 def distribution = categories.collect { String category ->
     def dir = new File(procedure, category)
     dir.isDirectory() ? dir.listFiles().findAll { it.isFile() }.size() : -1
 }
-check("5.1 the packaged procedure distribution is 8 / 16 / 19 / 6 / 5: ${distribution}",
-        distribution == [8, 16, 19, 6, 5])
+check("5.1 the packaged procedure distribution is 2 / 6 / 2 / 3 / 4 / 3 / 10 / 4 / 2 / 2 / 5 / 6 / 5: ${distribution}",
+        distribution == [2, 6, 2, 3, 4, 3, 10, 4, 2, 2, 5, 6, 5])
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"
