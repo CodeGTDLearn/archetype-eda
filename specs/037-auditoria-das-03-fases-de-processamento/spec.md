@@ -198,7 +198,7 @@ Como mantenedor do archetype, quero que o fluxo funcione em qualquer harness e q
 
 ### Edge Cases
 
-- Um registro ausente, vazio ou ilegível: o verificador trata como 0 selos recebidos, mostra 0/43 e “não bate”.
+- Um registro ausente, vazio ou ilegível: o verificador trata como 0 selos recebidos, mostra 0/43, “não bate” e sai com código 1.
 - Um selo obrigatório ausente: a tabela mostra a falta, o resultado é “não bate”, o código de saída é diferente de zero e o usuário é perguntado sobre o que fazer; a resposta decide entre parar o ciclo ou continuar, e a decisão é registrada.
 - Selos fora de ordem ou selos inválidos (que não conferem com o manifesto): a tabela identifica o problema e o resultado não é “bate”.
 - Um prompt condicional ou sob-demanda não acionado: aparece como “não aplicável” e não conta como falta; quando acionado, entra como lido; se acionado e sem selo, conta como falta e o resultado é “não bate”.
@@ -275,7 +275,7 @@ Como mantenedor do archetype, quero que o fluxo funcione em qualquer harness e q
 - A instrução do switch e a exibição do selo não alteram o texto-fonte dos prompts; elas acompanham a cópia empacotada e o prompt inicial entregue pelo operador.
 - O mapa de 54 arquivos continua sendo a fonte única do inventário e da ordem global de 43 documentos; os 43 documentos são obrigatórios em todo ciclo.
 - Os prompts condicionais e sob-demanda são listados no relatório e marcados como “não aplicável” quando não acionados.
-- O switch `relatorio_etapas` é declarado pelo operador no prompt inicial e tem padrão desligado.
+- O switch `relatorio_etapas` é declarado pelo operador no prompt inicial e tem padrão desligado. O prompt inicial é externo ao repositório e o modelo com o switch fica documentado no `README.md`.
 - O registro do último ciclo vive em pasta fixa de trabalho do agente e é sobrescrito a cada ciclo.
 - Os selos são gerados no build de forma determinística.
 - O relatório é sob demanda e não mantém histórico de ciclos.

@@ -19,8 +19,8 @@
 | Código | Significado | Quando ocorre |
 |---:|---|---|
 | 0 | `bate` | 43 selos obrigatórios válidos, na ordem, nenhum acionado sem selo, manifesto íntegro |
-| 1 | `nao_bate` | Falta selo obrigatório, selo fora de ordem, selo inválido, acionado sem selo, manifesto ou registro inconsistente para o julgamento |
-| 2 | Erro de uso ou entrada | Argumento ausente, arquivo inexistente/ilegível, linha malformada que impede a leitura do manifesto |
+| 1 | `nao_bate` | Falta selo obrigatório, selo fora de ordem, selo inválido, acionado sem selo, registro ausente/vazio/ilegível (0 selos recebidos), manifesto ou registro inconsistente para o julgamento |
+| 2 | Erro de uso ou entrada | Argumento ausente, manifesto inexistente/ilegível/malformado ou linha malformada no manifesto |
 
 ## 3. Regras de classificação
 
@@ -37,6 +37,8 @@
 - `resultado = bate` somente se `recebidos == 43` e nenhum item acionado sem selo e nenhum selo fora de ordem ou inválido.
 - Linhas `processing` e `post` presentes entram na tabela; sua ausência não altera o critério de `bate` do pré-processamento, mas é reportada como pendência na etapa correspondente.
 - Linhas `decision` são lidas e exibidas na tabela.
+- Manifesto com contagem diferente de 54 entradas, caminho/ordem divergente ou entrada faltando/sobrando é inconsistência de julgamento: resultado `NAO BATE`, código 1 e apontamento da divergência; manifesto malformado ou ilegível continua código 2.
+- Registro ausente, vazio ou ilegível não é erro de uso: o verificador trata como 0 linhas, `recebidos=0`, `esperados=43`, marca os itens como `faltando`, imprime `RESULTADO: NAO BATE (recebidos/esperados=0/43)` e sai com código 1.
 - O verificador é determinístico: a mesma entrada produz a mesma saída e o mesmo código de saída.
 
 ## 4. Tabela única

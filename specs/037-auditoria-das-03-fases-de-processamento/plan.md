@@ -134,7 +134,7 @@ src/test/archetype-post-generate/
 - **Objetivo**: tornar o verificador robusto a faltas, fora de ordem e selos inválidos, com a regra de pergunta ao usuário.
 - **Entra**: manifesto, registro e verificador da Fase 2.
 - **Mudança**: o verificador classifica cada item em `lido`, `nao_aplicavel`, `faltando`, `fora_de_ordem` ou `invalido`; sai com código diferente de zero quando falta obrigatório ou acionado sem selo e nunca marca “bate” nesses casos. Quando falta selo obrigatório, imprime o sinal de decisão necessário; a instrução injetada manda o agente mostrar a falha e perguntar ao usuário se para ou continua. Se continuar, o agente acrescenta uma linha `decision` ao registro, o resultado permanece “não bate” e a decisão aparece na tabela. Detalhes em `contracts/verifier-contract.md` e `contracts/record-and-switch-contract.md`.
-- **Data model**: `ResultadoDaVerificacao`, `StatusDeItem`, `LinhaDeDecisao` (ver `data-model.md`).
+- **Data model**: `ResultadoDaVerificacao`, `ResultadoDaVerificacao.statusPorItem`, `LinhaDeRegistro` (tipo `decision`: `choice`, `missing`, `note`) (ver `data-model.md`).
 - **Contracts**: `contracts/verifier-contract.md`, `contracts/record-and-switch-contract.md`, `contracts/procedure-instruction-contract.md`.
 - **Validação**: cenários completo, selo obrigatório faltando, selo fora de ordem, selo inválido e acionado sem selo; conferir tabela, mensagem de decisão, código de saída e registro de decisão. Prova: FR-011, FR-012, FR-013, FR-014; SC-005, SC-006, SC-013.
 
@@ -143,7 +143,7 @@ src/test/archetype-post-generate/
 - **Objetivo**: consolidar pré-processamento, processamento e pós-processamento no mesmo registro e na mesma tabela.
 - **Entra**: registro e tabela das Fases 1 a 3; flag existente `show_archetype_post_generate_log`.
 - **Mudança**: a instrução do switch manda o agente registrar no registro local a linha `processing` com o comando Maven completo e o código de saída; a tabela exibida mostra o comando com os valores das flags mascarados (`=***`) e o código de saída. Com `relatorio_etapas` ligado, o agente liga automaticamente `show_archetype_post_generate_log` no comando Maven; o pós-processador existente emite o log e o agente grava a linha `post` no registro. Nenhuma flag nova é criada no catálogo Maven; o pós-processador não é alterado. Detalhes em `contracts/record-and-switch-contract.md` e `contracts/verifier-contract.md`.
-- **Data model**: `LinhaDeProcessamento`, `LinhaDePosProcessamento`, `TabelaUnica` (ver `data-model.md`).
+- **Data model**: `LinhaDeRegistro` (tipos `processing` com `command` e `exit`; `post` com `log`), `ResultadoDaVerificacao.linhasDaTabela` e `TabelaUnica` (ver `data-model.md`).
 - **Contracts**: `contracts/record-and-switch-contract.md`, `contracts/verifier-contract.md`, `contracts/procedure-instruction-contract.md`.
 - **Validação**: conferir tabela com as três etapas, comando sem valores de flags, código de saída, log do pós-processamento e 29 flags no catálogo; conferir que o switch desligado não muda o fluxo. Prova: FR-015, FR-016, FR-017; SC-007.
 
@@ -151,7 +151,7 @@ src/test/archetype-post-generate/
 
 - **Objetivo**: fechar o fluxo em qualquer harness e provar que prompts-fonte, mapa, JSON e testes atuais permanecem válidos.
 - **Entra**: artefatos das Fases 1 a 4 e o repositório completo.
-- **Mudança**: consolidar a instrução do switch no prompt de entrada empacotado (sem alterar os prompts-fonte), documentando o limite da prova, a ausência de histórico, o registro único, o uso do verificador Java em modo source-file e a independência de log de ferramenta do harness. Atualizar o `README.md` apenas nas seções que descrevem a montagem do artefato e a auditoria, preservando as contagens publicadas. Conferir a cópia instalada do JAR e registrar a cobertura das novas peças nas suítes existentes; a concorrência entre ciclos simultâneos fica fora do escopo (último registro vence).
+- **Mudança**: consolidar a instrução do switch no prompt de entrada empacotado (sem alterar os prompts-fonte), documentando o limite da prova, a ausência de histórico, o registro único, o uso do verificador Java em modo source-file e a independência de log de ferramenta do harness. Atualizar o `README.md` apenas nas seções que descrevem a montagem do artefato e a auditoria, preservando as contagens publicadas. Conferir a cópia instalada do JAR e registrar a cobertura das novas peças nas suítes existentes; a concorrência entre ciclos simultâneos fica fora do escopo (último registro vence). Documentar no `README.md` o trecho-modelo do prompt inicial com o switch `relatorio_etapas` (padrão desligado).
 - **Data model**: `InstrucaoDeAuditoria`, `EvidenciaDeImpacto` (ver `data-model.md`).
 - **Contracts**: `contracts/procedure-instruction-contract.md`, `contracts/prompt-audit-manifest-contract.md`, `contracts/verifier-contract.md`.
 - **Validação**: executar `mvn -B clean test`, `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B clean integration-test` e `mvn -B test "-Deda.verify.installed.jar=true"`; comparar fontes dos prompts e 6 JSON; conferir 54 arquivos, 43 documentos, 5 fases e o fluxo ligado/desligado em mais de um harness. Prova: FR-019, FR-020, FR-021, FR-022, FR-023, FR-024, FR-025; SC-002, SC-008, SC-010, SC-011.

@@ -11,7 +11,7 @@ Este contrato fixa como o switch é declarado, onde o registro é gravado, qual 
 - Valores que mantêm desligado: ausente, `false`, `off`, `nao`, vazio ou qualquer outro valor.
 - Padrão: desligado. Desligado, o fluxo atual permanece igual e a auditoria não cria registro nem relatório obrigatório.
 - Ligado, o agente segue a instrução injetada no prompt de entrada: exibe o selo de cada prompt lido, registra o ciclo, avalia as condições dos itens condicionais e sob-demanda, liga `show_archetype_post_generate_log` no comando Maven, executa o verificador e mostra a tabela única.
-- A instrução do switch existe no prompt inicial (fornecida pelo operador) e no procedimento empacotado (bloco injetado pelo build); os arquivos-fonte dos prompts não são alterados.
+- A instrução do switch existe no prompt inicial (fornecida pelo operador) e no procedimento empacotado (bloco injetado pelo build); os arquivos-fonte dos prompts não são alterados. O prompt inicial é externo ao repositório; o modelo com o switch fica documentado no `README.md`.
 
 ## 2. Pasta fixa e arquivo de registro
 
