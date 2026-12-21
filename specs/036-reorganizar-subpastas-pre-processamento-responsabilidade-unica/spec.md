@@ -260,7 +260,7 @@ Como operador (pessoa que fornece a spec, ou seja, a especificação da feature)
 - **FR-009**: O inventário MUST registrar, para cada arquivo, caminho atual, assunto único, categoria, novo nome e nova numeração, e MUST registrar a contagem e a distribuição finais.
 - **FR-010**: Todas as referências cruzadas dos prompts, referências normativas, mensagens de parada e mapa MUST apontar para caminhos existentes; 0 referência quebrada é aceita.
 - **FR-011**: O mapa MUST listar todos os arquivos do procedimento, cada um uma única vez, na ordem real de uso, e MUST permanecer a fonte única do inventário e da ordem global.
-- **FR-012**: A edição do texto dos prompts MUST se restringir a caminhos e referências; regras, termos, mensagens de parada e conteúdo normativo MUST permanecer inalterados.
+- **FR-012**: A edição do texto dos prompts MUST se restringir a caminhos e referências; regras, termos, códigos e o texto das mensagens de parada (exceto tokens de caminho e referência) e o conteúdo normativo MUST permanecer inalterados.
 - **FR-013**: O README, os testes de contrato e as verificações automatizadas que fixam caminho, contagem, listagem de arquivos, sequência ou distribuição MUST ser atualizados no mesmo movimento da reorganização.
 - **FR-014**: O catálogo de flags, as regras de inferência de negócio, o pós-processador, a constitution e o comportamento de geração MUST permanecer inalterados.
 - **FR-015**: A inferência e a geração MUST continuar determinísticas: a mesma spec e as mesmas flags MUST produzir o mesmo módulo, os mesmos arquivos e o mesmo contrato antes e depois.
