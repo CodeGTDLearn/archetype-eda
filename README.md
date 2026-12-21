@@ -91,7 +91,7 @@
 - <a href="#montagem-dos-arquivos-de-archetype">Montagem do Artefato (Build) 🏗️</a>
   - <a href="#montagem-dos-arquivos-de-archetype-archetype-metadata-xml">1) Archetype-Metadata.xml 🏗️</a>
   - <a href="#montagem-dos-arquivos-de-archetype-archetype-post-generate-groovy">2) Archetype-Post-Generate.groovy 🧬</a>
-
+  - <a href="#montagem-dos-arquivos-de-archetype-auditoria-de-selos-e-etapas">3) Auditoria de selos e etapas 🔍</a>
 
 - <a href="#instalacao">Instalação do Archetype no M2 📦</a>
   - <a href="#instalacao-pre-requisitos">Pré-requisitos</a>
@@ -2554,6 +2554,7 @@ C:\Temp\eda-005-destino-b
 - Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente: "idea64 <pasta_do_projeto_gerado>".
 - Caso necessario, use o sistema de 'input de questionamentos' default deste Agente.
 - O PACKAGE BASE e obrigatorio, e nao pode ser o proprio nome da Entidade
+- Forneca um relatorio de fluxo, atraves da flag - relatorio_etapas: false
 ```
 
   * **O que esperar:**
