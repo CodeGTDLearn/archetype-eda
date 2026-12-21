@@ -14,7 +14,7 @@
  *   F. the flags the procedure does NOT cite are an explicit allowlist;
  *   G. the destination is native, not a catalog flag;
  *   H. each rule has a single owner: five fields in the 34 prompts, the
- *      command line only in 02/10, classification only in 03/01, the nested
+ *      command line only in 09/01, classification only in 04/01, the nested
  *      model only in 07/07, the three serialized formats only in 07/08, 07/09
  *      and 07/10, the precedence only in 08/01, the critical table only in
  *      08/02, the materialization only in 08/03 and the provenance only in

@@ -324,4 +324,4 @@ Com mais de uma pessoa:
 
 ## Phase 10: Convergence
 
-- [ ] T041 Atualizar no comentário de cabeçalho de `src/test/archetype-post-generate/ProcedureContractTest.groovy` as referências curtas antigas `02/10` e `03/01` para `09/01` e `04/01` per FR-020/SC-010 (partial)
+- [X] T041 Atualizar no comentário de cabeçalho de `src/test/archetype-post-generate/ProcedureContractTest.groovy` as referências curtas antigas `02/10` e `03/01` para `09/01` e `04/01` per FR-020/SC-010 (partial)
