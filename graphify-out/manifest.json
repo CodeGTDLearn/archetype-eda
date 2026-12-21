@@ -330,10 +330,10 @@
     "semantic_hash": "e85bd795c8a1bad1168a223eec732604"
   },
   "README.md": {
-    "mtime": 1797610937.877,
-    "seen": 1797611027.4096596,
-    "ast_hash": "3961c5933c5de321c7b522e98c1a7144",
-    "semantic_hash": "3961c5933c5de321c7b522e98c1a7144"
+    "mtime": 1797639617.416,
+    "seen": 1797871420.7703588,
+    "ast_hash": "e33ece3b0a30be526c40309ed0ab2d35",
+    "semantic_hash": "e33ece3b0a30be526c40309ed0ab2d35"
   },
   "src/main/resources/archetype-resources/README.md": {
     "mtime": 1797290797.2615094,
@@ -882,10 +882,10 @@
     "semantic_hash": "30c30b52eab253033d94b585d72f8747"
   },
   "src/test/groovy/run-archetype-post-generate-tests.groovy": {
-    "mtime": 1797290797.2775292,
-    "seen": 1797425034.288803,
-    "ast_hash": "b9cdd1fc2713b9d2bad11f32cbc114a0",
-    "semantic_hash": "b9cdd1fc2713b9d2bad11f32cbc114a0"
+    "mtime": 1797639607.5757294,
+    "seen": 1797871420.7677352,
+    "ast_hash": "16819312e06134d6511b827a24d078b0",
+    "semantic_hash": "16819312e06134d6511b827a24d078b0"
   },
   "src/test/archetype-post-generate/BodyFunctionsTest.groovy": {
     "mtime": 1796854905.6979191,
@@ -900,10 +900,10 @@
     "semantic_hash": "f6f7bf751c7c2210668f9f66ccf8b89e"
   },
   "src/test/archetype-post-generate/BuildArtifactsTest.groovy": {
-    "mtime": 1797610629.384999,
-    "seen": 1797611027.409565,
-    "ast_hash": "d87610cc08525a64ed44f72e71a27c22",
-    "semantic_hash": "d87610cc08525a64ed44f72e71a27c22"
+    "mtime": 1797639607.566672,
+    "seen": 1797871420.7646399,
+    "ast_hash": "e853bebe40f81225676cf67f98b60b76",
+    "semantic_hash": "e853bebe40f81225676cf67f98b60b76"
   },
   "src/test/archetype-post-generate/ComposerTest.groovy": {
     "mtime": 1796998633.7989445,
@@ -1638,16 +1638,16 @@
     "semantic_hash": "5edf491340ba7e5a2e032370851e1e89"
   },
   "src/test/archetype-post-generate/ProcedureContractTest.groovy": {
-    "mtime": 1797610629.389516,
-    "seen": 1797611027.4095974,
-    "ast_hash": "15a0a4b63b1435d1068db5d97128cb70",
-    "semantic_hash": "15a0a4b63b1435d1068db5d97128cb70"
+    "mtime": 1797639607.5727055,
+    "seen": 1797871420.7661607,
+    "ast_hash": "001a60ed12bd58487c66f68981046083",
+    "semantic_hash": "001a60ed12bd58487c66f68981046083"
   },
   "src/test/archetype-post-generate/ReadmeConsistencyTest.groovy": {
-    "mtime": 1797549834.6539497,
-    "seen": 1797611027.4095998,
-    "ast_hash": "56cce687684bed326084fa1b33de0859",
-    "semantic_hash": "56cce687684bed326084fa1b33de0859"
+    "mtime": 1797639607.5737047,
+    "seen": 1797871420.766163,
+    "ast_hash": "9293a3cdb4d14e466716873863dc53e3",
+    "semantic_hash": "9293a3cdb4d14e466716873863dc53e3"
   },
   "src/test/archetype-post-generate/SnippetAbsentPropertyTest.groovy": {
     "mtime": 1797290797.2745254,
@@ -1878,10 +1878,10 @@
     "semantic_hash": "d1e1929ec59e5bd670c3a57c87b3dcf5"
   },
   "src/test/archetype-post-generate/DestinationContractTest.groovy": {
-    "mtime": 1797610629.3870034,
-    "seen": 1797611027.4095795,
-    "ast_hash": "d2f4df7dd799e0fc0814818ea972d948",
-    "semantic_hash": "d2f4df7dd799e0fc0814818ea972d948"
+    "mtime": 1797639607.5686781,
+    "seen": 1797871420.7652688,
+    "ast_hash": "1637cd936bbcfe5c1c26087da12e12c0",
+    "semantic_hash": "1637cd936bbcfe5c1c26087da12e12c0"
   },
   "src/test/archetype-post-generate/EntityContractLombokParityTest.groovy": {
     "mtime": 1796854905.7019193,
@@ -2010,34 +2010,34 @@
     "semantic_hash": "53ee8f8cb2fae9f8e9722cfe198b6e2b"
   },
   "src/test/archetype-post-generate/CatalogSyncContractTest.groovy": {
-    "mtime": 1797610629.3860035,
-    "seen": 1797611027.4095676,
-    "ast_hash": "6d0c875f05c65ea90a281bb1525ddffc",
-    "semantic_hash": "6d0c875f05c65ea90a281bb1525ddffc"
+    "mtime": 1797639607.566672,
+    "seen": 1797871420.7647343,
+    "ast_hash": "4d1f7f88072818df732279eedf6b89eb",
+    "semantic_hash": "4d1f7f88072818df732279eedf6b89eb"
   },
   "src/test/archetype-post-generate/FileRenameContractTest.groovy": {
-    "mtime": 1797610629.3875082,
-    "seen": 1797611027.4095852,
-    "ast_hash": "f24132cc0bd8d8fdb78a57d53082903b",
-    "semantic_hash": "f24132cc0bd8d8fdb78a57d53082903b"
+    "mtime": 1797639607.5701835,
+    "seen": 1797871420.7655268,
+    "ast_hash": "45841d129190c12c1e5f9dc5190a2cb3",
+    "semantic_hash": "45841d129190c12c1e5f9dc5190a2cb3"
   },
   "src/test/archetype-post-generate/HardStopContractTest.groovy": {
-    "mtime": 1797610629.3875082,
-    "seen": 1797611027.409589,
-    "ast_hash": "26b7010c5724831a662c1be674616966",
-    "semantic_hash": "26b7010c5724831a662c1be674616966"
+    "mtime": 1797639607.5701835,
+    "seen": 1797871420.7657125,
+    "ast_hash": "90a000ef7f0d8c093e1ddbe541aa6773",
+    "semantic_hash": "90a000ef7f0d8c093e1ddbe541aa6773"
   },
   "src/test/archetype-post-generate/PathRenameContractTest.groovy": {
-    "mtime": 1797610629.388512,
-    "seen": 1797611027.4095938,
-    "ast_hash": "d280206716d1cef67c98261a2d98f5ad",
-    "semantic_hash": "d280206716d1cef67c98261a2d98f5ad"
+    "mtime": 1797639607.571698,
+    "seen": 1797871420.765987,
+    "ast_hash": "84f545f2b36739b1435ef7cba3076cfc",
+    "semantic_hash": "84f545f2b36739b1435ef7cba3076cfc"
   },
   "src/test/archetype-post-generate/ProcedureEntryRenameContractTest.groovy": {
-    "mtime": 1797549834.6539497,
-    "seen": 1797611027.409598,
-    "ast_hash": "30a5007be593e46d6366db6479978e1d",
-    "semantic_hash": "30a5007be593e46d6366db6479978e1d"
+    "mtime": 1797639607.5727055,
+    "seen": 1797871420.766162,
+    "ast_hash": "a53d7d5038f8e5d8903cd2318f50c84f",
+    "semantic_hash": "a53d7d5038f8e5d8903cd2318f50c84f"
   },
   ".opencode/commands/speckit-generate-specify.md": {
     "mtime": 1796751346.5436301,
@@ -2352,16 +2352,16 @@
     "semantic_hash": "44695adb3b0a1d0e83d2a684aa8ade40"
   },
   "src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy": {
-    "mtime": 1797610629.3860035,
-    "seen": 1797611027.409573,
-    "ast_hash": "314b15c2b4088cb74b991cf79dbb550b",
-    "semantic_hash": "314b15c2b4088cb74b991cf79dbb550b"
+    "mtime": 1797639607.5676782,
+    "seen": 1797871420.765008,
+    "ast_hash": "3df7b614bf3f92424ecc32943fb8396e",
+    "semantic_hash": "3df7b614bf3f92424ecc32943fb8396e"
   },
   "src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy": {
-    "mtime": 1797549834.650446,
-    "seen": 1797611027.409576,
-    "ast_hash": "66f774dc9345be6219aa6ea7c72bae06",
-    "semantic_hash": "66f774dc9345be6219aa6ea7c72bae06"
+    "mtime": 1797639607.5686781,
+    "seen": 1797871420.7650952,
+    "ast_hash": "f2b2be3b261afeea67f8a44f364eb4a8",
+    "semantic_hash": "f2b2be3b261afeea67f8a44f364eb4a8"
   },
   "specs/011-rename-contract-rule-files/checklists/requirements.md": {
     "mtime": 1795727743.646546,
@@ -3301,19 +3301,19 @@
   },
   "src/test/resources/projects/scenario-b/goal.txt": {
     "mtime": 1796260085.16816,
-    "seen": 1797611027.4097192,
+    "seen": 1797871420.7704418,
     "ast_hash": "f6f296f395dc7f45b4dac68c12e4ff88",
     "semantic_hash": ""
   },
   "src/test/resources/projects/scenario-c/goal.txt": {
     "mtime": 1796260085.1706598,
-    "seen": 1797611027.4097207,
+    "seen": 1797871420.770443,
     "ast_hash": "f6f296f395dc7f45b4dac68c12e4ff88",
     "semantic_hash": ""
   },
   "src/test/resources/projects/scenario-d/goal.txt": {
     "mtime": 1796260085.1716597,
-    "seen": 1797611027.4097219,
+    "seen": 1797871420.7704444,
     "ast_hash": "f6f296f395dc7f45b4dac68c12e4ff88",
     "semantic_hash": ""
   },
@@ -3509,23 +3509,11 @@
     "ast_hash": "ab908d869f8c5326e43a81e980898b51",
     "semantic_hash": "ab908d869f8c5326e43a81e980898b51"
   },
-  "src/main/resources/llm-maven-flags-inference/01-inicializacao/00-validacao-da-entrada-e-destino.md": {
-    "mtime": 1797538020.6110132,
-    "seen": 1797611027.4096954,
-    "ast_hash": "34afed45530d813c5efdb016a6f4ba03",
-    "semantic_hash": "34afed45530d813c5efdb016a6f4ba03"
-  },
-  "src/main/resources/llm-maven-flags-inference/01-inicializacao/01-mapa-dos-arquivos-e-ordem-de-execucao.md": {
-    "mtime": 1797610629.3754828,
-    "seen": 1797611027.4096966,
-    "ast_hash": "5077ef09ff7942f371e0683bf0c2bbb9",
-    "semantic_hash": "5077ef09ff7942f371e0683bf0c2bbb9"
-  },
   "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/01-definir-papel-e-restricoes-do-agente.md": {
-    "mtime": 1797549834.6369188,
-    "seen": 1797611027.4096973,
-    "ast_hash": "7cd49fc04c13d6c9079c81a9abfb450a",
-    "semantic_hash": "7cd49fc04c13d6c9079c81a9abfb450a"
+    "mtime": 1797639607.5443604,
+    "seen": 1797871420.7703948,
+    "ast_hash": "9fee11c47e6e0155b6475fcfea0edd6b",
+    "semantic_hash": "9fee11c47e6e0155b6475fcfea0edd6b"
   },
   "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/02-localizar-archetype-e-carregar-catalogo.md": {
     "mtime": 1797610629.3764827,
@@ -3533,124 +3521,430 @@
     "ast_hash": "fc3b9ea1f9aada53fa0d505a4e3245fd",
     "semantic_hash": "fc3b9ea1f9aada53fa0d505a4e3245fd"
   },
-  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-resolver-modulo-pai-destino-e-sandbox.md": {
-    "mtime": 1797610629.377483,
-    "seen": 1797611027.4096987,
-    "ast_hash": "7d6e4796689802907c8316c67f0e265e",
-    "semantic_hash": "7d6e4796689802907c8316c67f0e265e"
-  },
-  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-preparar-coordenadas-e-parametros-nativos.md": {
-    "mtime": 1797610629.3779874,
-    "seen": 1797611027.4096997,
-    "ast_hash": "5c24a15696fe544ee5a29636736be96f",
-    "semantic_hash": "5c24a15696fe544ee5a29636736be96f"
-  },
-  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-montar-comando-maven-com-flags-validadas.md": {
-    "mtime": 1797610629.3784912,
-    "seen": 1797611027.4097006,
-    "ast_hash": "0801258fa16a6edf5c4450ee70276381",
-    "semantic_hash": "0801258fa16a6edf5c4450ee70276381"
-  },
-  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-executar-geracao-do-modulo-com-maven.md": {
-    "mtime": 1797610629.3794959,
-    "seen": 1797611027.4097016,
-    "ast_hash": "03d240d26f0e8d0b6dbaa111fb547bbc",
-    "semantic_hash": "03d240d26f0e8d0b6dbaa111fb547bbc"
-  },
-  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-verificar-diretorio-pacote-contrato-e-build.md": {
-    "mtime": 1797549834.6409192,
-    "seen": 1797611027.4097023,
-    "ast_hash": "c7df5a03db724a88c2342b8da4bfa9a6",
-    "semantic_hash": "c7df5a03db724a88c2342b8da4bfa9a6"
-  },
-  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/08-classificar-entregaveis-e-emitir-relatorio.md": {
-    "mtime": 1797549834.6409192,
-    "seen": 1797611027.4097037,
-    "ast_hash": "448a0111896035427d94c7e764363d7e",
-    "semantic_hash": "448a0111896035427d94c7e764363d7e"
-  },
   "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/01-classificar-chaves-em-flags-e-atributos.md": {
-    "mtime": 1797610629.3794959,
-    "seen": 1797611027.4097047,
-    "ast_hash": "dc12690d22ad77bffb26464183291b81",
-    "semantic_hash": "dc12690d22ad77bffb26464183291b81"
-  },
-  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/02-resolver-nome-e-pacote-da-entidade.md": {
-    "mtime": 1797610629.3804958,
-    "seen": 1797611027.4097054,
-    "ast_hash": "740082e8588565738bb1b3bff1f28ef8",
-    "semantic_hash": "740082e8588565738bb1b3bff1f28ef8"
-  },
-  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03-extrair-normalizar-e-serializar-atributos.md": {
-    "mtime": 1797610629.3804958,
-    "seen": 1797611027.4097066,
-    "ast_hash": "f581dfb3a6d82f7b755901ec209dbccd",
-    "semantic_hash": "f581dfb3a6d82f7b755901ec209dbccd"
-  },
-  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/04-resolver-tipos-enums-e-imports.md": {
-    "mtime": 1797610629.3814957,
-    "seen": 1797611027.4097073,
-    "ast_hash": "eaf0a4410638d3f0df373808331e84d3",
-    "semantic_hash": "eaf0a4410638d3f0df373808331e84d3"
-  },
-  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/05-derivar-pojos-de-objetos-aninhados.md": {
-    "mtime": 1797610629.3814957,
-    "seen": 1797611027.4097083,
-    "ast_hash": "921459e243d494c4424aeefdf1c51bb6",
-    "semantic_hash": "921459e243d494c4424aeefdf1c51bb6"
-  },
-  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/06-serializar-tipos-enums-e-imports-em-flags.md": {
-    "mtime": 1797610629.3824956,
-    "seen": 1797611027.409709,
-    "ast_hash": "32953d08e3935b4d801b22275d86cad0",
-    "semantic_hash": "32953d08e3935b4d801b22275d86cad0"
-  },
-  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/07-selecionar-valor-final-por-precedencia.md": {
-    "mtime": 1797610629.3824956,
-    "seen": 1797611027.4097102,
-    "ast_hash": "c6744990ee1b7540ae076c4d788f5a13",
-    "semantic_hash": "c6744990ee1b7540ae076c4d788f5a13"
-  },
-  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/08-validar-flags-contra-regras-do-catalogo.md": {
-    "mtime": 1797610629.3834956,
-    "seen": 1797611027.409711,
-    "ast_hash": "09555e77c0a0f0e43f7ab22adbd7e251",
-    "semantic_hash": "09555e77c0a0f0e43f7ab22adbd7e251"
-  },
-  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/09-materializar-contrato-e-emitir-caminho.md": {
-    "mtime": 1797610629.3834956,
-    "seen": 1797611027.4097118,
-    "ast_hash": "38f18054438e0b49c52d2557e4a4aadc",
-    "semantic_hash": "38f18054438e0b49c52d2557e4a4aadc"
-  },
-  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/10-relatar-proveniencia-e-fontes-descartadas.md": {
-    "mtime": 1797610629.3844955,
-    "seen": 1797611027.4097128,
-    "ast_hash": "5220759bd20220423ff3c7292e16014c",
-    "semantic_hash": "5220759bd20220423ff3c7292e16014c"
+    "mtime": 1797639607.5531452,
+    "seen": 1797871420.7704136,
+    "ast_hash": "7ae59e9250fb569c1752f8cf4fd81edf",
+    "semantic_hash": "7ae59e9250fb569c1752f8cf4fd81edf"
   },
   "src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md": {
-    "mtime": 1797549834.645919,
-    "seen": 1797611027.409714,
-    "ast_hash": "59776281174697f01283f1d801e955f4",
-    "semantic_hash": "59776281174697f01283f1d801e955f4"
+    "mtime": 1797639607.563167,
+    "seen": 1797871420.7704353,
+    "ast_hash": "e30fa78b9900fc00bda353965ffec883",
+    "semantic_hash": "e30fa78b9900fc00bda353965ffec883"
   },
   "src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/02-catalogo-de-paradas-obrigatorias.md": {
-    "mtime": 1797549834.645919,
-    "seen": 1797611027.409715,
-    "ast_hash": "6c6bace14c582b65a52eab6c024baf6a",
-    "semantic_hash": "6c6bace14c582b65a52eab6c024baf6a"
+    "mtime": 1797639607.563167,
+    "seen": 1797871420.7704365,
+    "ast_hash": "2262377dcef7f1878ca5dbf478ced8ed",
+    "semantic_hash": "2262377dcef7f1878ca5dbf478ced8ed"
   },
   "src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/03-arquivos-exigidos-para-integridade.md": {
-    "mtime": 1797549834.645919,
-    "seen": 1797611027.4097157,
-    "ast_hash": "6fabf6277cee630c2c7ff3e4377d8176",
-    "semantic_hash": "6fabf6277cee630c2c7ff3e4377d8176"
+    "mtime": 1797639607.5641673,
+    "seen": 1797871420.770438,
+    "ast_hash": "9ebef6e37c054f8d458b7faa43ccf679",
+    "semantic_hash": "9ebef6e37c054f8d458b7faa43ccf679"
   },
   "src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/04-politicas-e-seguranca-do-procedimento.md": {
-    "mtime": 1797549834.6474233,
-    "seen": 1797611027.4097168,
-    "ast_hash": "2abd55c5564347b1c526b765d3c010ff",
-    "semantic_hash": "2abd55c5564347b1c526b765d3c010ff"
+    "mtime": 1797639607.5651674,
+    "seen": 1797871420.770439,
+    "ast_hash": "2daee31e4af2589e425c527cfdf4c422",
+    "semantic_hash": "2daee31e4af2589e425c527cfdf4c422"
+  },
+  "openspec/changes/archive/2026-12-18-opcoes-de-flags-no-prompt/.openspec.yaml": {
+    "mtime": 1797639607.5159733,
+    "seen": 1797871420.7516708,
+    "ast_hash": "15cfe3004d3e0ffe5cef80ae231c8512",
+    "semantic_hash": "15cfe3004d3e0ffe5cef80ae231c8512"
+  },
+  "src/test/archetype-post-generate/FlagOptionResolutionContractTest.groovy": {
+    "mtime": 1797639607.5701835,
+    "seen": 1797871420.7657106,
+    "ast_hash": "286fc9e05d7a173cee4e4e455b0a5783",
+    "semantic_hash": "286fc9e05d7a173cee4e4e455b0a5783"
+  },
+  "src/test/archetype-post-generate/SpecFlagOptionsContractTest.groovy": {
+    "mtime": 1797639607.5737047,
+    "seen": 1797871420.767207,
+    "ast_hash": "5728ca94124436f042ecd276d5aaaee3",
+    "semantic_hash": "5728ca94124436f042ecd276d5aaaee3"
+  },
+  "openspec/changes/archive/2026-12-18-opcoes-de-flags-no-prompt/design.md": {
+    "mtime": 1797639607.5159733,
+    "seen": 1797871420.77036,
+    "ast_hash": "e827d2fc11671d2fc1c50eec54c46029",
+    "semantic_hash": "e827d2fc11671d2fc1c50eec54c46029"
+  },
+  "openspec/changes/archive/2026-12-18-opcoes-de-flags-no-prompt/proposal.md": {
+    "mtime": 1797639607.5159733,
+    "seen": 1797871420.7703614,
+    "ast_hash": "2c8fdc7845a51836dbd78e41cd3c93d4",
+    "semantic_hash": "2c8fdc7845a51836dbd78e41cd3c93d4"
+  },
+  "openspec/changes/archive/2026-12-18-opcoes-de-flags-no-prompt/specs/flag-option-resolution/spec.md": {
+    "mtime": 1797639607.524763,
+    "seen": 1797871420.7703629,
+    "ast_hash": "6ecc48a5b6435c202e85dfc40cc2ce52",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-18-opcoes-de-flags-no-prompt/specs/spec-flag-options/spec.md": {
+    "mtime": 1797639607.5257614,
+    "seen": 1797871420.7703638,
+    "ast_hash": "c6d2703327b9ffa1a34a283f6c9c2871",
+    "semantic_hash": "c6d2703327b9ffa1a34a283f6c9c2871"
+  },
+  "openspec/changes/archive/2026-12-18-opcoes-de-flags-no-prompt/tasks.md": {
+    "mtime": 1797639607.5257614,
+    "seen": 1797871420.7703652,
+    "ast_hash": "cbf87ba10b2e0c469479cd4e4f7771bb",
+    "semantic_hash": "cbf87ba10b2e0c469479cd4e4f7771bb"
+  },
+  "openspec/explore/2026-12-18-opcoes-de-flags-no-prompt.md": {
+    "mtime": 1797639607.526761,
+    "seen": 1797871420.7703664,
+    "ast_hash": "60cfd6bb6e846ca6100ebc2d819701ea",
+    "semantic_hash": "60cfd6bb6e846ca6100ebc2d819701ea"
+  },
+  "openspec/specs/flag-option-resolution/spec.md": {
+    "mtime": 1797639607.526761,
+    "seen": 1797871420.7703674,
+    "ast_hash": "db53e6bc9451124cbbafef0f8c898ca7",
+    "semantic_hash": "db53e6bc9451124cbbafef0f8c898ca7"
+  },
+  "openspec/specs/spec-flag-options/spec.md": {
+    "mtime": 1797639607.528264,
+    "seen": 1797871420.7703686,
+    "ast_hash": "18b5eeeb76fe0cfa5fbf116b48530e5b",
+    "semantic_hash": "18b5eeeb76fe0cfa5fbf116b48530e5b"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/_gen/speckit-gen-implement.md": {
+    "mtime": 1797639607.529268,
+    "seen": 1797871420.7703695,
+    "ast_hash": "19df17500cac863eebb2c569b7652b55",
+    "semantic_hash": "19df17500cac863eebb2c569b7652b55"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/_gen/speckit-gen-plan.md": {
+    "mtime": 1797639607.5302684,
+    "seen": 1797871420.7703707,
+    "ast_hash": "24152ca6062cae204d06fb8c33ada23a",
+    "semantic_hash": "24152ca6062cae204d06fb8c33ada23a"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/_gen/speckit-gen-specify.md": {
+    "mtime": 1797639607.5318317,
+    "seen": 1797871420.7703722,
+    "ast_hash": "8219bab909220fa537bb458e61f73c81",
+    "semantic_hash": "8219bab909220fa537bb458e61f73c81"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/_gen/speckit-gen-tasks.md": {
+    "mtime": 1797639607.5318317,
+    "seen": 1797871420.770373,
+    "ast_hash": "edd9396bb32beb383b268dabe9474b69",
+    "semantic_hash": "edd9396bb32beb383b268dabe9474b69"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/checklists/requirements.md": {
+    "mtime": 1797639607.5328383,
+    "seen": 1797871420.7703743,
+    "ast_hash": "a2ee22cac865c049a41dc39c04bcce1f",
+    "semantic_hash": "a2ee22cac865c049a41dc39c04bcce1f"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/contracts/fragmentation-contract.md": {
+    "mtime": 1797639607.5338354,
+    "seen": 1797871420.7703755,
+    "ast_hash": "b35210995d2c23487e160ae2d1765f4a",
+    "semantic_hash": "b35210995d2c23487e160ae2d1765f4a"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/contracts/map-contract.md": {
+    "mtime": 1797639607.5349433,
+    "seen": 1797871420.7703764,
+    "ast_hash": "685ee4a6ad6c8aa0886c2048b4750aff",
+    "semantic_hash": "685ee4a6ad6c8aa0886c2048b4750aff"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/contracts/prompt-file-contract.md": {
+    "mtime": 1797639607.5355046,
+    "seen": 1797871420.7703779,
+    "ast_hash": "ecac04c4513cb687d502fb670adb7e20",
+    "semantic_hash": "ecac04c4513cb687d502fb670adb7e20"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/data-model.md": {
+    "mtime": 1797639607.5355046,
+    "seen": 1797871420.7703793,
+    "ast_hash": "0af60bb36dc0127073abb564e60668ae",
+    "semantic_hash": "0af60bb36dc0127073abb564e60668ae"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/plan.md": {
+    "mtime": 1797639607.5365107,
+    "seen": 1797871420.7703803,
+    "ast_hash": "0c5c7ba936eaa970c102eaa3e0ecc9d6",
+    "semantic_hash": "0c5c7ba936eaa970c102eaa3e0ecc9d6"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/quickstart.md": {
+    "mtime": 1797639607.5365107,
+    "seen": 1797871420.770381,
+    "ast_hash": "016ff2460fa2d3c3d9e052a6381b4126",
+    "semantic_hash": "016ff2460fa2d3c3d9e052a6381b4126"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/research.md": {
+    "mtime": 1797639607.5375104,
+    "seen": 1797871420.7703822,
+    "ast_hash": "6263df13b4b774e656035b0d529607c3",
+    "semantic_hash": "6263df13b4b774e656035b0d529607c3"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/spec.md": {
+    "mtime": 1797639607.53851,
+    "seen": 1797871420.7703831,
+    "ast_hash": "d0592d739f34aa35d4c357ad0c52c410",
+    "semantic_hash": "d0592d739f34aa35d4c357ad0c52c410"
+  },
+  "specs/034-fragmentar-prompts-inferencia-responsabilidade-unica/tasks.md": {
+    "mtime": 1797639607.53851,
+    "seen": 1797871420.770384,
+    "ast_hash": "0215a7569498ad43ac9ae414084d9f57",
+    "semantic_hash": "0215a7569498ad43ac9ae414084d9f57"
+  },
+  "src/main/resources/llm-maven-flags-inference/01-inicializacao/01-validar-a-entrada.md": {
+    "mtime": 1797639607.5400157,
+    "seen": 1797871420.7703853,
+    "ast_hash": "7e127f100cf98267898c4f980e1c23cf",
+    "semantic_hash": "7e127f100cf98267898c4f980e1c23cf"
+  },
+  "src/main/resources/llm-maven-flags-inference/01-inicializacao/02-mapa-dos-arquivos-e-ordem-de-execucao.md": {
+    "mtime": 1797639607.5400157,
+    "seen": 1797871420.7703862,
+    "ast_hash": "c658f0efbb2eccb575357c45e234e2af",
+    "semantic_hash": "c658f0efbb2eccb575357c45e234e2af"
+  },
+  "src/main/resources/llm-maven-flags-inference/01-inicializacao/03-resolver-o-use-case.md": {
+    "mtime": 1797639607.541346,
+    "seen": 1797871420.7703872,
+    "ast_hash": "f1288c637687cd563f77c67984b4b896",
+    "semantic_hash": "f1288c637687cd563f77c67984b4b896"
+  },
+  "src/main/resources/llm-maven-flags-inference/01-inicializacao/04-validar-o-contrato-de-entrada.md": {
+    "mtime": 1797639607.541346,
+    "seen": 1797871420.7703884,
+    "ast_hash": "7c8683f7e6289106064a070c0cf83b21",
+    "semantic_hash": "7c8683f7e6289106064a070c0cf83b21"
+  },
+  "src/main/resources/llm-maven-flags-inference/01-inicializacao/05-resolver-o-destino-da-entrada.md": {
+    "mtime": 1797639607.5423536,
+    "seen": 1797871420.77039,
+    "ast_hash": "b06bb31a5f26d416b0dab0d5c6b8e89f",
+    "semantic_hash": "b06bb31a5f26d416b0dab0d5c6b8e89f"
+  },
+  "src/main/resources/llm-maven-flags-inference/01-inicializacao/06-resolver-application-name.md": {
+    "mtime": 1797639607.5423536,
+    "seen": 1797871420.770391,
+    "ast_hash": "23295c7682ec19e1abb21b1f239ccc78",
+    "semantic_hash": "23295c7682ec19e1abb21b1f239ccc78"
+  },
+  "src/main/resources/llm-maven-flags-inference/01-inicializacao/07-resolver-pacote-base.md": {
+    "mtime": 1797639607.5433607,
+    "seen": 1797871420.7703922,
+    "ast_hash": "3edbe2818f0aecb43f977fed7009d0ed",
+    "semantic_hash": "3edbe2818f0aecb43f977fed7009d0ed"
+  },
+  "src/main/resources/llm-maven-flags-inference/01-inicializacao/08-resolver-as-opcoes-de-flags.md": {
+    "mtime": 1797639607.5433607,
+    "seen": 1797871420.7703934,
+    "ast_hash": "dbb1b561a972c1c0d682bd1ab93f46e1",
+    "semantic_hash": "dbb1b561a972c1c0d682bd1ab93f46e1"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/03-resolver-tipo-de-modulo.md": {
+    "mtime": 1797639607.5453606,
+    "seen": 1797871420.7703967,
+    "ast_hash": "969b83c753ffc14f7a4c5c7c3a0079af",
+    "semantic_hash": "969b83c753ffc14f7a4c5c7c3a0079af"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/04-resolver-domain-root.md": {
+    "mtime": 1797639607.5453606,
+    "seen": 1797871420.770398,
+    "ast_hash": "49a09f9f767558e37fc6e8a0a65a6abc",
+    "semantic_hash": "49a09f9f767558e37fc6e8a0a65a6abc"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/05-resolver-domain-child-e-destino-do-dominio.md": {
+    "mtime": 1797639607.5463605,
+    "seen": 1797871420.770399,
+    "ast_hash": "05f55e033d39bfd9160f5f935f2b7a3f",
+    "semantic_hash": "05f55e033d39bfd9160f5f935f2b7a3f"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/06-verificar-sandbox.md": {
+    "mtime": 1797639607.5463605,
+    "seen": 1797871420.7704003,
+    "ast_hash": "e4ddf5bdb0f411acb73a08105cfee865",
+    "semantic_hash": "e4ddf5bdb0f411acb73a08105cfee865"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/07-emitir-coordenadas-do-pacote-base.md": {
+    "mtime": 1797639607.5473602,
+    "seen": 1797871420.7704012,
+    "ast_hash": "c18cf6a3a2bebe1c4b97a3527b884ada",
+    "semantic_hash": "c18cf6a3a2bebe1c4b97a3527b884ada"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/08-emitir-coordenadas-do-application-name.md": {
+    "mtime": 1797639607.5473602,
+    "seen": 1797871420.7704027,
+    "ast_hash": "486ce77221e6eaf70e6df2192a9cc91f",
+    "semantic_hash": "486ce77221e6eaf70e6df2192a9cc91f"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/09-emitir-destino-da-geracao.md": {
+    "mtime": 1797639607.5483603,
+    "seen": 1797871420.7704039,
+    "ast_hash": "4cc9a4ec9676c302466330268caefbb9",
+    "semantic_hash": "4cc9a4ec9676c302466330268caefbb9"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/10-montar-template-do-comando-maven.md": {
+    "mtime": 1797639607.5483603,
+    "seen": 1797871420.770405,
+    "ast_hash": "bdb5424db1075c9fc490a05028609e5d",
+    "semantic_hash": "bdb5424db1075c9fc490a05028609e5d"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/11-verificar-checklist-do-comando-maven.md": {
+    "mtime": 1797639607.54936,
+    "seen": 1797871420.7704065,
+    "ast_hash": "b99fca0d9ecb4fdeaa566e3c8526a43c",
+    "semantic_hash": "b99fca0d9ecb4fdeaa566e3c8526a43c"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/12-executar-geracao-do-modulo-com-maven.md": {
+    "mtime": 1797639607.5498652,
+    "seen": 1797871420.7704074,
+    "ast_hash": "5966840ea87531a00f48203a23c5267a",
+    "semantic_hash": "5966840ea87531a00f48203a23c5267a"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/13-verificar-modulo-gerado.md": {
+    "mtime": 1797639607.5498652,
+    "seen": 1797871420.7704086,
+    "ast_hash": "c89c1cbf884e3b2539eae7fb76ee8feb",
+    "semantic_hash": "c89c1cbf884e3b2539eae7fb76ee8feb"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/14-tratar-falha-do-modulo.md": {
+    "mtime": 1797639607.5508702,
+    "seen": 1797871420.77041,
+    "ast_hash": "0908e2fc67cd2c78b6901a0901a02dce",
+    "semantic_hash": "0908e2fc67cd2c78b6901a0901a02dce"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/15-classificar-entregaveis.md": {
+    "mtime": 1797639607.5508702,
+    "seen": 1797871420.770411,
+    "ast_hash": "634cbf7408b24b36ff744ae7a682b11d",
+    "semantic_hash": "634cbf7408b24b36ff744ae7a682b11d"
+  },
+  "src/main/resources/llm-maven-flags-inference/02-procedimento-do-agente/16-emitir-relatorio-final.md": {
+    "mtime": 1797639607.5518768,
+    "seen": 1797871420.770412,
+    "ast_hash": "1128a55edc95e90b23f7ac6729524b2e",
+    "semantic_hash": "1128a55edc95e90b23f7ac6729524b2e"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/02-resolver-nome-da-entidade.md": {
+    "mtime": 1797639607.5531452,
+    "seen": 1797871420.7704148,
+    "ast_hash": "6c012b5b1c34beeeca045151088faeb0",
+    "semantic_hash": "6c012b5b1c34beeeca045151088faeb0"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/03-resolver-pacote-da-entidade.md": {
+    "mtime": 1797639607.5541449,
+    "seen": 1797871420.770416,
+    "ast_hash": "0aabf01099301696c9dcff7599c473c4",
+    "semantic_hash": "0aabf01099301696c9dcff7599c473c4"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/04-extrair-atributos.md": {
+    "mtime": 1797639607.5541449,
+    "seen": 1797871420.770417,
+    "ast_hash": "998584080ac3157e88cbcc2b28130eb6",
+    "semantic_hash": "998584080ac3157e88cbcc2b28130eb6"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/05-normalizar-atributos.md": {
+    "mtime": 1797639607.555145,
+    "seen": 1797871420.7704182,
+    "ast_hash": "d6cbc4a3c74a1a09898792f8b1b167ff",
+    "semantic_hash": "d6cbc4a3c74a1a09898792f8b1b167ff"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/06-serializar-atributos.md": {
+    "mtime": 1797639607.555145,
+    "seen": 1797871420.7704191,
+    "ast_hash": "0185ade654642f7e6ac13bbfe0cf539f",
+    "semantic_hash": "0185ade654642f7e6ac13bbfe0cf539f"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/07-resolver-tipos.md": {
+    "mtime": 1797639607.555145,
+    "seen": 1797871420.770421,
+    "ast_hash": "7bacd3c7b807b495f5ad11c8ca1f6ca0",
+    "semantic_hash": "7bacd3c7b807b495f5ad11c8ca1f6ca0"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/08-resolver-enums.md": {
+    "mtime": 1797639607.5566502,
+    "seen": 1797871420.770422,
+    "ast_hash": "3f433eda4d08846597cd600d1be4321d",
+    "semantic_hash": "3f433eda4d08846597cd600d1be4321d"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/09-resolver-imports.md": {
+    "mtime": 1797639607.5566502,
+    "seen": 1797871420.7704234,
+    "ast_hash": "c4fb2f383e0a70298eb9ce1bf3382b08",
+    "semantic_hash": "c4fb2f383e0a70298eb9ce1bf3382b08"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/10-derivar-pojos-de-objetos-aninhados.md": {
+    "mtime": 1797639607.5576565,
+    "seen": 1797871420.7704244,
+    "ast_hash": "8a6dd530417f3fcb2c0ad8aaf6880763",
+    "semantic_hash": "8a6dd530417f3fcb2c0ad8aaf6880763"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/11-serializar-tipos-em-flags.md": {
+    "mtime": 1797639607.5576565,
+    "seen": 1797871420.7704253,
+    "ast_hash": "529cc10667b26182b1fca0c91eabee30",
+    "semantic_hash": "529cc10667b26182b1fca0c91eabee30"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/12-serializar-enums-em-flags.md": {
+    "mtime": 1797639607.5586565,
+    "seen": 1797871420.7704263,
+    "ast_hash": "df8adcfb13d20586300adb1b36bd5701",
+    "semantic_hash": "df8adcfb13d20586300adb1b36bd5701"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/13-serializar-imports-em-flags.md": {
+    "mtime": 1797639607.559161,
+    "seen": 1797871420.7704277,
+    "ast_hash": "e73627e878c8f182960029587cd205ce",
+    "semantic_hash": "e73627e878c8f182960029587cd205ce"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/14-selecionar-valor-final-por-precedencia.md": {
+    "mtime": 1797639607.559161,
+    "seen": 1797871420.7704284,
+    "ast_hash": "52b8933156efe0e5132b9361e5df9adf",
+    "semantic_hash": "52b8933156efe0e5132b9361e5df9adf"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/15-validar-flags-contra-regras-do-catalogo.md": {
+    "mtime": 1797639607.5601668,
+    "seen": 1797871420.7704296,
+    "ast_hash": "cd7703d4f6c7dfa4c9716c1f01547de6",
+    "semantic_hash": "cd7703d4f6c7dfa4c9716c1f01547de6"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/16-materializar-contrato.md": {
+    "mtime": 1797639607.5601668,
+    "seen": 1797871420.7704306,
+    "ast_hash": "c27938304dab60c0673bbdff93d6ea3c",
+    "semantic_hash": "c27938304dab60c0673bbdff93d6ea3c"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/17-emitir-caminho-do-contrato.md": {
+    "mtime": 1797639607.5611675,
+    "seen": 1797871420.7704315,
+    "ast_hash": "f30bfb43f88314456d2c02d51012be75",
+    "semantic_hash": "f30bfb43f88314456d2c02d51012be75"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/18-relatar-proveniencia.md": {
+    "mtime": 1797639607.5611675,
+    "seen": 1797871420.7704327,
+    "ast_hash": "e3567408799fa1d6779a63bcfea14361",
+    "semantic_hash": "e3567408799fa1d6779a63bcfea14361"
+  },
+  "src/main/resources/llm-maven-flags-inference/03-regras-de-formacao-do-contrato/19-relatar-fontes-descartadas.md": {
+    "mtime": 1797639607.5621674,
+    "seen": 1797871420.770434,
+    "ast_hash": "e20a37481aac56370185db8889c9dd83",
+    "semantic_hash": "e20a37481aac56370185db8889c9dd83"
+  },
+  "src/main/resources/llm-maven-flags-inference/05-referencias-normativas-do-procedimento/05-grafo-de-dependencias-das-flags.md": {
+    "mtime": 1797639607.5651674,
+    "seen": 1797871420.7704399,
+    "ast_hash": "ac2d4045b95305a85c115488c879fe1b",
+    "semantic_hash": "ac2d4045b95305a85c115488c879fe1b"
   }
 }
