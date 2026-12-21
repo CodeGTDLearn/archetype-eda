@@ -28,6 +28,11 @@
 - Q: A pasta `04-templates-de-contrato` mantém nome, número 04 e posição atuais? → A: Só o conteúdo intacto; nome, número ou posição podem ser ajustados.
 - Q: Referências normativas compartilhadas ficam em pasta comum ou vão para cada categoria? → A: Comum para as compartilhadas; exclusivas na categoria.
 - Q: O texto dos prompts pode ser editado além do ajuste de caminhos e referências? → A: Só caminhos e referências.
+- Q: As specs históricas que ainda citam caminhos antigos do procedimento devem ser atualizadas nesta entrega? → A: Não; atualizar somente prompts, mapa, README e testes. Specs históricas (especificações de entregas anteriores mantidas como registro) permanecem intactas e ficam explicitamente excluídas da busca por caminhos antigos.
+- Q: Se a movimentação ou renomeação falhar no meio (por exemplo, uma colisão de nome), a entrega deve desfazer tudo e voltar à árvore anterior ou apenas parar e relatar sem sobrescrever? → A: Parada com rollback completo (desfazer a operação e restaurar o estado anterior): nenhuma alteração parcial permanece e a árvore anterior é restaurada.
+- Q: A aceitação deve incluir reinstalar o artefato e confirmar que o JAR instalado contém a nova árvore e zero caminhos antigos? → A: Sim; reinstalar o artefato e confirmar que o JAR (Java ARchive — arquivo empacotado que reúne o artefato e seus recursos) instalado contém a nova árvore e zero caminhos antigos em uso operacional.
+- Q: A lista final de categorias e nomes de subpastas deve ser fixada nesta spec ou derivada na Fase 1? → A: Derivar na Fase 1; a spec exige responsabilidade única, ordem progressiva e nomes descritivos, e o mapa registra o resultado.
+- Q: Qual regra objetiva define uma numeração progressiva válida para subpastas e arquivos? → A: Numeração contínua a partir de 01, sem lacunas, com dois dígitos, e ordem numérica igual à ordem real no mapa.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -209,6 +214,7 @@ Como operador (pessoa que fornece a spec, ou seja, a especificação da feature)
 - Conferência de que os 6 JSON de templates de contrato estão intactos.
 - Busca de caminhos antigos em todo o trajeto.
 - Execução das verificações automatizadas do projeto.
+- Reinstalação do artefato e conferência do JAR instalado: árvore nova presente e zero caminhos antigos em uso operacional.
 - Comparação do resultado de geração para a mesma entrada antes e depois.
 - Confirmação de que catálogo, regras de negócio, pós-processador e constitution (conjunto de princípios do projeto) não foram alterados.
 
@@ -230,22 +236,23 @@ Como operador (pessoa que fornece a spec, ou seja, a especificação da feature)
 - Um arquivo já tem responsabilidade única, mas cita outro assunto de passagem: a citação não é nova responsabilidade; o critério é o assunto que o arquivo decide.
 - Uma referência normativa é usada por uma única categoria: ela vai para a subpasta dessa categoria, e não para a subpasta comum.
 - Um arquivo de apoio é usado por prompts de mais de uma categoria: ele permanece na subpasta comum, não em uma categoria exclusiva.
-- Dois arquivos ou subpastas recebem nomes iguais ou diferentes apenas por maiúsculas e minúsculas (sistema de arquivos insensível a caixa): a colisão deve parar a operação e reportar o conflito, sem sobrescrever arquivo.
+- Dois arquivos ou subpastas recebem nomes iguais ou diferentes apenas por maiúsculas e minúsculas (sistema de arquivos insensível a caixa): a colisão deve parar a operação, reverter por completo para a árvore anterior e reportar o conflito, sem sobrescrever arquivo.
+- Qualquer falha no meio de uma movimentação, renomeação ou renumeração: o rollback completo é executado, a árvore anterior é restaurada e nenhuma alteração parcial permanece.
 - Uma categoria não recebe nenhum arquivo: nenhuma subpasta vazia é mantida.
 - A pasta de templates de contrato tem nome ou número ajustado: o conteúdo dos 6 JSON continua idêntico e as referências ao caminho novo são atualizadas.
 - Um caminho antigo permanece em um prompt, teste, mapa ou README: a fase correspondente está incompleta e deve ser corrigida.
 - Um arquivo do procedimento tem duas responsabilidades no inventário: ele deve ser tratado antes da Fase 2, sem criar categoria ambígua.
 - O build usa um artefato antigo em cache ou saída gerada (`target/`, `graphify-out/`): a saída gerada não entra no trajeto e não deve ser editada; a validação usa uma construção limpa.
-- Um registro de migração desta spec cita nomes antigos: ele é a única exceção autorizada; a busca de aceite o exclui.
+- Um registro de migração desta spec ou uma spec histórica cita nomes antigos: são as únicas exceções autorizadas; a busca de aceite os exclui.
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
-- **FR-001**: O procedimento MUST ser reorganizado em subpastas por categoria, cada uma com uma responsabilidade única e exclusiva, em ordem progressiva e numerada.
+- **FR-001**: O procedimento MUST ser reorganizado em subpastas por categoria, cada uma com uma responsabilidade única e exclusiva, em ordem progressiva e numerada; a lista final de categorias e os nomes das subpastas MUST ser derivados na Fase 1 e registrados no mapa.
 - **FR-002**: Cada subpasta MUST denotar uma única categoria, com nome que permita ao mantenedor identificar o assunto sem abrir os arquivos.
 - **FR-003**: Cada arquivo MUST manter uma única responsabilidade, refletida no nome do arquivo; renomear e renumerar arquivos e subpastas MUST ser permitido.
-- **FR-004**: A numeração dos arquivos dentro de cada subpasta MUST ser progressiva e refletir a ordem real de uso.
+- **FR-004**: A numeração das subpastas e dos arquivos dentro de cada subpasta MUST ser progressiva: contínua a partir de 01, sem lacunas, com dois dígitos, e a ordem numérica MUST ser igual à ordem real no mapa.
 - **FR-005**: Referências normativas compartilhadas MUST ficar em subpasta comum; referências normativas exclusivas de uma categoria MUST ficar na subpasta dessa categoria.
 - **FR-006**: Arquivos de apoio usados exclusivamente por prompts de uma categoria MUST ficar na subpasta dessa categoria.
 - **FR-007**: Os 6 JSON da pasta de templates de contrato MUST manter o conteúdo intacto; o nome, o número ou a posição da pasta podem ser ajustados, desde que o conteúdo não mude.
@@ -261,7 +268,9 @@ Como operador (pessoa que fornece a spec, ou seja, a especificação da feature)
 - **FR-017**: O procedimento MUST continuar legível e executável do início ao fim pelo agente de código, arquivo por arquivo, na ordem progressiva nova, sem instrução fora dos arquivos do procedimento.
 - **FR-018**: 100% das verificações automatizadas do projeto MUST passar ao final da entrega.
 - **FR-019**: As saídas geradas (`target/`, `graphify-out/`, caches de extensão) MUST NOT ser editadas e MUST ficar fora do trajeto de aceite.
-- **FR-020**: As únicas referências a caminhos antigos autorizadas MUST ser os registros de migração desta spec e os arquivos gerados a partir dela.
+- **FR-020**: As únicas referências a caminhos antigos autorizadas MUST ser os registros de migração desta spec, os arquivos gerados a partir dela e as specs históricas existentes, que permanecem intactas e são excluídas da busca de aceite.
+- **FR-021**: Se qualquer movimentação, renomeação ou renumeração falhar no meio, a operação MUST ser revertida por completo (rollback), restaurando a árvore anterior, sem deixar alteração parcial e sem sobrescrever arquivo.
+- **FR-022**: A aceitação MUST reinstalar o artefato e confirmar que o JAR instalado contém a nova árvore de subpastas e arquivos e zero caminhos antigos em uso operacional.
 
 ### Key Entities
 
@@ -282,16 +291,18 @@ Como operador (pessoa que fornece a spec, ou seja, a especificação da feature)
 
 - **SC-001**: 100% dos prompts e referências classificados em exatamente uma categoria; 0 arquivo sem categoria ou com duas categorias.
 - **SC-002**: 100% das subpastas existentes com uma única categoria e nome que a identifica; 0 subpasta sem responsabilidade definida.
-- **SC-003**: 100% dos arquivos renomeados e renumerados conforme o inventário; numeração progressiva em 100% das subpastas; 0 nome duplicado.
+- **SC-003**: 100% dos arquivos renomeados e renumerados conforme o inventário; numeração contínua a partir de 01, sem lacunas e com dois dígitos, em 100% das subpastas e arquivos; 0 nome duplicado.
 - **SC-004**: 100% das referências normativas e arquivos de apoio no destino correto (comum para compartilhados, categoria para exclusivos).
 - **SC-005**: 0 referência cruzada apontando para caminho inexistente em prompts, referências normativas, mensagens de parada e mapa.
 - **SC-006**: 100% dos arquivos listados no mapa uma única vez, na ordem real de uso; contagem e distribuição do mapa e do README iguais às da árvore real.
 - **SC-007**: 0 alteração de conteúdo nos 6 JSON de templates de contrato; 0 alteração no catálogo de flags, nas regras de negócio, no pós-processador, na constitution e no comportamento de geração.
 - **SC-008**: 100% das verificações automatizadas do projeto passando ao final da entrega.
 - **SC-009**: 0 divergência no resultado de geração para a mesma spec e as mesmas flags antes e depois da reorganização.
-- **SC-010**: 0 caminho antigo em uso operacional em prompts, mapa, README e testes; a única exceção são os registros de migração desta spec.
+- **SC-010**: 0 caminho antigo em uso operacional em prompts, mapa, README e testes; as únicas exceções são os registros de migração desta spec e as specs históricas, que permanecem intactas e fora da busca de aceite.
 - **SC-011**: 100% do procedimento executável pelo agente de código do início ao fim, na ordem progressiva nova, sem instrução externa.
 - **SC-012**: 0 subpasta antiga vazia remanescente e 0 cópia de compatibilidade criada.
+- **SC-013**: Em 100% das falhas simuladas de movimentação, renomeação ou renumeração, a árvore final é idêntica à anterior; 0 estado parcial permanece.
+- **SC-014**: 100% da árvore nova presente no JAR instalado e 0 caminho antigo em uso operacional nesse artefato.
 
 ## Assumptions
 
@@ -316,7 +327,7 @@ Como operador (pessoa que fornece a spec, ou seja, a especificação da feature)
 - Criar cópias de compatibilidade, atalhos ou redirecionamentos.
 - Editar `graphify-out/`, `target/` ou caches de extensão.
 - Corrigir problemas alheios à reorganização de subpastas.
-- Atualizar specs históricas fora do trajeto operacional.
+- Atualizar specs históricas, incluindo as que citam caminhos antigos do procedimento; elas permanecem intactas e são explicitamente excluídas da busca por caminhos antigos, que se limita a prompts, mapa, README e testes.
 
 ## Glossário
 
@@ -352,3 +363,7 @@ Como operador (pessoa que fornece a spec, ou seja, a especificação da feature)
 | Build | Processo de compilar, testar e empacotar. | User Story 5 |
 | Mensagem de parada | Texto que interrompe o procedimento e explica o motivo. | User Story 4 e Key Entities |
 | Registro de migração | Trecho desta spec e dos arquivos gerados a partir dela que cita caminhos antigos. | FR-020 e Edge Cases |
+| Spec histórica | Especificação de uma entrega anterior mantida como registro. | Clarifications, FR-020, SC-010 e Out of Scope |
+| Rollback | Ato de desfazer a operação e restaurar o estado anterior. | Clarifications, FR-021, SC-013 e Edge Cases |
+| JAR | Java ARchive; arquivo empacotado que reúne o artefato e seus recursos. | Clarifications, FR-022, SC-014 e User Story 6 |
+| Numeração progressiva | Sequência contínua a partir de 01, sem lacunas, com dois dígitos, igual à ordem real no mapa. | Clarifications, FR-004 e SC-003 |
