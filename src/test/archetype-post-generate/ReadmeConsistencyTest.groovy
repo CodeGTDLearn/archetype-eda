@@ -141,8 +141,8 @@ def specSectionEnd = specSectionStart < 0 ? -1 : text.indexOf("### Onde estão a
 def specSection = (specSectionStart >= 0 && specSectionEnd > specSectionStart)
         ? text.substring(specSectionStart, specSectionEnd) : ""
 
-def promptStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios" name=')
-def scenarioEAnchorStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name=')
+def promptStart = text.indexOf('<a id="prompt-homologacao-manual-geracao-via-opencode" name=')
+def scenarioEAnchorStart = text.indexOf('<a id="prompt-homologacao-manual-geracao-via-opencode-cenario-e-raiz-mais-filho" name=')
 def flagsStart = text.indexOf('<a id="flags-do-mvn-archetype-generate" name=')
 def singlePromptEnd = (scenarioEAnchorStart > promptStart) ? scenarioEAnchorStart : flagsStart
 def singlePrompt = (promptStart >= 0 && singlePromptEnd > promptStart)
@@ -153,7 +153,7 @@ check("3.4.1 the operator spec section documents PASTA DE DESTINO",
         specSection.contains("PASTA DE DESTINO"))
 check("3.4.2 the operator spec section names Gate D", specSection.contains("Gate D"))
 check("3.4.3 the operator spec section links to the detailed example and the single prompt carries the destination section",
-        specSection.contains("#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios") &&
+        specSection.contains("#prompt-homologacao-manual-geracao-via-opencode") &&
                 singlePrompt.contains("7. PASTA DE DESTINO:"))
 
 // ---------------------------------------------------------------------------
@@ -350,8 +350,8 @@ check("3.8.3 the section names the marker, the sandbox, the contract, the lock, 
 check("3.8.4 the section publishes the public counts",
         ["29 flags", "42 entidades", "72 fragmentos", "13 filesets", "87 templates",
          "54 arquivos"].every { modulation.contains(it) })
-def scenarioEStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name=')
-def scenarioFStart = text.indexOf('<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-f-cinco-abortos" name=')
+def scenarioEStart = text.indexOf('<a id="prompt-homologacao-manual-geracao-via-opencode-cenario-e-raiz-mais-filho" name=')
+def scenarioFStart = text.indexOf('<a id="prompt-homologacao-manual-geracao-via-opencode-cenario-f-cinco-abortos" name=')
 check("3.8.5 scenario E exists and mentions the parent test command",
         scenarioEStart >= 0 && scenarioFStart > scenarioEStart &&
                 text.substring(scenarioEStart, scenarioFStart).contains("mvn -q test"))
@@ -394,7 +394,7 @@ check("3.9.4 the domain type is the implemented one",
                 appModulation.contains("`domain-child` (modulação por domínio)"))
 
 check("3.9.5 the umbrella links to the manual scenarios",
-        (appModulation =~ /\[7\) PROMPTS P\/ TESTE .*?\]\(#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios\)/).find())
+        (appModulation =~ /\[PROMPT PARA HOMOLOGAÇÃO MANUAL .*?\]\(#prompt-homologacao-manual-geracao-via-opencode\)/).find())
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

@@ -113,6 +113,7 @@
     - <a href="#acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-resumo-9-arquivos-criados-3-editados-em-2-arquivos-existentes">RESUMO - 9 arquivos CRIADOS + 3 EDITADOS (em 2 arquivos existentes):</a>
     - <a href="#acrescentando-novas-flags-exemplo-pratico-na-mao-flag-c-manipulacao-de-pasta-e-arquivo-o-que-nao-foi-feito-e-nao-precisa-ser">O QUE NAO FOI FEITO (e nao precisa ser):</a>
 
+
   - <a href="#acrescentando-novas-flags-padronizacao">3) Padronização:</a>
 
 
@@ -124,7 +125,10 @@
   - <a href="#testabilidade-verify-groovy-o-hook-pos-build">4) verify.groovy — o hook pós-build 🔬</a>
   - <a href="#testabilidade-trabalhar-com-um-verify-groovy">5) TRABALHAR COM UM <code>verify.groovy</code></a>
   - <a href="#testabilidade-sanity-check-completo-1-comando">6) SANITY CHECK COMPLETO (1 prompt)</a>
-  - <a href="#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios">7) PROMPT PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode) 🧪</a>
+
+
+- <a href="#prompt-manejo-agente">PROMPT PARA MANEJO DO AGENTE (OpenCode) 🧪</a>
+
 
 - <a href="#flags-do-mvn-archetype-generate">Flags do mvn archetype:generate 🤖</a>
   - <a href="#flags-do-mvn-archetype-generate-onde-cada-efeito-acontece">Onde cada efeito acontece</a>
@@ -895,7 +899,7 @@
   - 54 arquivos de procedimento.
 
 - **Exemplo de 'Menção/Invocação no Agente'**:
-  - [7) PROMPTS P/ TESTE DE HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪](#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios)
+  - [PROMPT PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode) 🧪](#prompt-homologacao-manual-geracao-via-opencode)
 
 <a id="modulacao-da-aplicacao-modulacao-com-maven" name="modulacao-da-aplicacao-modulacao-com-maven"></a>
 ### 2) Modulação com Maven <a href="#indice">↑ topo</a>
@@ -975,7 +979,7 @@ O `PACKAGE BASE` tem duas origens possíveis:
 - Pacote da entidade = `PACKAGE BASE + "." + entity_package_name`.
 - O valor declarado vence; o `artifactId` não muda.
 
-> **Onde ver isso no prompt:** os [Cenários A–D](#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios) declaram `3. PACKAGE BASE` preenchido com `br.com.loja`.
+> **Onde ver isso no prompt:** os [Cenários A–D](#prompt-homologacao-manual-geracao-via-opencode) declaram `3. PACKAGE BASE` preenchido com `br.com.loja`.
 
 **Sem `PACKAGE BASE` no prompt (spec):**
 
@@ -1120,7 +1124,7 @@ Erros comuns:
 <a id="exemplo-de-prompt-para-spec" name="exemplo-de-prompt-para-spec"></a>
 #### Exemplo de Prompt p/ Spec <a href="#indice">↑ topo</a>
 - Checar em:
-  - [7) PROMPTS PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode - 04 Cenários) 🧪](#testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios)
+  - [PROMPT PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode) 🧪](#prompt-homologacao-manual-geracao-via-opencode)
 
 * A ordem é normativa: 
   * Sequencia: 
@@ -2617,11 +2621,11 @@ if (keep_binding_properties == 'false') {
       6.8) LIMITE DA PROVA
       - Declare no final: `Limite da prova: prova que cada prompt foi aberto até o fim e percorrido; não prova que o modelo de linguagem pensou em cada regra.`
       - Declare que o ciclo real com agente LLM usando `relatorio_etapas: true/false` não faz parte deste Sanity Check automatizado.
-      - Declare que esse ciclo pertence à homologação manual do tópico 7.
+      - Declare que esse ciclo pertence à homologação manual da seção `PROMPT PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode)`.
     ```
 
-<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios" name="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios"></a>
-### 7) PROMPT PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode) 🧪 <a href="#indice">↑ topo</a>
+<a id="prompt-manejo-agente" name="prompt-manejo-agente"></a>
+# PROMPT PARA MANEJO DO AGENTE (OpenCode) 🧪 <a href="#indice">↑ topo</a>
 
   * Estes prompts **simulam o spec** que o operador entrega:
     * tipo de módulo, application name, package base, use case, contrato JSON, opções do archetype e pasta de destino;
@@ -2713,13 +2717,12 @@ C:\Temp\eda-005-destino-b
 
 8. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
 - O destino de geração vem da marcação PASTA DE DESTINO acima; não presuma destino.
-- No PowerShell, coloque cada -D entre aspas (a virgula da lista de
-  atributos quebra o argumento).
+- No PowerShell, coloque cada -D entre aspas (a virgula da lista de atributos quebra o argumento).
 - Depois de gerar, rode "mvn clean compile" na pasta do projeto gerado.
 - Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente: "idea64 <pasta_do_projeto_gerado>".
-- Caso necessario, use o sistema de 'input de questionamentos' default deste Agente.
+- Quando necessario, use o sistema de 'questions' default deste Agente.
 - O PACKAGE BASE e obrigatorio, e nao pode ser o proprio nome da Entidade
-- Forneca um relatorio de fluxo, atraves da flag - relatorio_etapas: false
+- Auditoria com Relatorio de etapas - relatorio_etapas: false
 ```
 
   * **O que esperar:**
@@ -2754,8 +2757,8 @@ C:\Temp\eda-005-destino-b
 
 
 
-<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho" name="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-e-raiz-mais-filho"></a>
-#### 7.5) Cenário E — raiz + filho + `mvn -q test` no pai <a href="#indice"> topo</a>
+<a id="prompt-homologacao-manual-geracao-via-opencode-cenario-e-raiz-mais-filho" name="prompt-homologacao-manual-geracao-via-opencode-cenario-e-raiz-mais-filho"></a>
+#### 1) Cenário E — raiz + filho + `mvn -q test` no pai <a href="#indice"> topo</a>
 
 1. Gere a raiz com `-DmoduleType=domain-root` (default) em `C:\Temp\eda-006-raiz`.
 2. Gere o filho com `-DmoduleType=domain-child` a partir da raiz do pai; o destino aponta para um sandbox `archetype-sandbox-*`.
@@ -2764,8 +2767,8 @@ C:\Temp\eda-005-destino-b
 
 **O que esperar:** o domínio aparece em `src/main/java/<groupId do pai>/<domínio>`; o contrato em `src/test/resources/contracts/<domínio>/contract.json`; o pai compila e os testes passam; o relatório lista alvos, arquivos, contrato, sandbox, lock, journal e passos manuais.
 
-<a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-f-cinco-abortos" name="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios-cenario-f-cinco-abortos"></a>
-#### 7.6) Cenário F — cinco abortos <a href="#indice">↑ topo</a>
+<a id="prompt-homologacao-manual-geracao-via-opencode-cenario-f-cinco-abortos" name="prompt-homologacao-manual-geracao-via-opencode-cenario-f-cinco-abortos"></a>
+#### 2) Cenário F — cinco abortos <a href="#indice">↑ topo</a>
 
 | Aborto | Como provocar | Mensagem esperada |
 |---|---|---|
@@ -2776,6 +2779,65 @@ C:\Temp\eda-005-destino-b
 | `MOD-12` | desligar `enable_folder_src_test_java` | `ERRO [enable_folder_src_test_java=false] MOD-12` |
 
 **O que esperar:** o pai fica inalterado em todos os abortos; o sandbox válido é removido e o inválido não é tocado.
+
+<a id="prompt-homologacao-manual-geracao-via-opencode-cenario-g-relatorio-de-etapas" name="prompt-homologacao-manual-geracao-via-opencode-cenario-g-relatorio-de-etapas"></a>
+#### 3) Teste do relatório de etapas (`relatorio_etapas`) <a href="#indice">↑ topo</a>
+
+**Objetivo:** provar que o relatório de auditoria aparece com `relatorio_etapas: true` e não aparece com `relatorio_etapas: false`.
+
+**Importante:**
+- `relatorio_etapas` é um switch do prompt inicial, não uma flag Maven.
+- Não use `-Drelatorio_etapas=true` no comando Maven.
+- Valores que ligam: `true`, `on` ou `sim`.
+- Valores que mantêm desligado: ausente, `false`, `off`, `nao`, vazio ou valor inválido.
+- Com o switch ligado, o agente acrescenta automaticamente `-Dshow_archetype_post_generate_log=true` ao comando Maven.
+
+**3.1. Ligar o relatório**
+- No prompt da seção `PROMPT PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode)`, troque a linha final do bloco para:
+  ```text
+  relatorio_etapas: true
+  ```
+- Execute um ciclo de geração em um novo destino.
+- Confira na resposta do agente:
+  - linhas `SELO <seal>` durante a leitura dos prompts;
+  - tabela única com pré-processamento, processamento e pós-processamento;
+  - comando Maven com as flags mascaradas (`-Dnome=***`);
+  - código de saída do Maven;
+  - log do pós-processamento.
+- Confira no disco:
+  - existe um único arquivo `~/.eda-archetype/prompt-audit/last-run.txt`;
+  - o registro contém linhas `prompt|...`, `processing|...` e `post|...`;
+  - o registro é sobrescrito a cada novo ciclo, sem histórico.
+
+**3.2. Conferir com o verificador**
+- Execute na raiz do repositório:
+  ```powershell
+  java target/classes/META-INF/archetype_prompt_audit/PromptAuditVerifier.java `
+    --manifest target/classes/META-INF/archetype_prompt_audit/prompt-audit-manifest.tsv `
+    --record "$HOME\.eda-archetype\prompt-audit\last-run.txt"
+  ```
+- Critério de aprovação:
+  - com todos os obrigatórios lidos: `43/43` e `RESULTADO: BATE`;
+  - com falta obrigatória: `NAO BATE`, `DECISAO_NECESSARIA` e código de saída `1`.
+
+**3.3. Desligar o relatório**
+- Anote a data ou o hash de `~/.eda-archetype/prompt-audit/last-run.txt`, se o arquivo existir.
+- Inicie um novo ciclo com:
+  ```text
+  relatorio_etapas: false
+  ```
+  ou omita a linha `relatorio_etapas`.
+- Confira:
+  - o agente não exibe linhas `SELO <seal>`;
+  - o agente não exibe a tabela de auditoria;
+  - o agente não executa o verificador como parte do fluxo;
+  - o fluxo normal de geração continua funcionando;
+  - `last-run.txt` não é criado nem alterado nesse ciclo.
+- O arquivo do ciclo anterior pode continuar existindo; desligar o switch não apaga o registro anterior.
+
+**3.4. Testar a sobrescrita**
+- Execute um segundo ciclo com `relatorio_etapas: true`.
+- Confirme que o conteúdo de `last-run.txt` foi substituído pelo novo ciclo, sem histórico.
 
 <a id="flags-do-mvn-archetype-generate" name="flags-do-mvn-archetype-generate"></a>
 ## Flags do mvn archetype:generate 🤖 <a href="#indice">↑ topo</a>
