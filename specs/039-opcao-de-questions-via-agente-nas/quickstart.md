@@ -83,6 +83,14 @@ Confirme ainda:
    - resposta “sim” → fragmento exibido no formato do item 7 do tipo 1.
 4. Confira a soma: o fragmento ocupa a posição do item 7, entre o item 6 (CONTRATO JSON) e o item 8 (PASTA DE DESTINO), e o bloco de opções é equivalente ao do tipo 1.
 
+## 7. Cenário manual do tipo 1 (demonstração de ponta a ponta)
+
+1. Copie o bloco do tipo 1 do `README.md`, com o subtipo `1.1` marcado e o item `7. OPÇÕES DO ARCHETYPE`.
+2. Confirme que o bloco mantém as 19 linhas/18 flags, os rótulos, as marcações `[X]` e os valores `(Default: ...)` do catálogo.
+3. Compare o bloco de opções do tipo 1 com a soma produzida no cenário do tipo 2 e confirme que o conteúdo de opções é textualmente equivalente.
+
+Resultado esperado: o tipo 1 continua utilizável como prompt completo e produz o mesmo conteúdo de opções que o tipo 2.
+
 ## Resultado da validação
 
 A feature está aceita quando:

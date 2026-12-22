@@ -17,7 +17,7 @@ Fixar as regras que o bloco do tipo 2 (prompt curto) deve instruir o agente a cu
 2. **Fallback em texto**: se a ferramenta de questões não estiver disponível, perguntar em texto no chat; o texto no chat é apenas o caminho alternativo.
 3. **Restrição às opções**: o usuário fica restrito às opções apresentadas.
 4. **Resposta livre**: somente os campos de preenchimento em texto do item 6 atual (porta, URL, branch, descrição e dependências) aceitam resposta livre.
-5. **Validação do texto livre**: validar pelo padrão do campo (porta numérica, URL válida, dependências no formato do item 6); resposta incompatível refaz a pergunta.
+5. **Validação do texto livre**: validar pelo padrão do campo: porta numérica entre 1 e 65535; URL válida com esquema `http` ou `https`; `branch` como nome de branch Git válido sem espaços em branco; descrição como texto não vazio; dependências no formato `groupId:artifactId:version[:scope]`, separadas por vírgula. Resposta incompatível refaz a pergunta; campo vazio é ausência de resposta e aplica o valor padrão.
 6. **Resposta fora do padrão**: refazer a pergunta ao usuário quando a resposta estiver fora do padrão esperado (inclusive nos campos de texto livre).
 7. **Ausência de resposta**: aplicar o valor padrão da opção quando não houver resposta.
 8. **Cobertura**: perguntar todas as opções do archetype; nenhuma opção pode ser pulada.
@@ -37,5 +37,5 @@ Fixar as regras que o bloco do tipo 2 (prompt curto) deve instruir o agente a cu
 
 - Confirmar que o bloco do tipo 2 contém as oito regras obrigatórias e a regra de conferência/pendência (por palavras-chave estáveis definidas no contrato de teste).
 - Confirmar que o bloco do tipo 2 cita a origem da lista no item 6 atual/item 7 do tipo 1 e não contém linhas de opção com `(Default: ...)`.
-- Confirmar que a menção aos campos de texto livre inclui porta, URL, branch, descrição e dependências, e que a validação por padrão do campo e a repetição da resposta inválida estão documentadas.
+- Confirmar que a menção aos campos de texto livre inclui porta, URL, branch, descrição e dependências, e que os critérios de validação (porta entre 1 e 65535; URL http/https; branch sem espaços; descrição não vazia; dependências no formato do item 6) e a repetição da resposta inválida estão documentados.
 - Confirmar que o bloco do tipo 2 contém a ordem fixa do bloco de opções, uma pergunta por opção e a regra de mesma sequência de respostas → mesmo resultado.

@@ -111,7 +111,7 @@ Como operador, quero responder cada opção do archetype pelo sistema de questõ
 
 **Independent Test**: simular a coleta com a ferramenta de questões disponível e indisponível, com resposta válida, resposta fora do padrão e ausência de resposta, e conferir que todas as opções são perguntadas e tratadas conforme a regra.
 
-**Objetivo**: fazer o agente perguntar ao usuário cada opção do archetype, com prioridade para a ferramenta de questões e texto no chat só como fallback, refazendo resposta fora do padrão e usando valor padrão quando não houver resposta.
+**Objetivo**: fazer o agente perguntar ao usuário cada opção do archetype, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1 e com uma pergunta por opção, com prioridade para a ferramenta de questões e texto no chat só como fallback, refazendo resposta fora do padrão e usando valor padrão quando não houver resposta.
 
 **Entra**:
 - a pergunta de cada opção do archetype pelo agente, com prioridade para o sistema padrão de questões do agente, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, com uma pergunta por opção e sem pular opções;
@@ -122,9 +122,9 @@ Como operador, quero responder cada opção do archetype pelo sistema de questõ
 
 **Fica para a fase seguinte**: montar o segundo fragmento velado com as respostas e somá-lo ao primeiro fragmento.
 
-**Resultado mensurável**: 100% das opções do archetype perguntadas; 0 opção pulada; 100% das respostas fora do padrão refeitas, inclusive nas opções de preenchimento em texto do item 6 (validadas pelo padrão do campo); 100% das opções sem resposta preenchidas com o valor padrão; ferramenta de questões usada em 100% dos casos em que está disponível.
+**Resultado mensurável**: 100% das opções do archetype perguntadas, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, com uma pergunta por opção e sem pular opções; 0 opção pulada; 100% das respostas fora do padrão refeitas, inclusive nas opções de preenchimento em texto do item 6 (validadas pelo padrão do campo); 100% das opções sem resposta preenchidas com o valor padrão; ferramenta de questões usada em 100% dos casos em que está disponível; para a mesma sequência de respostas, 100% das execuções produzem a mesma sequência de perguntas e o mesmo conteúdo do segundo fragmento velado.
 
-**Aceite**: o agente pergunta todas as opções do archetype; cada pergunta oferece as opções previstas; a ferramenta de questões é a via principal; a pergunta em texto no chat só aparece como fallback; respostas fora do padrão são refeitas e ausências usam o valor padrão.
+**Aceite**: o agente pergunta todas as opções do archetype, na ordem do bloco de opções, uma por opção e sem pular opções; cada pergunta oferece as opções previstas; a ferramenta de questões é a via principal; a pergunta em texto no chat só aparece como fallback; respostas fora do padrão são refeitas e ausências usam o valor padrão; a mesma sequência de respostas produz a mesma sequência de perguntas e o mesmo conteúdo do segundo fragmento velado.
 
 **Acceptance Scenarios**:
 
@@ -134,6 +134,7 @@ Como operador, quero responder cada opção do archetype pelo sistema de questõ
 4. **Given** uma opção de preenchimento em texto do item 6 (por exemplo, a porta da API), **When** o usuário digita um valor próprio compatível com o padrão do campo, **Then** o agente aceita a resposta.
 5. **Given** uma opção de preenchimento em texto do item 6, **When** o usuário digita um valor incompatível com o padrão do campo, **Then** o agente refaz a pergunta até receber um valor válido.
 6. **Given** uma opção sem resposta, **When** o agente conclui a pergunta, **Then** ele aplica o valor padrão da opção.
+7. **Given** duas execuções com a mesma sequência de respostas, **When** o agente coleta as opções no tipo 2, **Then** as duas execuções perguntam as opções na ordem do bloco de opções, uma pergunta por opção e sem pular opções, e produzem o mesmo conteúdo do segundo fragmento velado.
 
 ---
 
@@ -172,7 +173,7 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 
 **Why this priority**: é a última fase; fecha a garantia de que nenhuma opção fica sem resposta na conferência e prova que as duas opções funcionam sem alterar o comportamento atual.
 
-**Independent Test**: executar a coleta com todas as opções, conferir a conferência final antes da montagem; demonstrar o tipo 1 e o tipo 2 de ponta a ponta e comparar o comportamento do pré-processamento, do processamento e do pós-processamento com o estado anterior.
+**Independent Test**: executar a coleta com todas as opções, conferir a conferência final antes da montagem; responder “não” e depois “sim” à pergunta única de visualização do fragmento velado e conferir que ele só é exibido quando a resposta é “sim”; demonstrar o tipo 1 e o tipo 2 de ponta a ponta e comparar o comportamento do pré-processamento, do processamento e do pós-processamento com o estado anterior.
 
 **Objetivo**: fazer a conferência final de todas as opções antes de montar o fragmento, oferecer ao usuário a opção de ver o fragmento velado após a conferência e comprovar que a soma dos fragmentos não altera o comportamento atual, com mudança mínima no sistema.
 
@@ -228,7 +229,7 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 - **FR-007**: No tipo 2, o agente MUST perguntar cada opção do archetype ao usuário, com prioridade para a ferramenta de questões do agente, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, com uma pergunta por opção e sem pular opções.
 - **FR-008**: Quando a ferramenta de questões não estiver disponível, o agente MUST perguntar em texto no chat como fallback.
 - **FR-009**: O usuário MUST ficar restrito às opções apresentadas, salvo nas opções de preenchimento em texto do item 6 (porta, URL, branch, descrição e dependências), que aceitam resposta livre.
-- **FR-010**: Quando a resposta estiver fora do padrão esperado da questão, o agente MUST refazer a pergunta ao usuário, inclusive nas respostas de texto livre cujo valor não for compatível com o padrão do campo do item 6 (ex.: porta numérica, URL, dependências no formato do item 6).
+- **FR-010**: Quando a resposta estiver fora do padrão esperado da questão, o agente MUST refazer a pergunta ao usuário, inclusive nas respostas de texto livre cujo valor não for compatível com o padrão do campo do item 6: porta numérica entre 1 e 65535, URL válida com esquema `http` ou `https`, `branch` como nome de branch Git válido sem espaços em branco, descrição como texto não vazio e dependências no formato `groupId:artifactId:version[:scope]` separadas por vírgula; vazio conta como ausência de resposta e aplica o valor padrão.
 - **FR-011**: Quando não houver resposta, o agente MUST aplicar o valor padrão da opção.
 - **FR-012**: Antes de montar o segundo fragmento, o agente MUST fazer a conferência final de todas as opções do archetype; para cada opção ainda sem resposta, o agente MUST perguntar a opção pendente ao usuário e, se continuar sem resposta, MUST aplicar o valor padrão antes de montar o segundo fragmento.
 - **FR-013**: Depois que o usuário responder todos os questionamentos, o agente MUST montar o segundo fragmento velado com o item de opções do archetype no mesmo formato do tipo 1 (subitens, rótulos, marcações `[X]` e valores padrão do bloco de opções), preenchido com as respostas dadas e os valores padrão, de modo que o texto do bloco de opções fique textualmente equivalente ao do tipo 1.

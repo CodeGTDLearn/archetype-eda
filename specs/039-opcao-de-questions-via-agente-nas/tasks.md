@@ -135,7 +135,7 @@ Mapeamento:
 
 ### Tests for User Story 3
 
-- [ ] T014 [US3] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 3: prioridade da ferramenta de questões, fallback em texto no chat, restrição às opções, campos de texto livre (porta, URL, branch, descrição e dependências), validação pelo padrão do campo, repetição de resposta inválida, valor padrão, ordem fixa do bloco de opções, uma pergunta por opção e mesma sequência de respostas produzindo o mesmo resultado.
+- [ ] T014 [US3] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 3: prioridade da ferramenta de questões, fallback em texto no chat, restrição às opções, campos de texto livre (porta, URL, branch, descrição e dependências), validação pelo padrão do campo (porta entre 1 e 65535, URL http/https, branch sem espaços, descrição não vazia, dependências no formato do item 6), repetição de resposta inválida, valor padrão, ordem fixa do bloco de opções, uma pergunta por opção e mesma sequência de respostas produzindo o mesmo resultado.
 
 ### Implementation for User Story 3
 
@@ -177,7 +177,7 @@ Mapeamento:
 
 ### Implementation for User Story 5
 
-- [ ] T021 [US5] Adicionar em `README.md` a regra da conferência final e da pendência no item 9 do bloco Tipo 2, a pergunta única de visualização do fragmento velado após a conferência final e a exibição somente se a resposta for sim, e consolidar as referências de numeração do tópico.
+- [ ] T021 [US5] Adicionar em `README.md` a regra da conferência final e da pendência no item 9 do bloco Tipo 2, a pergunta única de visualização do fragmento velado após a conferência final e a exibição somente se a resposta for sim.
 - [ ] T022 [US5] Executar `mvn -B clean test` e confirmar todas as suítes de contrato do README (`src/test/archetype-post-generate/PromptTypeContractTest.groovy`, `src/test/archetype-post-generate/SpecFlagOptionsContractTest.groovy` e `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy`).
 - [ ] T023 [US5] Executar `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B clean integration-test` e confirmar que o build e as fixtures de integração passam.
 - [ ] T024 [US5] Confirmar 54 arquivos em `src/main/resources/llm-maven-flags-inference/` (48 Markdown e 6 JSON), 29 flags em `src/main/resources/META-INF/maven/archetype_metadata_required_properties/` e ausência de alteração em `src/main/`, `pom.xml` e `archetype-resources/`.
@@ -190,8 +190,8 @@ Mapeamento:
 
 **Purpose**: Fechar a revisão de documentação, o roteiro manual e a verificação opcional do JAR instalado.
 
-- [ ] T025 Revisar `README.md` para remover referências antigas à numeração do prompt nos tópicos citados, mantendo a referência ao “item 6 atual” apenas onde o contrato exigir, e conferir a estrutura do tópico.
-- [ ] T026 Executar o roteiro manual de `specs/039-opcao-de-questions-via-agente-nas/quickstart.md` (seções 1–3 e cenário manual do tipo 2) e confirmar os resultados esperados.
+- [ ] T025 Conferir (revisão somente leitura) que `README.md` não contém referências antigas à numeração do prompt fora dos blocos, que a referência ao “item 6 atual” permanece apenas onde o contrato exigir e que a estrutura do tópico está correta; registrar o resultado sem editar o arquivo.
+- [ ] T026 Executar o roteiro manual de `specs/039-opcao-de-questions-via-agente-nas/quickstart.md` (seções 1–3, cenário manual do tipo 2 e cenário manual do tipo 1) e confirmar os resultados esperados.
 - [ ] T027 Executar `mvn -B test "-Deda.verify.installed.jar=true"` e confirmar o contrato opcional do JAR instalado.
 
 ---

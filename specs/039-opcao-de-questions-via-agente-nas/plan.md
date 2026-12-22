@@ -72,7 +72,7 @@ specs/039-opcao-de-questions-via-agente-nas/
 ├── checklists/
 │   └── requirements.md
 ├── _gen/
-└── tasks.md             # Saída da fase seguinte (/speckit.tasks — não criado aqui)
+└── tasks.md             # Lista de tarefas (/speckit.tasks)
 ```
 
 ### Source Code (repository root)
@@ -139,7 +139,7 @@ archetype-resources/                           # INTOCADO
 - **Entra**: o bloco do tipo 2 da Fase 2 e a lista de opções do item 7 do tipo 1.
 - **Mudança**:
   - Adicionar ao item 9 do bloco do tipo 2 as instruções de coleta: perguntar cada opção do item 6 atual/7 do tipo 1; usar a ferramenta padrão de questões do agente como prioridade e o texto no chat somente como fallback; perguntar na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, uma pergunta por opção e sem pular opções; a mesma sequência de respostas deve produzir a mesma sequência de perguntas e o mesmo segundo fragmento.
-  - Restringir o usuário às opções apresentadas, salvo nos campos de preenchimento em texto do item 6 atual (porta, URL, branch, descrição e dependências), que aceitam resposta livre; validar a resposta livre pelo padrão do campo (porta numérica, URL válida, dependências no formato do item 6); refazer a pergunta quando a resposta estiver fora do padrão; aplicar o valor padrão quando não houver resposta.
+  - Restringir o usuário às opções apresentadas, salvo nos campos de preenchimento em texto do item 6 atual (porta, URL, branch, descrição e dependências), que aceitam resposta livre; validar a resposta livre pelo padrão do campo (porta entre 1 e 65535; URL http/https; branch sem espaços; descrição não vazia; dependências no formato do item 6); refazer a pergunta quando a resposta estiver fora do padrão; aplicar o valor padrão quando não houver resposta.
   - Manter as instruções dentro do bloco do tipo 2, sem criar flag nova, sem alterar o procedimento empacotado e sem alterar o comportamento do pré-processamento, do processamento ou do pós-processamento.
 - **Data model**: `QuestionAnswer` e os estados de coleta (pendente, perguntada, válida, inválida, padrão) — detalhes em `data-model.md`.
 - **Contracts**: `contracts/interactive-collection-contract.md`.
@@ -189,7 +189,7 @@ archetype-resources/                           # INTOCADO
 - **Estrutura do README**: item 1 com subtipos 1.1/1.2; sequência 0, 1, 2–9 sem lacuna; tipo 1 com item 7 contendo 19 linhas/18 flags e defaults do catálogo; tipo 2 sem linhas de opção e menor que o tipo 1; referências de numeração atualizadas.
 - **Regras do tipo 2**: fonte da lista no item 6 atual/7 do tipo 1; ferramenta de questões prioritária; ordem fixa do bloco de opções, uma pergunta por opção e mesma sequência de respostas produzindo o mesmo segundo fragmento; fallback em texto no chat; restrição às opções; campos de texto livre (porta, URL, branch, descrição e dependências); validação por padrão do campo; repetição de resposta inválida; valor padrão para ausência; conferência final; pendência perguntada e depois valor padrão; fragmento velado no formato do item 7; inserção entre itens 6 e 8; equivalência textual; pergunta única após a conferência; exibição somente com sim.
 - **Compatibilidade**: `mvn -B clean test` verde; `mvn -B clean install "-Darchetype.test.skip=true"` verde; `mvn -B clean integration-test` verde; opcionalmente `mvn -B test "-Deda.verify.installed.jar=true"` verde; 29 flags no catálogo; 54 arquivos do procedimento preservados; nenhuma alteração em `src/main/` e `pom.xml`.
-- **Manual**: `quickstart.md` descreve o roteiro de verificação do tópico e do fluxo interativo sem gravar arquivos extras.
+- **Manual**: `quickstart.md` descreve o roteiro de verificação do tópico e dos fluxos manuais dos tipos 1 e 2 sem gravar arquivos extras.
 
 ## Complexity Tracking
 
