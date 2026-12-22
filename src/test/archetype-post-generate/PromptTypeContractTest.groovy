@@ -147,6 +147,17 @@ check("1.10 the option block keeps 19 option lines: ${optionBlock.optionLines.si
         optionBlock.optionLines.size() == 19)
 check("1.11 the option block covers the 18 flags: missing ${optionBlock.missingFlags}",
         optionBlock.flags.size() == 18 && optionBlock.missingFlags.isEmpty())
+def introProse = topic.contains("```text") ? topic.substring(0, topic.indexOf("```text")) : topic
+check("1.12 the topic introduction mentions both prompt types and item 7 OPÇÕES DO ARCHETYPE",
+        introProse.contains("Tipo 1") && introProse.contains("Tipo 2") &&
+                introProse.contains("1.1") && introProse.contains("1.2") &&
+                introProse.contains("7. OPÇÕES DO ARCHETYPE"))
+check("1.13 README numbering references outside the blocks point to the new numbering",
+        ["seção `7. OPÇÕES DO ARCHETYPE`", "seção `8. PASTA DE DESTINO`",
+         "item 7 do spec", "pelo item 7"].every { readmeText.contains(it) } &&
+                ["seção `4. USE-CASE`", "seção `5. CONTRATO JSON`",
+                 "seção `6. OPÇÕES DO ARCHETYPE`", "seção `7. PASTA DE DESTINO`",
+                 "item 6 do spec", "pelo item 6"].every { !readmeText.contains(it) })
 
 // ---------------------------------------------------------------------------
 // Fase 2 - tipo 2 block, first fragment and list source

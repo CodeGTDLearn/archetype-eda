@@ -275,4 +275,4 @@ As fases de feature são sequenciais por dependência (Fase 1 → Fase 2 → Fas
 
 ## Phase 9: Convergence
 
-- [ ] T028 Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` checks das referências de numeração atualizadas no README e dos bullets de introdução do tópico (item 7 `OPÇÕES DO ARCHETYPE` e os dois tipos de prompt), per plan: readme-prompt-contract verification (partial)
+- [X] T028 Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` checks das referências de numeração atualizadas no README e dos bullets de introdução do tópico (item 7 `OPÇÕES DO ARCHETYPE` e os dois tipos de prompt), per plan: readme-prompt-contract verification (partial)
