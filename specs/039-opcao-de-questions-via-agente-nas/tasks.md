@@ -66,8 +66,8 @@ Mapeamento:
 
 **Purpose**: Preparar a nova suíte de contrato compartilhada e o registro no runner de testes.
 
-- [ ] T001 [P] Criar `src/test/archetype-post-generate/PromptTypeContractTest.groovy` com a estrutura mínima da suíte Groovy (leitura de `README.md`, acumulador de falhas e função `check`) no padrão das suítes de `src/test/archetype-post-generate/`.
-- [ ] T002 [P] Registrar `PromptTypeContractTest.groovy` na lista de suítes de `src/test/groovy/run-archetype-post-generate-tests.groovy`.
+- [X] T001 [P] Criar `src/test/archetype-post-generate/PromptTypeContractTest.groovy` com a estrutura mínima da suíte Groovy (leitura de `README.md`, acumulador de falhas e função `check`) no padrão das suítes de `src/test/archetype-post-generate/`.
+- [X] T002 [P] Registrar `PromptTypeContractTest.groovy` na lista de suítes de `src/test/groovy/run-archetype-post-generate-tests.groovy`.
 
 **Checkpoint**: A suíte existe e o runner a executa.
 
@@ -79,7 +79,7 @@ Mapeamento:
 
 **⚠️ CRITICAL**: Nenhuma fase de user story pode começar antes desta fase.
 
-- [ ] T003 Em `src/test/archetype-post-generate/PromptTypeContractTest.groovy`, adicionar os helpers compartilhados: localizar o tópico “PROMPT PARA MANEJO DO AGENTE (OpenCode)” em `README.md`, separar os blocos `Tipo 1` e `Tipo 2`, identificando o bloco Tipo 1 pelo marcador `[X] 1.1` e o bloco Tipo 2 pelo marcador `[X] 1.2` na linha `1. TIPOS DE PROMPT`, entre cercas de código `text`, extrair os itens numerados e o bloco de opções com 19 linhas/18 flags, citando as regras de `specs/039-opcao-de-questions-via-agente-nas/data-model.md` e `specs/039-opcao-de-questions-via-agente-nas/contracts/readme-prompt-contract.md`.
+- [X] T003 Em `src/test/archetype-post-generate/PromptTypeContractTest.groovy`, adicionar os helpers compartilhados: localizar o tópico “PROMPT PARA MANEJO DO AGENTE (OpenCode)” em `README.md`, separar os blocos `Tipo 1` e `Tipo 2`, identificando o bloco Tipo 1 pelo marcador `[X] 1.1` e o bloco Tipo 2 pelo marcador `[X] 1.2` na linha `1. TIPOS DE PROMPT`, entre cercas de código `text`, extrair os itens numerados e o bloco de opções com 19 linhas/18 flags, citando as regras de `specs/039-opcao-de-questions-via-agente-nas/data-model.md` e `specs/039-opcao-de-questions-via-agente-nas/contracts/readme-prompt-contract.md`.
 
 **Checkpoint**: Os helpers de leitura do README estão prontos e todas as user stories podem ser testadas.
 
@@ -93,15 +93,15 @@ Mapeamento:
 
 ### Tests for User Story 1 (contract tests — write first, ensure they fail)
 
-- [ ] T004 [P] [US1] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 1: item 1 `TIPOS DE PROMPT` com 1.1/1.2, sequência 0/1/2–9, itens/subitens renumerados no bloco Tipo 1 e 19 linhas/18 flags preservadas no item 7.
-- [ ] T005 [P] [US1] Atualizar `src/test/archetype-post-generate/SpecFlagOptionsContractTest.groovy` para localizar o bloco entre `7. OPÇÕES DO ARCHETYPE` e `8. PASTA DE DESTINO:` no bloco Tipo 1, mantendo as verificações de 19 linhas, 18 flags, rótulos, defaults do catálogo e cascata.
-- [ ] T006 [P] [US1] Atualizar em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` as asserções de entradas canônicas/numeração do prompt afetadas pela renumeração (`6.` → `7.`, `7.` → `8.`), preservando as demais verificações do README.
+- [X] T004 [P] [US1] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 1: item 1 `TIPOS DE PROMPT` com 1.1/1.2, sequência 0/1/2–9, itens/subitens renumerados no bloco Tipo 1 e 19 linhas/18 flags preservadas no item 7.
+- [X] T005 [P] [US1] Atualizar `src/test/archetype-post-generate/SpecFlagOptionsContractTest.groovy` para localizar o bloco entre `7. OPÇÕES DO ARCHETYPE` e `8. PASTA DE DESTINO:` no bloco Tipo 1, mantendo as verificações de 19 linhas, 18 flags, rótulos, defaults do catálogo e cascata.
+- [X] T006 [P] [US1] Atualizar em `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy` as asserções de entradas canônicas/numeração do prompt afetadas pela renumeração (`6.` → `7.`, `7.` → `8.`), preservando as demais verificações do README.
 
 ### Implementation for User Story 1
 
-- [ ] T007 [US1] Editar `README.md` para inserir o item `1. TIPOS DE PROMPT` com 1.1/1.2, renumerar os itens atuais 1–8 para 2–9 e os subitens 6.1–6.5 para 7.1–7.5, preservando o conteúdo das 19 linhas/18 flags do item 7.
-- [ ] T008 [US1] Atualizar em `README.md` os bullets de introdução do tópico e as referências de numeração do prompt (`6. OPÇÕES DO ARCHETYPE` → `7.`, `7. PASTA DE DESTINO` → `8.`, `item 6` → `item 7` quando atual) nos tópicos e na seção “Procedimento para Especificação/Spec”.
-- [ ] T009 [US1] Executar `mvn -B clean test` e confirmar que os checks da Fase 1 em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` e `SpecFlagOptionsContractTest.groovy` passam.
+- [X] T007 [US1] Editar `README.md` para inserir o item `1. TIPOS DE PROMPT` com 1.1/1.2, renumerar os itens atuais 1–8 para 2–9 e os subitens 6.1–6.5 para 7.1–7.5, preservando o conteúdo das 19 linhas/18 flags do item 7.
+- [X] T008 [US1] Atualizar em `README.md` os bullets de introdução do tópico e as referências de numeração do prompt (`6. OPÇÕES DO ARCHETYPE` → `7.`, `7. PASTA DE DESTINO` → `8.`, `item 6` → `item 7` quando atual) nos tópicos e na seção “Procedimento para Especificação/Spec”.
+- [X] T009 [US1] Executar `mvn -B clean test` e confirmar que os checks da Fase 1 em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` e `SpecFlagOptionsContractTest.groovy` passam.
 
 **Checkpoint**: O tópico documenta o item 1, a renumeração está completa e o tipo 1 preserva as opções.
 
@@ -115,13 +115,13 @@ Mapeamento:
 
 ### Tests for User Story 2
 
-- [ ] T010 [US2] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 2: bloco Tipo 2 presente, itens 0/1/2–6/8–9, ausência do item 7 e de linhas `(Default: ...)`, tamanho menor que o Tipo 1 e referência à origem da lista no item 6 atual/item 7 do Tipo 1.
+- [X] T010 [US2] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 2: bloco Tipo 2 presente, itens 0/1/2–6/8–9, ausência do item 7 e de linhas `(Default: ...)`, tamanho menor que o Tipo 1 e referência à origem da lista no item 6 atual/item 7 do Tipo 1.
 
 ### Implementation for User Story 2
 
-- [ ] T011 [US2] Adicionar em `README.md` o bloco de prompt do Tipo 2 com os itens 0, 1 (marcando 1.2), 2–6, 8 e 9, sem o bloco de opções, mantendo o tipo 2 mais curto e a referência à lista do item 6 atual/item 7 do Tipo 1.
-- [ ] T012 [US2] Atualizar em `README.md` a introdução do tópico para descrever as duas opções de interação (Tipo 1 transcrito e Tipo 2 interativo) e a relação entre os blocos.
-- [ ] T013 [US2] Executar `mvn -B clean test` e confirmar que os checks da Fase 2 em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` passam.
+- [X] T011 [US2] Adicionar em `README.md` o bloco de prompt do Tipo 2 com os itens 0, 1 (marcando 1.2), 2–6, 8 e 9, sem o bloco de opções, mantendo o tipo 2 mais curto e a referência à lista do item 6 atual/item 7 do Tipo 1.
+- [X] T012 [US2] Atualizar em `README.md` a introdução do tópico para descrever as duas opções de interação (Tipo 1 transcrito e Tipo 2 interativo) e a relação entre os blocos.
+- [X] T013 [US2] Executar `mvn -B clean test` e confirmar que os checks da Fase 2 em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` passam.
 
 **Checkpoint**: O tipo 2 está documentado, curto, sem transcrição de opções e com a origem da lista declarada.
 
@@ -135,12 +135,12 @@ Mapeamento:
 
 ### Tests for User Story 3
 
-- [ ] T014 [US3] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 3: prioridade da ferramenta de questões, fallback em texto no chat, restrição às opções, campos de texto livre (porta, URL, branch, descrição e dependências), validação pelo padrão do campo (porta entre 1 e 65535, URL http/https, branch sem espaços, descrição não vazia, dependências no formato do item 6), repetição de resposta inválida, valor padrão, ordem fixa do bloco de opções, uma pergunta por opção e mesma sequência de respostas produzindo o mesmo resultado.
+- [X] T014 [US3] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 3: prioridade da ferramenta de questões, fallback em texto no chat, restrição às opções, campos de texto livre (porta, URL, branch, descrição e dependências), validação pelo padrão do campo (porta entre 1 e 65535, URL http/https, branch sem espaços, descrição não vazia, dependências no formato do item 6), repetição de resposta inválida, valor padrão, ordem fixa do bloco de opções, uma pergunta por opção e mesma sequência de respostas produzindo o mesmo resultado.
 
 ### Implementation for User Story 3
 
-- [ ] T015 [US3] Adicionar em `README.md`, no item 9 do bloco Tipo 2, as instruções de coleta interativa conforme `specs/039-opcao-de-questions-via-agente-nas/contracts/interactive-collection-contract.md`, sem transcrever o bloco de opções e sem criar flag nova.
-- [ ] T016 [US3] Executar `mvn -B clean test` e confirmar que os checks da Fase 3 em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` passam.
+- [X] T015 [US3] Adicionar em `README.md`, no item 9 do bloco Tipo 2, as instruções de coleta interativa conforme `specs/039-opcao-de-questions-via-agente-nas/contracts/interactive-collection-contract.md`, sem transcrever o bloco de opções e sem criar flag nova.
+- [X] T016 [US3] Executar `mvn -B clean test` e confirmar que os checks da Fase 3 em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` passam.
 
 **Checkpoint**: A coleta interativa do tipo 2 está documentada com todas as regras determinísticas.
 
@@ -154,12 +154,12 @@ Mapeamento:
 
 ### Tests for User Story 4
 
-- [ ] T017 [US4] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 4: formato do segundo fragmento igual ao item 7 do Tipo 1 (subitens 7.1–7.5, rótulos, `[X]`, valores padrão), inserção entre itens 6 e 8, equivalência textual e caráter velado (sem exibição automática).
+- [X] T017 [US4] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 4: formato do segundo fragmento igual ao item 7 do Tipo 1 (subitens 7.1–7.5, rótulos, `[X]`, valores padrão), inserção entre itens 6 e 8, equivalência textual e caráter velado (sem exibição automática).
 
 ### Implementation for User Story 4
 
-- [ ] T018 [US4] Adicionar em `README.md` as regras do segundo fragmento velado e da soma no item 9 do bloco Tipo 2 (formato do item 7, posição entre CONTRATO JSON e PASTA DE DESTINO, caráter velado, soma ao pré-processamento) conforme `specs/039-opcao-de-questions-via-agente-nas/contracts/veiled-fragment-and-sum-contract.md`.
-- [ ] T019 [US4] Executar `mvn -B clean test` e confirmar que os checks da Fase 4 em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` passam.
+- [X] T018 [US4] Adicionar em `README.md` as regras do segundo fragmento velado e da soma no item 9 do bloco Tipo 2 (formato do item 7, posição entre CONTRATO JSON e PASTA DE DESTINO, caráter velado, soma ao pré-processamento) conforme `specs/039-opcao-de-questions-via-agente-nas/contracts/veiled-fragment-and-sum-contract.md`.
+- [X] T019 [US4] Executar `mvn -B clean test` e confirmar que os checks da Fase 4 em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` passam.
 
 **Checkpoint**: O fragmento velado e a soma estão documentados e verificados pelo contrato.
 
@@ -173,14 +173,14 @@ Mapeamento:
 
 ### Tests for User Story 5
 
-- [ ] T020 [US5] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 5: conferência final de todas as opções, pendência perguntada e depois valor padrão antes da montagem, pergunta única de visualização após a conferência final e exibição somente com sim, e cobertura completa dos contratos dos dois tipos de prompt.
+- [X] T020 [US5] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 5: conferência final de todas as opções, pendência perguntada e depois valor padrão antes da montagem, pergunta única de visualização após a conferência final e exibição somente com sim, e cobertura completa dos contratos dos dois tipos de prompt.
 
 ### Implementation for User Story 5
 
-- [ ] T021 [US5] Adicionar em `README.md` a regra da conferência final e da pendência no item 9 do bloco Tipo 2, a pergunta única de visualização do fragmento velado após a conferência final e a exibição somente se a resposta for sim.
-- [ ] T022 [US5] Executar `mvn -B clean test` e confirmar todas as suítes de contrato do README (`src/test/archetype-post-generate/PromptTypeContractTest.groovy`, `src/test/archetype-post-generate/SpecFlagOptionsContractTest.groovy` e `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy`).
-- [ ] T023 [US5] Executar `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B clean integration-test` e confirmar que o build e as fixtures de integração passam.
-- [ ] T024 [US5] Confirmar 54 arquivos em `src/main/resources/llm-maven-flags-inference/` (48 Markdown e 6 JSON), 29 flags em `src/main/resources/META-INF/maven/archetype_metadata_required_properties/` e ausência de alteração em `src/main/`, `pom.xml` e `archetype-resources/`.
+- [X] T021 [US5] Adicionar em `README.md` a regra da conferência final e da pendência no item 9 do bloco Tipo 2, a pergunta única de visualização do fragmento velado após a conferência final e a exibição somente se a resposta for sim.
+- [X] T022 [US5] Executar `mvn -B clean test` e confirmar todas as suítes de contrato do README (`src/test/archetype-post-generate/PromptTypeContractTest.groovy`, `src/test/archetype-post-generate/SpecFlagOptionsContractTest.groovy` e `src/test/archetype-post-generate/ReadmeConsistencyTest.groovy`).
+- [X] T023 [US5] Executar `mvn -B clean install "-Darchetype.test.skip=true"` e `mvn -B clean integration-test` e confirmar que o build e as fixtures de integração passam.
+- [X] T024 [US5] Confirmar 54 arquivos em `src/main/resources/llm-maven-flags-inference/` (48 Markdown e 6 JSON), 29 flags em `src/main/resources/META-INF/maven/archetype_metadata_required_properties/` e ausência de alteração em `src/main/`, `pom.xml` e `archetype-resources/`.
 
 **Checkpoint**: O fluxo completo está coberto por contrato, builds e fixtures; nenhuma disrupção foi introduzida.
 
@@ -190,9 +190,9 @@ Mapeamento:
 
 **Purpose**: Fechar a revisão de documentação, o roteiro manual e a verificação opcional do JAR instalado.
 
-- [ ] T025 Conferir (revisão somente leitura) que `README.md` não contém referências antigas à numeração do prompt fora dos blocos, que a referência ao “item 6 atual” permanece apenas onde o contrato exigir e que a estrutura do tópico está correta; registrar o resultado sem editar o arquivo.
-- [ ] T026 Executar o roteiro manual de `specs/039-opcao-de-questions-via-agente-nas/quickstart.md` (seções 1–3, cenário manual do tipo 2 e cenário manual do tipo 1) e confirmar os resultados esperados.
-- [ ] T027 Executar `mvn -B test "-Deda.verify.installed.jar=true"` e confirmar o contrato opcional do JAR instalado.
+- [X] T025 Conferir (revisão somente leitura) que `README.md` não contém referências antigas à numeração do prompt fora dos blocos, que a referência ao “item 6 atual” permanece apenas onde o contrato exigir e que a estrutura do tópico está correta; registrar o resultado sem editar o arquivo.
+- [X] T026 Executar o roteiro manual de `specs/039-opcao-de-questions-via-agente-nas/quickstart.md` (seções 1–3, cenário manual do tipo 2 e cenário manual do tipo 1) e confirmar os resultados esperados.
+- [X] T027 Executar `mvn -B test "-Deda.verify.installed.jar=true"` e confirmar o contrato opcional do JAR instalado.
 
 ---
 

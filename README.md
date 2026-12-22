@@ -1102,10 +1102,10 @@ Erros comuns:
 > ⚠️ **Advertência — premissa de entrada obrigatória.**
 > Este modelo de prompt só é válido com o preâmbulo, **as _'duas partes'_, _'nesta ordem'_**, mais a **pasta de destino** e as demais entradas do spec (tipo de módulo, application name e package base):
 >
-> 1. **use-case** (texto) — seção `4. USE-CASE` ou marcador `USE CASE`;
-> 2. **contrato JSON** (objeto não vazio) — seção `5. CONTRATO JSON` ou marcador `CONTRATO`;
-> 3. **opções do archetype** (opcional) — seção `6. OPÇÕES DO ARCHETYPE`;
-> 4. **pasta de destino** (caminho absoluto) — seção `7. PASTA DE DESTINO`.
+> 1. **use-case** (texto) — seção `5. USE-CASE` ou marcador `USE CASE`;
+> 2. **contrato JSON** (objeto não vazio) — seção `6. CONTRATO JSON` ou marcador `CONTRATO`;
+> 3. **opções do archetype** (opcional) — seção `7. OPÇÕES DO ARCHETYPE`;
+> 4. **pasta de destino** (caminho absoluto) — seção `8. PASTA DE DESTINO`.
 >
 > O procedimento Para e Reporta quando:
 >
@@ -1332,11 +1332,11 @@ Reúne as cinco referências normativas compartilhadas: A1 (vocabulário das par
 | **Package base** | `br.com.petshopfeliz` — opcional; prefixo; o archetype concatena `entity_package_name` |
 | **Use case** | *"Cadastro de veterinários de um pet shop. API REST na porta 8080."* |
 | **Contrato JSON** | objeto JSON completo — corpo abaixo |
-| **Opções do archetype** | item 6 do spec: `[X]` marca o desvio do default; vazio aplica o catálogo |
+| **Opções do archetype** | item 7 do spec: `[X]` marca o desvio do default; vazio aplica o catálogo |
 | **PASTA DE DESTINO** | `C:\Temp\eda-sandbox` — caminho absoluto, fora da árvore do archetype |
 
 > Não são entradas da SPEC: `groupId` (= package base), `artifactId` (= application name), `version` do
-> módulo. Flags que o corpo do spec não determina entram pelo item 6; as demais o procedimento resolve.
+> módulo. Flags que o corpo do spec não determina entram pelo item 7; as demais o procedimento resolve.
 
 **Exemplo de Contrato JSON:**
 
@@ -2632,7 +2632,8 @@ if (keep_binding_properties == 'false') {
     * continuam **manuais** para homologar a inferência do **agente**, mas cada um tem **espelho automatizado** nas fixtures `scenario-a`..`scenario-d`, executadas pelo Sanity Check (§6).
   * São portáveis: o procedimento vem do JAR, não do repositório do EDA.
   * O destino é sempre a `PASTA DE DESTINO`; a identidade Maven (`groupId`, `artifactId`, `version`) continua fora do spec — o procedimento resolve.
-  * O item **6. OPÇÕES DO ARCHETYPE** é o canal das flags que o corpo do prompt não determina: `[X]` marca o desvio e vazio aplica o default do catálogo.
+  * O tópico traz dois blocos de prompt: o **Tipo 1** (**1.1**), completo, com as opções do archetype transcritas no item 7, e o **Tipo 2** (**1.2**), curto, que obtém a lista de opções do item 6 atual do prompt (renumerado como item 7 do Tipo 1) e pergunta cada opção ao usuário; o Tipo 1 permanece utilizável como hoje e o Tipo 2 é o primeiro fragmento do fluxo interativo.
+  * O item **7. OPÇÕES DO ARCHETYPE** é o canal das flags que o corpo do prompt não determina: `[X]` marca o desvio e vazio aplica o default do catálogo.
   * Servem para validar o **alinhamento da inferência**: 
     * se o agente derivar as flags erradas, 
     * o projeto gerado sai torto e você percebe antes de rodar `mvn archetype:generate`.
@@ -2646,23 +2647,27 @@ if (keep_binding_properties == 'false') {
   de dentro do JAR e siga-o antes de derivar.
 - Este spec pode ser executado fora da pasta do repositório do archetype.
 
-1. TIPO DE MÓDULO (Dominio Simples):
+1. TIPOS DE PROMPT:
+[X] 1.1 Prompt para o agente com as opções do archetype transcritas no item 7
+[ ] 1.2 Prompt para o agente com as opções do archetype perguntadas pelo agente com interação ao usuário
+
+2. TIPO DE MÓDULO (Dominio Simples):
 [X] RAIZ
 [ ] SECUNDARIO
 
-2. APPLICATION NAME:
+3. APPLICATION NAME:
 loja-virtual
 
-3. PACKAGE BASE (Obrigatorio - aceita somente underline):
+4. PACKAGE BASE (Obrigatorio - aceita somente underline):
 br.com.loja
 
-4. USE-CASE:
+5. USE-CASE:
 - Cadastro de produtos com categoria e fabricante detalhados.
 - O cadastro coleta nome do produto, preço, quantidade em estoque,
   os dados da categoria e os dados de origem do fabricante.
 - O sistema expõe uma API REST na porta 8080.
 
-5. CONTRATO JSON do módulo:
+6. CONTRATO JSON do módulo:
 {
   "nome_produto": "Smartphone",
   "preco": 1500.0,
@@ -2679,14 +2684,14 @@ br.com.loja
   }
 }
 
-6. OPÇÕES DO ARCHETYPE (marque X só no que quiser tirar do padrão;
+7. OPÇÕES DO ARCHETYPE (marque X só no que quiser tirar do padrão;
    vazio aplica o default do catálogo):
 
-6.1 TESTABILIDADE
+7.1 TESTABILIDADE
 [X] Manter a pasta src/test/java e os testes do projeto (Default: False)
     └ [ ] Manter os testes de binding (Default: False)
 
-6.2 EXTERNALIZAÇÃO DE PROPERTIES
+7.2 EXTERNALIZAÇÃO DE PROPERTIES
 [ ] Habilitar Externalização de Properties (Default: False)
     ├ [ ] Binding default - simples (Default: False)
     │   └ [ ] Validação jakarta (Default: False)
@@ -2695,7 +2700,7 @@ br.com.loja
     ├ [ ] Somente imutável - record/final (Default: none - sem filtro)
     └ [ ] Somente mutável - setters (Default: none - sem filtro)
 
-6.3 BUILD E FORMATO
+7.3 BUILD E FORMATO
 [ ] Usar Java 17 em vez de 21 (Default: 21)
 [ ] Usar .yml em vez de .properties (Default: 1 - .properties)
 [ ] Adicionar Lombok (Default: False)
@@ -2703,19 +2708,19 @@ br.com.loja
 Dependências extras (groupId:artifactId:version[:scope], separadas por vírgula):
   ______________________________________________ (Default: false - nenhuma)
 
-6.4 GIT
+7.4 GIT
 [ ] Habilitar suporte a Git (Default: False)
     URL do remoto: ______________________________ (Default: https://github.com/your-git-user/your-repo.git)
     Branch: _____________________________________ (Default: master)
 
-6.5 METADADOS
+7.5 METADADOS
 Porta da API: ______ (Default: 8080)
 Descrição do projeto: __________________________ (Default: "This is my Archetype")
 
-7. PASTA DE DESTINO:
+8. PASTA DE DESTINO:
 C:\Temp\eda-005-destino-b
 
-8. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
+9. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
 - O destino de geração vem da marcação PASTA DE DESTINO acima; não presuma destino.
 - No PowerShell, coloque cada -D entre aspas (a virgula da lista de atributos quebra o argumento).
 - Depois de gerar, rode "mvn clean compile" na pasta do projeto gerado.
@@ -2723,6 +2728,79 @@ C:\Temp\eda-005-destino-b
 - Quando necessario, use o sistema de 'questions' default deste Agente.
 - O PACKAGE BASE e obrigatorio, e nao pode ser o proprio nome da Entidade
 - Auditoria com Relatorio de etapas - relatorio_etapas: false
+```
+
+  * **Tipo 2 — prompt curto com opções perguntadas pelo agente:** o bloco abaixo marca o subtipo `1.2`, não transcreve as opções e obtém a lista do item 6 atual do prompt (renumerado como item 7 do Tipo 1).
+
+```text
+# TAREFA: Gerar módulo com o Maven Archetype EDA
+
+0. PROCEDIMENTO:
+- Com o JAR com.eda-archetype:eda-archetype:0.0.1-SNAPSHOT instalado no repositório local,
+- leia llm-maven-flags-inference/01-entrada-e-mapa-do-procedimento/01-validar-a-entrada.md
+  de dentro do JAR e siga-o antes de derivar.
+- Este spec pode ser executado fora da pasta do repositório do archetype.
+
+1. TIPOS DE PROMPT:
+[ ] 1.1 Prompt para o agente com as opções do archetype transcritas no item 7
+[X] 1.2 Prompt para o agente com as opções do archetype perguntadas pelo agente com interação ao usuário
+
+2. TIPO DE MÓDULO (Dominio Simples):
+[X] RAIZ
+[ ] SECUNDARIO
+
+3. APPLICATION NAME:
+loja-virtual
+
+4. PACKAGE BASE (Obrigatorio - aceita somente underline):
+br.com.loja
+
+5. USE-CASE:
+- Cadastro de produtos com categoria e fabricante detalhados.
+- O cadastro coleta nome do produto, preço, quantidade em estoque,
+  os dados da categoria e os dados de origem do fabricante.
+- O sistema expõe uma API REST na porta 8080.
+
+6. CONTRATO JSON do módulo:
+{
+  "nome_produto": "Smartphone",
+  "preco": 1500.0,
+  "quantidade_estoque": 10,
+  "status": ["ATIVO", "CANCELADO"],
+  "detalhes_categoria": {
+    "nome_categoria": "Eletrônicos",
+    "codigo_setor": "E01",
+    "fabricante_origem": {
+      "nome_empresa": "Tech Corp",
+      "cnpj_distribuidor": "12.345.678/0001-99",
+      "tipo_origem": ["NACIONAL", "IMPORTADO"]
+    }
+  }
+}
+
+8. PASTA DE DESTINO:
+C:\Temp\eda-005-destino-b
+
+9. INSTRUÇÕES DE EXECUÇÃO (PARA O AGENTE):
+- O destino de geração vem da marcação PASTA DE DESTINO acima; não presuma destino.
+- No PowerShell, coloque cada -D entre aspas (a virgula da lista de atributos quebra o argumento).
+- Depois de gerar, rode "mvn clean compile" na pasta do projeto gerado.
+- Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente: "idea64 <pasta_do_projeto_gerado>".
+- Quando necessario, use o sistema de 'questions' default deste Agente.
+- O PACKAGE BASE e obrigatorio, e nao pode ser o proprio nome da Entidade
+- Auditoria com Relatorio de etapas - relatorio_etapas: false
+- A lista de opções a perguntar vem do item 6 atual do prompt (OPÇÕES DO ARCHETYPE, renumerado como item 7 do Tipo 1), com cada valor padrão e a indicação das opções que aceitam resposta livre; não transcreva a lista.
+- Use o sistema padrão de questões do agente como prioridade e pergunte cada opção do item 6 atual/item 7 do Tipo 1, na ordem do bloco de opções, uma pergunta por opção e sem pular opções; a mesma sequência de respostas produz as mesmas perguntas e o mesmo segundo fragmento velado.
+- Fallback: se a ferramenta de questões não estiver disponível, pergunte em texto no chat; o texto no chat é só o caminho alternativo.
+- O usuário fica restrito às opções apresentadas; somente porta, URL, branch, descrição e dependências do item 6 aceitam resposta livre.
+- Texto livre: porta entre 1 e 65535; URL http/https; branch sem espaços; descrição não vazia; dependências no formato groupId:artifactId:version[:scope] separadas por vírgula. Resposta incompatível refaz a pergunta; campo vazio é ausência de resposta e aplica o valor padrão.
+- Resposta fora do padrão: refaça a pergunta; sem resposta: aplique o valor padrão da opção.
+- Cobertura: pergunte todas as opções do archetype, uma por vez, sem pular nenhuma.
+- Após as respostas, monte o segundo fragmento velado no mesmo formato do item 7 do Tipo 1 (subitens 7.1–7.5, rótulos, marcações [X] e valores padrão), preenchido com as respostas e os valores padrão; o bloco de opções deve ficar textualmente equivalente ao do Tipo 1.
+- Insira o segundo fragmento na posição do item 7, entre o CONTRATO JSON (item 6) e a PASTA DE DESTINO (item 8), mantendo a ordem normativa do prompt; forneça a soma do primeiro fragmento com o segundo ao pré-processamento.
+- O segundo fragmento é velado: não o exiba automaticamente ao usuário.
+- Antes de montar o segundo fragmento, faça a conferência final de todas as opções do archetype, confirmando que foram perguntadas e respondidas; para cada opção ainda sem resposta, pergunte a pendente ao usuário e, se continuar sem resposta, aplique o valor padrão antes de montar o fragmento velado.
+- Após a conferência final, faça uma pergunta única oferecendo ao usuário a opção de ver o fragmento velado; exiba o fragmento somente se a resposta for sim; se a resposta for não, não exiba e continue o fluxo. A oferta é feita uma única vez por ciclo.
 ```
 
   * **O que esperar:**

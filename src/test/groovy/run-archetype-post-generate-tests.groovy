@@ -55,6 +55,7 @@ List<String> suites = [
         "src/test/archetype-post-generate/DomainChildFlowTest.groovy",
         "src/test/archetype-post-generate/DomainChildContractTest.groovy",
         // documentation
+        "src/test/archetype-post-generate/PromptTypeContractTest.groovy",
         "src/test/archetype-post-generate/ReadmeConsistencyTest.groovy",
         // variables
         "src/test/archetype-post-generate/VariablesTest.groovy",
