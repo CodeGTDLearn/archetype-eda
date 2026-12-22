@@ -2431,28 +2431,193 @@ if (keep_binding_properties == 'false') {
 <a id="testabilidade-sanity-check-completo-1-comando" name="testabilidade-sanity-check-completo-1-comando"></a>
 ### 6) SANITY CHECK COMPLETO (1 prompt) <a href="#indice">↑ topo</a>
 
-  * o prompt canonico (passo a passo, formato das tabelas e criterios de falha):
+  * o prompt canônico (passo a passo, formato das tabelas e critérios de falha):
     ```txt
-    Faca um sanity check completo do projeto archetype-v2-eda, na ordem:
-    (1) Confirme os pre-requisitos: JDK 21 e Maven 3.9.x instalados. A fixture `java21` gera um projeto com `<java.version>21</java.version>`; com JDK 17 o `mvn clean verify` dela falha.
-    (2) Rode `mvn -B clean install` — um unico comando que executa, nesta ordem, as suites unitarias Groovy (fase `test`), as fixtures de `src/test/resources/projects/` (incluindo os cenarios `scenario-a`..`scenario-d`) e o `verify.groovy` das que o possuem, e instala o JAR no repositorio local. O `clean` ja recria `target/classes/META-INF/maven/archetype-metadata.xml`.
-    (3) Rode `mvn -B test "-Deda.verify.installed.jar=true"` - valida o JAR INSTALADO: os 54 arquivos do procedimento, os Gates, os 19 codigos de parada e a regra de destino. O modo opt-in vive na fase `test`, entao as suites unitarias rodam de novo.
-    (4) Me entregue um sumario final tabelado, com TRES blocos:
-    (4.1) UNITARIOS — todas as suites, todos os checks, quantas passaram e a lista de checks por suite;
-    (4.2) INTEGRACAO — todas as fixtures, incluindo `scenario-a`..`scenario-d`, quantas passaram e qualquer `verify.groovy` que tenha falhado;
-    (4.3) JAR INSTALADO — os checks do modo opt-in (3.1-3.4, 5.1-5.5, 7.1-7.2) e o resultado.
-    (5) Quanto ao sumario final:
-    (5.1) Qdo o item falhar, mostre o trecho do log e sugira a correcao.
-    (5.2) Qdo o item passar, confirme com 'Tudo verde' e o tempo total gasto.
-    (6) Formato obrigatorio do relatorio (100% em tabelas Markdown, nesta ordem):
-    (6.1) Tabela de Setup [(1)-(3)]: colunas `Etapa | Comando / Verificacao | Resultado Obtido | Status | Tempo`.
-    (6.2) Bloco (4.1) UNITARIOS: 
-    - Tabela Resumo Geral: colunas `# | Suite | Total de Checks | Passaram | Falharam | Status` (com linha final de Total).
-    - Uma tabela separada para CADA suite listando TODOS os checks individuais: colunas `ID | Check | Resultado`.         
-    (6.3) Bloco (4.2) INTEGRACAO: tabela unica com todas as fixtures e linha final de Total: colunas `# | Fixture | Invoker Exit Code | Pos-Build verify.groovy | Verificacoes do verify.groovy | Status`.
-    (6.4) Bloco (4.3) JAR INSTALADO: tabela unica com os checks opt-in e linha final de Total: colunas `# | Check | Resultado`.
-    (6.5) Bloco (5) Sumario Final: tabela consolidada por bloco + linha `TOTAL GERAL`: colunas `Bloco | Escopo | Passaram | Falharam | Diagnostico / Correcao (5.1) | Confirmacao e Tempo (5.2)`.
-    (6.6) Para testes que passaram use o emoji de 'checado' (verde); para testes que falharam use o emoji 'X' (vermelho).
+    Faça um sanity check completo do projeto archetype-v2-eda, na ordem:
+
+    1) 🧰 PRÉ-REQUISITOS
+      1.1) Ambiente
+      - Confirme JDK 21 e Maven 3.9.x instalados.
+      - A fixture `java21` gera um projeto com `<java.version>21</java.version>`; com JDK 17 o `mvn clean verify` dela falha.
+
+    2) 📦 INSTALAÇÃO LIMPA E SUÍTES UNITÁRIAS
+      2.1) Execução
+      - Rode `mvn -B clean install "-Darchetype.test.skip=true"`.
+      - Executa as suítes unitárias Groovy da fase `test`.
+      - Gera `archetype-metadata.xml`, catálogo, script composto, cópia selada e manifesto.
+      - Instala o JAR no repositório local.
+      - O `clean` recria `target/classes/META-INF/maven/archetype-metadata.xml`.
+      2.2) Evidências obrigatórias
+      - Registre TODAS as suítes e TODOS os checks individuais, sempre por `suíte + ID`.
+      - Inclua explicitamente as suítes de auditoria:
+        - `PromptAuditStamperContractTest`;
+        - `PromptAuditVerifierTest`;
+        - `PromptAuditProcedureContractTest`;
+        - `PromptAuditSwitchContractTest`.
+      - Inclua os checks da reorganização do procedimento:
+        - 54 arquivos (48 Markdown e 6 JSON);
+        - 13 categorias na distribuição `2 / 6 / 2 / 3 / 4 / 3 / 10 / 4 / 2 / 2 / 5 / 6 / 5`;
+        - mapa com 43 documentos;
+        - 41 prompts;
+        - 6 JSON de contrato;
+        - 5 referências normativas.
+
+    3) 🔗 INTEGRAÇÃO
+      3.1) Execução
+      - Rode `mvn -B clean integration-test`.
+      - Executa todas as fixtures de `src/test/resources/projects/`, incluindo `scenario-a`..`scenario-d`, contra o JAR instalado.
+      - Executa os `verify.groovy` das fixtures que os possuem.
+      - A fase `test` roda novamente as suítes unitárias; use a execução da etapa 2 como fonte do bloco de unitários.
+      3.2) Evidências obrigatórias
+      - Registre todas as fixtures.
+      - Registre o código de saída do invoker.
+      - Registre o status do `verify.groovy` e qualquer falha.
+
+    4) 🫙 JAR INSTALADO
+      4.1) Execução
+      - Rode `mvn -B test "-Deda.verify.installed.jar=true"`.
+      4.2) Checks opt-in obrigatórios
+      - Registre TODOS os checks opt-in por `suíte + ID`.
+      - `PathRenameContractTest` (3.1-3.4):
+        - JAR instalado;
+        - 54 arquivos do procedimento;
+        - entrada nova;
+        - 13 categorias.
+      - `HardStopContractTest` (5.1-5.5):
+        - JAR instalado;
+        - Gates;
+        - 19 códigos de parada;
+        - `STOP-DER-02`;
+        - dicionário.
+      - `DestinationContractTest` (7.1-7.2):
+        - JAR instalado;
+        - regra de destino.
+      - `PromptAuditSwitchContractTest` (5.1-5.5):
+        - JAR instalado;
+        - 54 arquivos;
+        - 48 Markdown selados;
+        - 6 JSON idênticos aos fontes;
+        - manifesto fora de `llm-maven-flags-inference/`.
+      - Como há IDs repetidos entre suítes, identifique a suíte e o ID no relatório.
+
+    5) 🔍 AUDITORIA
+      5.1) Inspeção dos artefatos
+      - Fontes:
+        - 54 arquivos (48 Markdown e 6 JSON);
+        - 13 categorias na distribuição `2 / 6 / 2 / 3 / 4 / 3 / 10 / 4 / 2 / 2 / 5 / 6 / 5`;
+        - fontes sem `EDA-PROMPT-SEAL` e sem bloco de auditoria;
+        - mapa com 43 documentos;
+        - ordem dos 43 obrigatórios no manifesto igual à ordem do mapa.
+      - `target/classes/llm-maven-flags-inference/`:
+        - 54 arquivos;
+        - 48 Markdown terminando em `<!-- EDA-PROMPT-SEAL: <8 hex> -->`;
+        - 48 selos únicos;
+        - 6 JSON empacotados idênticos byte a byte aos fontes;
+        - instrução de auditoria antes do selo no prompt de entrada.
+      - Manifesto `target/classes/META-INF/archetype_prompt_audit/prompt-audit-manifest.tsv`:
+        - 54 entradas;
+        - 43 `sempre`, 6 `condicional` e 5 `sob-demanda`;
+        - 11 condições preenchidas;
+        - 54 selos únicos;
+        - arquivo fora de `llm-maven-flags-inference/`.
+      - JAR instalado:
+        - 48 Markdown selados;
+        - 6 JSON idênticos aos fontes;
+        - `prompt-audit-manifest.tsv` em `META-INF/archetype_prompt_audit/`;
+        - `PromptAuditVerifier.java` em `META-INF/archetype_prompt_audit/`;
+        - nenhum manifesto dentro de `llm-maven-flags-inference/`.
+      - Catálogo Maven:
+        - 29 flags preservadas;
+        - `show_archetype_post_generate_log` presente;
+        - `relatorio_etapas` ausente do catálogo.
+
+      5.2) Verificação CLI do verificador
+      5.2.1) Preparação
+      - Extraia `PromptAuditVerifier.java` e `prompt-audit-manifest.tsv` do JAR instalado para uma pasta temporária.
+      - Crie registros sintéticos na pasta temporária.
+      - Execute `java PromptAuditVerifier.java --manifest <manifesto> --record <registro>`.
+      5.2.2) Regras
+      - Não use nem altere `~/.eda-archetype/prompt-audit/last-run.txt`.
+      - Não pergunte nada ao usuário.
+      - Trate `DECISAO_NECESSARIA` como saída esperada apenas nos testes negativos.
+      - Limpe a pasta temporária ao final.
+      5.2.3) Matriz mínima
+      - Valide os cenários abaixo, conferindo código de saída e texto da saída:
+
+        | Cenário | Resultado esperado |
+        |---|---|
+        | 43 obrigatórios válidos, em ordem, + `processing` + `post` | código 0, 43/43, `RESULTADO: BATE` |
+        | Tabela do cenário completo | colunas exatas da tabela única, 54 linhas de pré-processamento e resumo final |
+        | Falta de selo obrigatório | código 1, `NAO BATE`, `DECISAO_NECESSARIA` |
+        | Selo obrigatório fora de ordem | código 1, `fora_de_ordem`, `NAO BATE` |
+        | Selo obrigatório inválido | código 1, `invalido`, `NAO BATE` |
+        | `nao_aplicavel` em condicional ou sob-demanda | não conta falta; mantém `BATE` |
+        | Item acionado com `sem_selo` | código 1, `NAO BATE` |
+        | `nao_aplicavel` em item obrigatório | código 1, `invalido`, `NAO BATE` |
+        | Registro ausente ou vazio | código 1, 0/43, `NAO BATE` |
+        | Linha `decision` com `continuar` ou `parar` | exibida na tabela; `NAO BATE` permanece |
+        | `processing` com exit diferente de zero | linha `falhou`; pré-processamento não muda |
+        | `processing` com flags | valores mascarados como `-Dnome=***` |
+        | `post` presente | linha `pos-processamento` com o log e resultado `ok` |
+        | `processing` e `post` ausentes | linhas `pendente`; pré-processamento não muda |
+        | Manifesto incompleto ou divergente | código 1, `NAO BATE`, `DIVERGENCIA` |
+        | Manifesto malformado ou ausente | código 2 |
+        | Linha `prompt` divergente ou com campos faltando | código 1, sem `BATE`, `DIVERGENCIA` |
+        | Saída com acentos e log | preservados em UTF-8 |
+        | Qualquer saída | contém `Limite da prova` antes do resumo |
+
+      5.2.4) Cobertura complementar
+      - Os demais cenários de borda do verificador já são cobrados por `PromptAuditVerifierTest` na etapa 2.
+
+    6) 📊 RELATÓRIO
+      - Entregue um sumário final tabelado, 100% em tabelas Markdown, nesta ordem:
+
+      6.1) SETUP
+      - Tabela: `Etapa | Comando / Verificação | Resultado Obtido | Status | Tempo`.
+      - Inclua os comandos e as inspeções das etapas 1 a 5.
+
+      6.2) UNITÁRIOS
+      6.2.1) Resumo geral
+      - Tabela: `# | Suite | Total de Checks | Passaram | Falharam | Status`.
+      - Inclua linha final de Total.
+      6.2.2) Checks por suíte
+      - Uma tabela separada para CADA suíte listando TODOS os checks individuais: `ID | Check | Resultado`.
+      - Identifique a suíte no título da tabela.
+      - Inclua as quatro suítes de auditoria.
+
+      6.3) INTEGRAÇÃO
+      - Tabela única com todas as fixtures e linha final de Total: `# | Fixture | Invoker Exit Code | Pós-Build verify.groovy | Verificações do verify.groovy | Status`.
+
+      6.4) JAR INSTALADO
+      - Tabela única com todos os checks opt-in e linha final de Total: `# | Suite | ID | Check | Resultado`.
+
+      6.5) AUDITORIA
+      6.5.1) Evidências dos artefatos
+      - Tabela: `# | Item | Esperado | Resultado Obtido | Status`.
+      6.5.2) Matriz CLI
+      - Tabela: `# | Cenário | Código Esperado | Código Obtido | Resultado Esperado | Resultado Obtido | Status`.
+      6.5.3) Total
+      - Inclua linha final de Total.
+
+      6.6) SUMÁRIO FINAL
+      - Tabela consolidada por bloco: `UNITÁRIOS`, `INTEGRAÇÃO`, `JAR INSTALADO` e `AUDITORIA`.
+      - Inclua a linha `TOTAL GERAL`.
+      - Colunas: `Bloco | Escopo | Passaram | Falharam | Diagnóstico / Correção | Confirmação e Tempo`.
+
+      6.7) CRITÉRIOS DE FALHA E SUCESSO
+      6.7.1) Falha
+      - Mostre o trecho do log.
+      - Sugira a correção.
+      6.7.2) Sucesso
+      - Confirme com 'Tudo verde' e o tempo total gasto.
+      6.7.3) Emojis
+      - Para testes que passaram use o emoji de 'checado' (verde).
+      - Para testes que falharam use o emoji 'X' (vermelho).
+
+      6.8) LIMITE DA PROVA
+      - Declare no final: `Limite da prova: prova que cada prompt foi aberto até o fim e percorrido; não prova que o modelo de linguagem pensou em cada regra.`
+      - Declare que o ciclo real com agente LLM usando `relatorio_etapas: true/false` não faz parte deste Sanity Check automatizado.
+      - Declare que esse ciclo pertence à homologação manual do tópico 7.
     ```
 
 <a id="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios" name="testabilidade-prompts-para-homologacao-manual-geracao-via-opencode-04-cenarios"></a>
