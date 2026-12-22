@@ -13,7 +13,7 @@ Fixar as regras que o bloco do tipo 2 (prompt curto) deve instruir o agente a cu
 
 ## Regras obrigatórias no bloco do tipo 2
 
-1. **Prioridade da ferramenta de questões**: usar o sistema padrão de questões do agente para perguntar cada opção do archetype, buscando o máximo de determinismo na interação.
+1. **Prioridade e ordem determinística**: usar o sistema padrão de questões do agente para perguntar cada opção do archetype, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, uma pergunta por opção e sem pular opções; a mesma sequência de respostas deve produzir a mesma sequência de perguntas e o mesmo segundo fragmento velado.
 2. **Fallback em texto**: se a ferramenta de questões não estiver disponível, perguntar em texto no chat; o texto no chat é apenas o caminho alternativo.
 3. **Restrição às opções**: o usuário fica restrito às opções apresentadas.
 4. **Resposta livre**: somente os campos de preenchimento em texto do item 6 atual (porta, URL, branch, descrição e dependências) aceitam resposta livre.
@@ -29,7 +29,7 @@ Fixar as regras que o bloco do tipo 2 (prompt curto) deve instruir o agente a cu
 
 ## Invariantes de escopo
 
-- As regras ficam dentro do bloco do tipo 2 (item 9 e/ou subtipo 1.2), para chegarem ao agente quando o operador copiar o prompt.
+- As regras ficam exclusivamente no item 9 "INSTRUÇÕES DE EXECUÇÃO" do bloco do tipo 2; o subtipo 1.2 no item 1 apenas identifica o tipo.
 - Nenhuma flag nova, nenhuma alteração no procedimento empacotado e nenhuma alteração no comportamento do pré-processamento, do processamento ou do pós-processamento.
 - O bloco do tipo 2 continua sem a transcrição do bloco de opções e mais curto que o tipo 1.
 
@@ -38,3 +38,4 @@ Fixar as regras que o bloco do tipo 2 (prompt curto) deve instruir o agente a cu
 - Confirmar que o bloco do tipo 2 contém as oito regras obrigatórias e a regra de conferência/pendência (por palavras-chave estáveis definidas no contrato de teste).
 - Confirmar que o bloco do tipo 2 cita a origem da lista no item 6 atual/item 7 do tipo 1 e não contém linhas de opção com `(Default: ...)`.
 - Confirmar que a menção aos campos de texto livre inclui porta, URL, branch, descrição e dependências, e que a validação por padrão do campo e a repetição da resposta inválida estão documentadas.
+- Confirmar que o bloco do tipo 2 contém a ordem fixa do bloco de opções, uma pergunta por opção e a regra de mesma sequência de respostas → mesmo resultado.

@@ -101,8 +101,8 @@ archetype-resources/                           # INTOCADO
 | Fase 1 | Tipos de prompt e renumeração no README.md | US1 | P1 | — | PromptTypeContractTest (estrutura 0/1/2–9) e SpecFlagOptionsContractTest atualizado (item 7, 19 linhas/18 flags) |
 | Fase 2 | Prompt curto do tipo interativo e origem da lista de opções | US2 | P2 | Fase 1 | PromptTypeContractTest: tipo 2 mais curto, sem bloco de opções, itens 0/1/2–6/8–9 e fonte da lista |
 | Fase 3 | Coleta interativa das opções do archetype | US3 | P3 | Fase 2 | PromptTypeContractTest: prioridade da ferramenta de questões, fallback, campos de texto livre, validação, repetição e valor padrão |
-| Fase 4 | Segundo fragmento velado e soma dos dois fragmentos | US4 | P4 | Fase 3 | PromptTypeContractTest: formato do item 7, inserção entre itens 6 e 8, equivalência textual, pergunta única após conferência e exibição condicionada |
-| Fase 5 | Conferência final e prova de não disrupção | US5 | P5 | Fases 1, 2, 3 e 4 | Suítes de contrato do README, `mvn -B clean test`, `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B clean integration-test`; 54 arquivos/29 flags; nenhuma alteração em `src/main` ou `pom.xml` |
+| Fase 4 | Segundo fragmento velado e soma dos dois fragmentos | US4 | P4 | Fase 3 | PromptTypeContractTest: formato do item 7, inserção entre itens 6 e 8, equivalência textual |
+| Fase 5 | Conferência final e prova de não disrupção | US5 | P5 | Fases 1, 2, 3 e 4 | PromptTypeContractTest (conferência final, pendência, pergunta única de visualização e exibição condicionada); Suítes de contrato do README, `mvn -B clean test`, `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B clean integration-test`; 54 arquivos/29 flags; nenhuma alteração em `src/main` ou `pom.xml` |
 
 ## Plano técnico por fase
 
@@ -138,7 +138,7 @@ archetype-resources/                           # INTOCADO
 - **Objetivo**: tornar determinística a coleta interativa de cada opção do archetype pelo agente no tipo 2, com prioridade para a ferramenta de questões, fallback em texto no chat, restrição às opções, validação de respostas livres, repetição de resposta inválida e valor padrão quando não houver resposta.
 - **Entra**: o bloco do tipo 2 da Fase 2 e a lista de opções do item 7 do tipo 1.
 - **Mudança**:
-  - Adicionar ao item 9 (e, se necessário, ao subtipo 1.2) do bloco do tipo 2 as instruções de coleta: perguntar cada opção do item 6 atual/7 do tipo 1; usar a ferramenta padrão de questões do agente como prioridade e o texto no chat somente como fallback; buscar o máximo de determinismo na ordem e no formato das perguntas.
+  - Adicionar ao item 9 do bloco do tipo 2 as instruções de coleta: perguntar cada opção do item 6 atual/7 do tipo 1; usar a ferramenta padrão de questões do agente como prioridade e o texto no chat somente como fallback; perguntar na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, uma pergunta por opção e sem pular opções; a mesma sequência de respostas deve produzir a mesma sequência de perguntas e o mesmo segundo fragmento.
   - Restringir o usuário às opções apresentadas, salvo nos campos de preenchimento em texto do item 6 atual (porta, URL, branch, descrição e dependências), que aceitam resposta livre; validar a resposta livre pelo padrão do campo (porta numérica, URL válida, dependências no formato do item 6); refazer a pergunta quando a resposta estiver fora do padrão; aplicar o valor padrão quando não houver resposta.
   - Manter as instruções dentro do bloco do tipo 2, sem criar flag nova, sem alterar o procedimento empacotado e sem alterar o comportamento do pré-processamento, do processamento ou do pós-processamento.
 - **Data model**: `QuestionAnswer` e os estados de coleta (pendente, perguntada, válida, inválida, padrão) — detalhes em `data-model.md`.
@@ -150,24 +150,25 @@ archetype-resources/                           # INTOCADO
 - **Objetivo**: depois que o usuário responde todos os questionamentos, montar o segundo fragmento velado no mesmo formato do item 7 do tipo 1, preenchido com as respostas, e inseri-lo no lugar do bloco de opções renumerado como item 7, entre o CONTRATO JSON (item 6) e a PASTA DE DESTINO (item 8), fornecendo a soma ao pré-processamento.
 - **Entra**: as regras de coleta da Fase 3 e o bloco de opções do tipo 1 da Fase 1.
 - **Mudança**:
-  - Adicionar ao bloco do tipo 2 as regras do segundo fragmento velado: mesmo formato do item 7 do tipo 1 (subitens 7.1–7.5, rótulos, marcações `[X]` e valores padrão), preenchido com as respostas dadas e os valores padrão, com texto textualmente equivalente ao bloco do tipo 1.
+  - Adicionar ao item 9 do bloco do tipo 2 as regras do segundo fragmento velado: mesmo formato do item 7 do tipo 1 (subitens 7.1–7.5, rótulos, marcações `[X]` e valores padrão), preenchido com as respostas dadas e os valores padrão, com texto textualmente equivalente ao bloco do tipo 1.
   - Determinar a inserção do segundo fragmento na posição do item 7 (entre o item 6 CONTRATO JSON e o item 8 PASTA DE DESTINO), preservando a ordem normativa do prompt e a soma como entrada do pré-processamento.
-  - Manter o caráter velado (sem exibição automática); após a conferência final, fazer uma pergunta única oferecendo ao usuário a opção de ver o fragmento velado e exibir somente se a resposta for sim; caso contrário, não exibir.
+  - Manter o caráter velado (sem exibição automática); a oferta de visualização e a exibição condicionada ficam na Fase 5.
 - **Data model**: `VeiledFragment` e `CombinedPrompt` — detalhes em `data-model.md`.
 - **Contracts**: `contracts/veiled-fragment-and-sum-contract.md`, `contracts/readme-prompt-contract.md`.
-- **Validação**: `PromptTypeContractTest` confirma o formato de referência do item 7, a posição entre itens 6 e 8, a equivalência textual do bloco de opções, o caráter velado, a pergunta única após a conferência e a exibição condicionada ao sim; `quickstart.md` descreve o cenário manual de verificação.
+- **Validação**: `PromptTypeContractTest` confirma o formato de referência do item 7, a posição entre itens 6 e 8, a equivalência textual do bloco de opções e o caráter velado; `quickstart.md` descreve o cenário manual de verificação.
 
 ### Fase 5 — Conferência final e prova de não disrupção (P5)
 
 - **Objetivo**: fazer a conferência final de todas as opções antes da montagem do fragmento e comprovar que a soma dos fragmentos não altera o comportamento atual, com a menor mudança possível no código e na estrutura.
 - **Entra**: as Fases 1 a 4 e o repositório existente.
 - **Mudança**:
-  - Acrescentar ao bloco do tipo 2 a regra da conferência final: ao final da coleta, confirmar que todas as opções do archetype foram perguntadas e respondidas; para cada opção ainda sem resposta, perguntar a pendente ao usuário e, se continuar sem resposta, aplicar o valor padrão antes de montar o segundo fragmento.
+  - Acrescentar ao item 9 do bloco do tipo 2 a regra da conferência final: ao final da coleta, confirmar que todas as opções do archetype foram perguntadas e respondidas; para cada opção ainda sem resposta, perguntar a pendente ao usuário e, se continuar sem resposta, aplicar o valor padrão antes de montar o segundo fragmento.
+  - Após a conferência final, fazer uma pergunta única oferecendo ao usuário a opção de ver o fragmento velado e exibir somente se a resposta for sim; caso contrário, manter o fragmento velado.
   - Consolidar as referências ao tipo 1 e ao tipo 2 no README e fechar as asserções das suítes de contrato; garantir que `ReadmeConsistencyTest`, `SpecFlagOptionsContractTest` e `PromptTypeContractTest` cubram o fluxo completo e que a nova suíte esteja registrada no runner.
   - Confirmar que nenhum arquivo de `src/main/`, `pom.xml`, procedimento empacotado, fragmentos de pós-processamento ou templates gerados foi alterado; confirmar 54 arquivos do procedimento, 29 flags do catálogo e os cenários atuais.
 - **Data model**: `FinalConference` e `ValidationEvidence` (evidência de validação) — detalhes em `data-model.md`.
 - **Contracts**: `contracts/readme-prompt-contract.md`, `contracts/interactive-collection-contract.md`, `contracts/veiled-fragment-and-sum-contract.md`.
-- **Validação**: executar `mvn -B clean test`, `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B clean integration-test` e, quando aplicável, `mvn -B test "-Deda.verify.installed.jar=true"`; conferir README e contagens; confirmar ausência de alteração em `src/main/` e `pom.xml`.
+- **Validação**: `PromptTypeContractTest` confirma a conferência final, a pendência, a pergunta única de visualização e a exibição condicionada ao sim; executar `mvn -B clean test`, `mvn -B clean install "-Darchetype.test.skip=true"`, `mvn -B clean integration-test` e, quando aplicável, `mvn -B test "-Deda.verify.installed.jar=true"`; conferir README e contagens; confirmar ausência de alteração em `src/main/` e `pom.xml`.
 
 ## Riscos e mitigação
 
@@ -186,7 +187,7 @@ archetype-resources/                           # INTOCADO
 ## Validação
 
 - **Estrutura do README**: item 1 com subtipos 1.1/1.2; sequência 0, 1, 2–9 sem lacuna; tipo 1 com item 7 contendo 19 linhas/18 flags e defaults do catálogo; tipo 2 sem linhas de opção e menor que o tipo 1; referências de numeração atualizadas.
-- **Regras do tipo 2**: fonte da lista no item 6 atual/7 do tipo 1; ferramenta de questões prioritária; fallback em texto no chat; restrição às opções; campos de texto livre (porta, URL, branch, descrição e dependências); validação por padrão do campo; repetição de resposta inválida; valor padrão para ausência; conferência final; pendência perguntada e depois valor padrão; fragmento velado no formato do item 7; inserção entre itens 6 e 8; equivalência textual; pergunta única após a conferência; exibição somente com sim.
+- **Regras do tipo 2**: fonte da lista no item 6 atual/7 do tipo 1; ferramenta de questões prioritária; ordem fixa do bloco de opções, uma pergunta por opção e mesma sequência de respostas produzindo o mesmo segundo fragmento; fallback em texto no chat; restrição às opções; campos de texto livre (porta, URL, branch, descrição e dependências); validação por padrão do campo; repetição de resposta inválida; valor padrão para ausência; conferência final; pendência perguntada e depois valor padrão; fragmento velado no formato do item 7; inserção entre itens 6 e 8; equivalência textual; pergunta única após a conferência; exibição somente com sim.
 - **Compatibilidade**: `mvn -B clean test` verde; `mvn -B clean install "-Darchetype.test.skip=true"` verde; `mvn -B clean integration-test` verde; opcionalmente `mvn -B test "-Deda.verify.installed.jar=true"` verde; 29 flags no catálogo; 54 arquivos do procedimento preservados; nenhuma alteração em `src/main/` e `pom.xml`.
 - **Manual**: `quickstart.md` descreve o roteiro de verificação do tópico e do fluxo interativo sem gravar arquivos extras.
 

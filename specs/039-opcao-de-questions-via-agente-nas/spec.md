@@ -105,7 +105,7 @@ Como mantenedor do archetype, quero o prompt curto do tipo 2 (primeiro fragmento
 
 ### User Story 3 - Fase 3 — Coleta interativa das opções do archetype (Priority: P3)
 
-Como operador, quero responder cada opção do archetype pelo sistema de questões do agente (ou por texto no chat quando ele não existir), com repetição de resposta fora do padrão e valor padrão quando eu não responder, para que todas as opções sejam coletadas de forma guiada e determinística o máximo possível.
+Como operador, quero responder cada opção do archetype pelo sistema de questões do agente (ou por texto no chat quando ele não existir), com repetição de resposta fora do padrão e valor padrão quando eu não responder, para que todas as opções sejam coletadas de forma guiada e determinística, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, com uma pergunta por opção.
 
 **Why this priority**: é o momento em que as opções deixam de estar transcritas e passam a ser coletadas; sem a coleta completa e validada, o segundo fragmento não tem conteúdo confiável.
 
@@ -114,7 +114,7 @@ Como operador, quero responder cada opção do archetype pelo sistema de questõ
 **Objetivo**: fazer o agente perguntar ao usuário cada opção do archetype, com prioridade para a ferramenta de questões e texto no chat só como fallback, refazendo resposta fora do padrão e usando valor padrão quando não houver resposta.
 
 **Entra**:
-- a pergunta de cada opção do archetype pelo agente, com prioridade para o sistema padrão de questões do agente e busca do máximo de determinismo;
+- a pergunta de cada opção do archetype pelo agente, com prioridade para o sistema padrão de questões do agente, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, com uma pergunta por opção e sem pular opções;
 - o fallback de pergunta em texto no chat quando a ferramenta de questões não estiver disponível;
 - a restrição do usuário às opções apresentadas, com resposta livre somente nas opções de preenchimento em texto do item 6 (porta, URL, branch, descrição e dependências);
 - a repetição da pergunta quando a resposta estiver fora do padrão esperado, inclusive nas respostas de texto livre cujo valor não for compatível com o padrão do campo do item 6 (ex.: porta numérica, URL, dependências no formato do item 6);
@@ -139,33 +139,30 @@ Como operador, quero responder cada opção do archetype pelo sistema de questõ
 
 ### User Story 4 - Fase 4 — Segundo fragmento velado e soma dos dois fragmentos (Priority: P4)
 
-Como operador, quero que, depois que eu responder todos os questionamentos, o agente monte o segundo fragmento velado com as opções do archetype e o some ao primeiro fragmento, e que eu receba a opção de ver o fragmento velado após a conferência final, para manter exatamente o conteúdo que o pré-processamento recebe hoje.
+Como operador, quero que, depois que eu responder todos os questionamentos, o agente monte o segundo fragmento velado com as opções do archetype e o some ao primeiro fragmento, para manter exatamente o conteúdo que o pré-processamento recebe hoje.
 
 **Why this priority**: materializa a transcrição velada das opções e a soma dos dois fragmentos, que é o que mantém o pré-processamento funcionando sem alteração.
 
-**Independent Test**: responder todas as opções no tipo 2, conferir o segundo fragmento velado montado e a soma com o primeiro fragmento, e comparar o conteúdo de opções com o do tipo 1; responder à pergunta única sobre ver o fragmento velado após a conferência final e conferir a exibição somente quando a resposta for sim.
+**Independent Test**: responder todas as opções no tipo 2, conferir o segundo fragmento velado montado e a soma com o primeiro fragmento, e comparar o conteúdo de opções com o do tipo 1.
 
 **Objetivo**: depois que o usuário responde todos os questionamentos, montar o segundo fragmento velado com o item de opções do archetype no mesmo formato do tipo 1, preenchido pelas respostas, e somá-lo ao primeiro fragmento para entregar ao pré-processamento.
 
 **Entra**:
 - a montagem do segundo fragmento velado com o item de opções do archetype no mesmo formato do tipo 1 (subitens, rótulos, marcações `[X]` e valores padrão do bloco de opções), preenchido com as respostas dadas e os valores padrão;
 - o caráter velado, sem exibição automática ao usuário;
-- a opção de o usuário ver o fragmento velado, oferecida por pergunta única após a conferência final, com exibição somente se a resposta for sim;
 - a soma do primeiro fragmento com o segundo fragmento como entrada do pré-processamento, com o segundo fragmento no lugar do bloco de opções renumerado como item 7 (entre o CONTRATO JSON, item 6, e a PASTA DE DESTINO, item 8), mantendo a ordem normativa do prompt;
 - a equivalência do conteúdo de opções ao que o tipo 1 entrega hoje.
 
 **Fica para a fase seguinte**: a conferência final de todas as opções antes da montagem, a pergunta única de visualização do fragmento velado após a conferência e a prova de não disrupção no fluxo atual.
 
-**Resultado mensurável**: 1 segundo fragmento montado por ciclo após todas as respostas; 100% das opções do archetype representadas no segundo fragmento; o usuário recebe por pergunta única, após a conferência final, a opção de ver o fragmento velado, exibido somente se a resposta for sim; o conteúdo somado é textualmente equivalente ao bloco de opções do tipo 1.
+**Resultado mensurável**: 1 segundo fragmento montado por ciclo após todas as respostas; 100% das opções do archetype representadas no segundo fragmento; o conteúdo somado é textualmente equivalente ao bloco de opções do tipo 1.
 
-**Aceite**: o segundo fragmento reproduz o bloco de opções do archetype no mesmo formato do tipo 1, com as respostas; a soma dos dois fragmentos alimenta o pré-processamento como hoje, com o segundo fragmento no lugar do bloco de opções renumerado como item 7 (entre o CONTRATO JSON, item 6, e a PASTA DE DESTINO, item 8); o fragmento velado é oferecido por pergunta única após a conferência final e exibido somente se a resposta for sim.
+**Aceite**: o segundo fragmento reproduz o bloco de opções do archetype no mesmo formato do tipo 1, com as respostas; a soma dos dois fragmentos alimenta o pré-processamento como hoje, com o segundo fragmento no lugar do bloco de opções renumerado como item 7 (entre o CONTRATO JSON, item 6, e a PASTA DE DESTINO, item 8).
 
 **Acceptance Scenarios**:
 
 1. **Given** todas as opções respondidas no tipo 2, **When** a coleta termina, **Then** o agente monta 1 segundo fragmento velado com o item de opções do archetype no mesmo formato do tipo 1 (subitens, rótulos, marcações `[X]` e valores padrão), preenchido com as respostas.
 2. **Given** o segundo fragmento montado, **When** ele é somado ao primeiro fragmento, **Then** a entrada do pré-processamento contém o bloco de opções textualmente equivalente ao do tipo 1, com o segundo fragmento na posição do bloco de opções renumerado como item 7 (entre os itens 6 e 8).
-3. **Given** o fragmento velado montado, **When** o agente faz a pergunta única após a conferência final e o usuário responde que não quer vê-lo, **Then** o fragmento velado não é exibido.
-4. **Given** o fragmento velado montado, **When** o agente faz a pergunta única após a conferência final e o usuário responde que quer vê-lo, **Then** o agente exibe o fragmento velado.
 
 ---
 
@@ -177,10 +174,11 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 
 **Independent Test**: executar a coleta com todas as opções, conferir a conferência final antes da montagem; demonstrar o tipo 1 e o tipo 2 de ponta a ponta e comparar o comportamento do pré-processamento, do processamento e do pós-processamento com o estado anterior.
 
-**Objetivo**: fazer a conferência final de todas as opções antes de montar o fragmento e comprovar que a soma dos fragmentos não altera o comportamento atual, com mudança mínima no sistema.
+**Objetivo**: fazer a conferência final de todas as opções antes de montar o fragmento, oferecer ao usuário a opção de ver o fragmento velado após a conferência e comprovar que a soma dos fragmentos não altera o comportamento atual, com mudança mínima no sistema.
 
 **Entra**:
 - a conferência final, ao final da coleta, para confirmar que todas as opções do archetype foram perguntadas e respondidas antes de montar o segundo fragmento e, para cada opção ainda sem resposta, perguntar a pendente ao usuário e, se continuar sem resposta, aplicar o valor padrão antes de montar o segundo fragmento;
+- a oferta de visualização do fragmento velado por pergunta única após a conferência final, com exibição somente se a resposta for sim;
 - a demonstração ponta a ponta do tipo 1 e do tipo 2;
 - a mudança mínima no código e na estrutura;
 - a preservação do comportamento do pré-processamento, do processamento e do pós-processamento;
@@ -188,9 +186,9 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 
 **Fica para a fase seguinte**: não há fase seguinte; esta é a última fase.
 
-**Resultado mensurável**: 100% das opções conferidas na conferência final antes da montagem; 100% das opções pendentes perguntadas na conferência e, se sem resposta, preenchidas com o valor padrão; 0 opção sem resposta na conferência; 100% dos cenários atuais continuando a passar; 0 alteração no comportamento do pré-processamento, do processamento e do pós-processamento; 2 opções de interação documentadas e demonstráveis.
+**Resultado mensurável**: 100% das opções conferidas na conferência final antes da montagem; 100% das opções pendentes perguntadas na conferência e, se sem resposta, preenchidas com o valor padrão; 0 opção sem resposta na conferência; 100% dos cenários atuais continuando a passar; 0 alteração no comportamento do pré-processamento, do processamento e do pós-processamento; 2 opções de interação documentadas e demonstráveis; 100% dos usuários recebem a pergunta única sobre ver o fragmento velado após a conferência final, com exibição somente se a resposta for sim.
 
-**Aceite**: a conferência final acontece antes de montar o fragmento e trata toda opção pendente (pergunta a pendente; se continuar sem resposta, aplica o valor padrão); o tipo 1 e o tipo 2 são demonstráveis; o fluxo atual não sofre disrupção; a mudança fica restrita ao necessário.
+**Aceite**: a conferência final acontece antes de montar o fragmento e trata toda opção pendente (pergunta a pendente; se continuar sem resposta, aplica o valor padrão); o tipo 1 e o tipo 2 são demonstráveis; o fluxo atual não sofre disrupção; a mudança fica restrita ao necessário; o agente oferece a pergunta única de visualização do fragmento velado após a conferência, exibindo somente se a resposta for sim.
 
 **Acceptance Scenarios**:
 
@@ -198,6 +196,8 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 2. **Given** uma opção não respondida na conferência final, **When** a conferência identifica a pendência, **Then** o agente pergunta a opção pendente ao usuário e, se continuar sem resposta, aplica o valor padrão antes de montar o fragmento.
 3. **Given** o tipo 1 e o tipo 2, **When** os dois são demonstrados de ponta a ponta, **Then** ambos produzem o mesmo conteúdo de opções para o pré-processamento.
 4. **Given** o estado anterior do sistema, **When** a mudança é comparada, **Then** o comportamento do pré-processamento, do processamento e do pós-processamento permanece o mesmo e a mudança fica restrita ao necessário.
+5. **Given** o fragmento velado montado e a conferência final concluída, **When** o agente faz a pergunta única e o usuário responde que não quer vê-lo, **Then** o fragmento velado não é exibido.
+6. **Given** o fragmento velado montado e a conferência final concluída, **When** o agente faz a pergunta única e o usuário responde que quer vê-lo, **Then** o agente exibe o fragmento velado.
 
 ---
 
@@ -225,7 +225,7 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 - **FR-004**: O tipo 2 MUST apresentar um prompt curto e enxuto, sem transcrever as opções do archetype.
 - **FR-005**: O primeiro fragmento do tipo 2 MUST conter todos os itens do prompt atual, exceto o bloco “OPÇÕES DO ARCHETYPE” (item 6 atual, renumerado como item 7).
 - **FR-006**: O agente MUST obter a lista de opções a perguntar do item 6 atual, com cada opção, seu valor padrão e a indicação das opções que permitem resposta livre (as opções de preenchimento em texto do item 6: porta, URL, branch, descrição e dependências).
-- **FR-007**: No tipo 2, o agente MUST perguntar cada opção do archetype ao usuário, com prioridade para a ferramenta de questões do agente e busca do máximo de determinismo.
+- **FR-007**: No tipo 2, o agente MUST perguntar cada opção do archetype ao usuário, com prioridade para a ferramenta de questões do agente, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, com uma pergunta por opção e sem pular opções.
 - **FR-008**: Quando a ferramenta de questões não estiver disponível, o agente MUST perguntar em texto no chat como fallback.
 - **FR-009**: O usuário MUST ficar restrito às opções apresentadas, salvo nas opções de preenchimento em texto do item 6 (porta, URL, branch, descrição e dependências), que aceitam resposta livre.
 - **FR-010**: Quando a resposta estiver fora do padrão esperado da questão, o agente MUST refazer a pergunta ao usuário, inclusive nas respostas de texto livre cujo valor não for compatível com o padrão do campo do item 6 (ex.: porta numérica, URL, dependências no formato do item 6).
@@ -268,6 +268,7 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 - **SC-012**: 0 alteração no comportamento do pré-processamento, do processamento e do pós-processamento; 0 flag nova no catálogo.
 - **SC-013**: 100% dos cenários atuais passando; tipo 1 e tipo 2 demonstráveis de ponta a ponta.
 - **SC-014**: As duas opções de interação documentadas no README.md e demonstráveis.
+- **SC-015**: Para a mesma sequência de respostas, 100% das execuções produzem a mesma sequência de perguntas e o mesmo conteúdo do segundo fragmento velado.
 
 ## Assumptions
 

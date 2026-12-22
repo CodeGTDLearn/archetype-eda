@@ -11,6 +11,9 @@ Fixar a estrutura do tópico `PROMPT PARA MANEJO DO AGENTE (OpenCode)` no `READM
 - Arquivo: `README.md` (raiz do repositório).
 - Região do tópico: do marcador `<a id="prompt-manejo-agente"` (linha do título `# PROMPT PARA MANEJO DO AGENTE (OpenCode)`) até o marcador `<a id="flags-do-mvn-archetype-generate"` (início do tópico seguinte).
 - O tópico contém dois blocos de prompt em cercas de código ```` ```text ````: **Tipo 1** (1.1) e **Tipo 2** (1.2). A documentação em prosa ao redor identifica os dois tipos.
+- O bloco Tipo 1 é o bloco entre cercas de código ```` ```text ```` que contém a linha "1. TIPOS DE PROMPT" com "[X] 1.1" e "[ ] 1.2".
+- O bloco Tipo 2 é o bloco entre cercas de código ```` ```text ```` que contém a linha "1. TIPOS DE PROMPT" com "[ ] 1.1" e "[X] 1.2".
+- As instruções de coleta, do fragmento velado, da soma e da conferência final ficam exclusivamente no item "9. INSTRUÇÕES DE EXECUÇÃO" do bloco Tipo 2; o subtipo 1.2 no item 1 apenas identifica o tipo.
 
 ## Numeração canônica
 
