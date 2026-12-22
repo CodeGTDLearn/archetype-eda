@@ -270,3 +270,9 @@ As fases de feature são sequenciais por dependência (Fase 1 → Fase 2 → Fas
 - Faça commit após cada tarefa ou grupo lógico.
 - Pare em cada checkpoint para validar a história independentemente.
 - Evite: tarefas vagas, conflitos no mesmo arquivo, dependências entre histórias que quebrem a independência.
+
+---
+
+## Phase 9: Convergence
+
+- [ ] T028 Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` checks das referências de numeração atualizadas no README e dos bullets de introdução do tópico (item 7 `OPÇÕES DO ARCHETYPE` e os dois tipos de prompt), per plan: readme-prompt-contract verification (partial)
