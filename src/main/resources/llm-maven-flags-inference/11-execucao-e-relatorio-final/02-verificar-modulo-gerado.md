@@ -10,6 +10,8 @@
 
 ### 1.1 Validar o destino
 
+A verificação do destino é obrigatória. O caminho absoluto do módulo gerado e a confirmação do `pom.xml` são exibidos somente quando o switch `relatorio_verificacao_modulo` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+
 Confirme que o módulo gerado está em:
 
 ```text
@@ -17,10 +19,12 @@ Confirme que o módulo gerado está em:
 ```
 
 - A raiz do módulo precisa ter seu próprio `pom.xml`.
-- Reporte o caminho absoluto do módulo gerado.
+- Com o switch ligado, reporte o caminho absoluto do módulo gerado e a confirmação do `pom.xml`.
 - Nenhum arquivo novo pode ter sido criado dentro da árvore do archetype.
 
 ### 1.2 Validar o `package`
+
+A validação do `package` é obrigatória. O resultado é exibido somente quando o switch `relatorio_verificacao_package` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Abra o arquivo da entidade:
 
@@ -42,7 +46,11 @@ package org.clinica.cliente.cliente;
 
 siga para `11-execucao-e-relatorio-final/03-tratar-falha-do-modulo.md`; não edite o arquivo.
 
+Com o switch ligado, reporte o resultado da validação do `package`.
+
 ### 1.3 Validar o contrato copiado
+
+A verificação do contrato copiado é obrigatória e executa mesmo com o switch desligado. O resultado é exibido somente quando o switch `relatorio_verificacao_contrato` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Quando `enable_folder_src_test_java=true`, confirme:
 
@@ -50,9 +58,11 @@ Quando `enable_folder_src_test_java=true`, confirme:
 src/test/resources/contracts/<dominio>/contract.json
 ```
 
-O arquivo deve ser byte a byte igual ao contrato materializado.
+O arquivo deve ser byte a byte igual ao contrato materializado. Com o switch ligado, reporte o resultado da cópia byte a byte ou o aviso de origem ausente.
 
 ### 1.4 Compilar
+
+A compilação é obrigatória e executa mesmo com o switch desligado. O resultado do `mvn clean compile` é exibido somente quando o switch `relatorio_verificacao_compilacao` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Dentro do módulo gerado — em `<destino>/<artifactId>`, nunca na raiz do archetype:
 
@@ -61,13 +71,17 @@ mvn clean compile
 ```
 
 - `BUILD SUCCESS` = OK.
-- Warning de `parent.relativePath` apontando para o projeto pai é benigno; reporte e siga.
-- Reporte o caminho absoluto onde a compilação foi executada.
+- Warning de `parent.relativePath` apontando para o projeto pai é benigno; com o switch ligado, reporte e siga.
+- Com o switch ligado, reporte o caminho absoluto onde a compilação foi executada.
+- Em falha, o comando, a saída relevante e o diagnóstico de `11/03` são sempre exibidos, independentemente do switch.
 
 ## 2. Verificação por tipo de módulo
 
+As verificações abaixo são obrigatórias com qualquer switch. O resultado do domínio-filho é exibido somente quando o switch `relatorio_verificacao_dominio_filho` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+
 - `domain-root`: `mvn clean compile` dentro do módulo gerado.
 - `domain-child`: rode `mvn -q test-compile` no projeto pai. O contrato precisa existir em `src/test/resources/contracts/<dominio>/contract.json`.
+- Com o switch `relatorio_verificacao_dominio_filho` ligado, exiba o comando `mvn -q test-compile` no pai, o contrato namespaced e a confirmação de que o pai não recebeu `pom.xml` nem `ApiStarter.java` do filho.
 - O pai não recebe `pom.xml` nem `ApiStarter.java` do filho.
 - O `config/` do domínio viaja com o domínio.
 - Se a compilação falhar, siga para `11-execucao-e-relatorio-final/03-tratar-falha-do-modulo.md` e reporte o comando e a saída; não edite o código gerado.
