@@ -141,7 +141,7 @@ def specSectionEnd = specSectionStart < 0 ? -1 : text.indexOf("### Onde estão a
 def specSection = (specSectionStart >= 0 && specSectionEnd > specSectionStart)
         ? text.substring(specSectionStart, specSectionEnd) : ""
 
-def promptStart = text.indexOf('<a id="prompt-homologacao-manual-geracao-via-opencode" name=')
+def promptStart = text.indexOf('<a id="prompt-manejo-agente" name=')
 def scenarioEAnchorStart = text.indexOf('<a id="prompt-homologacao-manual-geracao-via-opencode-cenario-e-raiz-mais-filho" name=')
 def flagsStart = text.indexOf('<a id="flags-do-mvn-archetype-generate" name=')
 def singlePromptEnd = (scenarioEAnchorStart > promptStart) ? scenarioEAnchorStart : flagsStart
@@ -154,7 +154,7 @@ check("3.4.1 the operator spec section documents PASTA DE DESTINO",
 check("3.4.2 the operator spec section names Gate D", specSection.contains("Gate D"))
 check("3.4.3 the operator spec section links to the detailed example and the single prompt carries the destination section",
         specSection.contains("#prompt-homologacao-manual-geracao-via-opencode") &&
-                singlePrompt.contains("7. PASTA DE DESTINO:"))
+                singlePrompt.contains("8. PASTA DE DESTINO:"))
 
 // ---------------------------------------------------------------------------
 // 3.5 The operator spec is portable: preamble, seven entries and no module
@@ -192,13 +192,15 @@ check("3.5.3 every spec template pins the pom version ${archetypeVersion}: ${mis
         archetypeVersion.length() > 0 && missingVersion.isEmpty())
 
 def requiredEntries = [
-        "1. TIPO DE MÓDULO",
-        "2. APPLICATION NAME",
-        "3. PACKAGE BASE",
-        "4. USE-CASE",
-        "5. CONTRATO JSON",
-        "6. OPÇÕES DO ARCHETYPE",
-        "7. PASTA DE DESTINO"
+        "1. TIPOS DE PROMPT",
+        "2. TIPO DE MÓDULO",
+        "3. APPLICATION NAME",
+        "4. PACKAGE BASE",
+        "5. USE-CASE",
+        "6. CONTRATO JSON",
+        "7. OPÇÕES DO ARCHETYPE",
+        "8. PASTA DE DESTINO",
+        "9. INSTRUÇÕES DE EXECUÇÃO"
 ]
 def missingEntries = []
 specSections.each { String name, String body ->
@@ -206,14 +208,14 @@ specSections.each { String name, String body ->
         if (!body.contains(entry)) missingEntries << "${name}:${entry}"
     }
 }
-check("3.5.4 every spec template carries the seven canonical entries: ${missingEntries}",
+check("3.5.4 every spec template carries the nine canonical entries: ${missingEntries}",
         missingEntries.isEmpty())
 
 // ---------------------------------------------------------------------------
 // 3.5.7-3.5.9 The spec publishes the options section (item 6)
 // ---------------------------------------------------------------------------
-def optionsStart = singlePrompt.indexOf("6. OPÇÕES DO ARCHETYPE")
-def optionsEnd = singlePrompt.indexOf("7. PASTA DE DESTINO")
+def optionsStart = singlePrompt.indexOf("7. OPÇÕES DO ARCHETYPE")
+def optionsEnd = singlePrompt.indexOf("8. PASTA DE DESTINO")
 def optionsSection = (optionsStart >= 0 && optionsEnd > optionsStart)
         ? singlePrompt.substring(optionsStart, optionsEnd) : ""
 def optionLines = optionsSection.readLines().findAll {

@@ -1,6 +1,6 @@
 /**
  * SpecFlagOptionsContractTest - contract for the options section of the
- * homologation prompt (README section 7, item 6).
+ * manejo prompt (README topic, Tipo 1, item 7).
  *
  * Proves that the spec publishes exactly the 18 optional flags of the catalog,
  * that every published default matches the catalog defaultValue, that the
@@ -10,8 +10,8 @@
 def readme = new File("README.md")
 def readmeText = readme.isFile() ? readme.getText("UTF-8") : ""
 def promptStart = readmeText.indexOf("# TAREFA: Gerar módulo")
-def start = readmeText.indexOf("6. OPÇÕES DO ARCHETYPE", promptStart)
-def end = readmeText.indexOf("7. PASTA DE DESTINO:", start)
+def start = readmeText.indexOf("7. OPÇÕES DO ARCHETYPE", promptStart)
+def end = readmeText.indexOf("8. PASTA DE DESTINO:", start)
 def section = (start >= 0 && end > start) ? readmeText.substring(start, end) : ""
 def lines = section.readLines()
 
