@@ -1,0 +1,40 @@
+# Contract: Coleta interativa das opções do archetype (tipo 2)
+
+**Feature**: `039-opcao-de-questions-via-agente-nas` | **Date**: 2026-12-22
+
+## Objetivo
+
+Fixar as regras que o bloco do tipo 2 (prompt curto) deve instruir o agente a cumprir para coletar as opções do archetype pelo usuário, sem transcrever o bloco de opções no prompt.
+
+## Origem da lista
+
+- A lista de opções a perguntar é a do item 6 atual do prompt (`OPÇÕES DO ARCHETYPE`; item 7 no bloco do tipo 1), com cada rótulo, seu valor padrão e a indicação de resposta livre.
+- O bloco do tipo 2 referencia essa origem e não transcreve as opções; o teste confirma a referência e a ausência das linhas de opção.
+
+## Regras obrigatórias no bloco do tipo 2
+
+1. **Prioridade da ferramenta de questões**: usar o sistema padrão de questões do agente para perguntar cada opção do archetype, buscando o máximo de determinismo na interação.
+2. **Fallback em texto**: se a ferramenta de questões não estiver disponível, perguntar em texto no chat; o texto no chat é apenas o caminho alternativo.
+3. **Restrição às opções**: o usuário fica restrito às opções apresentadas.
+4. **Resposta livre**: somente os campos de preenchimento em texto do item 6 atual (porta, URL, branch, descrição e dependências) aceitam resposta livre.
+5. **Validação do texto livre**: validar pelo padrão do campo (porta numérica, URL válida, dependências no formato do item 6); resposta incompatível refaz a pergunta.
+6. **Resposta fora do padrão**: refazer a pergunta ao usuário quando a resposta estiver fora do padrão esperado (inclusive nos campos de texto livre).
+7. **Ausência de resposta**: aplicar o valor padrão da opção quando não houver resposta.
+8. **Cobertura**: perguntar todas as opções do archetype; nenhuma opção pode ser pulada.
+
+## Conferência final e pendências
+
+- Ao final da coleta, antes de montar o segundo fragmento, o agente confirma que todas as opções do archetype foram perguntadas e respondidas.
+- Para cada opção ainda sem resposta, o agente pergunta a opção pendente ao usuário; se continuar sem resposta, aplica o valor padrão antes de montar o fragmento velado.
+
+## Invariantes de escopo
+
+- As regras ficam dentro do bloco do tipo 2 (item 9 e/ou subtipo 1.2), para chegarem ao agente quando o operador copiar o prompt.
+- Nenhuma flag nova, nenhuma alteração no procedimento empacotado e nenhuma alteração no comportamento do pré-processamento, do processamento ou do pós-processamento.
+- O bloco do tipo 2 continua sem a transcrição do bloco de opções e mais curto que o tipo 1.
+
+## Verificação (PromptTypeContractTest)
+
+- Confirmar que o bloco do tipo 2 contém as oito regras obrigatórias e a regra de conferência/pendência (por palavras-chave estáveis definidas no contrato de teste).
+- Confirmar que o bloco do tipo 2 cita a origem da lista no item 6 atual/item 7 do tipo 1 e não contém linhas de opção com `(Default: ...)`.
+- Confirmar que a menção aos campos de texto livre inclui porta, URL, branch, descrição e dependências, e que a validação por padrão do campo e a repetição da resposta inválida estão documentadas.
