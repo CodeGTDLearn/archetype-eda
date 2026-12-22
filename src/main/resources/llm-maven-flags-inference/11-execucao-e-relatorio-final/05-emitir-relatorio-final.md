@@ -8,7 +8,9 @@
 
 ## 1. Relatório de tokens
 
-Tabela:
+O relatório de tokens é exibido somente quando o switch `relatorio_final_tokens` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+
+Quando o switch estiver ligado, exiba a tabela:
 
 | Etapa | Tokens de entrada | Tokens de saída | Total |
 |---|---:|---:|---:|
@@ -22,6 +24,10 @@ Se não for possível medir com precisão, marque como **estimativa**.
 
 ## 2. Economia
 
+A economia é exibida somente quando o switch `relatorio_final_economia` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+
+Quando o switch estiver ligado:
+
 - Liste os arquivos gerados.
 - Estime os tokens que o modelo gastaria escrevendo esse boilerplate à mão.
 - Mostre a economia em valor absoluto.
@@ -29,9 +35,12 @@ Se não for possível medir com precisão, marque como **estimativa**.
 
 ## 3. Resumo final
 
-Inclua:
+O resumo final é exibido somente quando o switch `relatorio_final_resumo` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+
+Quando o switch estiver ligado, inclua:
 
 - status dos Gates A, B, C e D da premissa de entrada;
+- citação do use-case;
 - destino de geração: caminho absoluto do módulo gerado;
 - command line executada;
 - resultado da validação do `package`;
@@ -39,9 +48,12 @@ Inclua:
 - resultado do `mvn clean compile`;
 - classificação do módulo;
 - proveniência resumida;
+- descartadas resumidas;
 - avisos e pendências.
 
 ## 4. Saídas obrigatórias
+
+As saídas obrigatórias são executadas e exibidas conforme os switches; esta lista é conferência interna do agente e não gera bloco próprio.
 
 - Tabela de proveniência por flag.
 - Command line executada.
@@ -53,7 +65,9 @@ Inclua:
 
 ## 5. Relatório do domínio-filho
 
-Quando o tipo for `domain-child`, o relatório final inclui:
+O relatório do domínio-filho é exibido somente quando o switch `relatorio_final_dominio_filho` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+
+Quando o tipo for `domain-child` e o switch estiver ligado, inclua:
 
 - alvos copiados: domínio, `src/test/java`, `src/test/resources` e contrato;
 - número de arquivos copiados;
@@ -61,3 +75,24 @@ Quando o tipo for `domain-child`, o relatório final inclui:
 - caminho do sandbox removido;
 - lock e journal removidos pelo dono;
 - passos manuais: classe de inicialização do root, pom do pai, rotas e beans, schema do banco, `mvn test` no pai e regeneração de raízes antigas sem o marcador.
+
+No `domain-root`, o bloco do domínio-filho fica vazio.
+
+## 6. Bloco destacado de confirmação mínima
+
+Em ciclo concluído com sucesso, quando o switch `relatorio_final_resumo` estiver desligado, exiba o bloco destacado de confirmação mínima:
+
+```text
+---
+> ## ✅ MÓDULO GERADO COM SUCESSO
+>
+> - **Entidade:** <entity_name>
+> - **Pacote:** <pacote completo da entidade>
+> - **Aplicação:** <application name>
+> - **Destino:** <destino_validado>
+---
+```
+
+- O campo `Destino` é o `destino_validado` da marcação `PASTA DE DESTINO`, inclusive no `domain-child`.
+- Quando o switch `relatorio_final_resumo` estiver ligado, o resumo final já confirma o resultado e o bloco não é repetido.
+- Em falha, o bloco não aparece; as mensagens de erro ou parada continuam sendo exibidas normalmente.

@@ -8,12 +8,13 @@
 
 ## 1. Quando mostrar
 
-Mostre a tabela:
+A tabela completa de proveniência e a linha `**Resumo**` são exibidas somente quando o switch `relatorio_pre_execucao_proveniencia` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
-- antes de executar o `mvn archetype:generate`;
-- novamente no relatório final, de forma resumida.
+Quando o switch estiver ligado, mostre a tabela antes de executar o `mvn archetype:generate`.
 
-A tabela não substitui a command line. As duas são obrigatórias.
+O resumo de proveniência no relatório final pertence a `11/05` §3, sob o switch `relatorio_final_resumo`.
+
+A tabela não substitui a command line. Quando exibidas, as duas seguem obrigatórias.
 
 ## 2. Quais flags listar
 
@@ -56,6 +57,8 @@ Uma flag derivada que violou a regex e caiu no default aparece como `DEFAULT`, c
 
 ## 5. Notas
 
+As notas e os avisos condicionais (justificativa do `entity_name` inferido, valor rejeitado pela regex, aviso de `MyEntity` e mapeamento do `id`) aparecem somente dentro deste bloco de proveniência. Com o switch `relatorio_pre_execucao_proveniencia` desligado, a derivação e a validação continuam, mas essas notas não são exibidas.
+
 Inclua nota quando:
 
 - o valor foi derivado;
@@ -87,7 +90,7 @@ Exemplo:
 
 ## 7. O que não fazer
 
-- Não esconder rejeições.
+- Com o bloco de proveniência ligado, não esconder rejeições; com o switch desligado, a tabela não é exibida.
 - Não listar campos de negócio como flags.
 - Não listar a pasta de destino como flag, nem inventar fonte para ela.
 - Não inventar uma fonte.
@@ -96,4 +99,4 @@ Exemplo:
 
 ## 8. Consumo pelo fluxo
 
-Antes de executar, monte a tabela de proveniência. Repita o resumo no relatório final. A tabela não substitui a command line.
+Com o switch `relatorio_pre_execucao_proveniencia` ligado, monte a tabela e a linha `**Resumo**` antes de executar. O resumo de proveniência no relatório final é publicado por `11/05` §3, sob `relatorio_final_resumo`. A tabela não substitui a command line. Com o switch desligado, a derivação, a validação e a execução continuam obrigatórias.

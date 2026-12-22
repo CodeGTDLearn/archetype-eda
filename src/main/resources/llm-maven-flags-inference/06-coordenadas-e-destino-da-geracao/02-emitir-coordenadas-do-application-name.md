@@ -32,7 +32,9 @@ Application name `clinica-dr-antonio`:
 
 ## 3. Confirmações da identidade
 
-Antes de montar a command line, confirme e exiba:
+Este bloco é exibido somente quando o switch `relatorio_pre_execucao_identidade` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+
+Antes de montar a command line, quando o switch estiver ligado, confirme e exiba:
 
 - application name;
 - package base resolvido;

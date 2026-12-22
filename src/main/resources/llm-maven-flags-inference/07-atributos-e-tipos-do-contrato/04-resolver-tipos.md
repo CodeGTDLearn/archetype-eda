@@ -12,7 +12,7 @@ Quando o atributo declara `type`:
 
 1. `java.lang` tem precedência.
 2. Tipo do projeto é preservado.
-3. Qualquer outro tipo é rejeitado com aviso e o tipo é estimado pelo valor.
+3. Qualquer outro tipo é rejeitado com aviso (exibido no bloco `relatorio_pre_execucao_proveniencia` quando o switch estiver ligado) e o tipo é estimado pelo valor.
 
 ### 1.1 Tipos de `java.lang`
 
@@ -54,7 +54,7 @@ java.util.List
 List<String>
 ```
 
-é rejeitado com aviso. O tipo volta a ser estimado pelo valor.
+é rejeitado com aviso (exibido no bloco `relatorio_pre_execucao_proveniencia` quando o switch estiver ligado). O tipo volta a ser estimado pelo valor.
 
 ## 2. Estimativa pelo valor
 
@@ -78,7 +78,7 @@ Um objeto sem tipo declarado **não** é `String`: ele é derivado como POJO por
 `null` é aceito e vira `String`. Não existe tipo anulável no archetype:
 
 - o valor `null` no contrato é tratado como a string vazia do tipo `String`;
-- registre na proveniência que o valor observado era `null` e que o tipo estimado é `String`;
+- registre na proveniência (exibida no bloco `relatorio_pre_execucao_proveniencia` quando o switch estiver ligado) que o valor observado era `null` e que o tipo estimado é `String`;
 - um `null` não invalida o atributo: ele continua sendo um atributo derivado, com valor `null` no contrato materializado.
 
 ## 3. Nome do atributo com tipo do projeto

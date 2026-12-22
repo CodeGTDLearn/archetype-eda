@@ -39,6 +39,7 @@ List<String> suites = [
         "src/test/archetype-post-generate/PromptAuditVerifierTest.groovy",
         "src/test/archetype-post-generate/PromptAuditProcedureContractTest.groovy",
         "src/test/archetype-post-generate/PromptAuditSwitchContractTest.groovy",
+        "src/test/archetype-post-generate/ReportDisplaySwitchContractTest.groovy",
         "src/test/archetype-post-generate/ContractRuleRenameContractTest.groovy",
         "src/test/archetype-post-generate/ContractTemplateRenameContractTest.groovy",
         "src/test/archetype-post-generate/SpecFlagOptionsContractTest.groovy",

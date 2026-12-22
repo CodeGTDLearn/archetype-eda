@@ -39,4 +39,4 @@ Uma chave do contrato que não existe no catálogo é campo de negócio, não fl
 
 - Ela pode virar atributo.
 - Ela nunca vira `-D` solto.
-- Se o contrato tentar impor uma flag inexistente, ignore com aviso.
+- Se o contrato tentar impor uma flag inexistente, ignore e registre a proposta em `10/02`; o aviso é exibido somente quando o switch `relatorio_pre_execucao_fontes_descartadas` estiver ligado.

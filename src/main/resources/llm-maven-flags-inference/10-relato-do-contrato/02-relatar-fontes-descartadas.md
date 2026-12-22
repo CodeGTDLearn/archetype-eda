@@ -8,7 +8,9 @@
 
 ## 1. Descartadas
 
-Liste separadamente as propostas descartadas:
+A tabela de propostas descartadas é exibida somente quando o switch `relatorio_pre_execucao_fontes_descartadas` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+
+Quando o switch estiver ligado, liste separadamente as propostas descartadas:
 
 | flag | valor proposto |
 |---|---|
@@ -25,11 +27,11 @@ Uma lista de atributos inválida não é uma proposta descartada: ela para com S
 
 ## 2. O que não fazer
 
-- Não esconder descartes.
+- Com o switch ligado, não esconder descartes; com o switch desligado, a tabela não é exibida e o registro interno continua.
 - Não inventar proposta para preencher a tabela.
 - Não misturar proposta descartada com valor rejeitado pela regex: rejeitado cai no default e é relatado em `10/01`; descartado não entra na geração.
 - Não mostrar segredos.
 
 ## 3. Consumo pelo fluxo
 
-A tabela de descartadas acompanha a tabela de proveniência de `10/01`, antes da execução, e volta resumida no relatório final.
+A tabela de descartadas acompanha a tabela de proveniência de `10/01`, antes da execução, quando o switch `relatorio_pre_execucao_fontes_descartadas` estiver ligado. O resumo de descartadas no relatório final pertence a `11/05` §3, sob `relatorio_final_resumo`.

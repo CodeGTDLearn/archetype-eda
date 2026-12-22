@@ -168,3 +168,50 @@ O spec é o único arquivo externo que você deve consumir. Ele contém:
 Nada disso é regra do archetype. São dados da geração. A pasta de destino pertence ao spec e **nunca** ao contrato.
 
 `spec_validada` confirma a estrutura do spec e o resultado dos gates; cada prompt dono entrega o valor resolvido da sua entrada.
+
+## 6. Switches dos blocos de saída
+
+Os relatórios de saída são controlados por switches opcionais declarados no prompt inicial como linhas `chave: valor`, no mesmo formato de `relatorio_etapas`. Nenhum switch é flag do catálogo Maven, vira `-D` ou entra no catálogo do archetype.
+
+### 6.1 Leitura
+
+- Ligam: `true`, `on` ou `sim`, sem diferenciar maiúsculas de minúsculas.
+- Desligam: ausência, `false`, `off`, `nao`, vazio ou qualquer valor inválido, sem acionar parada.
+- Se a mesma chave aparecer mais de uma vez, prevalece a última ocorrência.
+- Padrão: todos os switches nascem desligados; ausência também vale `false`.
+
+### 6.2 Macrogrupos e sub-blocos
+
+- Macrogrupos: `relatorio_pre_execucao`, `relatorio_verificacao`, `relatorio_final` e `relatorio_etapas`.
+- Sub-blocos de pré-execução: `relatorio_pre_execucao_identidade`, `relatorio_pre_execucao_destino`, `relatorio_pre_execucao_proveniencia` e `relatorio_pre_execucao_fontes_descartadas`.
+- Sub-blocos de verificação: `relatorio_verificacao_modulo`, `relatorio_verificacao_package`, `relatorio_verificacao_contrato`, `relatorio_verificacao_compilacao` e `relatorio_verificacao_dominio_filho`.
+- Sub-blocos do relatório final: `relatorio_final_tokens`, `relatorio_final_economia`, `relatorio_final_resumo` e `relatorio_final_dominio_filho`.
+
+Cada macrogrupo é o default dos seus sub-blocos. Um sub-bloco declarado explicitamente vence o macrogrupo; se nem o macrogrupo nem o sub-bloco forem declarados, o sub-bloco vale `false`. Não há propagação entre famílias, e `relatorio_etapas` permanece independente.
+
+### 6.3 Regra de exibição
+
+Os switches controlam somente a exibição. Gates, resolução de opções, derivação, validação, materialização do contrato, geração, verificação e compilação continuam obrigatórios com qualquer combinação de switches.
+
+- O bloco só aparece quando o switch correspondente está ligado; bloco desligado não vaza conteúdo em outro bloco.
+- Cada conteúdo tem um dono único de exibição, conforme os prompts donos.
+- Nunca são suprimidos pelos switches: paradas duras `STOP-*`, correções de gate, perguntas de confirmação (`STOP-CONF-01`, `STOP-CONF-02` e opções inválidas), falhas de geração, verificação ou compilação, o aviso de chaves com aparência de segredo antes de gravar o contrato e a execução real das etapas.
+
+### 6.4 Bloco destacado de confirmação mínima
+
+Em ciclo concluído com sucesso, quando `relatorio_final_resumo` estiver desligado, exiba o bloco destacado de confirmação mínima:
+
+```text
+---
+> ## ✅ MÓDULO GERADO COM SUCESSO
+>
+> - **Entidade:** <entity_name>
+> - **Pacote:** <pacote completo da entidade>
+> - **Aplicação:** <application name>
+> - **Destino:** <destino_validado>
+---
+```
+
+- O campo `Destino` é o `destino_validado` da marcação `PASTA DE DESTINO`, inclusive no `domain-child`.
+- Quando `relatorio_final_resumo` estiver ligado, o resumo final já confirma o resultado e o bloco não é repetido.
+- Em falha, o bloco não aparece; as mensagens de erro ou parada continuam sendo exibidas normalmente.

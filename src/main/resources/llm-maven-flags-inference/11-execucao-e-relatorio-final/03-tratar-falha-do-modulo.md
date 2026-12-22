@@ -8,6 +8,10 @@
 
 ## 1. Em caso de falha
 
+As falhas nunca são suprimidas pelos switches de relatório: exiba sempre o comando executado, a saída relevante e o diagnóstico detalhado.
+
+- Com o switch `relatorio_verificacao` ligado, o diagnóstico detalhado entra no bloco de verificação.
+- Com o switch `relatorio_verificacao` desligado, o diagnóstico detalhado permanece como mensagem de erro ou parada obrigatória.
 - Não edite o código gerado.
 - Reporte o comando executado.
 - Reporte a saída relevante.
@@ -18,7 +22,7 @@
 
 - Reexecute o archetype do zero.
 - Corrija a flag de entrada, não o arquivo gerado.
-- Reporte o comando antigo e o novo.
+- Reporte o comando antigo e o novo, independentemente dos switches.
 
 ## 3. Consumidores
 

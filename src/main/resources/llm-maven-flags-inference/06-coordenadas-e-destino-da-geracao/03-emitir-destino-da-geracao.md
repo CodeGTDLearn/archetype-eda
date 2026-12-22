@@ -18,10 +18,15 @@ O destino vai **sempre** na propriedade `outputDirectory` da linha de comando.
 
 ## 2. Confirmações do destino
 
-Antes de montar a command line, confirme o destino:
+O bloco de confirmação do destino é exibido somente quando o switch `relatorio_pre_execucao_destino` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+
+Quando o switch estiver ligado, antes de montar a command line, confirme o destino:
 
 - o destino vem da marcação `PASTA DE DESTINO` do spec — nunca do contrato;
-- exiba o destino absoluto ao operador **antes de executar**, junto do resultado da validação;
+- exiba o destino absoluto ao operador **antes de executar**, junto do resultado da validação.
+
+Independentemente do switch, mantenha as paradas de confirmação:
+
 - se a pasta de destino ainda não existir, pare com `STOP-CONF-01` e pergunte uma vez exibindo o caminho completo; ofereça criar a pasta, escolher outra pasta ou cancelar. Só crie após a confirmação;
 - se já existir um módulo com o mesmo nome do artefato, pare com `STOP-CONF-02`. Ofereça "sobrescrever o módulo", "manter o existente e encerrar" ou "escolher outro destino". Nunca apague nada por conta própria.
 

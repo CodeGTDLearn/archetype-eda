@@ -14,7 +14,7 @@ Um enum existe quando:
 - um tipo do projeto tem `enumValues` ou `values` explícitos;
 - um campo sem tipo declarado tem um array não vazio de strings MAIÚSCULAS.
 
-Um array vazio, misto, com minúsculas ou com não-strings não é enum. Ele cai em `String` com aviso.
+Um array vazio, misto, com minúsculas ou com não-strings não é enum. Ele cai em `String`; o aviso é exibido no bloco `relatorio_pre_execucao_proveniencia` quando o switch estiver ligado.
 
 ## 2. Nome do enum
 
@@ -45,4 +45,4 @@ Regras de pacote:
 - `Type` com pacote → pacote próprio.
 - Enum de campo aninhado → marcador `nested.Type`, gerado em `<entity_package>.nested`.
 
-Um arquivo de enum já existente não é sobrescrito; a geração é pulada com aviso.
+Um arquivo de enum já existente não é sobrescrito; a geração é pulada e o aviso é exibido no bloco `relatorio_pre_execucao_proveniencia` quando o switch estiver ligado.

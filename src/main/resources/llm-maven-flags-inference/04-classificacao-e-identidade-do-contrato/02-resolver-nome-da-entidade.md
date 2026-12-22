@@ -31,10 +31,10 @@ Resolva o nome nesta ordem:
 Regras:
 
 - O valor explícito vence qualquer inferência.
-- O valor inferido do use-case precisa ser justificado.
+- O valor inferido do use-case precisa ser justificado na nota do bloco de proveniência (`relatorio_pre_execucao_proveniencia`).
 - O default só entra quando o use-case **não trouxer nenhum nome** de entidade: use-case vazio de nome, sem candidato único.
 - Se o use-case trouxer **mais de um** nome candidato, pare com STOP-DER-01 e pergunte. Faça o mesmo quando não der para inferir a entidade principal.
-- Nunca use `MyEntity` silenciosamente: quando o default for aplicado, registre-o na proveniência como `DEFAULT` e notifique o operador.
+- Nunca use `MyEntity` silenciosamente: quando o default for aplicado, registre-o na proveniência como `DEFAULT`; o aviso ao operador aparece dentro do bloco `relatorio_pre_execucao_proveniencia` quando o switch estiver ligado.
 - O nome final deve satisfazer `^[A-Z][a-zA-Z0-9_]+$`.
 
 Se o contrato não trouxer o nome e o use-case for ambíguo, pare com STOP-DER-01 e pergunte.
