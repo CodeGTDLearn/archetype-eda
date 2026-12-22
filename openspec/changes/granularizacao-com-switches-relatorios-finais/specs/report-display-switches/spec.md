@@ -7,11 +7,15 @@ Define como o procedimento lê os switches de exibição declarados no prompt in
 ## ADDED Requirements
 
 ### Requirement: Switches de saída não alteram a execução
-O procedimento SHALL ler os switches de exibição no prompt inicial e tratá-los somente como controle de exibição. Nenhum switch MUST virar flag Maven, entrar no catálogo do archetype ou alterar flags resolvidas, command line ou resultado de build.
+O procedimento SHALL ler os switches de exibição no prompt inicial e tratá-los somente como controle de exibição. Nenhum dos novos switches de exibição MUST virar flag Maven, entrar no catálogo do archetype ou alterar flags resolvidas, command line ou resultado de build; `relatorio_etapas` mantém o comportamento atual, inclusive o acréscimo de `-Dshow_archetype_post_generate_log=true` quando ligado.
 
 #### Scenario: Todos desligados preservam a geração
 - **WHEN** um ciclo completo roda com todos os switches ausentes ou `false`
 - **THEN** gates, resolução de opções, derivação, validação, materialização do contrato, geração, verificação e compilação executam como hoje e produzem o mesmo módulo, flags, command line e resultado de build
+
+#### Scenario: Combinações dos novos switches preservam a geração
+- **WHEN** o mesmo spec roda com combinações diferentes dos novos switches de exibição, mantendo `relatorio_etapas` fixo
+- **THEN** o módulo gerado, as flags resolvidas, a command line e o resultado de build são idênticos
 
 #### Scenario: Switch não entra no catálogo Maven
 - **WHEN** o catálogo Maven e a command line gerada são conferidos
@@ -153,19 +157,25 @@ Cada conteúdo SHALL ter um único dono de exibição: proveniência completa em
 ### Requirement: Mensagens não suprimidas e avisos condicionados
 Os switches MUST NOT suprimir paradas duras `STOP-*`, correções de gate, perguntas de confirmação (`STOP-CONF-01`, `STOP-CONF-02` e opções inválidas), falhas de geração, verificação ou compilação, aviso de chaves com aparência de segredo antes de gravar o contrato nem a execução real das etapas. Os avisos de default `MyEntity`, rejeição por regex e flag inexistente do contrato SHALL aparecer somente dentro dos blocos de proveniência ou fontes descartadas correspondentes.
 
-#### Scenario: Paradas e perguntas continuam visíveis
-- **WHEN** qualquer switch está desligado e uma parada dura ou pergunta de confirmação é acionada
-- **THEN** a parada ou pergunta é exibida normalmente
+#### Scenario: Paradas, gates e perguntas continuam visíveis
+- **WHEN** qualquer switch está desligado e uma parada dura, correção de gate ou pergunta de confirmação é acionada
+- **THEN** a parada, a correção de gate ou a pergunta é exibida normalmente
 
 #### Scenario: Aviso de segredo continua visível
 - **WHEN** o contrato tem chaves com aparência de segredo e todos os switches de relatório estão desligados
 - **THEN** o aviso antes de gravar o contrato é exibido normalmente
 
-#### Scenario: Avisos de proveniência condicionados
-- **WHEN** `relatorio_pre_execucao_proveniencia` ou `relatorio_pre_execucao_fontes_descartadas` está desligado
-- **THEN** o aviso de `MyEntity`, a rejeição por regex e o aviso de flag inexistente não aparecem
-- **WHEN** o bloco correspondente está ligado
-- **THEN** esses avisos aparecem dentro do bloco
+#### Scenario: Avisos da proveniência condicionados
+- **WHEN** `relatorio_pre_execucao_proveniencia` está desligado
+- **THEN** o aviso de `MyEntity` e a rejeição por regex não aparecem
+- **WHEN** `relatorio_pre_execucao_proveniencia` está ligado
+- **THEN** esses avisos aparecem dentro do bloco de proveniência
+
+#### Scenario: Aviso de flag inexistente condicionado
+- **WHEN** `relatorio_pre_execucao_fontes_descartadas` está desligado
+- **THEN** o aviso de flag inexistente não aparece
+- **WHEN** `relatorio_pre_execucao_fontes_descartadas` está ligado
+- **THEN** esse aviso aparece dentro da tabela de fontes descartadas
 
 ### Requirement: Inventário, documentação e testes preservados
 O procedimento MUST preservar o inventário de 54 arquivos (48 Markdown e 6 JSON) e o mapa, sem arquivo novo; o rebuild MUST regerar selos e manifesto e reinstalar o JAR. A documentação do prompt inicial SHALL declarar o bloco de switches com padrão desligado, e os testes de contrato SHALL fixar as regras desta capability.

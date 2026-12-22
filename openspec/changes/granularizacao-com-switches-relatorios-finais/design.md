@@ -10,7 +10,7 @@ Restrições do estado atual que moldam o desenho:
 - `ProcedureContractTest` 1.4 exige que todo termo em backticks no formato `snake_case` no procedimento seja flag do catálogo ou esteja em `nonFlagTerms`; só `relatorio_final` já está nessa allowlist (como token de pipeline).
 - `DestinationContractTest` 5.1 proíbe caminhos absolutos de usuário (`C:\Users\`, `/Users/`, `/home/`) na cópia empacotada do procedimento.
 - Testes fixam frases e títulos: `11/05` contém `destino de geração: caminho absoluto` (`DestinationContractTest` 3.3); `06/03` contém `antes de executar` (3.6); `10/01` contém `não é flag` (4.4), `## 1. Quando mostrar` (`ProcedureContractTest` 1.24), `contract_nested_type_definitions` e `Não omita` (`CatalogSyncContractTest` 4.1); toda linha com `pare` cita `STOP-*` (`HardStopContractTest` 4.1); padrões `token:`/`secret:` são proibidos no procedimento (4.4).
-- `HardStopContractTest` 1.5/2.1 exigem o catálogo com 29 flags e 19 códigos de parada; `PromptAuditSwitchContractTest` 1.3 exige `relatorio_etapas` fora do catálogo; `ReadmeConsistencyTest` valida 54 arquivos, distribuição 2/6/2/3/4/3/10/4/2/2/5/6/5, sete entradas do prompt e 19 linhas no tópico de opções.
+- `HardStopContractTest` 1.5/2.1 exigem que `01/01` cite `STOP-IN-01` a `STOP-IN-05` e que A2 declare 19 códigos de parada; o catálogo de 29 flags é exigido por `PromptAuditSwitchContractTest` 1.1, `DestinationContractTest` 6.1 e `CatalogSyncContractTest` 3.1; `PromptAuditSwitchContractTest` 1.3 exige `relatorio_etapas` fora do catálogo; `ReadmeConsistencyTest` valida 54 arquivos, distribuição 2/6/2/3/4/3/10/4/2/2/5/6/5, sete entradas do prompt e 19 linhas no tópico de opções.
 
 ## Goals / Non-Goals
 
@@ -84,7 +84,7 @@ Decisão do usuário: os avisos de proveniência/descartadas ficam somente dentr
 - `04/02`: o aviso de default `MyEntity` aparece dentro de `relatorio_pre_execucao_proveniencia`.
 - `08/02`: a nota/aviso de rejeição pela regex aparece dentro de `relatorio_pre_execucao_proveniencia`; reescrever a frase de "nunca há fallback silencioso" para não contradizer switches desligados (explicitar que a exigência se aplica ao bloco ligado).
 - `04/01`: flag inexistente no contrato é ignorada e registrada em `10/02`, exibida conforme `relatorio_pre_execucao_fontes_descartadas`.
-- `07/01`, `07/04`, `07/08` e `07/03`: manter o registro de notas condicionadas ao bloco de proveniência; preservar `Não omita` e `contract_nested_type_definitions` em `10/01`.
+- `07/01`, `07/03`, `07/04`, `07/05`, `07/06` e `07/08`: manter o registro de notas e avisos condicionado ao bloco de proveniência (inclusive os avisos de enum e de import); preservar `Não omita` e `contract_nested_type_definitions` em `10/01`.
 - O aviso de chaves com aparência de segredo antes de gravar o contrato continua incondicional.
 
 ### D6 — Testes e documentação
