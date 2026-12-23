@@ -29,7 +29,7 @@ def auditSwitch = canonical[3]
 def functionalKeys = canonical[4..16] + [auditSwitch]
 
 def readmeText = readme.isFile() ? readme.getText("UTF-8") : ""
-def title = "### Relatórios opcionais de diagnóstico e resultado da geração do archetype (prompt inicial)"
+def title = "## Tipo 3 — Relatórios opcionais de diagnóstico da geração do archetype (appendice ao prompt inicial):"
 def start = readmeText.indexOf(title)
 def end = readmeText.indexOf('<a id="prompt-homologacao-manual-geracao-via-opencode-cenario-e-raiz-mais-filho"', start)
 def section = (start >= 0 && end > start) ? readmeText.substring(start, end) : ""

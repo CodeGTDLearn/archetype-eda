@@ -110,6 +110,11 @@ def extractOptionBlock = { String block ->
      flags: optionFlags, missingFlags: missingFlags]
 }
 
+def hasDelimitedLiteral = { String text, String literal ->
+    def pattern = "(?<![\\p{L}\\p{N}_])" + java.util.regex.Pattern.quote(literal) + "(?![\\p{L}\\p{N}_])"
+    return (text =~ pattern).find()
+}
+
 // ---------------------------------------------------------------------------
 // Fase 1 - item 1, renumbering and preserved option block
 // ---------------------------------------------------------------------------
@@ -205,6 +210,57 @@ check("3.5 tipo 2 asks all options in the fixed order, one question per option, 
                 tipo2Lower.contains("sem pular opções") && tipo2Lower.contains("todas as opções"))
 check("3.6 tipo 2 states the same sequence of answers produces the same questions and second fragment",
         tipo2Lower.contains("mesma sequência de respostas") && tipo2Lower.contains("segundo fragmento"))
+check("3.7 tipo 2 requires a single grouped call with horizontal tabs, Confirm and grouped text fallback",
+        tipo2Lower.contains("19 perguntas") &&
+                tipo2Lower.contains("em uma única chamada") &&
+                tipo2Lower.contains("aba horizontal por pergunta") &&
+                tipo2Lower.contains("aba final confirm") &&
+                hasDelimitedLiteral(tipo2, "Tab/Shift+Tab") &&
+                hasDelimitedLiteral(tipo2, "Confirm") &&
+                tipo2Lower.contains("proibido fazer uma chamada por pergunta") &&
+                tipo2Lower.contains("chamadas separadas") &&
+                tipo2Lower.contains("não aceitar várias perguntas em uma chamada") &&
+                tipo2Lower.contains("todas as perguntas numeradas de uma só vez") &&
+                tipo2Lower.contains("não pergunte uma por mensagem") &&
+                tipo2Lower.contains("aguarde a resposta completa") &&
+                tipo2Lower.contains("nova chamada única") &&
+                tipo2Lower.contains("nova chamada agrupada com abas"))
+check("3.8 tipo 2 requires the execution-agent preflight with exact question, literal options and switch guidance",
+        tipo2Lower.contains("agente de execução") &&
+                hasDelimitedLiteral(tipo2, "build") &&
+                tipo2.contains("header Agente") &&
+                tipo2.contains('"Você precisa mudar para agente de execução. Posso mudar?"') &&
+                hasDelimitedLiteral(tipo2, "Sim") &&
+                hasDelimitedLiteral(tipo2, "Não") &&
+                tipo2.contains("opções literais Sim e Não") &&
+                hasDelimitedLiteral(tipo2, "Shift+Tab") &&
+                tipo2.contains("<leader>a") &&
+                tipo2Lower.contains("não troca o próprio perfil sozinho") &&
+                tipo2Lower.contains("aguarde uma nova mensagem") &&
+                tipo2Lower.contains("encerre sem executar o fluxo") &&
+                tipo2Lower.contains("se já estiver no agente de execução") &&
+                tipo2Lower.contains("não faça essa pergunta") &&
+                tipo2Lower.contains("mesmo preflight em texto no chat") &&
+                tipo2Lower.contains("separada da chamada das 19 opções"))
+check("3.9 tipo 2 defines plain-text question styling within tool fields without contaminating the veiled fragment",
+        tipo2Lower.contains("texto simples") &&
+                ["header", "question", "options[].label", "options[].description"].every { tipo2.contains(it) } &&
+                tipo2Lower.contains("no máximo 30 caracteres") &&
+                tipo2Lower.contains("recomendado até 12") &&
+                tipo2Lower.contains("não é possível controlar") &&
+                tipo2.contains("Markdown") && tipo2.contains("HTML") && tipo2.contains("ANSI") &&
+                tipo2Lower.contains("numeração manual") &&
+                tipo2.contains("Type your own answer") &&
+                tipo2Lower.contains("nem opção manual de resposta livre") &&
+                tipo2.contains("(padrão: <valor>)") &&
+                tipo2Lower.contains("valor: mutable") &&
+                tipo2Lower.contains("mantém: none - sem filtro") &&
+                tipo2.contains("Exclusivo com 7.2.4 Imutável") &&
+                tipo2.contains("Exclusivo com 7.2.5 Mutável") &&
+                tipo2Lower.contains("não use multiple: true nas perguntas exclusivas") &&
+                tipo2Lower.contains("não pode contaminar o segundo fragmento velado") &&
+                tipo2Lower.contains("sem emojis ou símbolos extras") &&
+                ["🧪", "🧩", "🛠️", "🌿", "📝", "✅", "⬜"].every { tipo2.contains(it) })
 
 // ---------------------------------------------------------------------------
 // Fase 4 - second veiled fragment and sum
@@ -282,6 +338,13 @@ check("6.7 the 02/06 entry drops the old 6.1/6.2 header references",
 check("6.8 tipo 2 scopes the do-not-transcribe rule to the short prompt, not the veiled fragment",
         tipo2Lower.contains("não transcreva a lista no prompt curto") &&
                 tipo2Lower.contains("não se aplica ao segundo fragmento"))
+check("6.9 the 02/06 section 9 replaces the sequential wording with single-call tabs",
+        !canonicalDoc.contains("Pergunte uma opção por vez") &&
+                canonicalSection.toLowerCase().contains("única chamada") &&
+                canonicalSection.toLowerCase().contains("uma pergunta por opção") &&
+                canonicalSection.toLowerCase().contains("sem pular opções") &&
+                canonicalSection.toLowerCase().contains("abas horizontais") &&
+                canonicalSection.toLowerCase().contains("voltar antes de confirmar"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

@@ -67,16 +67,17 @@ def hasToken = { String text, String token ->
 def readFile = { File f -> f.isFile() ? f.getText("UTF-8") : "" }
 
 def readmeText = readFile(readme)
-def title = "### Relatórios opcionais de diagnóstico e resultado da geração do archetype (prompt inicial)"
+def title = "## Tipo 3 — Relatórios opcionais de diagnóstico da geração do archetype (appendice ao prompt inicial):"
 def sectionStart = readmeText.indexOf(title)
 def sectionEnd = readmeText.indexOf('<a id="prompt-homologacao-manual-geracao-via-opencode-cenario-e-raiz-mais-filho"', sectionStart)
 def section = (sectionStart >= 0 && sectionEnd > sectionStart) ? readmeText.substring(sectionStart, sectionEnd) : ""
 
 check("1.1 the report section has the new title with the required concepts",
         sectionStart >= 0 &&
-                title.contains("opcionais") && title.contains("diagnóstico") &&
-                title.contains("resultado") && title.contains("geração do archetype") &&
-                title.contains("prompt inicial"))
+                title.contains("Tipo 3") && title.contains("opcionais") &&
+                title.contains("diagnóstico") && title.contains("geração do archetype") &&
+                title.contains("prompt inicial") &&
+                section.contains("resultado da geração do archetype"))
 check("1.2 the opening mentions the initial prompt and absent = false",
         section.contains("prompt inicial") &&
                 section.contains("ausente = false") &&

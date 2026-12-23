@@ -113,6 +113,25 @@ Once resolved, set `BUG_SLUG` and `BUG_DIR = .specify/bugs/<BUG_SLUG>`, and brie
    - The result (`verified`, `partial`, `failed`).
    - If the result is `failed`, recommend re-running `/speckit.bug.assess` with the new evidence captured in `test.md`.
 
+<!-- SPECKIT-BUG-HOOK:after_bug_test:START -->
+## Post-Execution Checks
+
+**Check for extension hooks (after bug verification)**:
+- Check if `.specify/extensions.yml` exists in the project root.
+- If it exists, read it and look for entries under the `hooks.after_bug_test` key.
+- If the YAML cannot be parsed or is invalid, do not skip silently: tell the user that `.specify/extensions.yml` could not be read (include the parser error) and that no hooks were checked, including any mandatory (`optional: false`) hooks registered there, then continue to the report.
+- Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
+- For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
+  - If the hook has no `condition` field, or it is null/empty, treat the hook as executable.
+  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation.
+- For each executable hook, output a block `## Extension Hooks` identifying its `optional` flag:
+  - Optional hook (`optional: true`): show **Optional Hook**: {extension}, Command: `/{command}`, Description: {description}, Prompt: {prompt}.
+  - Mandatory hook (`optional: false`): show **Automatic Hook**: {extension}, Executing: `/{command}`, and the line `EXECUTE_COMMAND: {command}`.
+  - After emitting the block, for a mandatory hook you MUST actually invoke the hook and wait for it to finish before continuing. Emitting the block alone does not run the hook.
+- When the hook command is `speckit.git.commit`, run it with event `after_bug_test` so it executes `auto-commit-bug.ps1 after_bug_test`.
+- If no hooks are registered or `.specify/extensions.yml` does not exist, skip silently.
+<!-- SPECKIT-BUG-HOOK:after_bug_test:END -->
+
 ## Guardrails
 
 - This command MUST NOT modify source code. It only runs checks and writes inside `.specify/bugs/<slug>/`.
