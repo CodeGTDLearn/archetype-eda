@@ -2812,11 +2812,14 @@ C:\Temp\eda-005-destino-b
 - Após a conferência final, faça uma pergunta única oferecendo ao usuário a opção de ver o fragmento velado; exiba o fragmento somente se a resposta for sim; se a resposta for não, não exiba e continue o fluxo. A oferta é feita uma única vez por ciclo.
 ```
 
-### Relatórios opcionais de diagnóstico e resultado da geração do archetype (prompt inicial)
-
-Os relatórios opcionais de diagnóstico e resultado da geração do archetype são exibidos **durante e após** o ciclo de geração, antes e depois de executar o `mvn archetype:generate`. Eles são declarados no prompt inicial entregue ao agente como linhas `chave: valor`; ausente = false. Ausência de chave vale `false`.
-
-Copie o bloco abaixo para o prompt inicial e ligue apenas os relatórios desejados. Sem esse bloco, todos os relatórios ficam desligados. Os switches controlam somente a exibição: gates, derivação, validação, materialização do contrato, geração, verificação e compilação continuam obrigatórios.
+  ## Tipo 3 — Relatórios opcionais de diagnóstico da geração do archetype (appendice ao prompt inicial):
+  * Os relatórios opcionais de diagnóstico e resultado da geração do archetype
+  * Eles são exibidos **durante e após** o ciclo de geração, antes e depois de executar o `mvn archetype:generate`. 
+  * Eles são declarados no prompt inicial entregue ao agente como linhas `chave: valor`; ausente = false. Ausência de chave vale `false`.
+  * Copie o bloco abaixo para o prompt inicial e ligue apenas os relatórios desejados. 
+    * Sem esse bloco, todos os relatórios ficam desligados. 
+    * Os switches controlam somente a exibição: 
+      * gates, derivação, validação, materialização do contrato, geração, verificação e compilação continuam obrigatórios.
 
 ```text
 RELATÓRIOS OPCIONAIS DE DIAGNÓSTICO E RESULTADO DA GERAÇÃO DO ARCHETYPE (ausente = false)
