@@ -11,7 +11,7 @@
 - `sandbox` = pasta temporária `archetype-sandbox-*` criada pelo pós-processador em `java.io.tmpdir`.
 - O agente registra o caminho; quem cria e remove é o pós-processador.
 - O sandbox nunca é o destino final e nunca fica dentro do pai.
-- O caminho do sandbox é relatado somente dentro do bloco de domínio-filho (`relatorio_final_dominio_filho`) do relatório final; no `domain-root`, fica vazio.
+- O caminho do sandbox é relatado somente dentro do bloco de domínio-filho (`relatorio_resultado_da_geracao_detalhes_do_dominio_filho`) do relatório final; no `domain-root`, fica vazio.
 
 ## 2. Verificação por tipo
 
@@ -28,4 +28,4 @@
 
 - `09-montagem-do-comando-maven/01-montar-template-do-comando-maven.md` consome o sandbox e a verificação.
 - `11-execucao-e-relatorio-final/02-verificar-modulo-gerado.md` consome a verificação.
-- `11-execucao-e-relatorio-final/05-emitir-relatorio-final.md` relata o sandbox dentro do bloco `relatorio_final_dominio_filho`.
+- `11-execucao-e-relatorio-final/05-emitir-relatorio-final.md` relata o sandbox dentro do bloco `relatorio_resultado_da_geracao_detalhes_do_dominio_filho`.

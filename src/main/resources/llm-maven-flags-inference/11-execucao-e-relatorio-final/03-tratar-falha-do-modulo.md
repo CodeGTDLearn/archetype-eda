@@ -10,8 +10,8 @@
 
 As falhas nunca são suprimidas pelos switches de relatório: exiba sempre o comando executado, a saída relevante e o diagnóstico detalhado.
 
-- Com o switch `relatorio_verificacao` ligado, o diagnóstico detalhado entra no bloco de verificação.
-- Com o switch `relatorio_verificacao` desligado, o diagnóstico detalhado permanece como mensagem de erro ou parada obrigatória.
+- Com o switch `relatorio_verificacao_pos_geracao` ligado, o diagnóstico detalhado entra no bloco de verificação.
+- Com o switch `relatorio_verificacao_pos_geracao` desligado, o diagnóstico detalhado permanece como mensagem de erro ou parada obrigatória.
 - Não edite o código gerado.
 - Reporte o comando executado.
 - Reporte a saída relevante.

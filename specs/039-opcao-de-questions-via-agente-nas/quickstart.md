@@ -27,7 +27,7 @@ Resultado esperado: a estrutura e o texto satisfazem `contracts/readme-prompt-co
 
 No bloco do tipo 2, confira a presença das instruções:
 
-- origem da lista no item 6 atual do prompt (`OPÇÕES DO ARCHETYPE`, item 7 do tipo 1);
+- origem da lista na fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; `OPÇÕES DO ARCHETYPE`, equivalente ao item 7 do Tipo 1);
 - prioridade para a ferramenta padrão de questões do agente; pergunta em texto no chat apenas como fallback;
 - restrição do usuário às opções apresentadas, salvo nos campos de texto livre (porta, URL, branch, descrição e dependências);
 - validação do texto livre pelo padrão do campo; repetição da pergunta quando a resposta está fora do padrão;

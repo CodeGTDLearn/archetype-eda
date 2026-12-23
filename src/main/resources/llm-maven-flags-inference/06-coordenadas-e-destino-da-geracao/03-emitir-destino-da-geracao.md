@@ -18,7 +18,7 @@ O destino vai **sempre** na propriedade `outputDirectory` da linha de comando.
 
 ## 2. Confirmações do destino
 
-O bloco de confirmação do destino é exibido somente quando o switch `relatorio_pre_execucao_destino` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+O bloco de confirmação do destino é exibido somente quando o switch `relatorio_pre_geracao_destino_absoluto_validado` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Quando o switch estiver ligado, antes de montar a command line, confirme o destino:
 

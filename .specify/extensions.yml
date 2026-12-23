@@ -185,3 +185,39 @@ hooks:
     prompt: Commit after syncing issues?
     description: Auto-commit after tasks-to-issues conversion
     condition: null
+  before_bug_assess:
+  - extension: git
+    command: speckit.git.feature
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Create the bug branch?
+    description: Create or switch to the bug branch before assessment
+    condition: null
+  after_bug_assess:
+  - extension: git
+    command: speckit.git.commit
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Commit the bug assessment?
+    description: Snapshot the bug assessment after assessment
+    condition: null
+  after_bug_fix:
+  - extension: git
+    command: speckit.git.commit
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Commit the bug fix?
+    description: Snapshot the bug fix after remediation
+    condition: null
+  after_bug_test:
+  - extension: git
+    command: speckit.git.commit
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Commit the bug verification?
+    description: Snapshot the bug verification after testing
+    condition: null

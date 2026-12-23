@@ -14,6 +14,8 @@ branch_template: ""
 # Example: "features/{app}" expands to "features/{app}/{number}-{slug}"
 branch_prefix: ""
 
+bug_branch_template: "bugfix/{slug}"
+
 # Commit message used by `git commit` during repository initialization
 init_commit_message: "[Spec Kit] Initial commit"
 
@@ -104,3 +106,12 @@ auto_commit:
   after_taskstoissues:
     enabled: true
     message: "Task2Issues - ✅ - issues synced"
+  after_bug_assess:
+    enabled: true
+    message: "[Spec Kit] Bug assessment"
+  after_bug_fix:
+    enabled: true
+    message: "[Spec Kit] Bug fix"
+  after_bug_test:
+    enabled: true
+    message: "[Spec Kit] Bug verification"

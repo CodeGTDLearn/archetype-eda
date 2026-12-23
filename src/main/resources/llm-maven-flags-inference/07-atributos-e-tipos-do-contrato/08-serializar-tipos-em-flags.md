@@ -24,5 +24,5 @@ Regras:
 
 - `none` quando não houver POJO referenciado pela entidade. Esse é o valor efetivo: o `none` é o `defaultValue` do catálogo, e a flag não é emitida na command line.
 - A precedência do valor explícito está em `08/01`.
-- Sem tipo aninhado referenciado, a flag não é emitida na command line. Registre-a na proveniência como `DEFAULT` com a nota `none`; a linha é exibida no bloco `relatorio_pre_execucao_proveniencia` quando o switch estiver ligado e, com o bloco ligado, não a omita.
-- A validação está em `08/02`. Se o valor derivado for rejeitado, use o default; o aviso e a nota de proveniência são exibidos no bloco `relatorio_pre_execucao_proveniencia` quando o switch estiver ligado.
+- Sem tipo aninhado referenciado, a flag não é emitida na command line. Registre-a na proveniência como `DEFAULT` com a nota `none`; a linha é exibida no bloco `relatorio_pre_geracao_proveniencia_das_flags_selecionadas` quando o switch estiver ligado e, com o bloco ligado, não a omita.
+- A validação está em `08/02`. Se o valor derivado for rejeitado, use o default; o aviso e a nota de proveniência são exibidos no bloco `relatorio_pre_geracao_proveniencia_das_flags_selecionadas` quando o switch estiver ligado.

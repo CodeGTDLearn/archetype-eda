@@ -8,8 +8,10 @@ def check = { String name, boolean cond ->
 }
 
 def text = instruction.isFile() ? instruction.getText("UTF-8") : ""
+def auditSwitch = "relatorio_auditoria_da_trilha_dos_prompts_de_inferencia"
 check("1.1 the instruction file exists and is not empty", instruction.isFile() && !text.trim().isEmpty())
-check("1.2 the switch relatorio_etapas is declared", text.contains("relatorio_etapas"))
+check("1.2 the audit switch is declared and the old name is absent",
+        text.contains(auditSwitch) && !text.contains("relatorio_etapas"))
 check("1.3 the values that turn it on are documented",
         text.contains("`true`") && text.contains("`on`") && text.contains("`sim`"))
 check("1.4 the default is off and off/invalid values are documented",
@@ -62,11 +64,11 @@ check("3.1 the instruction declares the proof limit",
                 text.contains("não prova que o modelo de linguagem pensou em cada regra"))
 check("3.2 the instruction declares no history and only the last cycle record",
         text.toLowerCase().contains("não há histórico") && text.contains("registro do último ciclo"))
-check("3.3 the instruction cites META-INF/archetype_prompt_audit/, the verifier, the post log flag and the switch",
+check("3.3 the instruction cites META-INF/archetype_prompt_audit/, the verifier, the post log flag and the audit switch",
         text.contains("META-INF/archetype_prompt_audit/") &&
                 text.contains("java PromptAuditVerifier.java") &&
                 text.contains("show_archetype_post_generate_log") &&
-                text.contains("relatorio_etapas"))
+                text.contains(auditSwitch))
 def forbiddenToolTerms = ["tool_use", "transcript", "session_id", ".opencode", ".claude", "password", "secret", "api_key"]
 check("3.4 the instruction does not reference harness tool logs or secrets",
         forbiddenToolTerms.every { !text.toLowerCase().contains(it) })

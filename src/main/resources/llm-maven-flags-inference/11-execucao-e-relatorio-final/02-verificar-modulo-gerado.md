@@ -10,7 +10,7 @@
 
 ### 1.1 Validar o destino
 
-A verificação do destino é obrigatória. O caminho absoluto do módulo gerado e a confirmação do `pom.xml` são exibidos somente quando o switch `relatorio_verificacao_modulo` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+A verificação do destino é obrigatória. O caminho absoluto do módulo gerado e a confirmação do `pom.xml` são exibidos somente quando o switch `relatorio_verificacao_pos_geracao_caminho_absoluto_e_pom_do_modulo` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Confirme que o módulo gerado está em:
 
@@ -24,7 +24,7 @@ Confirme que o módulo gerado está em:
 
 ### 1.2 Validar o `package`
 
-A validação do `package` é obrigatória. O resultado é exibido somente quando o switch `relatorio_verificacao_package` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+A validação do `package` é obrigatória. O resultado é exibido somente quando o switch `relatorio_verificacao_pos_geracao_package_da_entidade_gerada` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Abra o arquivo da entidade:
 
@@ -50,7 +50,7 @@ Com o switch ligado, reporte o resultado da validação do `package`.
 
 ### 1.3 Validar o contrato copiado
 
-A verificação do contrato copiado é obrigatória e executa mesmo com o switch desligado. O resultado é exibido somente quando o switch `relatorio_verificacao_contrato` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+A verificação do contrato copiado é obrigatória e executa mesmo com o switch desligado. O resultado é exibido somente quando o switch `relatorio_verificacao_pos_geracao_copia_byte_a_byte_do_contrato` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Quando `enable_folder_src_test_java=true`, confirme:
 
@@ -62,7 +62,7 @@ O arquivo deve ser byte a byte igual ao contrato materializado. Com o switch lig
 
 ### 1.4 Compilar
 
-A compilação é obrigatória e executa mesmo com o switch desligado. O resultado do `mvn clean compile` é exibido somente quando o switch `relatorio_verificacao_compilacao` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+A compilação é obrigatória e executa mesmo com o switch desligado. O resultado do `mvn clean compile` é exibido somente quando o switch `relatorio_verificacao_pos_geracao_resultado_da_compilacao_maven` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Dentro do módulo gerado — em `<destino>/<artifactId>`, nunca na raiz do archetype:
 
@@ -77,11 +77,11 @@ mvn clean compile
 
 ## 2. Verificação por tipo de módulo
 
-As verificações abaixo são obrigatórias com qualquer switch. O resultado do domínio-filho é exibido somente quando o switch `relatorio_verificacao_dominio_filho` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+As verificações abaixo são obrigatórias com qualquer switch. O resultado do domínio-filho é exibido somente quando o switch `relatorio_verificacao_pos_geracao_dominio_filho_no_projeto_pai` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
-- `domain-root`: `mvn clean compile` dentro do módulo gerado.
+- `domain-root`: `mvn clean compile` dentro do módulo gerado; o bloco de verificação do domínio-filho fica vazio.
 - `domain-child`: rode `mvn -q test-compile` no projeto pai. O contrato precisa existir em `src/test/resources/contracts/<dominio>/contract.json`.
-- Com o switch `relatorio_verificacao_dominio_filho` ligado, exiba o comando `mvn -q test-compile` no pai, o contrato namespaced e a confirmação de que o pai não recebeu `pom.xml` nem `ApiStarter.java` do filho.
+- Com o switch `relatorio_verificacao_pos_geracao_dominio_filho_no_projeto_pai` ligado, exiba o comando `mvn -q test-compile` no pai, o contrato namespaced e a confirmação de que o pai não recebeu `pom.xml` nem `ApiStarter.java` do filho.
 - O pai não recebe `pom.xml` nem `ApiStarter.java` do filho.
 - O `config/` do domínio viaja com o domínio.
 - Se a compilação falhar, siga para `11-execucao-e-relatorio-final/03-tratar-falha-do-modulo.md` e reporte o comando e a saída; não edite o código gerado.

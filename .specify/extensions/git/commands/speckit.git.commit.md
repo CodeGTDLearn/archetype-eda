@@ -49,6 +49,14 @@ Replace `<event_name>` with the actual hook event (e.g., `after_specify`, `befor
   The script reads and deletes both files BEFORE `git add .` - never write them inside the repository, and never pass text as a shell argument. Deletion happens even when reading fails, so no temporary file lingers.
 - If `fixed` or absent: run the script with just `<event_name>`; it uses the configured/static message.
 
+## Bug Events
+
+When the hook event starts with `after_bug_`, run:
+
+    .specify/extensions/git/scripts/powershell/auto-commit-bug.ps1 <event>
+
+For all other events, run the existing `auto-commit.ps1`.
+
 ## Configuration
 
 In `.specify/extensions/git/git-config.yml`:

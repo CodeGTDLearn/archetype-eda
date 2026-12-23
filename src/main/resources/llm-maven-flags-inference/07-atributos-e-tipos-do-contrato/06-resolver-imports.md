@@ -12,4 +12,4 @@
 - Cada FQN aparece uma vez.
 - O template emite um `import` por FQN.
 - O import do próprio pacote da entidade é omitido pelo template.
-- Dois tipos com o mesmo nome simples e pacotes diferentes geram aviso (exibido no bloco `relatorio_pre_execucao_proveniencia` quando o switch estiver ligado): a entidade pode não compilar.
+- Dois tipos com o mesmo nome simples e pacotes diferentes geram aviso (exibido no bloco `relatorio_pre_geracao_proveniencia_das_flags_selecionadas` quando o switch estiver ligado): a entidade pode não compilar.

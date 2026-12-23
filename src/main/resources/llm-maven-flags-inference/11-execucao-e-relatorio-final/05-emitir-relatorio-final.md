@@ -8,7 +8,7 @@
 
 ## 1. Relatório de tokens
 
-O relatório de tokens é exibido somente quando o switch `relatorio_final_tokens` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+O relatório de tokens é exibido somente quando o switch `relatorio_resultado_da_geracao_consumo_de_tokens_por_fase` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Quando o switch estiver ligado, exiba a tabela:
 
@@ -24,7 +24,7 @@ Se não for possível medir com precisão, marque como **estimativa**.
 
 ## 2. Economia
 
-A economia é exibida somente quando o switch `relatorio_final_economia` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+A economia é exibida somente quando o switch `relatorio_resultado_da_geracao_economia_de_tokens_em_boilerplate` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Quando o switch estiver ligado:
 
@@ -35,7 +35,7 @@ Quando o switch estiver ligado:
 
 ## 3. Resumo final
 
-O resumo final é exibido somente quando o switch `relatorio_final_resumo` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+O resumo final é exibido somente quando o switch `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Quando o switch estiver ligado, inclua:
 
@@ -65,7 +65,7 @@ As saídas obrigatórias são executadas e exibidas conforme os switches; esta l
 
 ## 5. Relatório do domínio-filho
 
-O relatório do domínio-filho é exibido somente quando o switch `relatorio_final_dominio_filho` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+O relatório do domínio-filho é exibido somente quando o switch `relatorio_resultado_da_geracao_detalhes_do_dominio_filho` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Quando o tipo for `domain-child` e o switch estiver ligado, inclua:
 
@@ -80,7 +80,7 @@ No `domain-root`, o bloco do domínio-filho fica vazio.
 
 ## 6. Bloco destacado de confirmação mínima
 
-Em ciclo concluído com sucesso, quando o switch `relatorio_final_resumo` estiver desligado, exiba o bloco destacado de confirmação mínima:
+Em ciclo concluído com sucesso, quando o switch `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` estiver desligado, exiba o bloco destacado de confirmação mínima:
 
 ```text
 ---
@@ -94,5 +94,5 @@ Em ciclo concluído com sucesso, quando o switch `relatorio_final_resumo` estive
 ```
 
 - O campo `Destino` é o `destino_validado` da marcação `PASTA DE DESTINO`, inclusive no `domain-child`.
-- Quando o switch `relatorio_final_resumo` estiver ligado, o resumo final já confirma o resultado e o bloco não é repetido.
+- Quando o switch `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` estiver ligado, o resumo final já confirma o resultado e o bloco não é repetido.
 - Em falha, o bloco não aparece; as mensagens de erro ou parada continuam sendo exibidas normalmente.

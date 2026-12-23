@@ -28,9 +28,9 @@ Este documento resolve as decisões técnicas do plano. Não há banco de dados,
 
 ## R3 — Prompt curto do tipo 2, primeiro fragmento e origem da lista
 
-**Decisão**: o bloco do tipo 2 contém os itens `0. PROCEDIMENTO`, `1. TIPOS DE PROMPT` (marcando 1.2), `2. TIPO DE MÓDULO`, `3. APPLICATION NAME`, `4. PACKAGE BASE`, `5. USE-CASE`, `6. CONTRATO JSON`, `8. PASTA DE DESTINO` e `9. INSTRUÇÕES DE EXECUÇÃO`, sem o item 7. Ele reaproveita o texto normativo dos itens do tipo 1, deve ser mais curto que o tipo 1 e não contém linhas de opção com `(Default: ...)`. A lista de opções a perguntar vem do item 6 atual do prompt (`OPÇÕES DO ARCHETYPE`, renumerado como item 7 no tipo 1), com valor padrão e campos de texto livre.
+**Decisão**: o bloco do tipo 2 contém os itens `0. PROCEDIMENTO`, `1. TIPOS DE PROMPT` (marcando 1.2), `2. TIPO DE MÓDULO`, `3. APPLICATION NAME`, `4. PACKAGE BASE`, `5. USE-CASE`, `6. CONTRATO JSON`, `8. PASTA DE DESTINO` e `9. INSTRUÇÕES DE EXECUÇÃO`, sem o item 7. Ele reaproveita o texto normativo dos itens do tipo 1, deve ser mais curto que o tipo 1 e não contém linhas de opção com `(Default: ...)`. A lista de opções a perguntar vem da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; `OPÇÕES DO ARCHETYPE`, equivalente ao item 7 do Tipo 1), com valor padrão e campos de texto livre.
 
-**Rationale**: atende FR-004, FR-005 e FR-006; permite que o tipo 2 seja o primeiro fragmento da soma e que o segundo fragmento ocupe exatamente a posição do item 7. A referência explícita ao item 6 atual evita a ambiguidade com o novo número 7.
+**Rationale**: atende FR-004, FR-005 e FR-006; permite que o tipo 2 seja o primeiro fragmento da soma e que o segundo fragmento ocupe exatamente a posição do item 7. A referência explícita à fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1) evita a ambiguidade com o novo número 7.
 
 **Alternativas consideradas**:
 - Duplicar a lista de opções no tipo 2: rejeitado porque o tipo 2 não deve transcrever as opções.
@@ -38,7 +38,7 @@ Este documento resolve as decisões técnicas do plano. Não há banco de dados,
 
 ## R4 — Regras de coleta interativa
 
-**Decisão**: as instruções do tipo 2 no README obrigam o agente a perguntar cada opção do item 6 atual/7 do tipo 1, usando a ferramenta padrão de questões do agente como prioridade e a pergunta em texto no chat apenas como fallback. O usuário fica restrito às opções apresentadas, salvo nos campos de preenchimento em texto do item 6 (porta, URL, branch, descrição e dependências), que aceitam resposta livre. A resposta livre é validada pelo padrão do campo (porta numérica, URL válida, dependências no formato do item 6); resposta fora do padrão refaz a pergunta; opção sem resposta recebe o valor padrão.
+**Decisão**: as instruções do tipo 2 no README obrigam o agente a perguntar cada opção da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1), usando a ferramenta padrão de questões do agente como prioridade e a pergunta em texto no chat apenas como fallback. O usuário fica restrito às opções apresentadas, salvo nos campos de preenchimento em texto da lista canônica (porta, URL, branch, descrição e dependências), que aceitam resposta livre. A resposta livre é validada pelo padrão do campo (porta numérica, URL válida, dependências no formato da lista canônica); resposta fora do padrão refaz a pergunta; opção sem resposta recebe o valor padrão.
 
 **Rationale**: atende FR-007 a FR-011 e as clarificações da spec; recolhe em um único bloco de instruções os comportamentos que antes ficariam implícitos. O contrato será verificado por texto no README, já que a interação é feita pelo agente ao executar o prompt, não por código do projeto.
 

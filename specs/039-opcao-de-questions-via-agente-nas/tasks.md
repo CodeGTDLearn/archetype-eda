@@ -109,17 +109,17 @@ Mapeamento:
 
 ## Phase 4: User Story 2 - Fase 2 — Prompt curto do tipo interativo e origem da lista de opções (Priority: P2)
 
-**Goal**: Documentar o tipo 2 e montar o primeiro fragmento (prompt curto e enxuto) sem o bloco de opções, obtendo a lista de opções do item 6 atual/item 7 do tipo 1.
+**Goal**: Documentar o tipo 2 e montar o primeiro fragmento (prompt curto e enxuto) sem o bloco de opções, obtendo a lista de opções da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1).
 
 **Independent Test**: Ler o bloco do tipo 2 em `README.md` e conferir itens 0/1/2–6/8–9, ausência de linhas de opção, tamanho menor que o tipo 1 e referência à origem da lista.
 
 ### Tests for User Story 2
 
-- [X] T010 [US2] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 2: bloco Tipo 2 presente, itens 0/1/2–6/8–9, ausência do item 7 e de linhas `(Default: ...)`, tamanho menor que o Tipo 1 e referência à origem da lista no item 6 atual/item 7 do Tipo 1.
+- [X] T010 [US2] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 2: bloco Tipo 2 presente, itens 0/1/2–6/8–9, ausência do item 7 e de linhas `(Default: ...)`, tamanho menor que o Tipo 1 e referência à origem da lista na fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1).
 
 ### Implementation for User Story 2
 
-- [X] T011 [US2] Adicionar em `README.md` o bloco de prompt do Tipo 2 com os itens 0, 1 (marcando 1.2), 2–6, 8 e 9, sem o bloco de opções, mantendo o tipo 2 mais curto e a referência à lista do item 6 atual/item 7 do Tipo 1.
+- [X] T011 [US2] Adicionar em `README.md` o bloco de prompt do Tipo 2 com os itens 0, 1 (marcando 1.2), 2–6, 8 e 9, sem o bloco de opções, mantendo o tipo 2 mais curto e a referência à lista da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1).
 - [X] T012 [US2] Atualizar em `README.md` a introdução do tópico para descrever as duas opções de interação (Tipo 1 transcrito e Tipo 2 interativo) e a relação entre os blocos.
 - [X] T013 [US2] Executar `mvn -B clean test` e confirmar que os checks da Fase 2 em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` passam.
 
@@ -135,7 +135,7 @@ Mapeamento:
 
 ### Tests for User Story 3
 
-- [X] T014 [US3] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 3: prioridade da ferramenta de questões, fallback em texto no chat, restrição às opções, campos de texto livre (porta, URL, branch, descrição e dependências), validação pelo padrão do campo (porta entre 1 e 65535, URL http/https, branch sem espaços, descrição não vazia, dependências no formato do item 6), repetição de resposta inválida, valor padrão, ordem fixa do bloco de opções, uma pergunta por opção e mesma sequência de respostas produzindo o mesmo resultado.
+- [X] T014 [US3] Adicionar em `src/test/archetype-post-generate/PromptTypeContractTest.groovy` os checks da Fase 3: prioridade da ferramenta de questões, fallback em texto no chat, restrição às opções, campos de texto livre (porta, URL, branch, descrição e dependências), validação pelo padrão do campo (porta entre 1 e 65535, URL http/https, branch sem espaços, descrição não vazia, dependências no formato da lista canônica), repetição de resposta inválida, valor padrão, ordem fixa do bloco de opções, uma pergunta por opção e mesma sequência de respostas produzindo o mesmo resultado.
 
 ### Implementation for User Story 3
 
@@ -190,7 +190,7 @@ Mapeamento:
 
 **Purpose**: Fechar a revisão de documentação, o roteiro manual e a verificação opcional do JAR instalado.
 
-- [X] T025 Conferir (revisão somente leitura) que `README.md` não contém referências antigas à numeração do prompt fora dos blocos, que a referência ao “item 6 atual” permanece apenas onde o contrato exigir e que a estrutura do tópico está correta; registrar o resultado sem editar o arquivo.
+- [X] T025 Conferir (revisão somente leitura) que `README.md` não contém referências antigas à numeração do prompt fora dos blocos, que a referência ao “fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1)” permanece apenas onde o contrato exigir e que a estrutura do tópico está correta; registrar o resultado sem editar o arquivo.
 - [X] T026 Executar o roteiro manual de `specs/039-opcao-de-questions-via-agente-nas/quickstart.md` (seções 1–3, cenário manual do tipo 2 e cenário manual do tipo 1) e confirmar os resultados esperados.
 - [X] T027 Executar `mvn -B test "-Deda.verify.installed.jar=true"` e confirmar o contrato opcional do JAR instalado.
 

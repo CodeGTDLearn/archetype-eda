@@ -64,7 +64,7 @@ O atributo `id` do contrato **não vira atributo comum**. Ele é estrutural:
 Consequências no relatório:
 
 - não liste `id` como atributo derivado;
-- registre o mapeamento na proveniência, na nota do atributo, como `id` → `<entidade>Id` (campo técnico), e não como atributo comum; essa nota é exibida dentro do bloco `relatorio_pre_execucao_proveniencia` quando o switch estiver ligado;
+- registre o mapeamento na proveniência, na nota do atributo, como `id` → `<entidade>Id` (campo técnico), e não como atributo comum; essa nota é exibida dentro do bloco `relatorio_pre_geracao_proveniencia_das_flags_selecionadas` quando o switch estiver ligado;
 - a ausência de `id` no contrato não é erro: o campo técnico continua existindo na entidade.
 
 Essa regra é a mesma da descrição da flag `custom_entity_attributes_list` no catálogo. O `id` é estrutural e o template o descarta.

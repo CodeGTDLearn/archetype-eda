@@ -8,7 +8,7 @@
 
 ## 1. Classificação do módulo
 
-A classificação é sempre calculada, independentemente dos switches de relatório. A publicação acontece somente em `relatorio_final_resumo` (`11/05` §3).
+A classificação é sempre calculada, independentemente dos switches de relatório. A publicação acontece somente em `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` (`11/05` §3).
 
 Classifique o módulo como **central** ou **secundário**.
 
@@ -30,4 +30,4 @@ Justifique em 2 ou 3 linhas, com base no use-case.
 
 ## 2. Consumidores
 
-- `11-execucao-e-relatorio-final/05-emitir-relatorio-final.md` publica a classificação no resumo final, sob o switch `relatorio_final_resumo`.
+- `11-execucao-e-relatorio-final/05-emitir-relatorio-final.md` publica a classificação no resumo final, sob o switch `relatorio_resultado_da_geracao_resumo_geral_do_ciclo`.

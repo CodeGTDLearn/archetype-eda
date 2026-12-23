@@ -16,17 +16,18 @@ def instructionText = instruction.isFile() ? instruction.getText("UTF-8") : ""
 def catalogText = catalog.isFile() ? catalog.getText("UTF-8") : ""
 def flagKeys = []
 (catalogText =~ /<requiredProperty\s+key="([^"]+)"/).each { flagKeys << it[1] }
+def auditSwitch = "relatorio_auditoria_da_trilha_dos_prompts_de_inferencia"
 
 check("1.1 the catalog exists with 29 flags", catalog.isFile() && flagKeys.size() == 29)
 check("1.2 show_archetype_post_generate_log is an existing catalog flag",
         flagKeys.contains("show_archetype_post_generate_log"))
-check("1.3 relatorio_etapas is not a catalog flag", !flagKeys.contains("relatorio_etapas"))
+check("1.3 the audit switch is not a catalog flag", !flagKeys.contains(auditSwitch))
 
 check("2.1 the instruction names the existing post-processing log flag",
         instructionText.contains("show_archetype_post_generate_log"))
 check("2.2 the instruction enables the existing flag automatically when the switch is on",
         instructionText.contains("-Dshow_archetype_post_generate_log=true") &&
-                instructionText.contains("relatorio_etapas") &&
+                instructionText.contains(auditSwitch) &&
                 instructionText.contains("sem criar flag nova"))
 check("2.3 the instruction keeps the existing flag false when the switch is off",
         instructionText.contains("padrão `false`") && instructionText.contains("desligado"))
@@ -51,8 +52,9 @@ check("3.2 the runner registers the four new audit suites",
         newSuites.every { runnerText.contains(it) })
 
 def readmeText = readme.isFile() ? readme.getText("UTF-8") : ""
-check("4.1 the README documents the operator initial prompt with relatorio_etapas and default off",
-        readmeText.contains("relatorio_etapas") &&
+check("4.1 the README documents the operator initial prompt with the audit switch and default off",
+        readmeText.contains(auditSwitch) &&
+                !readmeText.contains("relatorio_etapas") &&
                 readmeText.toLowerCase().contains("prompt inicial") &&
                 readmeText.toLowerCase().contains("desligado"))
 check("4.2 the instruction declares OpenCode, Spec Kit and instruction+script without harness log dependency",

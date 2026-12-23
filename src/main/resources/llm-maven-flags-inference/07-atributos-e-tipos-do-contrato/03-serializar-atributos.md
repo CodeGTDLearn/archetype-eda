@@ -27,7 +27,7 @@ Exemplo:
 Integer:codigo,String:nome,Boolean:ativo
 ```
 
-Valide a lista final contra a regex do catálogo. Se violar, pare com STOP-DER-02. Não use o `defaultValue` `String:name` como fallback. Mantenha os avisos de nome e tipo já definidos nas seções anteriores. Registre a rejeição na proveniência (exibida no bloco `relatorio_pre_execucao_proveniencia` quando o switch estiver ligado) e não emita a command line.
+Valide a lista final contra a regex do catálogo. Se violar, pare com STOP-DER-02. Não use o `defaultValue` `String:name` como fallback. Mantenha os avisos de nome e tipo já definidos nas seções anteriores. Registre a rejeição na proveniência (exibida no bloco `relatorio_pre_geracao_proveniencia_das_flags_selecionadas` quando o switch estiver ligado) e não emita a command line.
 
 ## 2. Flag de ativação
 

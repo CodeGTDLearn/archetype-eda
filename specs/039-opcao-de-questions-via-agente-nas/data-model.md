@@ -42,7 +42,7 @@ Representa o bloco `OPÇÕES DO ARCHETYPE` do tipo 1 (item 7).
 
 | Campo | Tipo | Regra |
 |---|---|---|
-| `numeroItem` | inteiro | 7 no tipo 1; o antigo número 6 corresponde ao item 6 atual referenciado nas regras. |
+| `numeroItem` | inteiro | 7 no tipo 1; o antigo número 6 corresponde ao bloco de opções, hoje equivalente à seção 9 do `02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md` no JAR. |
 | `subitens` | lista 7.1–7.5 | `7.1 TESTABILIDADE`, `7.2 EXTERNALIZAÇÃO DE PROPERTIES`, `7.3 BUILD E FORMATO`, `7.4 GIT`, `7.5 METADADOS`. |
 | `linhasDeOpcao` | lista de 19 linhas | Cada linha declara `(Default: ...)` e pertence a uma das 18 flags; o conteúdo de rótulos, marcações e defaults é preservado do tipo 1 atual. |
 | `flagsCobertas` | conjunto de 18 flags | As 18 flags opcionais publicadas hoje; o catálogo tem 29 flags e as outras não entram neste bloco. |
@@ -57,7 +57,7 @@ Representa a lista de opções que o agente deve perguntar no tipo 2.
 
 | Campo | Tipo | Regra |
 |---|---|---|
-| `origem` | Item 6 atual / item 7 do tipo 1 | Deriva do bloco `OPÇÕES DO ARCHETYPE` do tipo 1; não é transcrita no tipo 2. |
+| `origem` | Seção 9 do `02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md` no JAR / item 7 do tipo 1 | Deriva do bloco `OPÇÕES DO ARCHETYPE` do tipo 1; não é transcrita no tipo 2. |
 | `itens` | 18 flags / 19 linhas de opção | Cada opção tem rótulo, valor padrão e, quando aplicável, permissão de resposta livre. |
 | `ordem` | ordem do bloco | A ordem das opções e a cascata pai antes do filho são as mesmas do bloco do tipo 1. |
 

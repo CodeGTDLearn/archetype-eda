@@ -1622,11 +1622,11 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate --batch-mode 
   * Gera o manifesto em `target/classes/META-INF/archetype_prompt_audit/prompt-audit-manifest.tsv`, fora de `llm-maven-flags-inference/`, com 54 entradas `order`, `path`, `seal`, `policy` (`sempre`, `condicional` ou `sob-demanda`) e `condition`.
 * **INSTRUÇÃO DO SWITCH** — [`audit-instruction.md`](src/main/resources/META-INF/archetype_prompt_audit/audit-instruction.md)
   * É injetada somente na cópia empacotada do prompt de entrada `01-entrada-e-mapa-do-procedimento/01-validar-a-entrada.md`, antes da linha de selo.
-  * O switch `relatorio_etapas` tem padrão desligado; desligado, o fluxo atual não muda.
+  * O switch `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia` tem padrão desligado; desligado, o fluxo atual não muda.
   * Valores que ligam: `true`, `on` ou `sim`.
   * Trecho-modelo do prompt inicial (fornecido pelo operador; o prompt inicial é externo ao repositório):
 ```text
-relatorio_etapas: false
+relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: false
 ```
   * Com o switch ligado, o agente exibe `SELO <seal>` em cada prompt lido, grava o registro do último ciclo em `~/.eda-archetype/prompt-audit/last-run.txt` (arquivo único, sobrescrito no início de cada ciclo, sem histórico), liga `-Dshow_archetype_post_generate_log=true` no comando Maven, executa o verificador e mostra a tabela única.
   * Com o switch ligado, o registro guarda o comando Maven completo e o código de saída; a tabela exibida mascara os valores das flags (`-Dnome=***`).
@@ -2532,7 +2532,7 @@ if (keep_binding_properties == 'false') {
       - Catálogo Maven:
         - 29 flags preservadas;
         - `show_archetype_post_generate_log` presente;
-        - `relatorio_etapas` ausente do catálogo.
+        - `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia` ausente do catálogo.
 
       5.2) Verificação CLI do verificador
       5.2.1) Preparação
@@ -2619,7 +2619,7 @@ if (keep_binding_properties == 'false') {
 
       6.8) LIMITE DA PROVA
       - Declare no final: `Limite da prova: prova que cada prompt foi aberto até o fim e percorrido; não prova que o modelo de linguagem pensou em cada regra.`
-      - Declare que o ciclo real com agente LLM usando `relatorio_etapas: true/false` não faz parte deste Sanity Check automatizado.
+      - Declare que o ciclo real com agente LLM usando `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: true/false` não faz parte deste Sanity Check automatizado.
       - Declare que esse ciclo pertence à homologação manual da seção `PROMPT PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode)`.
     ```
 
@@ -2634,12 +2634,12 @@ if (keep_binding_properties == 'false') {
   * O destino é sempre a `PASTA DE DESTINO`; a identidade Maven (`groupId`, `artifactId`, `version`) continua fora do spec — o procedimento resolve.
   * O tópico traz dois blocos de prompt: 
     * o **Tipo 1** (**1.1**), completo, com as opções do archetype transcritas no item 7, e o **Tipo 2** (**1.2**), curto, 
-    * que obtém a lista de opções do item 6 atual do prompt (renumerado como item 7 do Tipo 1) e pergunta cada opção ao usuário; 
+    * que obtém a lista de opções da fonte canônica no JAR (`llm-maven-flags-inference/02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, seção 9) e pergunta cada opção ao usuário; 
     * o Tipo 1 permanece utilizável como hoje esta e o Tipo 2 é o primeiro fragmento do fluxo interativo.
 
 
   ## Tipo 1 — Prompt completo c/ as opções do archetype transcritas no item 7
-  * transcreve as opções e obtém a lista do item 6 atual do prompt (renumerado como item 7 do Tipo 1).
+  * transcreve as opções no item 7 do Tipo 1.
   * O item **7. OPÇÕES DO ARCHETYPE** é o canal das flags que o corpo do prompt não determina: `[X]` marca o desvio e vazio aplica o default do catálogo.
   * Servem para validar o **alinhamento da inferência**: 
     * se o agente derivar as flags erradas, 
@@ -2734,12 +2734,12 @@ C:\Temp\eda-005-destino-b
 - Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente: "idea64 <pasta_do_projeto_gerado>".
 - Quando necessario, use o sistema de 'questions' default deste Agente.
 - O PACKAGE BASE e obrigatorio, e nao pode ser o proprio nome da Entidade
-- Auditoria com Relatorio de etapas - relatorio_etapas: false
+- Auditoria da trilha dos prompts de inferência - relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: false
 ```
 
   ## Tipo 2 — Prompt curto com opções perguntadas pelo agente: 
   * o bloco abaixo marca o subtipo `1.2`, 
-  * não transcreve as opções e obtém a lista do item 6 atual do prompt (renumerado como item 7 do Tipo 1).
+  * não transcreve as opções no prompt curto e obtém a lista canônica no JAR (`llm-maven-flags-inference/02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, seção 9), textualmente equivalente ao bloco do item 7 do Tipo 1.
 
 ```text
 # TAREFA: Gerar módulo com o Maven Archetype EDA
@@ -2797,11 +2797,11 @@ C:\Temp\eda-005-destino-b
 - Se o build passar, ABRA O PROJETO NO INTELLIJ automaticamente: "idea64 <pasta_do_projeto_gerado>".
 - Quando necessario, use o sistema de 'questions' default deste Agente.
 - O PACKAGE BASE e obrigatorio, e nao pode ser o proprio nome da Entidade
-- Auditoria com Relatorio de etapas - relatorio_etapas: false
-- A lista de opções a perguntar vem do item 6 atual do prompt (OPÇÕES DO ARCHETYPE, renumerado como item 7 do Tipo 1), com cada valor padrão e a indicação das opções que aceitam resposta livre; não transcreva a lista.
-- Use o sistema padrão de questões do agente como prioridade e pergunte cada opção do item 6 atual/item 7 do Tipo 1, na ordem do bloco de opções, uma pergunta por opção e sem pular opções; a mesma sequência de respostas produz as mesmas perguntas e o mesmo segundo fragmento velado.
+- Auditoria da trilha dos prompts de inferência - relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: false
+- A lista de opções a perguntar vem da seção 9 de llm-maven-flags-inference/02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md, dentro do JAR (fonte canônica textualmente equivalente ao bloco 7. OPÇÕES DO ARCHETYPE do Tipo 1), com cada rótulo, valor padrão, ordem e a indicação das opções que aceitam resposta livre; não transcreva a lista no prompt curto (esta proibição não se aplica ao segundo fragmento velado, que reproduz o bloco).
+- Use o sistema padrão de questões do agente como prioridade e pergunte cada opção da lista canônica (seção 9 do 06-resolver-as-opcoes-de-flags.md), na ordem do bloco de opções, uma pergunta por opção e sem pular opções; a mesma sequência de respostas produz as mesmas perguntas e o mesmo segundo fragmento velado.
 - Fallback: se a ferramenta de questões não estiver disponível, pergunte em texto no chat; o texto no chat é só o caminho alternativo.
-- O usuário fica restrito às opções apresentadas; somente porta, URL, branch, descrição e dependências do item 6 aceitam resposta livre.
+- O usuário fica restrito às opções apresentadas; somente porta, URL, branch, descrição e dependências da lista de opções aceitam resposta livre.
 - Texto livre: porta entre 1 e 65535; URL http/https; branch sem espaços; descrição não vazia; dependências no formato groupId:artifactId:version[:scope] separadas por vírgula. Resposta incompatível refaz a pergunta; campo vazio é ausência de resposta e aplica o valor padrão.
 - Resposta fora do padrão: refaça a pergunta; sem resposta: aplique o valor padrão da opção.
 - Cobertura: pergunte todas as opções do archetype, uma por vez, sem pular nenhuma.
@@ -2812,47 +2812,228 @@ C:\Temp\eda-005-destino-b
 - Após a conferência final, faça uma pergunta única oferecendo ao usuário a opção de ver o fragmento velado; exiba o fragmento somente se a resposta for sim; se a resposta for não, não exiba e continue o fluxo. A oferta é feita uma única vez por ciclo.
 ```
 
-### Relatórios de saída (opcional)
+### Relatórios opcionais de diagnóstico e resultado da geração do archetype (prompt inicial)
 
-O bloco `RELATÓRIOS DE SAÍDA` controla somente a exibição dos relatórios; gates, derivação, validação, materialização do contrato, geração, verificação e compilação continuam obrigatórios. Ele é opcional: ausência de qualquer chave vale `false`.
+Os relatórios opcionais de diagnóstico e resultado da geração do archetype são exibidos **durante e após** o ciclo de geração, antes e depois de executar o `mvn archetype:generate`. Eles são declarados no prompt inicial entregue ao agente como linhas `chave: valor`; ausente = false. Ausência de chave vale `false`.
 
-Para manipular os blocos de relatório, copie o bloco abaixo e adicione-o ao prompt de manejo do agente, ajustando as chaves desejadas. Sem esse bloco, todos os relatórios ficam desligados.
-
-- `true`, `on` e `sim` ligam; `false`, `off`, `nao`, vazio ou valor inválido desligam, sem diferenciar maiúsculas; chave repetida usa a última ocorrência.
-- Cada macrogrupo é o default dos sub-blocos; sub-bloco explícito vence o macrogrupo; `relatorio_etapas` permanece independente.
-- Nenhum switch vira flag Maven nem entra no catálogo do archetype.
+Copie o bloco abaixo para o prompt inicial e ligue apenas os relatórios desejados. Sem esse bloco, todos os relatórios ficam desligados. Os switches controlam somente a exibição: gates, derivação, validação, materialização do contrato, geração, verificação e compilação continuam obrigatórios.
 
 ```text
-RELATÓRIOS DE SAÍDA (opcional; ausente = false)
-Representam relatorios que sera exibidos depois da conclusao e entrega do arquetype gerado.
+RELATÓRIOS OPCIONAIS DE DIAGNÓSTICO E RESULTADO DA GERAÇÃO DO ARCHETYPE (ausente = false)
 
-# Macrogrupos
-relatorio_pre_execucao: false
-relatorio_verificacao: false
-relatorio_final: false
-relatorio_etapas: false
+# Macrogrupos agregadores (ligam por padrão todos os sub-relatórios da família)
+relatorio_pre_geracao: false
+relatorio_verificacao_pos_geracao: false
+relatorio_resultado_da_geracao: false
 
-# Sub-blocos de pré-execução (vencem o macrogrupo quando declarados)
-relatorio_pre_execucao_identidade: false
-relatorio_pre_execucao_destino: false
-relatorio_pre_execucao_proveniencia: false
-relatorio_pre_execucao_fontes_descartadas: false
+# Auditoria independente dos macrogrupos
+relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: false
 
-# Sub-blocos de verificação
-relatorio_verificacao_modulo: false
-relatorio_verificacao_package: false
-relatorio_verificacao_contrato: false
-relatorio_verificacao_compilacao: false
-relatorio_verificacao_dominio_filho: false
+# Sub-blocos de pré-geração (vencem o macrogrupo quando declarados)
+relatorio_pre_geracao_coordenadas_do_modulo: false
+relatorio_pre_geracao_destino_absoluto_validado: false
+relatorio_pre_geracao_proveniencia_das_flags_selecionadas: false
+relatorio_pre_geracao_propostas_de_flags_descartadas: false
 
-# Sub-blocos do relatório final
-relatorio_final_tokens: false
-relatorio_final_economia: false
-relatorio_final_resumo: false
-relatorio_final_dominio_filho: false
+# Sub-blocos de verificação pós-geração
+relatorio_verificacao_pos_geracao_caminho_absoluto_e_pom_do_modulo: false
+relatorio_verificacao_pos_geracao_package_da_entidade_gerada: false
+relatorio_verificacao_pos_geracao_copia_byte_a_byte_do_contrato: false
+relatorio_verificacao_pos_geracao_resultado_da_compilacao_maven: false
+relatorio_verificacao_pos_geracao_dominio_filho_no_projeto_pai: false
+
+# Sub-blocos de resultado da geração
+relatorio_resultado_da_geracao_consumo_de_tokens_por_fase: false
+relatorio_resultado_da_geracao_economia_de_tokens_em_boilerplate: false
+relatorio_resultado_da_geracao_resumo_geral_do_ciclo: false
+relatorio_resultado_da_geracao_detalhes_do_dominio_filho: false
 ```
 
-Em sucesso, com `relatorio_final_resumo` desligado, aparece o bloco destacado de confirmação mínima com Entidade, Pacote, Aplicação e Destino (`destino_validado` da `PASTA DE DESTINO`); com o resumo ligado, o bloco não é duplicado; em falha, não aparece.
+**Regras de leitura e precedência**
+
+- Ligam: `true`, `on` ou `sim`, sem diferenciar maiúsculas de minúsculas.
+- Desligam: ausência, `false`, `off`, `nao`, vazio ou qualquer valor inválido, sem acionar parada.
+- Chave repetida usa a última ocorrência.
+- Cada macrogrupo é o default dos sub-blocos; sub-bloco explícito vence o macrogrupo; ausência de ambos vale `false`.
+- Não há propagação entre famílias; a auditoria é independente dos macrogrupos.
+- Nenhum switch vira flag Maven nem entra no catálogo do archetype.
+
+**Referência rápida**
+
+| Chave | Grupo | Momento | O que exibe |
+|---|---|---|---|
+| `relatorio_pre_geracao` | Macrogrupo agregador | Não se aplica | Liga por padrão os quatro relatórios de pré-geração |
+| `relatorio_verificacao_pos_geracao` | Macrogrupo agregador | Não se aplica | Liga por padrão os cinco relatórios de verificação pós-geração |
+| `relatorio_resultado_da_geracao` | Macrogrupo agregador | Não se aplica | Liga por padrão os quatro relatórios de resultado da geração |
+| `relatorio_pre_geracao_coordenadas_do_modulo` | Pré-geração — Coordenadas do módulo | Antes da command line | application name, package base, `groupId`, `artifactId`, `package`, pacote completo da entidade e nome do jar |
+| `relatorio_pre_geracao_destino_absoluto_validado` | Pré-geração — Destino absoluto validado | Antes de executar | destino absoluto da `PASTA DE DESTINO` e resultado da validação |
+| `relatorio_pre_geracao_proveniencia_das_flags_selecionadas` | Pré-geração — Proveniência das flags selecionadas | Antes de executar | tabela flag/valor final/fonte/notas, resumo por fonte e avisos condicionais |
+| `relatorio_pre_geracao_propostas_de_flags_descartadas` | Pré-geração — Propostas de flags descartadas | Antes de executar | tabela flag/valor proposto das propostas que não entraram na geração |
+| `relatorio_verificacao_pos_geracao_caminho_absoluto_e_pom_do_modulo` | Verificação — Caminho absoluto e pom do módulo | Após gerar | caminho absoluto do módulo gerado e confirmação do `pom.xml` |
+| `relatorio_verificacao_pos_geracao_package_da_entidade_gerada` | Verificação — Package da entidade gerada | Após gerar | resultado da validação do `package` no arquivo da entidade gerada |
+| `relatorio_verificacao_pos_geracao_copia_byte_a_byte_do_contrato` | Verificação — Cópia byte a byte do contrato | Após gerar | resultado da cópia byte a byte do contrato para `src/test/resources/contracts/<dominio>/contract.json` |
+| `relatorio_verificacao_pos_geracao_resultado_da_compilacao_maven` | Verificação — Resultado da compilação Maven | Após gerar | resultado do `mvn clean compile` e caminho absoluto onde compilou |
+| `relatorio_verificacao_pos_geracao_dominio_filho_no_projeto_pai` | Verificação — Domínio-filho no projeto pai | Após gerar, em `domain-child` | `mvn -q test-compile` no pai, contrato namespaced e confirmação de que o pai não recebeu `pom.xml` nem `ApiStarter.java` do filho |
+| `relatorio_resultado_da_geracao_consumo_de_tokens_por_fase` | Resultado — Consumo de tokens por fase | Final do ciclo | tabela estimada de tokens de entrada, saída e total por fase |
+| `relatorio_resultado_da_geracao_economia_de_tokens_em_boilerplate` | Resultado — Economia de tokens em boilerplate | Final do ciclo | arquivos gerados e estimativa de tokens economizados frente à escrita manual, em absoluto e percentual |
+| `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` | Resultado — Resumo geral do ciclo | Final do ciclo | Gates A–D, citação do use-case, destino, command line, validações, compilação, classificação, proveniência e descartadas resumidas, avisos e pendências |
+| `relatorio_resultado_da_geracao_detalhes_do_dominio_filho` | Resultado — Detalhes do domínio-filho | Final do ciclo, em `domain-child` | alvos copiados, número de arquivos, contrato namespaced, sandbox removido, lock/journal e passos manuais |
+| `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia` | Auditoria — Trilha dos prompts de inferência | Durante a leitura dos prompts e no final do ciclo | `SELO <seal>`, tabela única com 54 itens e 43 obrigatórios, comando Maven mascarado, código de saída, log do pós-processamento e resultado do verificador |
+
+**Macrogrupos agregadores**
+
+#### Grupo Macrogrupos agregadores
+Chaves: `relatorio_pre_geracao`, `relatorio_verificacao_pos_geracao`, `relatorio_resultado_da_geracao`
+
+1. O que é: ligação padrão dos relatórios de uma família.
+2. Onde é exibido: não se aplica; cada sub-relatório aparece no seu próprio momento.
+3. Para que serve: ligar todos os sub-relatórios de uma família sem declarar cada um.
+4. Como funciona: ligado vale como default dos sub-blocos da família; desligado mantém os sub-blocos desligados salvo declaração explícita; o sub-bloco explícito vence o macrogrupo.
+
+#### Grupo Pré-geração — Coordenadas do módulo
+Chave: `relatorio_pre_geracao_coordenadas_do_modulo`
+
+1. O que é: confirmação das coordenadas do módulo que será gerado.
+2. Onde é exibido: após a resolução das coordenadas e antes de montar a command line.
+3. Para que serve: conferir application name, package base, `groupId`, `artifactId`, `package`, pacote completo da entidade e nome do jar.
+4. Como funciona: herda `relatorio_pre_geracao`; ligado exibe os sete campos, desligado não exibe; sub-bloco explícito vence o macrogrupo.
+
+#### Grupo Pré-geração — Destino absoluto validado
+Chave: `relatorio_pre_geracao_destino_absoluto_validado`
+
+1. O que é: confirmação do destino absoluto da `PASTA DE DESTINO` e do resultado da validação.
+2. Onde é exibido: antes de executar a geração.
+3. Para que serve: conferir o caminho que receberá o módulo antes de executar o Maven.
+4. Como funciona: herda `relatorio_pre_geracao`; ligado exibe o destino validado, desligado não exibe; sub-bloco explícito vence o macrogrupo; as paradas `STOP-CONF-01` e `STOP-CONF-02` continuam sempre visíveis.
+
+#### Grupo Pré-geração — Proveniência das flags selecionadas
+Chave: `relatorio_pre_geracao_proveniencia_das_flags_selecionadas`
+
+1. O que é: proveniência das flags selecionadas para a geração.
+2. Onde é exibido: antes de executar a geração.
+3. Para que serve: conferir a tabela flag/valor final/fonte/notas, o resumo por fonte e os avisos condicionais.
+4. Como funciona: herda `relatorio_pre_geracao`; ligado exibe a tabela e o resumo, desligado suprime a exibição mas mantém derivação e validação; sub-bloco explícito vence o macrogrupo.
+
+#### Grupo Pré-geração — Propostas de flags descartadas
+Chave: `relatorio_pre_geracao_propostas_de_flags_descartadas`
+
+1. O que é: propostas de flags descartadas que não entraram na geração.
+2. Onde é exibido: antes de executar a geração, ao lado da proveniência.
+3. Para que serve: conferir a tabela flag/valor proposto do que foi descartado.
+4. Como funciona: herda `relatorio_pre_geracao`; ligado exibe a tabela, desligado não exibe; sub-bloco explícito vence o macrogrupo.
+
+#### Grupo Verificação — Caminho absoluto e pom do módulo
+Chave: `relatorio_verificacao_pos_geracao_caminho_absoluto_e_pom_do_modulo`
+
+1. O que é: caminho absoluto do módulo gerado e confirmação do `pom.xml`.
+2. Onde é exibido: após gerar o módulo.
+3. Para que serve: conferir onde o módulo nasceu e se a raiz tem `pom.xml`.
+4. Como funciona: herda `relatorio_verificacao_pos_geracao`; ligado exibe caminho e confirmação, desligado não exibe; sub-bloco explícito vence o macrogrupo; a verificação continua obrigatória.
+
+#### Grupo Verificação — Package da entidade gerada
+Chave: `relatorio_verificacao_pos_geracao_package_da_entidade_gerada`
+
+1. O que é: resultado da validação do `package` no arquivo da entidade gerada.
+2. Onde é exibido: após gerar o módulo.
+3. Para que serve: conferir se o pacote da entidade não duplica o nome da entidade.
+4. Como funciona: herda `relatorio_verificacao_pos_geracao`; ligado exibe o resultado, desligado não exibe; sub-bloco explícito vence o macrogrupo; a validação continua obrigatória e a falha é sempre visível.
+
+#### Grupo Verificação — Cópia byte a byte do contrato
+Chave: `relatorio_verificacao_pos_geracao_copia_byte_a_byte_do_contrato`
+
+1. O que é: resultado da cópia byte a byte do contrato para `src/test/resources/contracts/<dominio>/contract.json`.
+2. Onde é exibido: após gerar o módulo.
+3. Para que serve: conferir a integridade do contrato copiado.
+4. Como funciona: herda `relatorio_verificacao_pos_geracao`; ligado exibe o resultado ou o aviso de origem ausente, desligado não exibe; sub-bloco explícito vence o macrogrupo; a comparação continua obrigatória.
+
+#### Grupo Verificação — Resultado da compilação Maven
+Chave: `relatorio_verificacao_pos_geracao_resultado_da_compilacao_maven`
+
+1. O que é: resultado do `mvn clean compile` e caminho absoluto onde compilou.
+2. Onde é exibido: após gerar o módulo.
+3. Para que serve: conferir o sucesso da compilação e o local de execução.
+4. Como funciona: herda `relatorio_verificacao_pos_geracao`; ligado exibe o resultado e o caminho, desligado não exibe; sub-bloco explícito vence o macrogrupo; a compilação continua obrigatória e, em falha, comando, saída e diagnóstico são sempre visíveis.
+
+#### Grupo Verificação — Domínio-filho no projeto pai
+Chave: `relatorio_verificacao_pos_geracao_dominio_filho_no_projeto_pai`
+
+1. O que é: verificação do domínio-filho no projeto pai com `mvn -q test-compile`, contrato namespaced e confirmação de que o pai não recebeu `pom.xml` nem `ApiStarter.java` do filho.
+2. Onde é exibido: após gerar, em `domain-child`.
+3. Para que serve: conferir a integridade do projeto pai.
+4. Como funciona: herda `relatorio_verificacao_pos_geracao`; ligado exibe comando, contrato namespaced e confirmação, desligado não exibe; sub-bloco explícito vence o macrogrupo; a verificação do pai continua obrigatória; em `domain-root` o bloco fica vazio.
+
+#### Grupo Resultado — Consumo de tokens por fase
+Chave: `relatorio_resultado_da_geracao_consumo_de_tokens_por_fase`
+
+1. O que é: tabela estimada de consumo de tokens de entrada, saída e total por fase.
+2. Onde é exibido: no final do ciclo.
+3. Para que serve: conferir o custo estimado de cada fase da geração.
+4. Como funciona: herda `relatorio_resultado_da_geracao`; ligado exibe a tabela marcada como estimativa, desligado não exibe; sub-bloco explícito vence o macrogrupo.
+
+#### Grupo Resultado — Economia de tokens em boilerplate
+Chave: `relatorio_resultado_da_geracao_economia_de_tokens_em_boilerplate`
+
+1. O que é: arquivos gerados e estimativa de tokens economizados em boilerplate frente à escrita manual, em absoluto e percentual.
+2. Onde é exibido: no final do ciclo.
+3. Para que serve: conferir a economia de tokens gerada pelo archetype.
+4. Como funciona: herda `relatorio_resultado_da_geracao`; ligado exibe arquivos e estimativa absoluta e percentual, desligado não exibe; sub-bloco explícito vence o macrogrupo.
+
+#### Grupo Resultado — Resumo geral do ciclo
+Chave: `relatorio_resultado_da_geracao_resumo_geral_do_ciclo`
+
+1. O que é: resumo consolidado do ciclo com Gates A–D, citação do use-case, destino, command line, validações, compilação, classificação, proveniência e descartadas resumidas, avisos e pendências.
+2. Onde é exibido: no final do ciclo.
+3. Para que serve: conferir o resultado completo do ciclo em um único bloco.
+4. Como funciona: herda `relatorio_resultado_da_geracao`; ligado exibe o resumo e dispensa o bloco destacado de confirmação mínima, desligado não exibe e libera o bloco mínimo em sucesso; sub-bloco explícito vence o macrogrupo; em falha o bloco mínimo não aparece.
+
+#### Grupo Resultado — Detalhes do domínio-filho
+Chave: `relatorio_resultado_da_geracao_detalhes_do_dominio_filho`
+
+1. O que é: detalhes do domínio-filho com alvos copiados, número de arquivos, contrato namespaced, sandbox removido, lock/journal e passos manuais.
+2. Onde é exibido: no final do ciclo, em `domain-child`.
+3. Para que serve: conferir o que foi copiado e o que ficou como passo manual.
+4. Como funciona: herda `relatorio_resultado_da_geracao`; ligado exibe os detalhes, desligado não exibe; sub-bloco explícito vence o macrogrupo; em `domain-root` o bloco fica vazio.
+
+#### Grupo Auditoria — Trilha dos prompts de inferência
+Chave: `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia`
+
+1. O que é: auditoria da trilha dos prompts de inferência do pré-processamento, com processamento Maven e pós-processamento.
+2. Onde é exibido: linhas `SELO <seal>` durante a leitura dos prompts e tabela única ao final do ciclo.
+3. Para que serve: provar que os 43 documentos obrigatórios foram lidos e mostrar comando Maven mascarado, código de saída e log do pós-processamento.
+4. Como funciona: é independente dos macrogrupos; ligado exibe `SELO <seal>`, grava `~/.eda-archetype/prompt-audit/last-run.txt`, acrescenta `-Dshow_archetype_post_generate_log=true` e executa o verificador; desligado mantém o fluxo sem auditoria e sem criar registro.
+
+**Bloco destacado de confirmação mínima**
+
+Em ciclo concluído com sucesso, quando `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` estiver desligado, aparece o bloco destacado de confirmação mínima com Entidade, Pacote, Aplicação e Destino (`destino_validado` da `PASTA DE DESTINO`); com o resumo ligado, o bloco não é duplicado; em falha, não aparece.
+
+```text
+---
+> ## ✅ MÓDULO GERADO COM SUCESSO
+>
+> - **Entidade:** <entity_name>
+> - **Pacote:** <pacote completo da entidade>
+> - **Aplicação:** <application name>
+> - **Destino:** <destino_validado>
+---
+```
+
+**Mensagens nunca suprimidas pelos switches**
+
+Nunca são suprimidos pelos switches: paradas duras `STOP-*`, correções de gate, perguntas de confirmação (`STOP-CONF-01`, `STOP-CONF-02` e opções inválidas), falhas de geração, verificação ou compilação, o aviso de chaves com aparência de segredo antes de gravar o contrato e a execução real das etapas.
+
+**Cenário manual de validação**
+
+| Cenário | Prompt inicial (trecho) | O que conferir |
+|---|---|---|
+| Todos desligados | omitir o bloco ou manter todos os switches `false` | nenhum relatório opcional aparece; em sucesso, apenas o bloco destacado de confirmação mínima |
+| Família pré-geração isolada | `relatorio_pre_geracao: true` | os quatro relatórios de pré-geração aparecem antes da command line; nenhum de verificação ou resultado |
+| Família verificação pós-geração isolada | `relatorio_verificacao_pos_geracao: true` | os cinco relatórios de verificação aparecem após gerar; nenhum de pré-geração ou resultado |
+| Família resultado da geração isolada | `relatorio_resultado_da_geracao: true` | os quatro relatórios de resultado aparecem no final; nenhum de pré-geração ou verificação |
+| Sub-bloco `false` vence macrogrupo `true` | `relatorio_pre_geracao: true` e `relatorio_pre_geracao_propostas_de_flags_descartadas: false` | os outros três relatórios de pré-geração aparecem e as propostas descartadas ficam de fora |
+| Auditoria ligada | `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: true` | linhas `SELO <seal>`, tabela única, `-Dshow_archetype_post_generate_log=true`, código de saída e log do pós-processamento |
+| Auditoria desligada | `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: false` ou ausente | sem linhas de selo, sem tabela de auditoria e sem criar ou alterar `last-run.txt` |
+| Falha de compilação | qualquer combinação de switches | o comando, a saída relevante e o diagnóstico aparecem sempre; o bloco de confirmação mínima não aparece |
+| `domain-child` | `relatorio_verificacao_pos_geracao_dominio_filho_no_projeto_pai: true` e `relatorio_resultado_da_geracao_detalhes_do_dominio_filho: true` | `mvn -q test-compile` no pai, contrato namespaced, integridade do pai e detalhes do domínio-filho aparecem; no `domain-root` os blocos ficam vazios |
 
 Comportamento detalhado: `01-validar-a-entrada.md` §6.
 
@@ -2911,22 +3092,22 @@ Comportamento detalhado: `01-validar-a-entrada.md` §6.
 
 **O que esperar:** o pai fica inalterado em todos os abortos; o sandbox válido é removido e o inválido não é tocado.
 
-<a id="prompt-homologacao-manual-geracao-via-opencode-cenario-g-relatorio-de-etapas" name="prompt-homologacao-manual-geracao-via-opencode-cenario-g-relatorio-de-etapas"></a>
-#### 3) Teste do relatório de etapas (`relatorio_etapas`) <a href="#indice">↑ topo</a>
+<a id="prompt-homologacao-manual-geracao-via-opencode-cenario-g-auditoria-da-trilha-dos-prompts-de-inferencia" name="prompt-homologacao-manual-geracao-via-opencode-cenario-g-auditoria-da-trilha-dos-prompts-de-inferencia"></a>
+#### 3) Teste da auditoria da trilha dos prompts de inferência (`relatorio_auditoria_da_trilha_dos_prompts_de_inferencia`) <a href="#indice">↑ topo</a>
 
-**Objetivo:** provar que o relatório de auditoria aparece com `relatorio_etapas: true` e não aparece com `relatorio_etapas: false`.
+**Objetivo:** provar que a auditoria da trilha dos prompts de inferência aparece com `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: true` e não aparece com `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: false`.
 
 **Importante:**
-- `relatorio_etapas` é um switch do prompt inicial, não uma flag Maven.
-- Não use `-Drelatorio_etapas=true` no comando Maven.
+- `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia` é um switch do prompt inicial, não uma flag Maven.
+- Não use `-Drelatorio_auditoria_da_trilha_dos_prompts_de_inferencia=true` no comando Maven.
 - Valores que ligam: `true`, `on` ou `sim`.
 - Valores que mantêm desligado: ausente, `false`, `off`, `nao`, vazio ou valor inválido.
 - Com o switch ligado, o agente acrescenta automaticamente `-Dshow_archetype_post_generate_log=true` ao comando Maven.
 
-**3.1. Ligar o relatório**
+**3.1. Ligar a auditoria**
 - No prompt da seção `PROMPT PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode)`, troque a linha final do bloco para:
   ```text
-  relatorio_etapas: true
+  relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: true
   ```
 - Execute um ciclo de geração em um novo destino.
 - Confira na resposta do agente:
@@ -2951,13 +3132,13 @@ Comportamento detalhado: `01-validar-a-entrada.md` §6.
   - com todos os obrigatórios lidos: `43/43` e `RESULTADO: BATE`;
   - com falta obrigatória: `NAO BATE`, `DECISAO_NECESSARIA` e código de saída `1`.
 
-**3.3. Desligar o relatório**
+**3.3. Desligar a auditoria**
 - Anote a data ou o hash de `~/.eda-archetype/prompt-audit/last-run.txt`, se o arquivo existir.
 - Inicie um novo ciclo com:
   ```text
-  relatorio_etapas: false
+  relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: false
   ```
-  ou omita a linha `relatorio_etapas`.
+  ou omita a linha `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia`.
 - Confira:
   - o agente não exibe linhas `SELO <seal>`;
   - o agente não exibe a tabela de auditoria;
@@ -2967,8 +3148,16 @@ Comportamento detalhado: `01-validar-a-entrada.md` §6.
 - O arquivo do ciclo anterior pode continuar existindo; desligar o switch não apaga o registro anterior.
 
 **3.4. Testar a sobrescrita**
-- Execute um segundo ciclo com `relatorio_etapas: true`.
+- Execute um segundo ciclo com `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: true`.
 - Confirme que o conteúdo de `last-run.txt` foi substituído pelo novo ciclo, sem histórico.
+
+**3.5. Matriz de ligar/desligar por família**
+- Todos os switches desligados: nenhum relatório opcional é exibido; em sucesso, apenas o bloco destacado de confirmação mínima.
+- Cada família ligada isoladamente: `relatorio_pre_geracao: true` exibe só a pré-geração; `relatorio_verificacao_pos_geracao: true` exibe só a verificação pós-geração; `relatorio_resultado_da_geracao: true` exibe só o resultado da geração.
+- Sub-bloco `false` vencendo macrogrupo `true`: `relatorio_pre_geracao: true` com `relatorio_pre_geracao_propostas_de_flags_descartadas: false` mantém os outros três relatórios de pré-geração e omite as propostas descartadas.
+- Auditoria ligada e desligada: `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia: true` exibe selos, tabela, verificador e `last-run.txt`; `false` ou ausente mantém o fluxo sem auditoria e sem criar registro.
+- Falha de compilação: com qualquer combinação de switches, o comando, a saída relevante e o diagnóstico são exibidos; o bloco de confirmação mínima não aparece.
+- `domain-child`: os blocos de verificação do domínio-filho e de detalhes do domínio-filho só aparecem com os switches próprios; no `domain-root`, ficam vazios.
 
 <a id="flags-do-mvn-archetype-generate" name="flags-do-mvn-archetype-generate"></a>
 ## Flags do mvn archetype:generate 🤖 <a href="#indice">↑ topo</a>

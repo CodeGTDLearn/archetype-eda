@@ -8,7 +8,7 @@
 
 ## 1. Descartadas
 
-A tabela de propostas descartadas é exibida somente quando o switch `relatorio_pre_execucao_fontes_descartadas` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+A tabela de propostas descartadas é exibida somente quando o switch `relatorio_pre_geracao_propostas_de_flags_descartadas` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Quando o switch estiver ligado, liste separadamente as propostas descartadas:
 
@@ -34,4 +34,4 @@ Uma lista de atributos inválida não é uma proposta descartada: ela para com S
 
 ## 3. Consumo pelo fluxo
 
-A tabela de descartadas acompanha a tabela de proveniência de `10/01`, antes da execução, quando o switch `relatorio_pre_execucao_fontes_descartadas` estiver ligado. O resumo de descartadas no relatório final pertence a `11/05` §3, sob `relatorio_final_resumo`.
+A tabela de descartadas acompanha a tabela de proveniência de `10/01`, antes da execução, quando o switch `relatorio_pre_geracao_propostas_de_flags_descartadas` estiver ligado. O resumo de descartadas no relatório final pertence a `11/05` §3, sob `relatorio_resultado_da_geracao_resumo_geral_do_ciclo`.

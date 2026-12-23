@@ -8,11 +8,11 @@
 
 ## 1. Quando mostrar
 
-A tabela completa de proveniência e a linha `**Resumo**` são exibidas somente quando o switch `relatorio_pre_execucao_proveniencia` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
+A tabela completa de proveniência e a linha `**Resumo**` são exibidas somente quando o switch `relatorio_pre_geracao_proveniencia_das_flags_selecionadas` estiver ligado no prompt inicial (leitura em `01/01` §6; padrão desligado).
 
 Quando o switch estiver ligado, mostre a tabela antes de executar o `mvn archetype:generate`.
 
-O resumo de proveniência no relatório final pertence a `11/05` §3, sob o switch `relatorio_final_resumo`.
+O resumo de proveniência no relatório final pertence a `11/05` §3, sob o switch `relatorio_resultado_da_geracao_resumo_geral_do_ciclo`.
 
 A tabela não substitui a command line. Quando exibidas, as duas seguem obrigatórias.
 
@@ -57,7 +57,7 @@ Uma flag derivada que violou a regex e caiu no default aparece como `DEFAULT`, c
 
 ## 5. Notas
 
-As notas e os avisos condicionais (justificativa do `entity_name` inferido, valor rejeitado pela regex, aviso de `MyEntity` e mapeamento do `id`) aparecem somente dentro deste bloco de proveniência. Com o switch `relatorio_pre_execucao_proveniencia` desligado, a derivação e a validação continuam, mas essas notas não são exibidas.
+As notas e os avisos condicionais (justificativa do `entity_name` inferido, valor rejeitado pela regex, aviso de `MyEntity` e mapeamento do `id`) aparecem somente dentro deste bloco de proveniência. Com o switch `relatorio_pre_geracao_proveniencia_das_flags_selecionadas` desligado, a derivação e a validação continuam, mas essas notas não são exibidas.
 
 Inclua nota quando:
 
@@ -99,4 +99,4 @@ Exemplo:
 
 ## 8. Consumo pelo fluxo
 
-Com o switch `relatorio_pre_execucao_proveniencia` ligado, monte a tabela e a linha `**Resumo**` antes de executar. O resumo de proveniência no relatório final é publicado por `11/05` §3, sob `relatorio_final_resumo`. A tabela não substitui a command line. Com o switch desligado, a derivação, a validação e a execução continuam obrigatórias.
+Com o switch `relatorio_pre_geracao_proveniencia_das_flags_selecionadas` ligado, monte a tabela e a linha `**Resumo**` antes de executar. O resumo de proveniência no relatório final é publicado por `11/05` §3, sob `relatorio_resultado_da_geracao_resumo_geral_do_ciclo`. A tabela não substitui a command line. Com o switch desligado, a derivação, a validação e a execução continuam obrigatórias.

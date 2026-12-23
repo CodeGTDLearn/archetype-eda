@@ -20,7 +20,7 @@ tópico, se aplica o fechamento e se entrega `opcoes_de_flags`.
 - Sem marcador, o tópico é opcional: `opcoes_de_flags` fica vazio e o procedimento segue
   com os defaults. Ausência não é parada.
 - Marcador presente mas tópico sem nenhuma linha de flag: pare com `STOP-OPT-01`.
-- Cabeçalho de bloco (`6.1`, `6.2`, ...) é decorativo; ele agrupa, não mapeia flag.
+- Cabeçalho de bloco (`7.1`, `7.2`, ...) é decorativo; ele agrupa, não mapeia flag.
 - Linha de recurso: `[ ] texto (Default: valor)` ou `[X] texto (Default: valor)`.
 - Linha de campo: `texto: valor (Default: valor)`, sem checkbox.
 
@@ -33,25 +33,28 @@ tópico, se aplica o fechamento e se entrega `opcoes_de_flags`.
 
 | Linha | Flag | Valor quando marcado ou preenchido | Default |
 |---|---|---|---|
-| Manter a pasta `src/test/java` | `enable_folder_src_test_java` | `true` | `false` |
-| Manter os testes de binding | `enable_binding_external_properties_tests` | `true` | `false` |
-| Habilitar Externalização de Properties | `enable_binding_external_properties` | `true` | `false` |
-| Binding default | `enable_default_binding_external_properties` | `true` | `false` |
-| Validação jakarta | `enable_binding_external_properties_validation` | `true` | `false` |
-| Binding de lista | `enable_list_binding_external_properties` | `true` | `false` |
-| Binding de mapa | `enable_map_binding_external_properties` | `true` | `false` |
-| Somente imutável | `binding_external_properties_mutability` | `immutable` | `none` |
-| Somente mutável | `binding_external_properties_mutability` | `mutable` | `none` |
-| Java 17 em vez de 21 | `java_version` | `17` | `21` |
-| Formato `.yml` em vez de `.properties` | `config_file_format` | `2` | `1` |
-| Adicionar Lombok | `enable_lombok_support` | `true` | `false` |
-| Mostrar log do pós-processador | `show_archetype_post_generate_log` | `true` | `false` |
-| Habilitar suporte a Git | `enable_git_support` | `true` | `false` |
-| URL do remoto | `git_repo_url` | texto informado | `https://github.com/your-git-user/your-repo.git` |
-| Branch | `git_repo_branch` | texto informado | `master` |
-| Dependências extras | `extra_pom_dependencies` | texto informado | `false` |
-| Porta da API | `api_port` | texto informado | `8080` |
-| Descrição do projeto | `project_description` | texto informado | `This is my Archetype` |
+| Manter a pasta src/test/java e os testes do projeto | `enable_folder_src_test_java` | `true` | False |
+| Manter os testes de binding | `enable_binding_external_properties_tests` | `true` | False |
+| Habilitar Externalização de Properties | `enable_binding_external_properties` | `true` | False |
+| Binding default - simples | `enable_default_binding_external_properties` | `true` | False |
+| Validação jakarta | `enable_binding_external_properties_validation` | `true` | False |
+| Binding de lista | `enable_list_binding_external_properties` | `true` | False |
+| Binding de mapa | `enable_map_binding_external_properties` | `true` | False |
+| Somente imutável - record/final | `binding_external_properties_mutability` | `immutable` | none - sem filtro |
+| Somente mutável - setters | `binding_external_properties_mutability` | `mutable` | none - sem filtro |
+| Usar Java 17 em vez de 21 | `java_version` | `17` | 21 |
+| Usar .yml em vez de .properties | `config_file_format` | `2` | 1 - .properties |
+| Adicionar Lombok | `enable_lombok_support` | `true` | False |
+| Mostrar log do pós-processador | `show_archetype_post_generate_log` | `true` | False |
+| Habilitar suporte a Git | `enable_git_support` | `true` | False |
+| URL do remoto | `git_repo_url` | texto informado | https://github.com/your-git-user/your-repo.git |
+| Branch: | `git_repo_branch` | texto informado | master |
+| Dependências extras | `extra_pom_dependencies` | texto informado | false - nenhuma |
+| Porta da API | `api_port` | texto informado | 8080 |
+| Descrição do projeto | `project_description` | texto informado | "This is my Archetype" |
+
+A coluna Linha e a coluna Default reproduzem os rótulos do bloco `7. OPÇÕES DO ARCHETYPE`
+do Tipo 1. O valor de catálogo associado a cada default é resolvido em `08/01`.
 
 As duas linhas de mutabilidade são exclusivas: as duas marcadas pare com `STOP-OPT-01`.
 
@@ -99,3 +102,52 @@ diretamente aqui.
 - Não trocar `SPEC_OPTION` por `INFERENCE`.
 - Não listar a pasta de destino como opção.
 - Não repetir a mensagem de parada: ela mora em `A2`.
+
+## 9. Fonte canônica do prompt curto (Tipo 2)
+
+Esta seção é a fonte canônica, alcançável no uso externo, da lista de perguntas do
+prompt curto (Tipo 2) e do formato do segundo fragmento velado. Ela reproduz o bloco
+`7. OPÇÕES DO ARCHETYPE` do Tipo 1 do prompt de manejo, na mesma ordem, com os mesmos
+rótulos, subitens, marcações e valores padrão: 19 linhas e 18 flags.
+
+- Pergunte uma opção por vez, na ordem do bloco, sem pular opções.
+- Resposta livre: somente porta, URL, branch, descrição e dependências.
+- Ao montar o segundo fragmento, preencha as marcações e valores com as respostas e os
+  valores padrão; o bloco deve ficar textualmente equivalente ao do Tipo 1.
+- Não transcreva este bloco no prompt curto (primeiro fragmento); a transcrição vale
+  somente para o segundo fragmento velado.
+
+```text
+7. OPÇÕES DO ARCHETYPE (marque X só no que quiser tirar do padrão;
+   vazio aplica o default do catálogo):
+
+7.1 TESTABILIDADE
+[ ] Manter a pasta src/test/java e os testes do projeto (Default: False)
+    └ [ ] Manter os testes de binding (Default: False)
+
+7.2 EXTERNALIZAÇÃO DE PROPERTIES
+[ ] Habilitar Externalização de Properties (Default: False)
+    ├ [ ] Binding default - simples (Default: False)
+    │   └ [ ] Validação jakarta (Default: False)
+    ├ [ ] Binding de lista (Default: False)
+    ├ [ ] Binding de mapa (Default: False)
+    ├ [ ] Somente imutável - record/final (Default: none - sem filtro)
+    └ [ ] Somente mutável - setters (Default: none - sem filtro)
+
+7.3 BUILD E FORMATO
+[ ] Usar Java 17 em vez de 21 (Default: 21)
+[ ] Usar .yml em vez de .properties (Default: 1 - .properties)
+[ ] Adicionar Lombok (Default: False)
+[ ] Mostrar log do pós-processador (Default: False)
+Dependências extras (groupId:artifactId:version[:scope], separadas por vírgula):
+  ______________________________________________ (Default: false - nenhuma)
+
+7.4 GIT
+[ ] Habilitar suporte a Git (Default: False)
+    URL do remoto: ______________________________ (Default: https://github.com/your-git-user/your-repo.git)
+    Branch: _____________________________________ (Default: master)
+
+7.5 METADADOS
+Porta da API: ______ (Default: 8080)
+Descrição do projeto: __________________________ (Default: "This is my Archetype")
+```

@@ -72,6 +72,32 @@ Run the appropriate script based on your platform:
 - The JSON output will contain `BRANCH_NAME` and `FEATURE_NUM`
 - Do not manually expand `branch_template`; the script reads the git extension config and applies it consistently
 
+## Bug Mode
+
+When invoked as the `before_bug_assess` hook, or with `--bug`/`kind=bug`:
+
+1. Resolve `BUG_SLUG` in this order:
+   - explicit `slug=` in `$ARGUMENTS`
+   - `BUG_SLUG` from the current bug command context
+   - the single `.specify/bugs/*` directory
+   - stop if more than one candidate remains
+2. Read `bug_branch_template` from `.specify/extensions/git/git-config.yml`.
+   The default is `bugfix/{slug}`.
+3. Render the branch name.
+4. Set `GIT_BRANCH_NAME` to the rendered name.
+5. Run the existing branch script with `-AllowExistingBranch`.
+6. Do not use feature numbering or `.specify/feature.json`.
+7. Print exactly:
+
+   WORK_KIND: bug
+   BUG_SLUG: <slug>
+   BUG_BRANCH: <branch>
+
+The branch script invocation is:
+
+    $env:GIT_BRANCH_NAME = "<branch>"
+    .specify/extensions/git/scripts/powershell/create-new-feature-branch.ps1 -Json -AllowExistingBranch "<bug title>"
+
 ## Graceful Degradation
 
 If Git is not installed or the current directory is not a Git repository:

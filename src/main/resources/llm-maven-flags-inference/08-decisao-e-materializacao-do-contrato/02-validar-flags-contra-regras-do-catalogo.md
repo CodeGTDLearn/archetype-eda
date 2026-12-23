@@ -13,7 +13,7 @@ Toda flag precisa satisfazer a `validationRegex` do catálogo.
 - `FR-006` é o requisito que cria o dicionário de 20 termos técnicos, disponível em `A1` (`13-referencias-normativas-do-procedimento/01-vocabulario-tecnico-das-paradas.md`).
 
 - Valor válido → mantém valor e fonte.
-- Valor inválido → usa o `defaultValue` do catálogo, com nota e aviso exibidos no bloco `relatorio_pre_execucao_proveniencia` quando o switch estiver ligado.
+- Valor inválido → usa o `defaultValue` do catálogo, com nota e aviso exibidos no bloco `relatorio_pre_geracao_proveniencia_das_flags_selecionadas` quando o switch estiver ligado.
 - A nota registra a rejeição: `valor '...' rejeitado pela regex; default aplicado (FR-006)`.
 - Com o bloco de proveniência ligado, o erro é barulhento; nunca há fallback silencioso dentro do bloco. Com o switch desligado, a validação e o default continuam, sem exibir a nota.
 - Exceção: a lista de atributos derivada inválida não usa o default; pare com STOP-DER-02 (ver `07/03` §1).

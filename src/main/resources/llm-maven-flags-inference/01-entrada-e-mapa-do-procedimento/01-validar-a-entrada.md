@@ -169,9 +169,9 @@ Nada disso é regra do archetype. São dados da geração. A pasta de destino pe
 
 `spec_validada` confirma a estrutura do spec e o resultado dos gates; cada prompt dono entrega o valor resolvido da sua entrada.
 
-## 6. Switches dos blocos de saída
+## 6. Switches dos relatórios opcionais do ciclo de geração
 
-Os relatórios de saída são controlados por switches opcionais declarados no prompt inicial como linhas `chave: valor`, no mesmo formato de `relatorio_etapas`. Nenhum switch é flag do catálogo Maven, vira `-D` ou entra no catálogo do archetype.
+Os relatórios opcionais de diagnóstico e resultado da geração do archetype são controlados por switches declarados no prompt inicial como linhas `chave: valor`. Nenhum switch é flag do catálogo Maven, vira `-D` ou entra no catálogo do archetype. Os relatórios podem ser exibidos antes, durante e depois do ciclo de geração; a ausência de chave vale `false`.
 
 ### 6.1 Leitura
 
@@ -182,12 +182,33 @@ Os relatórios de saída são controlados por switches opcionais declarados no p
 
 ### 6.2 Macrogrupos e sub-blocos
 
-- Macrogrupos: `relatorio_pre_execucao`, `relatorio_verificacao`, `relatorio_final` e `relatorio_etapas`.
-- Sub-blocos de pré-execução: `relatorio_pre_execucao_identidade`, `relatorio_pre_execucao_destino`, `relatorio_pre_execucao_proveniencia` e `relatorio_pre_execucao_fontes_descartadas`.
-- Sub-blocos de verificação: `relatorio_verificacao_modulo`, `relatorio_verificacao_package`, `relatorio_verificacao_contrato`, `relatorio_verificacao_compilacao` e `relatorio_verificacao_dominio_filho`.
-- Sub-blocos do relatório final: `relatorio_final_tokens`, `relatorio_final_economia`, `relatorio_final_resumo` e `relatorio_final_dominio_filho`.
+- Macrogrupos agregadores: `relatorio_pre_geracao`, `relatorio_verificacao_pos_geracao` e `relatorio_resultado_da_geracao`.
+- Auditoria independente: `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia`.
+- Sub-blocos de pré-geração: `relatorio_pre_geracao_coordenadas_do_modulo`, `relatorio_pre_geracao_destino_absoluto_validado`, `relatorio_pre_geracao_proveniencia_das_flags_selecionadas` e `relatorio_pre_geracao_propostas_de_flags_descartadas`.
+- Sub-blocos de verificação pós-geração: `relatorio_verificacao_pos_geracao_caminho_absoluto_e_pom_do_modulo`, `relatorio_verificacao_pos_geracao_package_da_entidade_gerada`, `relatorio_verificacao_pos_geracao_copia_byte_a_byte_do_contrato`, `relatorio_verificacao_pos_geracao_resultado_da_compilacao_maven` e `relatorio_verificacao_pos_geracao_dominio_filho_no_projeto_pai`.
+- Sub-blocos de resultado da geração: `relatorio_resultado_da_geracao_consumo_de_tokens_por_fase`, `relatorio_resultado_da_geracao_economia_de_tokens_em_boilerplate`, `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` e `relatorio_resultado_da_geracao_detalhes_do_dominio_filho`.
 
-Cada macrogrupo é o default dos seus sub-blocos. Um sub-bloco declarado explicitamente vence o macrogrupo; se nem o macrogrupo nem o sub-bloco forem declarados, o sub-bloco vale `false`. Não há propagação entre famílias, e `relatorio_etapas` permanece independente.
+Cada macrogrupo é o default dos seus sub-blocos. Um sub-bloco declarado explicitamente vence o macrogrupo; se nem o macrogrupo nem o sub-bloco forem declarados, o sub-bloco vale `false`. Não há propagação entre famílias, e `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia` permanece independente.
+
+Conteúdo exibido por switch (uma linha por switch):
+
+- `relatorio_pre_geracao` — macrogrupo que liga por padrão os quatro relatórios de pré-geração.
+- `relatorio_verificacao_pos_geracao` — macrogrupo que liga por padrão os cinco relatórios de verificação pós-geração.
+- `relatorio_resultado_da_geracao` — macrogrupo que liga por padrão os quatro relatórios de resultado da geração.
+- `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia` — auditoria da trilha dos prompts de inferência do pré-processamento, com comando Maven mascarado, código de saída, log do pós-processamento e tabela única do verificador.
+- `relatorio_pre_geracao_coordenadas_do_modulo` — application name, package base, `groupId`, `artifactId`, `package`, pacote completo da entidade e nome do jar.
+- `relatorio_pre_geracao_destino_absoluto_validado` — destino absoluto da `PASTA DE DESTINO` e resultado da validação, antes de executar.
+- `relatorio_pre_geracao_proveniencia_das_flags_selecionadas` — tabela flag/valor final/fonte/notas, resumo por fonte e avisos condicionais.
+- `relatorio_pre_geracao_propostas_de_flags_descartadas` — tabela flag/valor proposto das propostas que não entraram na geração.
+- `relatorio_verificacao_pos_geracao_caminho_absoluto_e_pom_do_modulo` — caminho absoluto do módulo gerado e confirmação do `pom.xml`.
+- `relatorio_verificacao_pos_geracao_package_da_entidade_gerada` — resultado da validação do `package` no arquivo da entidade gerada.
+- `relatorio_verificacao_pos_geracao_copia_byte_a_byte_do_contrato` — resultado da cópia byte a byte do contrato para `src/test/resources/contracts/<dominio>/contract.json`.
+- `relatorio_verificacao_pos_geracao_resultado_da_compilacao_maven` — resultado do `mvn clean compile` e caminho absoluto onde compilou.
+- `relatorio_verificacao_pos_geracao_dominio_filho_no_projeto_pai` — `mvn -q test-compile` no pai, contrato namespaced e confirmação de que o pai não recebeu `pom.xml` nem `ApiStarter.java` do filho.
+- `relatorio_resultado_da_geracao_consumo_de_tokens_por_fase` — tabela estimada de tokens de entrada, saída e total por fase.
+- `relatorio_resultado_da_geracao_economia_de_tokens_em_boilerplate` — arquivos gerados e estimativa de tokens economizados frente à escrita manual, em absoluto e percentual.
+- `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` — Gates A–D, citação do use-case, destino, command line, validações, compilação, classificação, proveniência e descartadas resumidas, avisos e pendências.
+- `relatorio_resultado_da_geracao_detalhes_do_dominio_filho` — alvos copiados, número de arquivos, contrato namespaced, sandbox removido, lock/journal e passos manuais.
 
 ### 6.3 Regra de exibição
 
@@ -199,7 +220,7 @@ Os switches controlam somente a exibição. Gates, resolução de opções, deri
 
 ### 6.4 Bloco destacado de confirmação mínima
 
-Em ciclo concluído com sucesso, quando `relatorio_final_resumo` estiver desligado, exiba o bloco destacado de confirmação mínima:
+Em ciclo concluído com sucesso, quando `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` estiver desligado, exiba o bloco destacado de confirmação mínima:
 
 ```text
 ---
@@ -213,5 +234,5 @@ Em ciclo concluído com sucesso, quando `relatorio_final_resumo` estiver desliga
 ```
 
 - O campo `Destino` é o `destino_validado` da marcação `PASTA DE DESTINO`, inclusive no `domain-child`.
-- Quando `relatorio_final_resumo` estiver ligado, o resumo final já confirma o resultado e o bloco não é repetido.
+- Quando `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` estiver ligado, o resumo final já confirma o resultado e o bloco não é repetido.
 - Em falha, o bloco não aparece; as mensagens de erro ou parada continuam sendo exibidas normalmente.

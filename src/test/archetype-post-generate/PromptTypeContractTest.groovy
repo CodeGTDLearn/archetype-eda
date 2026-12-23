@@ -171,9 +171,14 @@ check("2.3 tipo 2 does not carry item 7", !itemsTipo2*.number.contains(7))
 check("2.4 tipo 2 has no option line with (Default: ...)", !tipo2.contains("(Default: "))
 check("2.5 tipo 2 is shorter than tipo 1 by lines: ${tipo2.readLines().size()} < ${tipo1.readLines().size()}",
         tipo2.readLines().size() < tipo1.readLines().size())
-check("2.6 tipo 2 references the list source at item 6 atual and item 7 of Tipo 1",
-        tipo2.contains("item 6 atual") && tipo2.contains("OPÇÕES DO ARCHETYPE") &&
-                tipo2.contains("item 7") && tipo2.toLowerCase().contains("tipo 1"))
+def tipo2WithoutValidItem6 = tipo2.replace("CONTRATO JSON (item 6)", "")
+check("2.6 tipo 2 points to the canonical source in the JAR (section 9 of 02/06) without stale item 6 references",
+        tipo2.contains("02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md") &&
+                tipo2.contains("seção 9") &&
+                tipo2.contains("OPÇÕES DO ARCHETYPE") &&
+                tipo2.contains("item 7") && tipo2.toLowerCase().contains("tipo 1") &&
+                !tipo2WithoutValidItem6.contains("item 6") &&
+                !tipo2.toLowerCase().contains("item 6 atual"))
 check("2.7 tipo 2 keeps the 1.1/1.2 labels",
         tipo2.contains("[ ] 1.1") && tipo2.contains("[X] 1.2"))
 
@@ -240,8 +245,43 @@ check("5.3 tipo 2 offers a single question after the final conference and displa
 check("5.4 the two prompt types cover the complete contract",
         !tipo1.isEmpty() && !tipo2.isEmpty() &&
                 tipo1.contains("1.1") && tipo1.contains("1.2") &&
-                tipo2Lower.contains("item 6 atual") && tipo2Lower.contains("tipo 1") &&
+                tipo2.contains("06-resolver-as-opcoes-de-flags.md") && tipo2Lower.contains("tipo 1") &&
                 tipo2Lower.contains("conferência final") && tipo2Lower.contains("pergunta única"))
+
+// ---------------------------------------------------------------------------
+// Fase 6 - canonical list source in the JAR and textual equivalence
+// ---------------------------------------------------------------------------
+def canonicalOptionPath = "src/main/resources/llm-maven-flags-inference/" +
+        "02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md"
+def canonicalFile = new File(canonicalOptionPath)
+check("6.1 the canonical option source exists in the JAR resources", canonicalFile.isFile())
+def canonicalDoc = canonicalFile.isFile() ? canonicalFile.getText("UTF-8") : ""
+def canonicalSectionStart = canonicalDoc.indexOf("## 9.")
+check("6.2 the 02/06 entry carries the canonical source section 9", canonicalSectionStart >= 0)
+def canonicalSection = canonicalSectionStart >= 0 ? canonicalDoc.substring(canonicalSectionStart) : ""
+def canonicalBlocks = extractTextBlocks(canonicalSection)
+def canonicalBlock = canonicalBlocks ? canonicalBlocks[0] : ""
+def normalizedTipo1Options = optionBlock.text.replace("[X]", "[ ]").trim()
+def normalizedCanonical = canonicalBlock.trim()
+check("6.3 the canonical block is textually equivalent to the Tipo 1 option block",
+        !normalizedCanonical.isEmpty() && normalizedCanonical == normalizedTipo1Options)
+check("6.4 the canonical block keeps the 19 option lines",
+        canonicalBlock.readLines().count { it.contains("(Default: ") } == 19)
+def tablePart = canonicalSectionStart >= 0 ? canonicalDoc.substring(0, canonicalSectionStart) : ""
+def missingTableLabels = optionFlags.findAll { String flag, List labels ->
+    labels.any { String label -> !tablePart.contains(label) }
+}.keySet()
+check("6.5 the 02/06 table labels match the Tipo 1 option labels: missing ${missingTableLabels}",
+        tablePart.contains("OPÇÕES") && missingTableLabels.isEmpty())
+check("6.6 the 02/06 table defaults match the Tipo 1 default labels",
+        ["none - sem filtro", "1 - .properties", "false - nenhuma", "\"This is my Archetype\""]
+                .every { tablePart.contains(it) })
+check("6.7 the 02/06 entry drops the old 6.1/6.2 header references",
+        !canonicalDoc.contains("`6.1`") && !canonicalDoc.contains("`6.2`") &&
+                canonicalDoc.contains("`7.1`, `7.2`"))
+check("6.8 tipo 2 scopes the do-not-transcribe rule to the short prompt, not the veiled fragment",
+        tipo2Lower.contains("não transcreva a lista no prompt curto") &&
+                tipo2Lower.contains("não se aplica ao segundo fragmento"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

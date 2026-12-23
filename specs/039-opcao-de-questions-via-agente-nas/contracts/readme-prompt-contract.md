@@ -53,11 +53,11 @@ Fixar a estrutura do tópico `PROMPT PARA MANEJO DO AGENTE (OpenCode)` no `READM
 - O bloco do tipo 2 não contém linhas de opção com `(Default: ...)` nem a transcrição dos rótulos das 18 flags do bloco de opções.
 - O bloco do tipo 2 é mais curto que o bloco do tipo 1 (comparação por linhas ou caracteres, registrada no teste).
 - O bloco do tipo 2 contém os itens 0, 1, 2–6, 8 e 9; inclui instruções de coleta, do fragmento velado e da soma (ver `interactive-collection-contract.md` e `veiled-fragment-and-sum-contract.md`).
-- O bloco do tipo 2 referencia a lista de opções no item 6 atual do prompt (`OPÇÕES DO ARCHETYPE`, renumerado como item 7 no tipo 1), sem copiá-la.
+- O bloco do tipo 2 referencia a lista de opções na fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; `OPÇÕES DO ARCHETYPE`, equivalente ao item 7 do Tipo 1), sem copiá-la.
 
 ## Referências de numeração no README
 
-- Referências à numeração do prompt fora dos blocos devem apontar para a nova numeração (por exemplo, `7. OPÇÕES DO ARCHETYPE` e `8. PASTA DE DESTINO`), mantendo o foco no item 6 atual quando a instrução exigir a fonte histórica.
+- Referências à numeração do prompt fora dos blocos devem apontar para a nova numeração (por exemplo, `7. OPÇÕES DO ARCHETYPE` e `8. PASTA DE DESTINO`), apontando para a fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1) quando a instrução exigir a origem da lista de perguntas.
 - Os bullets de introdução do tópico devem mencionar o item 7 `OPÇÕES DO ARCHETYPE` e a existência dos dois tipos de prompt.
 
 ## Verificação (PromptTypeContractTest e SpecFlagOptionsContractTest)

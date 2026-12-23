@@ -17,7 +17,7 @@
 - A ideia desta demanda é criar uma segunda opção para esse tópico 6. Nessa segunda opção, em vez de transcrever as opções do archetype no prompt fornecido ao agente, o agente interage com o usuário pela ferramenta de questões (recurso nativo do agente para fazer perguntas com opções ao usuário), perguntando cada uma dessas opções. O tópico ganha a renumeração de todos os itens: o primeiro item passa a ser “Tipos de prompt”, com dois tipos — o primeiro com as opções do archetype transcritas no prompt e o segundo com as opções do archetype perguntadas pelo agente com interação ao usuário — e o segundo item e os restantes, que já existem, seguem a numeração subsequente. Assim, há duas opções de interação previstas na documentação (README.md): uma com as opções do archetype transcritas no prompt e outra com um prompt mais curto e enxuto, que garanta que o agente, de forma determinística (que gera sempre o mesmo resultado para a mesma entrada; por exemplo, a mesma sequência de respostas produz o mesmo texto de opções) o máximo possível, indague o usuário sobre as opções do archetype.
 - A segunda opção deve mexer o mínimo possível no sistema atual, evitando disrupções no código ou na estrutura. A sugestão é a criação velada (sem exibição automática ao usuário) de uma transcrição das opções do archetype logo após o usuário responder todos os questionamentos, em um segundo fragmento de prompt (parte de um prompt que pode ser somada a outra parte; segundo fragmento: trecho velado com o item de opções do archetype montado a partir das perguntas e respostas): o primeiro fragmento (prompt atual sem o item 6 de opções do archetype) reúne todos os itens do prompt atuais, exceto o item 6; o segundo fragmento, velado, reúne o item de opções do archetype montado com as questões que o agente de código indaga ao usuário; e a soma dos dois fragmentos é o que se fornece ao sistema de pré-processamento. Assim, continua-se tendo as opções do archetype transcritas, agora em um segundo fragmento que se soma ao primeiro, praticamente igual ao que existe hoje.
 - Precedentes de sucesso e aceite: as entregas 034 (fragmentação dos prompts de inferência), 036 (reorganização das subpastas do procedimento) e 037 (auditoria dos selos e etapas do pré-processamento) preservaram o resultado da geração; o aceite compara o resultado antes e depois em cenários de geração; o tópico do prompt traz “O que esperar” e o Sanity Check (verificação automatizada de ponta a ponta do repositório).
-- Limites de compatibilidade: o item 6 atual é o canal das flags que o corpo do prompt não determina; o comportamento do pré-processamento, do processamento (etapa em que o Maven gera o projeto) e do pós-processamento (etapa que ajusta pastas e arquivos depois da geração) não pode mudar; não criar flag nova no catálogo; a Constitution (conjunto de princípios do projeto) exige capacidade opcional controlada por flag, convenção fixa de nomes para artefatos de extensão e validação de reinstalação limpa antes de culpar o código; a mudança fica restrita ao necessário para as duas opções e não altera o procedimento empacotado no JAR.
+- Limites de compatibilidade: o bloco de opções do archetype (item 7 do Tipo 1; fonte canônica no JAR: seção 9 de `02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`) é o canal das flags que o corpo do prompt não determina; o comportamento do pré-processamento, do processamento (etapa em que o Maven gera o projeto) e do pós-processamento (etapa que ajusta pastas e arquivos depois da geração) não pode mudar; não criar flag nova no catálogo; a Constitution (conjunto de princípios do projeto) exige capacidade opcional controlada por flag, convenção fixa de nomes para artefatos de extensão e validação de reinstalação limpa antes de culpar o código; a mudança fica restrita ao necessário para as duas opções e não altera o procedimento empacotado no JAR.
 - O trabalho é organizado em 5 fases (etapas fechadas da entrega, com resultado próprio), descritas nas user stories (descrições curtas de necessidades do usuário) abaixo.
 
 ## Clarifications
@@ -31,9 +31,9 @@
 - Q: O usuário pode digitar resposta livre fora das opções oferecidas? → A: Somente quando a opção permitir; fora do padrão daquilo que deve ser respondido na questão, a questão deve ser refeita ao usuário; o usuário fica restrito às opções apresentadas e só deixa de ser parametrizado por essa restrição quando a opção permitir.
 - Q: Como garantir que o agente pergunte todas as opções do archetype? → A: Conferência final (revisão de pendências antes de montar o fragmento; por exemplo, confirmar que todas as opções do archetype foram perguntadas e respondidas).
 - Q: Ao somar o primeiro e o segundo fragmentos, onde o segundo fragmento (opções do archetype) deve entrar no prompt combinado? → A: No lugar do antigo item 6 (bloco de opções), que após a renumeração é o item 7 (entre o CONTRATO JSON, item 6, e a PASTA DE DESTINO, item 8), mantendo a ordem normativa do prompt.
-- Q: Qual regra define quais opções do item 6 aceitam resposta livre digitada pelo usuário? → A: As opções de preenchimento em texto do item 6 (porta — número de identificação do serviço na rede; por exemplo, 8080 —, URL — endereço de um recurso na rede; por exemplo, https://github.com/org/repo —, branch — ramo do Git —, descrição e dependências) aceitam resposta livre; as demais ficam restritas às opções oferecidas.
+- Q: Qual regra define quais opções da lista canônica aceitam resposta livre digitada pelo usuário? → A: As opções de preenchimento em texto da lista canônica (porta — número de identificação do serviço na rede; por exemplo, 8080 —, URL — endereço de um recurso na rede; por exemplo, https://github.com/org/repo —, branch — ramo do Git —, descrição e dependências) aceitam resposta livre; as demais ficam restritas às opções oferecidas.
 - Q: Como o operador deve receber a opção de ver o fragmento velado depois que ele é montado? → A: Por uma pergunta única após a conferência final; o agente só exibe o fragmento velado se a resposta for sim.
-- Q: Como o agente deve validar respostas de texto livre antes de aceitá-las? → A: Pelo padrão do campo do item 6 (ex.: porta numérica, URL, dependências no formato do item 6); valor inválido refaz a pergunta.
+- Q: Como o agente deve validar respostas de texto livre antes de aceitá-las? → A: Pelo padrão do campo da lista canônica (ex.: porta numérica, URL, dependências no formato da lista canônica); valor inválido refaz a pergunta.
 - Q: Na renumeração do prompt, o que acontece com o preâmbulo `0. PROCEDIMENTO` e com os itens atuais 1 a 8? → A: O `0. PROCEDIMENTO` permanece 0 (preâmbulo); “1. Tipos de prompt” entra em 1 e os itens atuais 1–8 viram 2–9.
 - Q: Depois da renumeração (antigos itens 1–8 viram 2–9), em que posição o segundo fragmento das opções do archetype deve ficar no prompt combinado? → A: No lugar do bloco de opções renumerado (novo item 7, depois do CONTRATO JSON e antes da PASTA DE DESTINO); as referências ao “item 6” passam a nomear o antigo bloco de opções.
 - Q: O segundo fragmento velado deve reproduzir o bloco de opções do archetype no mesmo formato do tipo 1, com as marcações e valores resultantes das respostas? → A: Sim; no mesmo formato do tipo 1 (subitens, rótulos, marcações `[X]` e valores padrão do bloco de opções), preenchido com as respostas, de modo que o texto do bloco de opções fique textualmente equivalente ao do tipo 1.
@@ -74,55 +74,55 @@ Como operador, quero que o tópico “PROMPT PARA MANEJO DO AGENTE (OpenCode)”
 
 ### User Story 2 - Fase 2 — Prompt curto do tipo interativo e origem da lista de opções (Priority: P2)
 
-Como mantenedor do archetype, quero o prompt curto do tipo 2 (primeiro fragmento) sem as opções do archetype transcritas e com a lista de opções vindo do item 6 atual, para que o agente saiba exatamente o que perguntar sem carregar a transcrição no prompt.
+Como mantenedor do archetype, quero o prompt curto do tipo 2 (primeiro fragmento) sem as opções do archetype transcritas e com a lista de opções vindo da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1), para que o agente saiba exatamente o que perguntar sem carregar a transcrição no prompt.
 
 **Why this priority**: define o texto que o operador entrega ao agente no tipo 2 e fecha a fonte da lista de opções; sem isso, a interação não tem o que perguntar.
 
-**Independent Test**: ler o prompt do tipo 2 e conferir que ele não contém o item 6 transcrito, que reúne os demais itens do prompt atual e que a lista de opções do agente coincide com o item 6 atual.
+**Independent Test**: ler o prompt do tipo 2 e conferir que ele não contém o bloco de opções do archetype transcrito (item 7 do Tipo 1), que reúne os demais itens do prompt atual e que a lista de opções do agente coincide com a fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1).
 
-**Objetivo**: montar o prompt curto do tipo 2 (primeiro fragmento) com os itens do prompt atual exceto o item de opções do archetype transcrito, obtendo a lista de opções a perguntar a partir do item 6 atual.
+**Objetivo**: montar o prompt curto do tipo 2 (primeiro fragmento) com os itens do prompt atual exceto o item de opções do archetype transcrito, obtendo a lista de opções a perguntar a partir da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1).
 
 **Entra**:
-- o primeiro fragmento com todos os itens do prompt atual, exceto o bloco “OPÇÕES DO ARCHETYPE” (item 6 atual, renumerado como item 7);
+- o primeiro fragmento com todos os itens do prompt atual, exceto o bloco “OPÇÕES DO ARCHETYPE” (item 7 do Tipo 1; fonte canônica no JAR: seção 9 de `02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`);
 - o prompt curto e enxuto do tipo 2;
-- a origem da lista de opções no item 6 atual, com cada opção, seu valor padrão e as opções que permitem resposta livre;
+- a origem da lista de opções na fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1), com cada opção, seu valor padrão e as opções que permitem resposta livre;
 - a indicação de que o tipo 2 não transcreve as opções do archetype.
 
 **Fica para a fase seguinte**: a interação do agente com o usuário para perguntar cada opção.
 
-**Resultado mensurável**: 0 item de opções do archetype transcrito no primeiro fragmento; 100% das opções do item 6 atual na lista de perguntas do agente; o tipo 2 mais curto que o tipo 1.
+**Resultado mensurável**: 0 item de opções do archetype transcrito no primeiro fragmento; 100% das opções da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1) na lista de perguntas do agente; o tipo 2 mais curto que o tipo 1.
 
-**Aceite**: o tipo 2 lê a lista de opções do item 6 atual; nenhuma opção do archetype fica fora da lista; o texto do tipo 2 não contém a transcrição das opções.
+**Aceite**: o tipo 2 lê a lista de opções da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1); nenhuma opção do archetype fica fora da lista; o texto do tipo 2 não contém a transcrição das opções.
 
 **Acceptance Scenarios**:
 
 1. **Given** o prompt do tipo 2, **When** o texto é lido, **Then** ele contém os itens do prompt atual exceto o item de opções do archetype transcrito.
-2. **Given** o item 6 atual, **When** a lista de opções do agente é montada, **Then** cada opção do item 6 aparece uma única vez, com seu valor padrão e a indicação de resposta livre quando houver.
+2. **Given** a fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1), **When** a lista de opções do agente é montada, **Then** cada opção da fonte canônica aparece uma única vez, com seu valor padrão e a indicação de resposta livre quando houver.
 3. **Given** o prompt do tipo 2 e o prompt do tipo 1, **When** os tamanhos são comparados, **Then** o tipo 2 é mais curto.
-4. **Given** o tipo 2, **When** o agente precisa perguntar as opções, **Then** ele obtém a lista do item 6 atual, sem transcrição no prompt.
+4. **Given** o tipo 2, **When** o agente precisa perguntar as opções, **Then** ele obtém a lista da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1), sem transcrição no prompt.
 
 ---
 
 ### User Story 3 - Fase 3 — Coleta interativa das opções do archetype (Priority: P3)
 
-Como operador, quero responder cada opção do archetype pelo sistema de questões do agente (ou por texto no chat quando ele não existir), com repetição de resposta fora do padrão e valor padrão quando eu não responder, para que todas as opções sejam coletadas de forma guiada e determinística, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, com uma pergunta por opção.
+Como operador, quero responder cada opção do archetype pelo sistema de questões do agente (ou por texto no chat quando ele não existir), com repetição de resposta fora do padrão e valor padrão quando eu não responder, para que todas as opções sejam coletadas de forma guiada e determinística, na ordem do bloco de opções da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1), com uma pergunta por opção.
 
 **Why this priority**: é o momento em que as opções deixam de estar transcritas e passam a ser coletadas; sem a coleta completa e validada, o segundo fragmento não tem conteúdo confiável.
 
 **Independent Test**: simular a coleta com a ferramenta de questões disponível e indisponível, com resposta válida, resposta fora do padrão e ausência de resposta, e conferir que todas as opções são perguntadas e tratadas conforme a regra.
 
-**Objetivo**: fazer o agente perguntar ao usuário cada opção do archetype, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1 e com uma pergunta por opção, com prioridade para a ferramenta de questões e texto no chat só como fallback, refazendo resposta fora do padrão e usando valor padrão quando não houver resposta.
+**Objetivo**: fazer o agente perguntar ao usuário cada opção do archetype, na ordem do bloco de opções da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1) e com uma pergunta por opção, com prioridade para a ferramenta de questões e texto no chat só como fallback, refazendo resposta fora do padrão e usando valor padrão quando não houver resposta.
 
 **Entra**:
-- a pergunta de cada opção do archetype pelo agente, com prioridade para o sistema padrão de questões do agente, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, com uma pergunta por opção e sem pular opções;
+- a pergunta de cada opção do archetype pelo agente, com prioridade para o sistema padrão de questões do agente, na ordem do bloco de opções da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1), com uma pergunta por opção e sem pular opções;
 - o fallback de pergunta em texto no chat quando a ferramenta de questões não estiver disponível;
-- a restrição do usuário às opções apresentadas, com resposta livre somente nas opções de preenchimento em texto do item 6 (porta, URL, branch, descrição e dependências);
-- a repetição da pergunta quando a resposta estiver fora do padrão esperado, inclusive nas respostas de texto livre cujo valor não for compatível com o padrão do campo do item 6 (ex.: porta numérica, URL, dependências no formato do item 6);
+- a restrição do usuário às opções apresentadas, com resposta livre somente nas opções de preenchimento em texto da lista canônica (porta, URL, branch, descrição e dependências);
+- a repetição da pergunta quando a resposta estiver fora do padrão esperado, inclusive nas respostas de texto livre cujo valor não for compatível com o padrão do campo da lista canônica (ex.: porta numérica, URL, dependências no formato da lista canônica);
 - o uso do valor padrão quando não houver resposta.
 
 **Fica para a fase seguinte**: montar o segundo fragmento velado com as respostas e somá-lo ao primeiro fragmento.
 
-**Resultado mensurável**: 100% das opções do archetype perguntadas, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, com uma pergunta por opção e sem pular opções; 0 opção pulada; 100% das respostas fora do padrão refeitas, inclusive nas opções de preenchimento em texto do item 6 (validadas pelo padrão do campo); 100% das opções sem resposta preenchidas com o valor padrão; ferramenta de questões usada em 100% dos casos em que está disponível; para a mesma sequência de respostas, 100% das execuções produzem a mesma sequência de perguntas e o mesmo conteúdo do segundo fragmento velado.
+**Resultado mensurável**: 100% das opções do archetype perguntadas, na ordem do bloco de opções da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1), com uma pergunta por opção e sem pular opções; 0 opção pulada; 100% das respostas fora do padrão refeitas, inclusive nas opções de preenchimento em texto da lista canônica (validadas pelo padrão do campo); 100% das opções sem resposta preenchidas com o valor padrão; ferramenta de questões usada em 100% dos casos em que está disponível; para a mesma sequência de respostas, 100% das execuções produzem a mesma sequência de perguntas e o mesmo conteúdo do segundo fragmento velado.
 
 **Aceite**: o agente pergunta todas as opções do archetype, na ordem do bloco de opções, uma por opção e sem pular opções; cada pergunta oferece as opções previstas; a ferramenta de questões é a via principal; a pergunta em texto no chat só aparece como fallback; respostas fora do padrão são refeitas e ausências usam o valor padrão; a mesma sequência de respostas produz a mesma sequência de perguntas e o mesmo conteúdo do segundo fragmento velado.
 
@@ -131,8 +131,8 @@ Como operador, quero responder cada opção do archetype pelo sistema de questõ
 1. **Given** a ferramenta de questões disponível, **When** o agente inicia a coleta, **Then** ele pergunta cada opção do archetype pela ferramenta de questões.
 2. **Given** a ferramenta de questões indisponível, **When** o agente inicia a coleta, **Then** ele pergunta cada opção em texto no chat como fallback.
 3. **Given** uma opção que não é de preenchimento em texto, **When** o usuário responde algo fora do padrão esperado, **Then** o agente refaz a pergunta até receber uma resposta válida.
-4. **Given** uma opção de preenchimento em texto do item 6 (por exemplo, a porta da API), **When** o usuário digita um valor próprio compatível com o padrão do campo, **Then** o agente aceita a resposta.
-5. **Given** uma opção de preenchimento em texto do item 6, **When** o usuário digita um valor incompatível com o padrão do campo, **Then** o agente refaz a pergunta até receber um valor válido.
+4. **Given** uma opção de preenchimento em texto da lista canônica (por exemplo, a porta da API), **When** o usuário digita um valor próprio compatível com o padrão do campo, **Then** o agente aceita a resposta.
+5. **Given** uma opção de preenchimento em texto da lista canônica, **When** o usuário digita um valor incompatível com o padrão do campo, **Then** o agente refaz a pergunta até receber um valor válido.
 6. **Given** uma opção sem resposta, **When** o agente conclui a pergunta, **Then** ele aplica o valor padrão da opção.
 7. **Given** duas execuções com a mesma sequência de respostas, **When** o agente coleta as opções no tipo 2, **Then** as duas execuções perguntam as opções na ordem do bloco de opções, uma pergunta por opção e sem pular opções, e produzem o mesmo conteúdo do segundo fragmento velado.
 
@@ -205,12 +205,12 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 ### Edge Cases
 
 - Ferramenta de questões indisponível: o agente pergunta em texto no chat como fallback.
-- Resposta fora do padrão esperado: a pergunta é refeita; a resposta livre só é aceita nas opções de preenchimento em texto do item 6 (porta, URL, branch, descrição e dependências), validadas pelo padrão do campo.
+- Resposta fora do padrão esperado: a pergunta é refeita; a resposta livre só é aceita nas opções de preenchimento em texto da lista canônica (porta, URL, branch, descrição e dependências), validadas pelo padrão do campo.
 - Resposta de texto livre incompatível com o padrão do campo (ex.: porta não numérica): a pergunta é refeita.
 - Opção sem resposta: aplica-se o valor padrão.
 - Opção sem valor padrão explícito: aplica-se o valor padrão do catálogo.
 - Pergunta única sobre ver o fragmento velado: o agente a faz após a conferência final; se a resposta for sim, exibe; caso contrário, não exibe automaticamente.
-- Item 6 atual com opção nova: a lista de perguntas do agente acompanha o item 6 atual.
+- Fonte canônica no JAR (seção 9 de `02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, equivalente ao item 7 do Tipo 1) com opção nova: a lista de perguntas do agente acompanha a fonte canônica.
 - Tipo 1 ausente ou alterado: o tipo 1 permanece com as opções transcritas e não é substituído.
 - Fragmento velado com resposta diferente do padrão: o texto do segundo fragmento reflete a resposta dada com a marcação do tipo 1 (por exemplo, `[X]` no desvio do padrão).
 - Conferência final com pendência: o agente pergunta a opção pendente ao usuário; se continuar sem resposta, aplica o valor padrão antes de montar o fragmento.
@@ -224,12 +224,12 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 - **FR-002**: O preâmbulo 0. PROCEDIMENTO MUST permanecer 0 e os itens atuais 1–8 MUST ser renumerados para 2–9 na sequência, sem lacuna, após a inclusão do item 1 “Tipos de prompt”.
 - **FR-003**: O tipo 1 MUST permanecer com as opções do archetype transcritas e 100% das opções atuais, sem alteração de conteúdo.
 - **FR-004**: O tipo 2 MUST apresentar um prompt curto e enxuto, sem transcrever as opções do archetype.
-- **FR-005**: O primeiro fragmento do tipo 2 MUST conter todos os itens do prompt atual, exceto o bloco “OPÇÕES DO ARCHETYPE” (item 6 atual, renumerado como item 7).
-- **FR-006**: O agente MUST obter a lista de opções a perguntar do item 6 atual, com cada opção, seu valor padrão e a indicação das opções que permitem resposta livre (as opções de preenchimento em texto do item 6: porta, URL, branch, descrição e dependências).
-- **FR-007**: No tipo 2, o agente MUST perguntar cada opção do archetype ao usuário, com prioridade para a ferramenta de questões do agente, na ordem do bloco de opções do item 6 atual/item 7 do Tipo 1, com uma pergunta por opção e sem pular opções.
+- **FR-005**: O primeiro fragmento do tipo 2 MUST conter todos os itens do prompt atual, exceto o bloco “OPÇÕES DO ARCHETYPE” (item 7 do Tipo 1).
+- **FR-006**: O agente MUST obter a lista de opções a perguntar da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1), com cada opção, seu valor padrão e a indicação das opções que permitem resposta livre (as opções de preenchimento em texto da lista canônica: porta, URL, branch, descrição e dependências).
+- **FR-007**: No tipo 2, o agente MUST perguntar cada opção do archetype ao usuário, com prioridade para a ferramenta de questões do agente, na ordem do bloco de opções da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1), com uma pergunta por opção e sem pular opções.
 - **FR-008**: Quando a ferramenta de questões não estiver disponível, o agente MUST perguntar em texto no chat como fallback.
-- **FR-009**: O usuário MUST ficar restrito às opções apresentadas, salvo nas opções de preenchimento em texto do item 6 (porta, URL, branch, descrição e dependências), que aceitam resposta livre.
-- **FR-010**: Quando a resposta estiver fora do padrão esperado da questão, o agente MUST refazer a pergunta ao usuário, inclusive nas respostas de texto livre cujo valor não for compatível com o padrão do campo do item 6: porta numérica entre 1 e 65535, URL válida com esquema `http` ou `https`, `branch` como nome de branch Git válido sem espaços em branco, descrição como texto não vazio e dependências no formato `groupId:artifactId:version[:scope]` separadas por vírgula; vazio conta como ausência de resposta e aplica o valor padrão.
+- **FR-009**: O usuário MUST ficar restrito às opções apresentadas, salvo nas opções de preenchimento em texto da lista canônica (porta, URL, branch, descrição e dependências), que aceitam resposta livre.
+- **FR-010**: Quando a resposta estiver fora do padrão esperado da questão, o agente MUST refazer a pergunta ao usuário, inclusive nas respostas de texto livre cujo valor não for compatível com o padrão do campo da lista canônica: porta numérica entre 1 e 65535, URL válida com esquema `http` ou `https`, `branch` como nome de branch Git válido sem espaços em branco, descrição como texto não vazio e dependências no formato `groupId:artifactId:version[:scope]` separadas por vírgula; vazio conta como ausência de resposta e aplica o valor padrão.
 - **FR-011**: Quando não houver resposta, o agente MUST aplicar o valor padrão da opção.
 - **FR-012**: Antes de montar o segundo fragmento, o agente MUST fazer a conferência final de todas as opções do archetype; para cada opção ainda sem resposta, o agente MUST perguntar a opção pendente ao usuário e, se continuar sem resposta, MUST aplicar o valor padrão antes de montar o segundo fragmento.
 - **FR-013**: Depois que o usuário responder todos os questionamentos, o agente MUST montar o segundo fragmento velado com o item de opções do archetype no mesmo formato do tipo 1 (subitens, rótulos, marcações `[X]` e valores padrão do bloco de opções), preenchido com as respostas dadas e os valores padrão, de modo que o texto do bloco de opções fique textualmente equivalente ao do tipo 1.
@@ -244,9 +244,9 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 ### Key Entities
 
 - **Tipo de prompt**: uma das duas opções de interação do tópico; tipo 1 (opções transcritas) e tipo 2 (opções perguntadas pelo agente).
-- **Item 6 “OPÇÕES DO ARCHETYPE”**: lista atual das opções do archetype com marcação de desvio e valor padrão; é a fonte da lista de perguntas do tipo 2 e o formato de referência do segundo fragmento.
-- **Lista de opções a perguntar**: conjunto de opções do item 6 atual, com valor padrão e permissão de resposta livre (campos de preenchimento em texto: porta, URL, branch, descrição e dependências), usada pela coleta do tipo 2.
-- **Primeiro fragmento**: itens do prompt atual exceto o item 6.
+- **Item 7 “OPÇÕES DO ARCHETYPE” (Tipo 1)**: lista atual das opções do archetype com marcação de desvio e valor padrão; é o formato de referência do segundo fragmento, e sua fonte canônica no JAR (seção 9 de `02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`) alimenta a lista de perguntas do tipo 2.
+- **Lista de opções a perguntar**: conjunto de opções da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1), com valor padrão e permissão de resposta livre (campos de preenchimento em texto: porta, URL, branch, descrição e dependências), usada pela coleta do tipo 2.
+- **Primeiro fragmento**: itens do prompt atual exceto o bloco de opções do archetype (item 7 do Tipo 1).
 - **Segundo fragmento velado**: item de opções do archetype montado no mesmo formato do tipo 1 (subitens, rótulos, marcações `[X]` e valores padrão), com as respostas após a coleta, sem exibição automática ao usuário, inserido no lugar do bloco de opções renumerado como item 7 (entre os itens 6 e 8) na soma.
 - **Respostas da coleta**: valores escolhidos ou digitados pelo usuário, ou valores padrão aplicados.
 - **Conferência final**: verificação de que todas as opções foram perguntadas e respondidas antes da montagem.
@@ -258,10 +258,10 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 - **SC-001**: 100% dos itens do tópico renumerados sem lacuna (0. PROCEDIMENTO em 0 e itens atuais 1–8 em 2–9); 2 tipos de prompt documentados no README.md.
 - **SC-002**: 0 alteração de conteúdo no tipo 1; 100% das opções do archetype preservadas no tipo 1.
 - **SC-003**: O tipo 2 é mais curto que o tipo 1 e tem 0 item de opções do archetype transcrito.
-- **SC-004**: 100% das opções do item 6 atual estão na lista de perguntas do agente; 0 opção fora da lista.
+- **SC-004**: 100% das opções da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1) estão na lista de perguntas do agente; 0 opção fora da lista.
 - **SC-005**: 100% das opções do archetype perguntadas; 0 opção pulada.
 - **SC-006**: 100% das perguntas feitas pela ferramenta de questões quando ela está disponível; quando indisponível, 0 pergunta pela ferramenta e 100% pelo fallback em texto no chat.
-- **SC-007**: 100% das respostas fora do padrão refeitas, inclusive nas opções de preenchimento em texto do item 6 (porta, URL, branch, descrição e dependências), cujo valor deve ser compatível com o padrão do campo; 100% das opções sem resposta preenchidas com o valor padrão.
+- **SC-007**: 100% das respostas fora do padrão refeitas, inclusive nas opções de preenchimento em texto da lista canônica (porta, URL, branch, descrição e dependências), cujo valor deve ser compatível com o padrão do campo; 100% das opções sem resposta preenchidas com o valor padrão.
 - **SC-008**: 100% das opções conferidas na conferência final antes da montagem; 100% das opções pendentes perguntadas na conferência e, se sem resposta, preenchidas com o valor padrão; 0 opção sem resposta na conferência.
 - **SC-009**: 1 segundo fragmento velado montado por ciclo após todas as respostas; 100% das opções representadas nele; 0 exibição automática.
 - **SC-010**: 100% dos usuários recebem a pergunta única sobre ver o fragmento velado após a conferência final; 100% dos pedidos de ver o fragmento velado atendidos e 0 exibição sem resposta sim.
@@ -273,15 +273,15 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 
 ## Assumptions
 
-- A lista de opções perguntadas vem do item 6 atual.
-- O primeiro fragmento é o prompt atual sem o item 6.
+- A lista de opções perguntadas vem da fonte canônica no JAR (`02-resolucao-das-entradas-do-spec/06-resolver-as-opcoes-de-flags.md`, §9; equivalente ao item 7 do Tipo 1).
+- O primeiro fragmento é o prompt atual sem o bloco de opções do archetype (item 7 do Tipo 1).
 - O segundo fragmento reproduz o item de opções do archetype com as respostas.
 - A soma dos dois fragmentos é o que o pré-processamento recebe.
 - Os dois tipos de prompt coexistem e o tipo 1 permanece como hoje.
 - O README.md é o local da documentação das duas opções.
 - Sem resposta significa opção em branco, que usa o valor padrão; resposta fora do padrão esperado é refeita, conciliando os esclarecimentos registrados.
 - As respostas do usuário e os valores padrão preenchem o segundo fragmento no mesmo formato do tipo 1 (subitens, rótulos, marcações `[X]` e valores padrão do bloco de opções).
-- As opções que aceitam resposta livre são os campos de preenchimento em texto do item 6 (porta, URL, branch, descrição e dependências), validadas pelo padrão do campo; as demais ficam restritas às opções oferecidas.
+- As opções que aceitam resposta livre são os campos de preenchimento em texto da lista canônica (porta, URL, branch, descrição e dependências), validadas pelo padrão do campo; as demais ficam restritas às opções oferecidas.
 - A oferta de ver o fragmento velado é feita por pergunta única após a conferência final; o fragmento só é exibido se o usuário quiser.
 - Na conferência final, opção ainda sem resposta é perguntada ao usuário; se continuar sem resposta, recebe o valor padrão antes da montagem.
 - O preâmbulo 0. PROCEDIMENTO permanece 0; os itens atuais 1–8 viram 2–9 com a inclusão de “1. Tipos de prompt”.
@@ -327,7 +327,7 @@ Como mantenedor do archetype, quero que o agente faça a conferência final das 
 | Determinístico | Que gera sempre o mesmo resultado para a mesma entrada. | Contexto e Problema |
 | Fragmento de prompt | Parte de um prompt que pode ser somada a outra parte. | Contexto e Problema |
 | Velado | Sem exibição automática ao usuário. | Contexto e Problema |
-| Primeiro fragmento | Prompt atual sem o bloco de opções do archetype (item 6 atual, renumerado como item 7). | Contexto e Problema |
+| Primeiro fragmento | Prompt atual sem o bloco de opções do archetype (item 7 do Tipo 1). | Contexto e Problema |
 | Segundo fragmento | Trecho velado com o item de opções do archetype montado a partir das perguntas e respostas. | Contexto e Problema |
 | Sanity Check | Verificação automatizada de ponta a ponta do repositório. | Contexto e Problema |
 | Processamento | Etapa em que o Maven gera o projeto. | Contexto e Problema |

@@ -2,9 +2,9 @@
 
 Esta instrução acompanha o prompt de entrada empacotado.
 
-## Switch `relatorio_etapas`
+## Switch `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia`
 
-- Leia o switch `relatorio_etapas` no prompt inicial.
+- Leia o switch `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia` no prompt inicial.
 - Valores que ligam: `true`, `on` ou `sim`, sem diferenciar maiúsculas de minúsculas.
 - Valores que mantêm desligado: ausente, `false`, `off`, `nao`, vazio ou qualquer outro valor inválido.
 - Padrão: desligado. Com o switch desligado, siga o fluxo atual sem auditoria.
@@ -35,7 +35,7 @@ Esta instrução acompanha o prompt de entrada empacotado.
 
 ## Três etapas: processamento e pós-processamento
 
-- Com `relatorio_etapas` ligado, ao montar o comando Maven, acrescente `-Dshow_archetype_post_generate_log=true` (flag existente, sem criar flag nova no catálogo Maven).
+- Com `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia` ligado, ao montar o comando Maven, acrescente `-Dshow_archetype_post_generate_log=true` (flag existente, sem criar flag nova no catálogo Maven).
 - Após executar o comando Maven, grave no registro `processing|command=<comando Maven completo>|exit=<código de saída inteiro>`.
 - Capture o log do pós-processamento emitido pelo pós-processador existente e grave `post|log=<texto do log do pós-processamento>` no registro.
 - Exiba o processamento na tabela única com o comando sem os valores das flags (`-Dnome=***`) e o código de saída.
