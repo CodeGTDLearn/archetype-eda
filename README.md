@@ -3012,7 +3012,7 @@ Chave: `relatorio_auditoria_da_trilha_dos_prompts_de_inferencia`
 
 **Bloco destacado de confirmação mínima**
 
-Em ciclo concluído com sucesso, quando `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` estiver desligado, aparece o bloco destacado de confirmação mínima com Entidade, Pacote, Aplicação e Destino (`destino_validado` da `PASTA DE DESTINO`); com o resumo ligado, o bloco não é duplicado; em falha, não aparece.
+Em ciclo concluído com sucesso, quando `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` estiver desligado, aparece o bloco destacado de confirmação mínima com Entidade, Pacote, Aplicação, Destino (`destino_validado` da `PASTA DE DESTINO`), Módulo gerado em (`<destino_validado>/<application name>`), Compilação (resultado real, JDK usado e `java_version` do projeto) e IntelliJ IDEA (confirmação de abertura do projeto); com o resumo ligado, o bloco não é duplicado; em falha, não aparece.
 
 ```text
 ---
@@ -3022,6 +3022,9 @@ Em ciclo concluído com sucesso, quando `relatorio_resultado_da_geracao_resumo_g
 > - **Pacote:** <pacote completo da entidade>
 > - **Aplicação:** <application name>
 > - **Destino:** <destino_validado>
+> - **Módulo gerado em:** <destino_validado>/<application name>
+> - **Compilação:** concluída com BUILD SUCCESS usando JDK <jdk_usado> (<distribuicao_jdk>), pois o Maven padrão usa JDK <jdk_padrao_maven> e o projeto foi gerado com Java <java_version>.
+> - **IntelliJ IDEA:** projeto <application name> aberto.
 ---
 ```
 

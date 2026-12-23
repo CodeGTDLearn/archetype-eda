@@ -88,7 +88,14 @@ check("1.8 01/01 defines the minimal highlighted confirmation block with the res
                 entryText.contains("**Entidade:**") &&
                 entryText.contains("**Pacote:**") &&
                 entryText.contains("**Aplicação:**") &&
-                entryText.contains("**Destino:**") &&
+                entryText.contains("**Destino:** <destino_validado>") &&
+                entryText.contains("**Módulo gerado em:** <destino_validado>/<application name>") &&
+                entryText.contains("**Compilação:** concluída com BUILD SUCCESS usando JDK <jdk_usado> (<distribuicao_jdk>)") &&
+                entryText.contains("pois o Maven padrão usa JDK <jdk_padrao_maven> e o projeto foi gerado com Java <java_version>") &&
+                entryText.contains("**IntelliJ IDEA:** projeto <application name> aberto") &&
+                entryText.indexOf("**Destino:**") < entryText.indexOf("**Módulo gerado em:**") &&
+                entryText.indexOf("**Módulo gerado em:**") < entryText.indexOf("**Compilação:**") &&
+                entryText.indexOf("**Compilação:**") < entryText.indexOf("**IntelliJ IDEA:**") &&
                 entryText.contains("`destino_validado` da marcação `PASTA DE DESTINO`") &&
                 entryText.contains("`" + summarySwitch + "` estiver desligado") &&
                 entryText.contains("bloco não é repetido") &&
@@ -99,6 +106,7 @@ check("1.9 01/01 keeps no audit/seal phrase, no user path and no secret pattern"
                 !entryText.contains("C:\\Users\\") &&
                 !entryText.contains("/Users/") &&
                 !entryText.contains("/home/") &&
+                !entryText.contains("jbr-21.0.11") &&
                 !(entryText =~ /(?i)(password|passwd|secret|token|api[_-]?key)\s*[:=]/))
 
 def readme = new File("README.md")
@@ -107,6 +115,9 @@ check("1.10 the README documents the RELATÓRIOS OPCIONAIS block with all switch
         readmeText.contains("RELATÓRIOS OPCIONAIS DE DIAGNÓSTICO E RESULTADO DA GERAÇÃO DO ARCHETYPE (ausente = false)") &&
                 switchNames.every { readmeText.contains(it + ": false") } &&
                 readmeText.contains("bloco destacado de confirmação mínima") &&
+                readmeText.contains("**Módulo gerado em:** <destino_validado>/<application name>") &&
+                readmeText.contains("**Compilação:** concluída com BUILD SUCCESS usando JDK <jdk_usado>") &&
+                readmeText.contains("**IntelliJ IDEA:** projeto <application name> aberto") &&
                 readmeText.contains("`destino_validado` da `PASTA DE DESTINO`"))
 
 // ---------------------------------------------------------------------------
@@ -249,13 +260,21 @@ check("4.5 minimal highlighted confirmation block is defined with fixed fields a
                 finalReport.contains("**Entidade:**") &&
                 finalReport.contains("**Pacote:**") &&
                 finalReport.contains("**Aplicação:**") &&
-                finalReport.contains("**Destino:**") &&
+                finalReport.contains("**Destino:** <destino_validado>") &&
+                finalReport.contains("**Módulo gerado em:** <destino_validado>/<application name>") &&
+                finalReport.contains("**Compilação:** concluída com BUILD SUCCESS usando JDK <jdk_usado> (<distribuicao_jdk>)") &&
+                finalReport.contains("pois o Maven padrão usa JDK <jdk_padrao_maven> e o projeto foi gerado com Java <java_version>") &&
+                finalReport.contains("**IntelliJ IDEA:** projeto <application name> aberto") &&
+                finalReport.indexOf("**Destino:**") < finalReport.indexOf("**Módulo gerado em:**") &&
+                finalReport.indexOf("**Módulo gerado em:**") < finalReport.indexOf("**Compilação:**") &&
+                finalReport.indexOf("**Compilação:**") < finalReport.indexOf("**IntelliJ IDEA:**") &&
                 finalReport.contains("`destino_validado` da marcação `PASTA DE DESTINO`") &&
                 finalReport.contains("o bloco não é repetido") &&
                 finalReport.contains("Em falha, o bloco não aparece") &&
                 !finalReport.contains("C:\\Users\\") &&
                 !finalReport.contains("/Users/") &&
                 !finalReport.contains("/home/") &&
+                !finalReport.contains("jbr-21.0.11") &&
                 !(finalReport =~ /(?i)(password|passwd|secret|token|api[_-]?key)\s*[:=]/))
 check("4.6 final family keeps composition, single ownership and no leaked summary",
         resultSubNames.every { finalReport.contains(it) } &&
