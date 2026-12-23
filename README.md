@@ -1639,43 +1639,6 @@ java PromptAuditVerifier.java --manifest <manifesto> --record <registro>
 ```
   * Compara o registro com o manifesto, classifica os 54 itens (`lido`, `nao_aplicavel`, `faltando`, `fora_de_ordem`, `invalido`), imprime a tabela única e sai com código `0` para `bate`, `1` para `nao_bate` e `2` para uso ou manifesto inválido.
   * Quando falta selo obrigatório, imprime `DECISAO_NECESSARIA: falta selo obrigatorio <path-ou-order>`; o agente mostra a falha e pergunta ao usuário se ele quer parar ou continuar, registrando a decisão em `decision|choice=<parar|continuar>|missing=...`.
-* **SWITCHES DOS BLOCOS DE SAÍDA** — switches opcionais do prompt inicial
-  * O bloco `RELATÓRIOS DE SAÍDA` controla somente a exibição dos relatórios; gates, derivação, validação, contrato, geração, verificação e compilação continuam obrigatórios.
-  * Ausência de qualquer chave vale `false`; `true`, `on` e `sim` ligam; `false`, `off`, `nao`, vazio ou valor inválido desligam, sem diferenciar maiúsculas; chave repetida usa a última ocorrência.
-  * Cada macrogrupo é o default dos sub-blocos; sub-bloco explícito vence o macrogrupo; `relatorio_etapas` permanece independente.
-  * Nenhum switch vira flag Maven nem entra no catálogo do archetype.
-  * Trecho-modelo do prompt inicial:
-```text
-RELATÓRIOS DE SAÍDA (opcional; ausente = false)
-
-# Macrogrupos
-relatorio_pre_execucao: false
-relatorio_verificacao: false
-relatorio_final: false
-relatorio_etapas: false
-
-# Sub-blocos de pré-execução (vencem o macrogrupo quando declarados)
-relatorio_pre_execucao_identidade: false
-relatorio_pre_execucao_destino: false
-relatorio_pre_execucao_proveniencia: false
-relatorio_pre_execucao_fontes_descartadas: false
-
-# Sub-blocos de verificação
-relatorio_verificacao_modulo: false
-relatorio_verificacao_package: false
-relatorio_verificacao_contrato: false
-relatorio_verificacao_compilacao: false
-relatorio_verificacao_dominio_filho: false
-
-# Sub-blocos do relatório final
-relatorio_final_tokens: false
-relatorio_final_economia: false
-relatorio_final_resumo: false
-relatorio_final_dominio_filho: false
-```
-  * Em sucesso, com `relatorio_final_resumo` desligado, aparece o bloco destacado de confirmação mínima com Entidade, Pacote, Aplicação e Destino (`destino_validado` da `PASTA DE DESTINO`); com o resumo ligado, o bloco não é duplicado; em falha, não aparece.
-  * Comportamento detalhado: `01-validar-a-entrada.md` §6.
-
 <a id="instalacao" name="instalacao"></a>
 ## Instalação do Archetype no M2 📦 <a href="#indice">↑ topo</a>
 
@@ -2662,7 +2625,7 @@ if (keep_binding_properties == 'false') {
 
 <a id="prompt-homologacao-manual-geracao-via-opencode" name="prompt-homologacao-manual-geracao-via-opencode"></a>
 <a id="prompt-manejo-agente" name="prompt-manejo-agente"></a>
-# PROMPT PARA MANEJO DO AGENTE (OpenCode) 🧪 <a href="#indice">↑ topo</a>
+# Prompt para Manejo do Agente (OpenCode) 🧪 <a href="#indice">↑ topo</a>
 
   * Estes prompts **simulam o spec** que o operador entrega:
     * tipo de módulo, application name, package base, use case, contrato JSON, opções do archetype e pasta de destino;
@@ -2839,6 +2802,50 @@ C:\Temp\eda-005-destino-b
 - Antes de montar o segundo fragmento, faça a conferência final de todas as opções do archetype, confirmando que foram perguntadas e respondidas; para cada opção ainda sem resposta, pergunte a pendente ao usuário e, se continuar sem resposta, aplique o valor padrão antes de montar o fragmento velado.
 - Após a conferência final, faça uma pergunta única oferecendo ao usuário a opção de ver o fragmento velado; exiba o fragmento somente se a resposta for sim; se a resposta for não, não exiba e continue o fluxo. A oferta é feita uma única vez por ciclo.
 ```
+
+### Relatórios de saída (opcional)
+
+O bloco `RELATÓRIOS DE SAÍDA` controla somente a exibição dos relatórios; gates, derivação, validação, materialização do contrato, geração, verificação e compilação continuam obrigatórios. Ele é opcional: ausência de qualquer chave vale `false`.
+
+Para manipular os blocos de relatório, copie o bloco abaixo e adicione-o ao prompt de manejo do agente, ajustando as chaves desejadas. Sem esse bloco, todos os relatórios ficam desligados.
+
+- `true`, `on` e `sim` ligam; `false`, `off`, `nao`, vazio ou valor inválido desligam, sem diferenciar maiúsculas; chave repetida usa a última ocorrência.
+- Cada macrogrupo é o default dos sub-blocos; sub-bloco explícito vence o macrogrupo; `relatorio_etapas` permanece independente.
+- Nenhum switch vira flag Maven nem entra no catálogo do archetype.
+
+```text
+RELATÓRIOS DE SAÍDA (opcional; ausente = false)
+Representam relatorios que sera exibidos depois da conclusao e entrega do arquetype gerado.
+
+# Macrogrupos
+relatorio_pre_execucao: false
+relatorio_verificacao: false
+relatorio_final: false
+relatorio_etapas: false
+
+# Sub-blocos de pré-execução (vencem o macrogrupo quando declarados)
+relatorio_pre_execucao_identidade: false
+relatorio_pre_execucao_destino: false
+relatorio_pre_execucao_proveniencia: false
+relatorio_pre_execucao_fontes_descartadas: false
+
+# Sub-blocos de verificação
+relatorio_verificacao_modulo: false
+relatorio_verificacao_package: false
+relatorio_verificacao_contrato: false
+relatorio_verificacao_compilacao: false
+relatorio_verificacao_dominio_filho: false
+
+# Sub-blocos do relatório final
+relatorio_final_tokens: false
+relatorio_final_economia: false
+relatorio_final_resumo: false
+relatorio_final_dominio_filho: false
+```
+
+Em sucesso, com `relatorio_final_resumo` desligado, aparece o bloco destacado de confirmação mínima com Entidade, Pacote, Aplicação e Destino (`destino_validado` da `PASTA DE DESTINO`); com o resumo ligado, o bloco não é duplicado; em falha, não aparece.
+
+Comportamento detalhado: `01-validar-a-entrada.md` §6.
 
   * **O que esperar:**
     * o exemplo marca `[X]` só em "Manter a pasta src/test/java"; as demais opções ficam no default do catálogo;
