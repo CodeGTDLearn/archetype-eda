@@ -87,6 +87,17 @@ check("2.3 the graph declares the two set conditions",
         (graph.toLowerCase().count("sub-módulo") >= 2))
 check("2.4 the README publishes the same children: ${edges.collect { it[1] }.findAll { !readmeText.contains(it) }}",
         edges.every { readmeText.contains(it[1]) })
+check("2.5 the graph defines conditional question visibility for Tipo 2",
+        graph.contains("Visibilidade das perguntas condicionais (Tipo 2)") &&
+                graph.toLowerCase().contains("pai desligada") &&
+                graph.toLowerCase().contains("condição de conjunto") &&
+                graph.toLowerCase().contains("omite") &&
+                graph.contains("`enable_git_support` desligado omite `git_repo_url` e `git_repo_branch`") &&
+                graph.contains("`enable_binding_external_properties` desligado omite") &&
+                graph.contains("`enable_binding_external_properties_validation`") &&
+                graph.contains("`binding_external_properties_mutability`") &&
+                graph.contains("`enable_binding_external_properties_tests`") &&
+                graph.contains("valor padrão no segundo"))
 
 // ---------------------------------------------------------------------------
 // 3. Precedence, validation and reports

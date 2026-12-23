@@ -90,9 +90,15 @@ Em ciclo concluído com sucesso, quando o switch `relatorio_resultado_da_geracao
 > - **Pacote:** <pacote completo da entidade>
 > - **Aplicação:** <application name>
 > - **Destino:** <destino_validado>
+> - **Módulo gerado em:** <destino_validado>/<application name>
+> - **Compilação:** concluída com BUILD SUCCESS usando JDK <jdk_usado> (<distribuicao_jdk>), pois o Maven padrão usa JDK <jdk_padrao_maven> e o projeto foi gerado com Java <java_version>.
+> - **IntelliJ IDEA:** projeto <application name> aberto.
 ---
 ```
 
 - O campo `Destino` é o `destino_validado` da marcação `PASTA DE DESTINO`, inclusive no `domain-child`.
+- O campo `Módulo gerado em` é o caminho absoluto do módulo gerado, sempre `<destino_validado>/<application name>` (equivalente a `<destino>/<artifactId>` de `06/03` e `11/02`).
+- O campo `Compilação` reporta o resultado real do `mvn clean compile` (`BUILD SUCCESS`), o JDK usado (`<jdk_usado>` e `<distribuicao_jdk>`), o JDK padrão do Maven (`<jdk_padrao_maven>`) e o `java_version` do projeto; preencha com os valores reais do ambiente e da execução, nunca com valores fixos.
+- O campo `IntelliJ IDEA` confirma a abertura do projeto gerado no IntelliJ IDEA apenas quando o comando de abertura for executado com sucesso; se não for possível abrir, informe o motivo em vez de afirmar a abertura.
 - Quando o switch `relatorio_resultado_da_geracao_resumo_geral_do_ciclo` estiver ligado, o resumo final já confirma o resultado e o bloco não é repetido.
 - Em falha, o bloco não aparece; as mensagens de erro ou parada continuam sendo exibidas normalmente.

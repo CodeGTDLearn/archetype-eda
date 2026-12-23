@@ -120,6 +120,12 @@ check("2.4 the minimal success block depends on the result summary switch",
         entryText.contains("`" + summarySwitch + "` estiver desligado") &&
                 finalReport.contains("`" + summarySwitch + "` estiver desligado") &&
                 finalReport.contains("MÓDULO GERADO COM SUCESSO") &&
+                entryText.contains("**Módulo gerado em:** <destino_validado>/<application name>") &&
+                finalReport.contains("**Módulo gerado em:** <destino_validado>/<application name>") &&
+                entryText.contains("**Compilação:** concluída com BUILD SUCCESS usando JDK <jdk_usado> (<distribuicao_jdk>)") &&
+                finalReport.contains("**Compilação:** concluída com BUILD SUCCESS usando JDK <jdk_usado> (<distribuicao_jdk>)") &&
+                entryText.contains("**IntelliJ IDEA:** projeto <application name> aberto") &&
+                finalReport.contains("**IntelliJ IDEA:** projeto <application name> aberto") &&
                 finalReport.contains("Em falha, o bloco não aparece"))
 
 check("3.1 the audit instruction uses the new name, enables the post log flag and keeps the off flow",
