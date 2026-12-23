@@ -242,7 +242,7 @@ check("3.8 tipo 2 requires the execution-agent preflight with exact question, li
                 tipo2Lower.contains("não faça essa pergunta") &&
                 tipo2Lower.contains("mesmo preflight em texto no chat") &&
                 tipo2Lower.contains("separada da chamada das 19 opções"))
-check("3.9 tipo 2 defines plain-text question styling within tool fields without contaminating the veiled fragment",
+check("3.9 tipo 2 defines plain-text question styling within tool fields without emoji and without contaminating the veiled fragment",
         tipo2Lower.contains("texto simples") &&
                 ["header", "question", "options[].label", "options[].description"].every { tipo2.contains(it) } &&
                 tipo2Lower.contains("no máximo 30 caracteres") &&
@@ -260,7 +260,10 @@ check("3.9 tipo 2 defines plain-text question styling within tool fields without
                 tipo2Lower.contains("não use multiple: true nas perguntas exclusivas") &&
                 tipo2Lower.contains("não pode contaminar o segundo fragmento velado") &&
                 tipo2Lower.contains("sem emojis ou símbolos extras") &&
-                ["🧪", "🧩", "🛠️", "🌿", "📝", "✅", "⬜"].every { tipo2.contains(it) })
+                tipo2Lower.contains("não use emoji nas perguntas") &&
+                tipo2Lower.contains("sem emoji, como") &&
+                !tipo2Lower.contains("<emoji do grupo>") &&
+                !["🧪", "🧩", "🛠️", "🌿", "📝", "✅", "⬜"].any { tipo2.contains(it) })
 
 // ---------------------------------------------------------------------------
 // Fase 4 - second veiled fragment and sum
