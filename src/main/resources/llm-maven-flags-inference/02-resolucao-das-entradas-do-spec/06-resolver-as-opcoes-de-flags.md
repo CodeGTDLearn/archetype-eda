@@ -110,7 +110,9 @@ prompt curto (Tipo 2) e do formato do segundo fragmento velado. Ela reproduz o b
 `7. OPÇÕES DO ARCHETYPE` do Tipo 1 do prompt de manejo, na mesma ordem, com os mesmos
 rótulos, subitens, marcações e valores padrão: 19 linhas e 18 flags.
 
-- Envie todas as perguntas em uma única chamada do sistema de questões, na ordem do bloco, uma pergunta por opção e sem pular opções; a chamada única abre abas horizontais e permite voltar antes de confirmar.
+- Aplique o grafo A5 (`13-referencias-normativas-do-procedimento/05-grafo-de-dependencias-das-flags.md`) para filtrar as perguntas: pergunte somente as opções elegíveis e nunca uma opção filha cujo pai esteja desligado ou cuja condição de conjunto não tenha sido satisfeita.
+- Envie as perguntas elegíveis em ondas, em chamadas agrupadas na ordem do bloco, uma pergunta por opção e sem pular opções elegíveis: a primeira chamada reúne as perguntas sem pai no A5 e as independentes; as chamadas seguintes reúnem somente os filhos elegíveis após as respostas anteriores; cada chamada abre abas horizontais e permite voltar antes de confirmar.
+- Opção não elegível não é perguntada e assume o valor padrão no segundo fragmento velado.
 - Resposta livre: somente porta, URL, branch, descrição e dependências.
 - Ao montar o segundo fragmento, preencha as marcações e valores com as respostas e os
   valores padrão; o bloco deve ficar textualmente equivalente ao do Tipo 1.

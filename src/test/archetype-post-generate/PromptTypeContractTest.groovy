@@ -205,13 +205,15 @@ check("3.3 tipo 2 validates free text with objective criteria and repeats invali
                 tipo2Lower.contains("refaz a pergunta"))
 check("3.4 tipo 2 applies the default value when there is no answer",
         tipo2Lower.contains("valor padrão") && (tipo2Lower.contains("não houver resposta") || tipo2Lower.contains("sem resposta")))
-check("3.5 tipo 2 asks all options in the fixed order, one question per option, without skipping",
+check("3.5 tipo 2 asks eligible options in block order, one question per option, without skipping eligible options",
         tipo2Lower.contains("ordem do bloco de opções") && tipo2Lower.contains("uma pergunta por opção") &&
-                tipo2Lower.contains("sem pular opções") && tipo2Lower.contains("todas as opções"))
+                tipo2Lower.contains("sem pular opções") && tipo2Lower.contains("todas as opções") &&
+                tipo2Lower.contains("elegíveis"))
 check("3.6 tipo 2 states the same sequence of answers produces the same questions and second fragment",
         tipo2Lower.contains("mesma sequência de respostas") && tipo2Lower.contains("segundo fragmento"))
-check("3.7 tipo 2 requires a single grouped call with horizontal tabs, Confirm and grouped text fallback",
-        tipo2Lower.contains("19 perguntas") &&
+check("3.7 tipo 2 requires conditional waves of grouped calls with horizontal tabs, Confirm and grouped text fallback",
+        tipo2Lower.contains("ondas") &&
+                tipo2Lower.contains("chamada agrupada") &&
                 tipo2Lower.contains("em uma única chamada") &&
                 tipo2Lower.contains("aba horizontal por pergunta") &&
                 tipo2Lower.contains("aba final confirm") &&
@@ -220,7 +222,7 @@ check("3.7 tipo 2 requires a single grouped call with horizontal tabs, Confirm a
                 tipo2Lower.contains("proibido fazer uma chamada por pergunta") &&
                 tipo2Lower.contains("chamadas separadas") &&
                 tipo2Lower.contains("não aceitar várias perguntas em uma chamada") &&
-                tipo2Lower.contains("todas as perguntas numeradas de uma só vez") &&
+                tipo2Lower.contains("apenas as perguntas elegíveis") &&
                 tipo2Lower.contains("não pergunte uma por mensagem") &&
                 tipo2Lower.contains("aguarde a resposta completa") &&
                 tipo2Lower.contains("nova chamada única") &&
@@ -241,7 +243,7 @@ check("3.8 tipo 2 requires the execution-agent preflight with exact question, li
                 tipo2Lower.contains("se já estiver no agente de execução") &&
                 tipo2Lower.contains("não faça essa pergunta") &&
                 tipo2Lower.contains("mesmo preflight em texto no chat") &&
-                tipo2Lower.contains("separada da chamada das 19 opções"))
+                tipo2Lower.contains("separada das chamadas das opções"))
 check("3.9 tipo 2 defines plain-text question styling within tool fields without emoji and without contaminating the veiled fragment",
         tipo2Lower.contains("texto simples") &&
                 ["header", "question", "options[].label", "options[].description"].every { tipo2.contains(it) } &&
@@ -264,6 +266,15 @@ check("3.9 tipo 2 defines plain-text question styling within tool fields without
                 tipo2Lower.contains("sem emoji, como") &&
                 !tipo2Lower.contains("<emoji do grupo>") &&
                 !["🧪", "🧩", "🛠️", "🌿", "📝", "✅", "⬜"].any { tipo2.contains(it) })
+check("3.10 tipo 2 filters conditional questions through A5 and omits ineligible children with default values",
+        tipo2.contains("13-referencias-normativas-do-procedimento/05-grafo-de-dependencias-das-flags.md") &&
+                tipo2Lower.contains("grafo a5") &&
+                tipo2Lower.contains("pai esteja desligado") &&
+                tipo2Lower.contains("condição de conjunto") &&
+                tipo2Lower.contains("filhos elegíveis") &&
+                tipo2Lower.contains("opções não elegíveis não são perguntadas") &&
+                tipo2Lower.contains("valor padrão") &&
+                tipo2Lower.contains("em ondas"))
 
 // ---------------------------------------------------------------------------
 // Fase 4 - second veiled fragment and sum
@@ -341,13 +352,18 @@ check("6.7 the 02/06 entry drops the old 6.1/6.2 header references",
 check("6.8 tipo 2 scopes the do-not-transcribe rule to the short prompt, not the veiled fragment",
         tipo2Lower.contains("não transcreva a lista no prompt curto") &&
                 tipo2Lower.contains("não se aplica ao segundo fragmento"))
-check("6.9 the 02/06 section 9 replaces the sequential wording with single-call tabs",
+check("6.9 the 02/06 section 9 replaces the sequential wording with conditional A5 waves and tabs",
         !canonicalDoc.contains("Pergunte uma opção por vez") &&
-                canonicalSection.toLowerCase().contains("única chamada") &&
+                !canonicalSection.toLowerCase().contains("envie todas as perguntas em uma única chamada") &&
+                canonicalSection.contains("05-grafo-de-dependencias-das-flags.md") &&
+                canonicalSection.toLowerCase().contains("ondas") &&
+                canonicalSection.toLowerCase().contains("chamadas agrupadas") &&
                 canonicalSection.toLowerCase().contains("uma pergunta por opção") &&
-                canonicalSection.toLowerCase().contains("sem pular opções") &&
+                canonicalSection.toLowerCase().contains("sem pular opções elegíveis") &&
                 canonicalSection.toLowerCase().contains("abas horizontais") &&
-                canonicalSection.toLowerCase().contains("voltar antes de confirmar"))
+                canonicalSection.toLowerCase().contains("voltar antes de confirmar") &&
+                canonicalSection.toLowerCase().contains("pai esteja desligado") &&
+                canonicalSection.toLowerCase().contains("valor padrão"))
 
 println ""
 println failures == 0 ? "ALL CHECKS PASSED" : "${failures} CHECK(S) FAILED"

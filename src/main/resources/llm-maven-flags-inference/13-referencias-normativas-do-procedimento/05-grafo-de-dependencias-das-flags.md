@@ -50,3 +50,20 @@ Ficam fora do grafo, porque o corpo do prompt ou o contrato já os determina:
 
 `api_port` é opção do spec, mas não tem aresta: não depende de nenhuma flag e nenhuma flag
 depende dela.
+
+## 5. Visibilidade das perguntas condicionais (Tipo 2)
+
+- No prompt curto (Tipo 2), a pergunta de uma flag filha só é exibida quando todas as suas
+  dependências de pai e de condição de conjunto estão satisfeitas pela resposta da flag pai.
+- Flag pai desligada (`false`, inclusive o default) ou condição de conjunto não atendida
+  omite a pergunta filha; a opção omitida não é perguntada e assume o valor padrão no segundo
+  fragmento velado.
+- `enable_git_support` desligado omite `git_repo_url` e `git_repo_branch`.
+- `enable_binding_external_properties` desligado omite `enable_default_binding_external_properties`,
+  `enable_binding_external_properties_validation`, `enable_list_binding_external_properties`,
+  `enable_map_binding_external_properties` e `binding_external_properties_mutability`.
+- `enable_default_binding_external_properties` desligado omite
+  `enable_binding_external_properties_validation`.
+- Sem ao menos um sub-módulo de binding ligado, omite `binding_external_properties_mutability`
+  e `enable_binding_external_properties_tests`; sem `enable_folder_src_test_java` ligado,
+  omite `enable_binding_external_properties_tests`.
