@@ -127,7 +127,7 @@
   - <a href="#testabilidade-sanity-check-completo-1-comando">6) SANITY CHECK COMPLETO (1 prompt)</a>
 
 
-- <a href="#prompt-manejo-agente">PROMPT PARA MANEJO DO AGENTE (OpenCode) 🧪</a>
+- <a href="#prompt-manejo-agente">Prompt para Manejo do Agente (OpenCode) 🧪</a>
 
 
 - <a href="#flags-do-mvn-archetype-generate">Flags do mvn archetype:generate 🤖</a>
@@ -2623,7 +2623,7 @@ if (keep_binding_properties == 'false') {
       - Declare que esse ciclo pertence à homologação manual da seção `PROMPT PARA HOMOLOGAÇÃO MANUAL (Geração via OpenCode)`.
     ```
 
-<a id="prompt-homologacao-manual-geracao-via-opencode" name="prompt-homologacao-manual-geracao-via-opencode"></a>
+
 <a id="prompt-manejo-agente" name="prompt-manejo-agente"></a>
 # Prompt para Manejo do Agente (OpenCode) 🧪 <a href="#indice">↑ topo</a>
 
@@ -2632,7 +2632,14 @@ if (keep_binding_properties == 'false') {
     * continuam **manuais** para homologar a inferência do **agente**, mas cada um tem **espelho automatizado** nas fixtures `scenario-a`..`scenario-d`, executadas pelo Sanity Check (§6).
   * São portáveis: o procedimento vem do JAR, não do repositório do EDA.
   * O destino é sempre a `PASTA DE DESTINO`; a identidade Maven (`groupId`, `artifactId`, `version`) continua fora do spec — o procedimento resolve.
-  * O tópico traz dois blocos de prompt: o **Tipo 1** (**1.1**), completo, com as opções do archetype transcritas no item 7, e o **Tipo 2** (**1.2**), curto, que obtém a lista de opções do item 6 atual do prompt (renumerado como item 7 do Tipo 1) e pergunta cada opção ao usuário; o Tipo 1 permanece utilizável como hoje e o Tipo 2 é o primeiro fragmento do fluxo interativo.
+  * O tópico traz dois blocos de prompt: 
+    * o **Tipo 1** (**1.1**), completo, com as opções do archetype transcritas no item 7, e o **Tipo 2** (**1.2**), curto, 
+    * que obtém a lista de opções do item 6 atual do prompt (renumerado como item 7 do Tipo 1) e pergunta cada opção ao usuário; 
+    * o Tipo 1 permanece utilizável como hoje esta e o Tipo 2 é o primeiro fragmento do fluxo interativo.
+
+
+  ## Tipo 1 — Prompt completo c/ as opções do archetype transcritas no item 7
+  * transcreve as opções e obtém a lista do item 6 atual do prompt (renumerado como item 7 do Tipo 1).
   * O item **7. OPÇÕES DO ARCHETYPE** é o canal das flags que o corpo do prompt não determina: `[X]` marca o desvio e vazio aplica o default do catálogo.
   * Servem para validar o **alinhamento da inferência**: 
     * se o agente derivar as flags erradas, 
@@ -2730,7 +2737,9 @@ C:\Temp\eda-005-destino-b
 - Auditoria com Relatorio de etapas - relatorio_etapas: false
 ```
 
-  * **Tipo 2 — prompt curto com opções perguntadas pelo agente:** o bloco abaixo marca o subtipo `1.2`, não transcreve as opções e obtém a lista do item 6 atual do prompt (renumerado como item 7 do Tipo 1).
+  ## Tipo 2 — Prompt curto com opções perguntadas pelo agente: 
+  * o bloco abaixo marca o subtipo `1.2`, 
+  * não transcreve as opções e obtém a lista do item 6 atual do prompt (renumerado como item 7 do Tipo 1).
 
 ```text
 # TAREFA: Gerar módulo com o Maven Archetype EDA
